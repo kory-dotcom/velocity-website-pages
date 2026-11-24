@@ -1780,6 +1780,19 @@ Velocity Sim Racing Lounge — Ignition
     color: var(--mist);
     min-width: 5rem;
   }
+  /* Hours list: one row per day. Regular closed days sit back, today is picked out in amber. */
+  .vsl-ig-hours li {
+    padding-bottom: 0.4rem;
+    border-bottom: 1px solid rgba(234, 234, 234, 0.06);
+  }
+  .vsl-ig-hours li:last-child {
+    padding-bottom: 0;
+    border-bottom: none;
+  }
+  .vsl-ig-hours li.is-closed span:last-child { color: var(--mist); }
+  .vsl-ig-hours li.is-today span,
+  .vsl-ig-hours li.is-today span:first-child,
+  .vsl-ig-hours li.is-today.is-closed span:last-child { color: var(--amber); }
   .vsl-ig-visit__fact a {
     color: var(--white);
     text-decoration: underline;
@@ -2659,15 +2672,6 @@ Velocity Sim Racing Lounge — Ignition
               <p class="vsl-ig-menu__item-desc">Seasonal cheeses, fruit, jam, cured meats, and accoutrements</p>
               </div>
             </article>
-            <article class="vsl-ig-menu__item">
-              <div class="vsl-ig-menu__item-photo"><img src="https://velocitysimlounge.com/wp-content/uploads/2026/07/ig-menu-campechana.webp" alt="Seafood campechana with shrimp, lime, and tortilla chips" width="640" height="800" loading="lazy" decoding="async"></div>
-              <div class="vsl-ig-menu__item-body">
-<h4 class="vsl-ig-menu__item-name">Seafood Campechana</h4>
-              <span class="vsl-ig-menu__item-leader" aria-hidden="true"></span>
-              <p class="vsl-ig-menu__item-price">$24</p>
-              <p class="vsl-ig-menu__item-desc">Octopus, cuttlefish, shrimp, zesty cocktail sauce, tortilla chips</p>
-              </div>
-            </article>
           </section>
 
         </div>
@@ -2689,13 +2693,18 @@ Velocity Sim Racing Lounge — Ignition
           <div class="vsl-ig-visit__fact">
             <dt>Hours</dt>
             <dd>
-              <ul aria-label="Ignition hours">
-                <li><span>Thu</span><span>5PM &ndash; 11PM</span></li>
-                <li><span>Fri &ndash; Sat</span><span>5PM &ndash; 12AM</span></li>
-                <li><span>Sun</span><span>5PM &ndash; 10PM</span></li>
+              <!-- One row per day. data-day is the JS weekday (0 = Sunday). The script marks today
+                   and swaps in dated closures from IG_CLOSED_DATES. Keep the times in step with IG_HOURS. -->
+              <ul class="vsl-ig-hours" aria-label="Ignition hours" data-vsl-hours>
+                <li class="is-closed" data-day="1"><span>Monday</span><span>Closed</span></li>
+                <li class="is-closed" data-day="2"><span>Tuesday</span><span>Closed</span></li>
+                <li class="is-closed" data-day="3"><span>Wednesday</span><span>Closed</span></li>
+                <li data-day="4"><span>Thursday</span><span>6PM &ndash; 11PM</span></li>
+                <li data-day="5"><span>Friday</span><span>6PM &ndash; 12AM</span></li>
+                <li data-day="6"><span>Saturday</span><span>6PM &ndash; 12AM</span></li>
+                <li data-day="0"><span>Sunday</span><span>6PM &ndash; 10PM</span></li>
               </ul>
               <div class="vsl-ig-visit__hours-meta">
-                <p class="vsl-ig-visit__fact-note">Closed Mon &ndash; Wed</p>
                 <p class="vsl-ig-status" data-vsl-status hidden><span class="vsl-ig-status__dot" aria-hidden="true"></span><span data-vsl-status-text>&nbsp;</span></p>
               </div>
             </dd>
@@ -3428,14 +3437,47 @@ var cfg = {};
     var statusChips = root.querySelectorAll('[data-vsl-status]');
     if (statusChips.length) {
       var IG_HOURS = [
-        [1020, 1320], /* Sun 5PM–10PM */
+        [1080, 1320], /* Sun 6PM–10PM */
         null,         /* Mon closed */
         null,         /* Tue closed */
         null,         /* Wed closed */
-        [1020, 1380], /* Thu 5PM–11PM */
-        [1020, 1440], /* Fri 5PM–12AM */
-        [1020, 1440]  /* Sat 5PM–12AM */
+        [1080, 1380], /* Thu 6PM–11PM */
+        [1080, 1440], /* Fri 6PM–12AM */
+        [1080, 1440]  /* Sat 6PM–12AM */
       ];
+      /* Dated closures: America/Chicago date -> reason. The hours list shows "Closed for <reason>"
+         on that day's row for the week leading up to it, the status chip skips the day, and both
+         go back to normal once the date has passed. Old entries are harmless. */
+      var IG_CLOSED_DATES = {
+        '2026-11-26': 'Thanksgiving'
+      };
+      var dateKey = function(d) {
+        return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2);
+      };
+      var addDays = function(d, n) {
+        return new Date(d.getFullYear(), d.getMonth(), d.getDate() + n);
+      };
+      var spanFor = function(d) {
+        return IG_CLOSED_DATES[dateKey(d)] ? null : IG_HOURS[d.getDay()];
+      };
+      var hoursRows = root.querySelectorAll('[data-vsl-hours] li[data-day]');
+      var paintHoursList = function(now) {
+        hoursRows.forEach(function(li) {
+          var timeEl = li.lastElementChild;
+          if (!timeEl) return;
+          if (!li.hasAttribute('data-regular')) {
+            li.setAttribute('data-regular', timeEl.textContent);
+            if (li.classList.contains('is-closed')) li.setAttribute('data-regular-closed', '');
+          }
+          /* Each row stands for the next time that weekday comes round, today included. */
+          var ahead = (parseInt(li.getAttribute('data-day'), 10) - now.getDay() + 7) % 7;
+          var reason = IG_CLOSED_DATES[dateKey(addDays(now, ahead))];
+          var text = reason ? 'Closed for ' + reason : li.getAttribute('data-regular');
+          if (timeEl.textContent !== text) timeEl.textContent = text;
+          li.classList.toggle('is-today', ahead === 0);
+          li.classList.toggle('is-closed', !reason && li.hasAttribute('data-regular-closed'));
+        });
+      };
       /* Show until opening day, then fall back to the live schedule. */
       var IG_OPENING_LABEL = 'Opens Friday, July 17';
       var IG_OPENING_Y = 2026;
@@ -3448,12 +3490,12 @@ var cfg = {};
         var hh = h % 12 || 12;
         return hh + (m ? ':' + (m < 10 ? '0' : '') + m : '') + ap;
       };
-      var nextOpenText = function(fromDay) {
-        for (var i = 1; i <= 7; i++) {
-          var day = (fromDay + i) % 7;
-          var next = IG_HOURS[day];
+      var nextOpenText = function(now) {
+        for (var i = 1; i <= 14; i++) {
+          var date = addDays(now, i);
+          var next = spanFor(date);
           if (!next) continue;
-          var label = i === 1 ? 'tomorrow' : ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'][day];
+          var label = i === 1 ? 'tomorrow' : ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'][date.getDay()];
           return 'Opens ' + label + ' at ' + fmtClock(next[0]);
         }
         return 'Closed';
@@ -3462,8 +3504,8 @@ var cfg = {};
         var now;
         try { now = new Date(new Date().toLocaleString('en-US', { timeZone: 'America/Chicago' })); }
         catch (e) { now = new Date(); }
-        var day = now.getDay();
-        var span = IG_HOURS[day];
+        var span = spanFor(now);
+        paintHoursList(now);
         var mins = now.getHours() * 60 + now.getMinutes();
         var isOpen = !!(span && mins >= span[0] && mins < span[1]);
         var text;
@@ -3472,7 +3514,7 @@ var cfg = {};
         if (isOpen) text = 'Open now \u00b7 till ' + fmtClock(span[1]);
         else if (todayKey < openingKey) text = IG_OPENING_LABEL;
         else if (span && mins < span[0]) text = 'Opens today at ' + fmtClock(span[0]);
-        else text = nextOpenText(day);
+        else text = nextOpenText(now);
         var revealedChip = false;
         statusChips.forEach(function(chip) {
           chip.classList.toggle('is-open', isOpen);
