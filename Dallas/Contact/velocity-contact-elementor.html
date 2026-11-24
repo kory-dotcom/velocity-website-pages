@@ -638,6 +638,26 @@ Velocity Sim Racing Lounge — Location Page
     text-shadow: none;
     font-style: italic;
   }
+  /* Dated hours (SPECIAL_HOURS in the script): a caption row above the list, and a note under a day's time. */
+  .vsl-info-card__hours li.vsl-hours-label {
+    display: block;
+    padding-top: 0;
+    font-size: 0.72rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--mist);
+  }
+  .vsl-info-card__hours li.has-note { border-radius: 14px; }
+  .vsl-info-card__hours .vsl-hours-note {
+    grid-column: 2;
+    font-size: 0.78rem;
+    font-style: italic;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+    color: var(--yellow);
+  }
+  .vsl-info-card__hours li.is-today .vsl-hours-note { color: #fff; }
   @media (max-width: 900px) {
     .vsl-loc-info__grid { flex-wrap: wrap; }
     .vsl-info-card { flex: 0 0 calc(50% - 20px); }
@@ -1212,8 +1232,62 @@ Velocity Sim Racing Lounge — Location Page
     }
   };
 
+  /* Dated hours. From `from` through `through` (America/Chicago dates, both included) the Hours
+     card shows these rows in place of hoursHtml. After `through` the regular hours come back on
+     their own. Keep in step with SPECIAL_HOURS in velocity-navbar.html and the other Contact module. */
+  var SPECIAL_HOURS = {
+    from: '2026-11-23',
+    through: '2026-11-29',
+    label: 'Thanksgiving week hours',
+    rows: {
+      houston: [
+        { days: 'Mon,Tue,Wed', label: 'Mon \u2013 Wed', time: '2PM \u2013 11PM' },
+        { days: 'Thu', label: 'Thu', time: 'Closed', closed: true },
+        { days: 'Fri', label: 'Fri', time: '12PM \u2013 12AM' },
+        { days: 'Sat', label: 'Sat', time: '11AM \u2013 12AM' },
+        { days: 'Sun', label: 'Sun', time: '9AM \u2013 10PM', note: 'Qatar watch party' }
+      ],
+      dallas: [
+        { days: 'Mon,Tue', label: 'Mon \u2013 Tue', time: '12PM \u2013 10PM' },
+        { days: 'Wed', label: 'Wed', time: '12PM \u2013 11PM' },
+        { days: 'Thu', label: 'Thu', time: 'Closed', closed: true },
+        { days: 'Fri', label: 'Fri', time: '12PM \u2013 12AM' },
+        { days: 'Sat', label: 'Sat', time: '11AM \u2013 12AM' },
+        { days: 'Sun', label: 'Sun', time: '9AM \u2013 10PM', note: 'Qatar watch party' }
+      ]
+    }
+  };
+
+  function chicagoDateKey() {
+    try {
+      var parts = {};
+      new Intl.DateTimeFormat('en-US', { timeZone: 'America/Chicago', year: 'numeric', month: '2-digit', day: '2-digit' })
+        .formatToParts(new Date())
+        .forEach(function (p) { parts[p.type] = p.value; });
+      return parts.year + '-' + parts.month + '-' + parts.day;
+    } catch (e) {
+      var d = new Date();
+      return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2);
+    }
+  }
+
+  // Dated rows for this lounge while they apply, otherwise the regular hoursHtml.
+  function hoursHtmlFor(key, loc) {
+    var today = chicagoDateKey();
+    var rows = SPECIAL_HOURS.rows[key];
+    if (!rows || today < SPECIAL_HOURS.from || today > SPECIAL_HOURS.through) return loc.hoursHtml;
+    return '<li class="vsl-hours-label">' + SPECIAL_HOURS.label + '</li>' + rows.map(function (row) {
+      return '<li data-day="' + row.days + '"' + (row.note ? ' class="has-note"' : '') + '>'
+        + '<span class="vsl-day">' + row.label + '</span>'
+        + '<span class="vsl-time' + (row.closed ? ' vsl-time--closed' : '') + '">' + row.time + '</span>'
+        + (row.note ? '<span class="vsl-hours-note">' + row.note + '</span>' : '')
+        + '</li>';
+    }).join('');
+  }
+
   var root = document.querySelector('.vsl-contact');
   if (!root) return;
+  var shownLocation = 'houston';
 
   var cfg;
   try { cfg = JSON.parse(root.getAttribute('data-vsl-config') || '{}'); } catch (e) { cfg = {}; }
@@ -1233,7 +1307,9 @@ Velocity Sim Racing Lounge — Location Page
   }
 
   function applyLocation(key) {
-    var loc = VSL_LOCATIONS[key] || VSL_LOCATIONS.houston;
+    if (!VSL_LOCATIONS[key]) key = 'houston';
+    var loc = VSL_LOCATIONS[key];
+    shownLocation = key;
 
     root.setAttribute('data-loc-status', loc.status || 'open');
 
@@ -1257,7 +1333,7 @@ Velocity Sim Racing Lounge — Location Page
 
     var hoursEl = root.querySelector('[data-vsl-loc-hours]');
     if (hoursEl && loc.hoursHtml) {
-      hoursEl.innerHTML = loc.hoursHtml;
+      hoursEl.innerHTML = hoursHtmlFor(key, loc);
     }
 
     var phoneCard = root.querySelector('[data-vsl-loc-phone-card]');
@@ -1291,6 +1367,10 @@ Velocity Sim Racing Lounge — Location Page
     var next = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1, 0, 0, 5, 0);
     var ms = Math.max(60 * 1000, next - now);
     setTimeout(function tick() {
+      // Rebuild the list too, so dated hours start and end without a reload
+      var hoursEl = root.querySelector('[data-vsl-loc-hours]');
+      var loc = VSL_LOCATIONS[shownLocation];
+      if (hoursEl && loc && loc.hoursHtml) hoursEl.innerHTML = hoursHtmlFor(shownLocation, loc);
       highlightTodayHours();
       setTimeout(tick, 24 * 60 * 60 * 1000);
     }, ms);

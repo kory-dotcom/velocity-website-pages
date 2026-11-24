@@ -1469,6 +1469,30 @@ if (!window.VSL_LOCATION) {
   text-shadow: none;
   font-style: italic;
 }
+/* Dated hours (SPECIAL_HOURS in the script): a caption row above the list, and a note under a day's time. */
+.vsl-navbar__loc-detail-hours-list li.vsl-hours-label {
+  display: block;
+  padding-top: 0;
+  padding-bottom: calc(2px * var(--vsl-ui-scale));
+  font-size: calc(11px * var(--vsl-ui-scale));
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: rgba(234,234,234,0.72);
+}
+.vsl-navbar__loc-detail-hours-list .vsl-hours-note {
+  grid-column: 1 / -1;
+  margin-top: calc(2px * var(--vsl-ui-scale));
+  font-size: calc(11px * var(--vsl-ui-scale));
+  font-style: italic;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  color: var(--yellow);
+  text-align: right;
+}
+.vsl-navbar__loc-detail-hours-list li.is-today .vsl-hours-note {
+  color: #fff;
+}
 /* Address, phone, and email — body font, no full-width underline bars. */
 .vsl-navbar__loc-detail-contact {
   display: flex;
@@ -3656,6 +3680,11 @@ a.vsl-navbar__loc-detail-address:focus-visible {
         { "@type": "OpeningHoursSpecification", "dayOfWeek": "Saturday", "opens": "11:00", "closes": "00:00" },
         { "@type": "OpeningHoursSpecification", "dayOfWeek": "Sunday", "opens": "11:00", "closes": "22:00" }
       ],
+      "specialOpeningHoursSpecification": [
+        { "@type": "OpeningHoursSpecification", "validFrom": "2026-11-24", "validThrough": "2026-11-24", "opens": "14:00", "closes": "23:00" },
+        { "@type": "OpeningHoursSpecification", "validFrom": "2026-11-26", "validThrough": "2026-11-26", "opens": "00:00", "closes": "00:00" },
+        { "@type": "OpeningHoursSpecification", "validFrom": "2026-11-29", "validThrough": "2026-11-29", "opens": "09:00", "closes": "22:00" }
+      ],
       "makesOffer": [
         { "@type": "Offer", "name": "Sim racing sessions", "url": "https://velocitysimlounge.com/book-now/" },
         { "@type": "Offer", "name": "Corporate events & team building", "url": "https://velocitysimlounge.com/corporate-events/" },
@@ -3698,6 +3727,10 @@ a.vsl-navbar__loc-detail-address:focus-visible {
         { "@type": "OpeningHoursSpecification", "dayOfWeek": "Friday", "opens": "12:00", "closes": "00:00" },
         { "@type": "OpeningHoursSpecification", "dayOfWeek": "Saturday", "opens": "11:00", "closes": "00:00" },
         { "@type": "OpeningHoursSpecification", "dayOfWeek": "Sunday", "opens": "11:00", "closes": "22:00" }
+      ],
+      "specialOpeningHoursSpecification": [
+        { "@type": "OpeningHoursSpecification", "validFrom": "2026-11-26", "validThrough": "2026-11-26", "opens": "00:00", "closes": "00:00" },
+        { "@type": "OpeningHoursSpecification", "validFrom": "2026-11-29", "validThrough": "2026-11-29", "opens": "09:00", "closes": "22:00" }
       ],
       "makesOffer": [
         { "@type": "Offer", "name": "Sim racing sessions", "url": "https://velocitysimlounge.com/dallas/book-now/" },
@@ -4287,6 +4320,74 @@ a.vsl-navbar__loc-detail-address:focus-visible {
   var faqNavLinks = navbar.querySelectorAll('a[href*="/contact/#faq"], a[href*="/contact/#FAQ"]');
   var currentLocation = 'houston';
 
+  /* Dated hours. From `from` through `through` (America/Chicago dates, both included) the
+     location panel and the pill show these rows in place of the regular hours markup. After
+     `through` the regular hours come back on their own, so nothing has to be pasted again.
+     Keep in step with SPECIAL_HOURS in both Contact modules and with
+     specialOpeningHoursSpecification in the structured data above. */
+  var SPECIAL_HOURS = {
+    from: '2026-11-23',
+    through: '2026-11-29',
+    label: 'Thanksgiving week hours',
+    rows: {
+      houston: [
+        { days: 'Mon,Tue,Wed', label: 'Mon – Wed', time: '2PM – 11PM' },
+        { days: 'Thu', label: 'Thu', time: 'Closed', closed: true },
+        { days: 'Fri', label: 'Fri', time: '12PM – 12AM' },
+        { days: 'Sat', label: 'Sat', time: '11AM – 12AM' },
+        { days: 'Sun', label: 'Sun', time: '9AM – 10PM', note: 'Qatar watch party' }
+      ],
+      dallas: [
+        { days: 'Mon,Tue', label: 'Mon – Tue', time: '12PM – 10PM' },
+        { days: 'Wed', label: 'Wed', time: '12PM – 11PM' },
+        { days: 'Thu', label: 'Thu', time: 'Closed', closed: true },
+        { days: 'Fri', label: 'Fri', time: '12PM – 12AM' },
+        { days: 'Sat', label: 'Sat', time: '11AM – 12AM' },
+        { days: 'Sun', label: 'Sun', time: '9AM – 10PM', note: 'Qatar watch party' }
+      ]
+    }
+  };
+  var specialHoursShown = null;
+  var regularHoursHtml = {};
+
+  function getChicagoDateKey() {
+    try {
+      var parts = {};
+      new Intl.DateTimeFormat('en-US', { timeZone: 'America/Chicago', year: 'numeric', month: '2-digit', day: '2-digit' })
+        .formatToParts(new Date())
+        .forEach(function(p) { parts[p.type] = p.value; });
+      return parts.year + '-' + parts.month + '-' + parts.day;
+    } catch (_) {
+      var d = new Date();
+      return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2);
+    }
+  }
+
+  function buildSpecialHoursHtml(rows) {
+    return '<li class="vsl-hours-label">' + SPECIAL_HOURS.label + '</li>' + rows.map(function(row) {
+      return '<li data-day="' + row.days + '"><span class="vsl-day">' + row.label + '</span>'
+        + '<span class="vsl-time' + (row.closed ? ' vsl-time--closed' : '') + '">' + row.time + '</span>'
+        + (row.note ? '<span class="vsl-hours-note">' + row.note + '</span>' : '')
+        + '</li>';
+    }).join('');
+  }
+
+  /* Cheap to call often: the lists are only rewritten on the day the dated hours start or end. */
+  function syncSpecialHours() {
+    var today = getChicagoDateKey();
+    var show = today >= SPECIAL_HOURS.from && today <= SPECIAL_HOURS.through;
+    if (show === specialHoursShown) return;
+    specialHoursShown = show;
+    navbar.querySelectorAll('[data-loc-detail]').forEach(function(panel) {
+      var key = panel.getAttribute('data-loc-detail');
+      var list = panel.querySelector('.vsl-navbar__loc-detail-hours-list');
+      if (!list) return;
+      if (regularHoursHtml[key] === undefined) regularHoursHtml[key] = list.innerHTML;
+      var rows = SPECIAL_HOURS.rows[key];
+      list.innerHTML = show && rows ? buildSpecialHoursHtml(rows) : regularHoursHtml[key];
+    });
+  }
+
   function syncMobileDockToVisualViewport() {
     if (!mobileDock || !isMobileViewport()) {
       if (mobileDock) mobileDock.style.bottom = '';
@@ -4356,6 +4457,7 @@ a.vsl-navbar__loc-detail-address:focus-visible {
   }
 
   function getTodayHoursSummary(loc) {
+    syncSpecialHours();
     var panel = navbar.querySelector('[data-loc-detail="' + normalizeLocation(loc) + '"]');
     if (!panel) return '';
     var today = getChicagoWeekdayShort();
@@ -4369,6 +4471,7 @@ a.vsl-navbar__loc-detail-address:focus-visible {
   }
 
   function getAllLocPillStates() {
+    syncSpecialHours();
     var states = [];
     ['houston', 'dallas'].forEach(function(locKey) {
       var config = LOCATIONS[locKey];
@@ -5301,6 +5404,7 @@ a.vsl-navbar__loc-detail-address:focus-visible {
   // Highlight the row for today's day-of-week in every hours list (always America/Chicago,
   // since both Houston & Dallas are Central time — change here if a future location is in a different tz)
   function highlightTodayHours() {
+    syncSpecialHours();
     var today;
     try {
       today = new Intl.DateTimeFormat('en-US', { timeZone: 'America/Chicago', weekday: 'short' })
