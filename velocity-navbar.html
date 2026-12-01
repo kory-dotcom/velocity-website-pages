@@ -1,6 +1,30 @@
 <!-- Velocity Sim Racing Lounge — Global Navbar Component (Elementor Custom HTML ready) -->
 <!-- Location helper inlined below — paste this navbar only; no separate vsl-location.js upload -->
-<!-- vsl-navbar build: 20261002c — bump when pasting to WordPress so caches pick up the change -->
+<!-- vsl-navbar build: 20261201a — bump when pasting to WordPress so caches pick up the change -->
+
+<!-- Event spotlight: the seasonal or special events highlighted in yellow in the event navigation
+     bar on every events page (Group Events, Corporate, Semi-Private, Buyout, Party Packs, both
+     lounges). This list is the one place to edit; the pages read it when they load.
+       id         short key, unique per entry
+       name       tab label, e.g. 'Holiday Parties'
+       tag        the yellow tag under the name, e.g. 'Booking now' (keep it to two or three words)
+       url        where the tab goes; {loc} becomes houston or dallas
+       from       first day to show it, 'YYYY-MM-DD' (leave '' to show it now)
+       until      last day to show it, 'YYYY-MM-DD' (leave '' for no end date)
+       locations  optional, ['houston'] or ['dallas'] to show it for one lounge only
+     Entries show in this order, right after "All Events". An empty list [] shows no spotlight. -->
+<script>
+window.VSL_EVENT_SPOTLIGHT = [
+  {
+    id: 'holiday',
+    name: 'Holiday Parties',
+    tag: 'Booking now',
+    url: 'https://velocitysimlounge.com/holiday-parties/?loc={loc}',
+    from: '',
+    until: ''
+  }
+];
+</script>
 <script>
 if (!window.VSL_LOCATION) {
 (function (global) {
