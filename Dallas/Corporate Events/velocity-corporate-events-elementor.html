@@ -1,7 +1,7 @@
 <script>
   window.VSL_CORPORATE_CONFIG = {
     links: {
-      inquire: 'https://velocitysimracinglounge.tripleseat.com/dynamic_party_request/3383?hide_banner=1',
+      inquire: '#corporate-inquire', // on-page form; the Tripleseat URL is on the iframe in #corporate-inquire
       allEvents: 'https://velocitysimlounge.com/dallas/group-events/',
       semiPrivate: 'https://velocitysimlounge.com/dallas/semi-private/',
       buyout: 'https://velocitysimlounge.com/dallas/buyout/'
@@ -91,7 +91,7 @@
       padding-top: 0;
       padding-bottom: 0;
     }
-    .vsl-corporate:has(> main > section.vsl-corp-hero:first-of-type) {
+    .vsl-corporate:has(> main > section.vsl-evh:first-of-type) {
       margin-top: var(--vsl-hero-bleed-top);
       margin-bottom: var(--vsl-hero-bleed-bottom);
     }
@@ -161,147 +161,6 @@
         margin-left: 0 !important;
         margin-right: 0 !important;
       }
-    }
-
-    /* ------------------------------------------------------------------ */
-    /* HERO                                                               */
-    /* ------------------------------------------------------------------ */
-    .vsl-corp-hero {
-      position: relative;
-      z-index: 1;
-      display: flex;
-      flex-direction: column;
-      background: var(--navy);
-      color: var(--circuit-white);
-      overflow: hidden;
-      isolation: isolate;
-      min-height: max(420px, 58vh);
-      min-height: max(420px, 58svh);
-    }
-    .vsl-corp-hero__bg {
-      position: absolute;
-      inset: 0;
-      z-index: 0;
-    }
-    .vsl-corp-hero__bg img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-      opacity: 0.85;
-    }
-    .vsl-corp-hero__bg::after {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(180deg, rgba(16, 24, 40, 0.2) 0%, rgba(25, 24, 64, 0.5) 100%);
-    }
-    .vsl-corp-hero__inner {
-      position: relative;
-      z-index: 2;
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      padding: clamp(56px, 14vw, 112px) clamp(20px, 5vw, var(--page-margin)) clamp(32px, 7vw, 56px);
-      max-width: 56rem;
-      margin: 0 auto;
-      width: 100%;
-    }
-    .vsl-corp-hero__title {
-      margin: 0 0 0.65em;
-      padding: 10px 12px;
-      font-family: var(--font-display);
-      font-size: clamp(1.75rem, 0.85rem + 4.8vw, 3rem);
-      font-weight: 700;
-      font-style: italic;
-      text-transform: uppercase;
-      line-height: 1.12;
-      letter-spacing: 0.04em;
-      color: #fff !important;
-      -webkit-text-fill-color: #fff !important;
-      text-wrap: balance;
-      background: rgba(4, 7, 18, 0.72);
-      border-radius: 10px;
-    }
-    .vsl-corp-hero__accent {
-      color: var(--magenta) !important;
-      -webkit-text-fill-color: var(--magenta) !important;
-    }
-    .vsl-corp-hero__sub {
-      margin: 0 0 1.75rem;
-      padding: 6px 12px;
-      font-size: clamp(1.0625rem, 0.92rem + 0.65vw, 1.25rem);
-      font-weight: 500;
-      font-style: italic;
-      line-height: 1.4;
-      color: var(--circuit-white) !important;
-      -webkit-text-fill-color: var(--circuit-white) !important;
-      max-width: 42ch;
-      background: rgba(4, 7, 18, 0.68);
-      border-radius: 8px;
-    }
-    .vsl-corp-hero__cta {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      min-height: 44px;
-      padding: 14px 36px;
-      font-family: var(--font-display);
-      font-size: 1rem;
-      font-weight: 700;
-      font-style: italic;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      text-align: center;
-      text-decoration: none;
-      color: #fff !important;
-      -webkit-text-fill-color: #fff !important;
-      cursor: pointer;
-      border: none;
-      border-radius: 8px;
-      background: var(--magenta);
-      box-shadow: 0 6px 24px rgba(210, 32, 38, 0.35);
-      transition:
-        box-shadow 0.22s ease,
-        transform 0.14s ease,
-        filter 0.14s ease;
-    }
-    .vsl-corp-hero__cta:hover {
-      box-shadow: 0 10px 36px rgba(238, 38, 95, 0.45);
-      transform: translateY(-2px);
-    }
-    .vsl-corp-hero__cta:active {
-      filter: brightness(0.93);
-      transform: scale(0.99);
-    }
-    .vsl-corp-hero__cta:focus-visible {
-      outline: 3px solid var(--yellow);
-      outline-offset: 4px;
-    }
-    .vsl-corp-hero__finish {
-      position: relative;
-      z-index: 3;
-      flex-shrink: 0;
-      display: block;
-      width: 100%;
-      height: var(--vsl-hero-finish-h);
-      margin: 0;
-      padding: 0;
-      background-color: var(--navy);
-      background-image: var(--vsl-hero-finish);
-      background-repeat: repeat-x;
-      background-position: center center;
-      background-size: auto 100%;
-    }
-    @media (prefers-reduced-motion: reduce) {
-      .vsl-corp-hero__cta {
-        transition: box-shadow 0.22s ease, filter 0.14s ease;
-      }
-      .vsl-corp-hero__cta:hover { transform: none; }
-      .vsl-corp-hero__cta:active { transform: none; }
     }
 
     /* ------------------------------------------------------------------ */
@@ -1164,31 +1023,626 @@
       scroll-margin-top: 5rem;
     }
 
-    @media (max-width: 639px) {
-      .vsl-corp-hero {
-        min-height: max(320px, 52vh);
-        min-height: max(320px, 52svh);
-      }
-    }
-
     @media (prefers-reduced-motion: no-preference) {
       .vsl-corporate { scroll-behavior: smooth; }
     }
 
     /* Elementor / theme link styles often underline <a>; force CTAs clean */
     .vsl-corporate a[data-vsl-link="inquire"],
-    .vsl-corporate a.vsl-corp-hero__cta,
     .vsl-corporate a.vsl-corp-btn--primary,
     .vsl-corporate a.vsl-corp-btn--secondary {
       text-decoration: none !important;
       text-decoration-line: none !important;
     }
     .vsl-corporate a[data-vsl-link="inquire"]:is(:hover, :focus, :focus-visible, :visited, :active),
-    .vsl-corporate a.vsl-corp-hero__cta:is(:hover, :focus, :focus-visible, :visited, :active),
     .vsl-corporate a.vsl-corp-btn--primary:is(:hover, :focus, :focus-visible, :visited, :active),
     .vsl-corporate a.vsl-corp-btn--secondary:is(:hover, :focus, :focus-visible, :visited, :active) {
       text-decoration: none !important;
       text-decoration-line: none !important;
+    }
+
+    /* ── Events pages: event navigation bar (same bar on every events page) ──
+       Desktop: one row of large tabs. 900px and below: a grid of large touch targets (three across
+       on tablets, two across on phones), so every event type shows without sideways scrolling. A tab with vsl-evh__tab--spotlight is a seasonal or
+       special event: yellow name, and a yellow tag where the other tabs have a grey hint. */
+    .vsl-corporate .vsl-evh__tabs {
+      position: relative;
+      z-index: 3;
+      display: block;
+      width: 100%;
+      background: #10182B;
+      border-top: 1px solid rgba(234, 234, 234, 0.1);
+      border-bottom: 1px solid rgba(234, 234, 234, 0.16);
+    }
+    .vsl-corporate .vsl-evh__tabs-inner {
+      position: relative;
+      display: flex;
+      align-items: stretch;
+      width: min(1320px, calc(100% - 2 * clamp(20px, 5vw, 64px)));
+      margin: 0 auto;
+      overflow-x: auto;
+      overflow-y: hidden;
+      scrollbar-width: none;
+    }
+    .vsl-corporate .vsl-evh__tabs-inner::-webkit-scrollbar { display: none; }
+    .vsl-corporate a.vsl-evh__tab {
+      flex: 1 1 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: center;
+      gap: 3px;
+      min-width: 0;
+      min-height: 66px;
+      padding: 12px clamp(12px, 1.4vw, 20px) 8px;
+      border-left: 1px solid rgba(234, 234, 234, 0.1);
+      border-bottom: 4px solid transparent;
+      white-space: nowrap;
+      text-decoration: none !important;
+      color: #fff !important;
+      -webkit-text-fill-color: #fff !important;
+      transition: border-color 0.18s ease, background-color 0.18s ease;
+    }
+    .vsl-corporate a.vsl-evh__tab:last-child { border-right: 1px solid rgba(234, 234, 234, 0.1); }
+    .vsl-corporate .vsl-evh__tab-name {
+      box-sizing: border-box;
+      max-width: 100%;
+      /* Slanted letters lean past the end of the text and Khand is taller than its line; the
+         padding keeps overflow from trimming either, and the margin keeps the tab the same height */
+      padding: 0.22em 0.24em 0.22em 0;
+      margin: -0.22em 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      font-family: 'Khand', system-ui, sans-serif;
+      font-size: clamp(1.12rem, 0.62rem + 0.9vw, 1.35rem);
+      font-weight: 700;
+      font-style: italic;
+      letter-spacing: 0.05em;
+      line-height: 1.05;
+      text-transform: uppercase;
+    }
+    .vsl-corporate .vsl-evh__tab-hint {
+      max-width: 100%;
+      font-family: 'Archivo Narrow', 'Inter', system-ui, sans-serif;
+      font-size: 0.9rem;
+      font-weight: 500;
+      font-style: normal;
+      letter-spacing: 0.02em;
+      line-height: 1.2;
+      color: rgba(234, 234, 234, 0.8);
+      -webkit-text-fill-color: rgba(234, 234, 234, 0.8);
+    }
+    @media (hover: hover) and (pointer: fine) {
+      .vsl-corporate a.vsl-evh__tab:hover {
+        border-bottom-color: rgba(234, 234, 234, 0.45);
+        background-color: rgba(234, 234, 234, 0.06);
+      }
+      .vsl-corporate a.vsl-evh__tab--spotlight:hover { border-bottom-color: #FDC70C; }
+    }
+    .vsl-corporate a.vsl-evh__tab[aria-current="page"] {
+      border-bottom-color: #EE265F;
+      background-color: rgba(234, 234, 234, 0.08);
+    }
+    .vsl-corporate a.vsl-evh__tab[aria-current="page"] .vsl-evh__tab-hint {
+      color: #fff;
+      -webkit-text-fill-color: #fff;
+    }
+    /* Spotlight: a seasonal or special event */
+    .vsl-corporate a.vsl-evh__tab--spotlight { background-color: rgba(253, 199, 12, 0.07); }
+    .vsl-corporate a.vsl-evh__tab--spotlight .vsl-evh__tab-name {
+      color: #FDC70C;
+      -webkit-text-fill-color: #FDC70C;
+    }
+    .vsl-corporate a.vsl-evh__tab--spotlight .vsl-evh__tab-hint,
+    .vsl-corporate a.vsl-evh__tab--spotlight[aria-current="page"] .vsl-evh__tab-hint {
+      padding: 2px 8px 1px;
+      border-radius: 6px;
+      background: #FDC70C;
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      line-height: 1.3;
+      text-transform: uppercase;
+      color: #10182B;
+      -webkit-text-fill-color: #10182B;
+    }
+    .vsl-corporate a.vsl-evh__tab:focus-visible {
+      outline: 3px solid #FDC70C;
+      outline-offset: -3px;
+    }
+    /* A second spotlight event makes seven tabs: tighten them on small laptops so the row still fits */
+    @media (min-width: 901px) and (max-width: 1180px) {
+      .vsl-corporate .vsl-evh__tabs-inner:has(> a:nth-child(7)) a.vsl-evh__tab { padding-left: 8px; padding-right: 8px; }
+      .vsl-corporate .vsl-evh__tabs-inner:has(> a:nth-child(7)) .vsl-evh__tab-name { font-size: clamp(0.94rem, 0.3rem + 1.15vw, 1.12rem); letter-spacing: 0.02em; }
+      .vsl-corporate .vsl-evh__tabs-inner:has(> a:nth-child(7)) .vsl-evh__tab-hint { font-size: 0.84rem; overflow: hidden; text-overflow: ellipsis; }
+    }
+    @media (max-width: 900px) {
+      /* The 1px gaps show the strip's background as the dividing lines between the cells */
+      .vsl-corporate .vsl-evh__tabs-inner {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 1px;
+        width: 100%;
+        overflow: visible;
+        background: #2C3344;
+      }
+      .vsl-corporate a.vsl-evh__tab {
+        min-height: 60px;
+        padding: 10px 10px 7px 16px;
+        border-left: 0;
+        border-bottom-width: 3px;
+        background-color: #10182B;
+        overflow: hidden;
+        -webkit-tap-highlight-color: rgba(234, 234, 234, 0.14);
+      }
+      .vsl-corporate a.vsl-evh__tab:last-child { border-right: 0; }
+      .vsl-corporate a.vsl-evh__tab[aria-current="page"] { background-color: #21293A; }
+      .vsl-corporate a.vsl-evh__tab--spotlight { background-color: #212429; }
+      .vsl-corporate a.vsl-evh__tab:active { background-color: #2A3245; }
+      .vsl-corporate .vsl-evh__tab-name {
+        font-size: 1.15rem;
+        letter-spacing: 0.04em;
+      }
+      .vsl-corporate .vsl-evh__tab-hint {
+        overflow: hidden;
+        font-size: 0.86rem;
+        text-overflow: ellipsis;
+      }
+      .vsl-corporate a.vsl-evh__tab--spotlight .vsl-evh__tab-hint,
+      .vsl-corporate a.vsl-evh__tab--spotlight[aria-current="page"] .vsl-evh__tab-hint {
+        padding: 1px 7px 0;
+        font-size: 0.7rem;
+        letter-spacing: 0.08em;
+      }
+    }
+    /* A last row that is not full stretches, so the grid never ends in an empty cell */
+    @media (min-width: 601px) and (max-width: 900px) {
+      .vsl-corporate a.vsl-evh__tab:last-child:nth-child(3n + 1) { grid-column: 1 / -1; }
+      .vsl-corporate a.vsl-evh__tab:last-child:nth-child(3n + 2) { grid-column: span 2; }
+    }
+    /* Phones: two across. Each tab is about half the screen wide and 60px tall. */
+    @media (max-width: 600px) {
+      .vsl-corporate .vsl-evh__tabs-inner { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .vsl-corporate a.vsl-evh__tab:last-child:nth-child(odd) { grid-column: 1 / -1; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .vsl-corporate a.vsl-evh__tab { transition: none; }
+    }
+
+    /* ── Events pages: compact header (replaces the full-height photo hero) ── */
+    .vsl-corporate .vsl-evh {
+      position: relative;
+      z-index: 1;
+      display: block;
+      width: 100%;
+      margin: 0;
+      padding: 0;
+      isolation: isolate;
+      background: linear-gradient(180deg, #10182B 0%, #191B4D 100%);
+      color: #EAEAEA;
+      scroll-margin-top: 5rem;
+    }
+    .vsl-corporate .vsl-evh__inner {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 360px);
+      align-items: center;
+      gap: clamp(28px, 5vw, 72px);
+      width: min(1320px, calc(100% - 2 * clamp(20px, 5vw, 64px)));
+      margin: 0 auto;
+      padding: clamp(26px, 3.6vw, 42px) 0 clamp(28px, 3.8vw, 44px);
+    }
+    .vsl-corporate .vsl-evh__copy {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 12px;
+      min-width: 0;
+      text-align: left;
+    }
+    .vsl-corporate .vsl-evh__copy > * { margin: 0 !important; }
+    .vsl-corporate .vsl-evh__eyebrow {
+      font-family: 'Archivo Narrow', 'Inter', system-ui, sans-serif;
+      font-size: 0.84rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      line-height: 1.2;
+      text-transform: uppercase;
+      color: #FDC70C;
+    }
+    .vsl-corporate h1.vsl-evh__title {
+      padding: 0 !important;
+      font-family: 'Khand', system-ui, sans-serif !important;
+      font-size: clamp(2.1rem, 1.3rem + 3vw, 3.25rem) !important;
+      font-weight: 700 !important;
+      font-style: italic !important;
+      letter-spacing: 0.03em !important;
+      line-height: 1.02 !important;
+      text-transform: uppercase !important;
+      text-align: left !important;
+      text-wrap: balance;
+      color: #fff !important;
+      -webkit-text-fill-color: #fff !important;
+      background: none !important;
+    }
+    .vsl-corporate h1.vsl-evh__title span {
+      color: #EE265F !important;
+      -webkit-text-fill-color: #EE265F !important;
+    }
+    .vsl-corporate .vsl-evh__sub {
+      max-width: 58ch;
+      font-family: 'Archivo Narrow', 'Inter', system-ui, sans-serif;
+      font-size: clamp(1rem, 0.94rem + 0.3vw, 1.125rem);
+      font-weight: 400;
+      line-height: 1.5;
+      color: rgba(234, 234, 234, 0.9);
+    }
+    .vsl-corporate .vsl-evh__facts {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-family: 'Archivo Narrow', 'Inter', system-ui, sans-serif;
+      font-size: 0.88rem;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      line-height: 1.2;
+      color: #EAEAEA;
+    }
+    .vsl-corporate .vsl-evh__facts span {
+      padding: 6px 12px;
+      border: 1px solid rgba(234, 234, 234, 0.14);
+      border-radius: 8px;
+      background: rgba(234, 234, 234, 0.04);
+    }
+    .vsl-corporate .vsl-evh__actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px 16px;
+      padding-top: 4px;
+    }
+    .vsl-corporate a.vsl-evh__btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 48px;
+      padding: 11px 28px 9px;
+      border: 2px solid #EE265F;
+      border-radius: 10px;
+      background-color: #EE265F;
+      box-shadow: 0 6px 22px rgba(238, 38, 95, 0.3);
+      font-family: 'Khand', system-ui, sans-serif;
+      font-size: 1.08rem;
+      font-weight: 700;
+      font-style: italic;
+      letter-spacing: 0.1em;
+      line-height: 1.1;
+      text-transform: uppercase;
+      text-align: center;
+      text-decoration: none !important;
+      color: #fff !important;
+      -webkit-text-fill-color: #fff !important;
+      cursor: pointer;
+      transition: background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, transform 0.14s ease;
+    }
+    .vsl-corporate a.vsl-evh__btn--ghost {
+      border-color: rgba(234, 234, 234, 0.45);
+      background-color: transparent;
+      box-shadow: none;
+    }
+    @media (hover: hover) and (pointer: fine) {
+      .vsl-corporate a.vsl-evh__btn:hover {
+        background-color: #d41e52;
+        border-color: #d41e52;
+        box-shadow: 0 10px 30px rgba(238, 38, 95, 0.42);
+        transform: translateY(-1px);
+      }
+      .vsl-corporate a.vsl-evh__btn--ghost:hover {
+        background-color: rgba(234, 234, 234, 0.08);
+        border-color: #EAEAEA;
+        box-shadow: none;
+      }
+    }
+    .vsl-corporate a.vsl-evh__btn:active { transform: scale(0.99); }
+    .vsl-corporate a.vsl-evh__btn:focus-visible,
+    .vsl-corporate a.vsl-evh__link:focus-visible {
+      outline: 3px solid #FDC70C;
+      outline-offset: 3px;
+    }
+    .vsl-corporate a.vsl-evh__link {
+      font-family: 'Archivo Narrow', 'Inter', system-ui, sans-serif;
+      font-size: 0.98rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      color: #EAEAEA !important;
+      -webkit-text-fill-color: #EAEAEA !important;
+      text-decoration: underline !important;
+      text-decoration-color: rgba(234, 234, 234, 0.45) !important;
+      text-underline-offset: 4px;
+    }
+    .vsl-corporate .vsl-evh__media {
+      position: relative;
+      margin: 0 !important;
+      padding: 0 !important;
+      aspect-ratio: 3 / 2;
+      border: 1px solid rgba(234, 234, 234, 0.18);
+      border-radius: 14px;
+      background: #10182B;
+      overflow: hidden;
+      box-shadow: 0 18px 44px rgba(0, 0, 0, 0.4);
+      line-height: 0;
+    }
+    .vsl-corporate .vsl-evh__media::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1;
+      height: 5px;
+      background: linear-gradient(90deg, #D22026 0%, #EE265F 100%);
+    }
+    .vsl-corporate .vsl-evh__media img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      max-width: none;
+      object-fit: cover;
+      object-position: center;
+    }
+    .vsl-corporate .vsl-evh__finish {
+      display: block;
+      width: 100%;
+      height: clamp(12px, 1.4vw + 6px, 22px);
+      background-color: #10182B;
+      background-image: url("https://velocitysimlounge.com/wp-content/uploads/2026/03/Finish-LineAsset-179@300x.png");
+      background-repeat: repeat-x;
+      background-position: center center;
+      background-size: auto 100%;
+    }
+    @media (max-width: 860px) {
+      .vsl-corporate .vsl-evh__inner {
+        grid-template-columns: minmax(0, 1fr);
+        padding: 22px 0 24px;
+      }
+      .vsl-corporate .vsl-evh__media { display: none; }
+    }
+    @media (max-width: 560px) {
+      .vsl-corporate .vsl-evh__copy { gap: 10px; }
+      .vsl-corporate h1.vsl-evh__title { font-size: 2rem !important; }
+      /* Chips become one line of text so the header stays short on phones */
+      .vsl-corporate .vsl-evh__facts {
+        display: block;
+        font-size: 0.86rem;
+        line-height: 1.5;
+        color: #B2AEBF;
+      }
+      .vsl-corporate .vsl-evh__facts span {
+        padding: 0;
+        border: 0;
+        background: none;
+      }
+      .vsl-corporate .vsl-evh__facts span + span::before {
+        content: '\00B7';
+        margin: 0 0.5em;
+      }
+      .vsl-corporate .vsl-evh__actions { width: 100%; gap: 10px; }
+      .vsl-corporate a.vsl-evh__btn {
+        flex: 1 1 0;
+        min-width: 0;
+        padding-left: 10px;
+        padding-right: 10px;
+        font-size: 1rem;
+        letter-spacing: 0.07em;
+      }
+      .vsl-corporate a.vsl-evh__link { flex: 1 0 100%; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .vsl-corporate a.vsl-evh__btn { transition: none; }
+      .vsl-corporate a.vsl-evh__btn:hover,
+      .vsl-corporate a.vsl-evh__btn:active { transform: none; }
+    }
+
+    /* Header with the inquiry form in it (group events page and the event pages): page title on
+       the left, form on the right. One column until there is room for the form beside the title. */
+    .vsl-corporate .vsl-evh--form .vsl-evh__inner {
+      grid-template-columns: minmax(0, 1fr);
+      align-items: start;
+      gap: clamp(20px, 3vw, 28px);
+    }
+    .vsl-corporate .vsl-evh__lead { display: contents; }
+    .vsl-corporate .vsl-evh--form .vsl-evh__copy { order: 1; }
+    .vsl-corporate .vsl-evh--form .vsl-evform__panel {
+      order: 2;
+      width: 100%;
+      max-width: 820px;
+    }
+    .vsl-corporate .vsl-evh--form .vsl-evh__media {
+      display: none;
+      order: 3;
+    }
+    /* Forms that are the same height at any width get a 620px column from 1100px up. */
+    @media (min-width: 1100px) {
+      .vsl-corporate .vsl-evh--form:not(.vsl-evh--form-wide) .vsl-evh__inner {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 620px);
+        gap: clamp(32px, 4vw, 56px);
+      }
+      .vsl-corporate .vsl-evh--form:not(.vsl-evh--form-wide) .vsl-evh__lead {
+        position: sticky;
+        top: 6.5rem;
+        display: flex;
+        flex-direction: column;
+        gap: 24px;
+        min-width: 0;
+      }
+      .vsl-corporate .vsl-evh--form:not(.vsl-evh--form-wide) .vsl-evh__media {
+        display: block;
+        width: min(100%, 460px);
+      }
+      .vsl-corporate .vsl-evh--form:not(.vsl-evh--form-wide) .vsl-evform__panel { max-width: none; }
+    }
+    /* The older Tripleseat forms are about 340px shorter once their frame is 768px wide, so those
+       pages wait for 1280px and give the form a 772px column. */
+    @media (min-width: 1280px) {
+      .vsl-corporate .vsl-evh--form-wide .vsl-evh__inner {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 772px);
+        gap: clamp(32px, 4vw, 56px);
+      }
+      .vsl-corporate .vsl-evh--form-wide .vsl-evh__lead {
+        position: sticky;
+        top: 6.5rem;
+        display: flex;
+        flex-direction: column;
+        gap: 24px;
+        min-width: 0;
+      }
+      .vsl-corporate .vsl-evh--form-wide .vsl-evh__media {
+        display: block;
+        width: min(100%, 460px);
+      }
+      .vsl-corporate .vsl-evh--form-wide .vsl-evform__panel { max-width: none; }
+    }
+    /* Short windows: the title column scrolls with the page instead of pinning half off screen */
+    @media (max-height: 719px) {
+      .vsl-corporate .vsl-evh--form:not(.vsl-evh--form-wide) .vsl-evh__lead,
+      .vsl-corporate .vsl-evh--form-wide .vsl-evh__lead { position: static; }
+    }
+    @media (max-width: 760px) {
+      .vsl-corporate .vsl-evh--form .vsl-evh__inner { padding-bottom: 0; }
+      .vsl-corporate .vsl-evh--form .vsl-evform__panel {
+        width: auto;
+        max-width: none;
+        margin-left: calc(-1 * clamp(20px, 5vw, 64px));
+        margin-right: calc(-1 * clamp(20px, 5vw, 64px));
+        border-radius: 0;
+        box-shadow: none;
+      }
+    }
+
+    /* ── Events pages: inquiry form panel (Tripleseat iframe) ──
+       The form is cross-origin, so the frame cannot size itself. Heights are presets per form
+       for the width the frame really has (container queries on the panel), measured Dec 2026.
+       Browsers without container queries get the tallest preset. If a form changes in Tripleseat,
+       re-measure it; a frame that is too short scrolls inside itself rather than cutting off. */
+    .vsl-corporate .vsl-evform__panel {
+      position: relative;
+      min-width: 0;
+      border-radius: 16px;
+      background: #fff;
+      color: #10182B;
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.4);
+      scroll-margin-top: 5.5rem;
+      container-type: inline-size;
+      container-name: evform;
+      --evf-bg: #fff;
+    }
+    .vsl-corporate .vsl-evform__panel[data-evform-kind^="dynamic"] { --evf-bg: #F9F9FB; }
+    .vsl-corporate .vsl-evform__panel [hidden] { display: none !important; }
+    .vsl-corporate .vsl-evform__panel::before {
+      content: '';
+      display: block;
+      height: 6px;
+      background: linear-gradient(90deg, #D22026 0%, #EE265F 100%);
+    }
+    .vsl-corporate .vsl-evform__head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 20px 12px;
+      background: #191B4D;
+    }
+    .vsl-corporate :is(h2, h3).vsl-evform__head-title {
+      margin: 0 !important;
+      padding: 0 !important;
+      font-family: 'Khand', system-ui, sans-serif !important;
+      font-size: clamp(1.25rem, 1.05rem + 0.7vw, 1.55rem) !important;
+      font-weight: 700 !important;
+      font-style: italic !important;
+      letter-spacing: 0.05em !important;
+      line-height: 1.15 !important;
+      text-transform: uppercase !important;
+      text-align: left !important;
+      color: #fff !important;
+      -webkit-text-fill-color: #fff !important;
+      background: none !important;
+      outline: none;
+    }
+    .vsl-corporate .vsl-evform__head-loc {
+      flex: 0 0 auto;
+      padding: 5px 10px 4px;
+      border-radius: 8px;
+      background: rgba(234, 234, 234, 0.12);
+      font-family: 'Archivo Narrow', 'Inter', system-ui, sans-serif;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      line-height: 1.2;
+      text-transform: uppercase;
+      color: #FDC70C;
+    }
+    .vsl-corporate .vsl-evform__frame {
+      position: relative;
+      background: var(--evf-bg);
+      line-height: 0;
+      overflow: hidden;
+    }
+    .vsl-corporate .vsl-evform__frame::before {
+      content: 'Loading the form\2026';
+      position: absolute;
+      top: 28px;
+      left: 20px;
+      font-family: 'Archivo Narrow', 'Inter', system-ui, sans-serif;
+      font-size: 1rem;
+      line-height: 1.4;
+      color: #5F5782;
+    }
+    .vsl-corporate .vsl-evform__frame.is-loaded::before { content: none; }
+    .vsl-corporate .vsl-evform__frame iframe {
+      position: relative;
+      z-index: 1;
+      display: block;
+      width: 100%;
+      max-width: none;
+      height: 1700px;
+      margin: 0;
+      border: 0;
+    }
+    /* The older Tripleseat forms sit on a black page: 20px shows above the white form and 74px
+       below it. Crop both, plus the 20px of spare room and the 4px rounded corners of the form
+       card, so the panel runs straight into the form with no black showing at the corners. */
+    .vsl-corporate .vsl-evform__panel[data-evform-kind^="legacy"] .vsl-evform__frame iframe {
+      margin-top: -24px;
+      margin-bottom: -98px;
+    }
+    /* One height per form and frame width (generated from FORM_STEPS in the build script) */
+    .vsl-corporate .vsl-evform__panel[data-evform-kind="dynamic"] .vsl-evform__frame iframe { height: 1689px; }
+    @container evform (min-width: 340px) { .vsl-corporate .vsl-evform__panel[data-evform-kind="dynamic"] .vsl-evform__frame iframe { height: 1662px; } }
+    @container evform (min-width: 374px) { .vsl-corporate .vsl-evform__panel[data-evform-kind="dynamic"] .vsl-evform__frame iframe { height: 1641px; } }
+    @container evform (min-width: 482px) { .vsl-corporate .vsl-evform__panel[data-evform-kind="dynamic"] .vsl-evform__frame iframe { height: 1578px; } }
+    @container evform (min-width: 570px) { .vsl-corporate .vsl-evform__panel[data-evform-kind="dynamic"] .vsl-evform__frame iframe { height: 1554px; } }
+    .vsl-corporate .vsl-evform__fallback {
+      margin: 0 !important;
+      padding: 12px 20px 16px;
+      border-top: 1px solid rgba(16, 24, 43, 0.08);
+      background: #fff;
+      font-family: 'Archivo Narrow', 'Inter', system-ui, sans-serif;
+      font-size: 0.92rem;
+      line-height: 1.5;
+      text-align: left;
+      color: #5F5782;
+    }
+    .vsl-corporate .vsl-evform__fallback a,
+    .vsl-corporate .vsl-evform__fallback a:visited {
+      font-weight: 600;
+      color: #293893 !important;
+      -webkit-text-fill-color: #293893 !important;
+      text-decoration: underline !important;
+      text-underline-offset: 3px;
+    }
+    .vsl-corporate .vsl-evform__fallback a:focus-visible {
+      outline: 3px solid #293893;
+      outline-offset: 2px;
     }
 </style>
 
@@ -1209,19 +1663,47 @@
     <!-- ============================================================== -->
     <!-- HERO                                                           -->
     <!-- ============================================================== -->
-    <section class="vsl-corp-hero" id="corporate-hero" aria-labelledby="corp-hero-heading">
-      <div class="vsl-corp-hero__bg">
-        <img data-vsl-img="hero" data-asset-key="corp-photo-35-hero" src="https://velocitysimlounge.com/wp-content/uploads/2026/04/Corporate-Events-hero-photo.webp"
-             alt="Panoramic view of the Velocity Sim Racing Lounge venue set up for a corporate event"
-             width="1600" height="900"
-             fetchpriority="high" decoding="async">
+    <section class="vsl-evh vsl-evh--form" id="corporate-hero" aria-labelledby="corp-hero-heading">
+      <!-- Event navigation bar. A vsl-evh__tab--spotlight tab is a seasonal or special event.
+           The navbar's VSL_EVENT_SPOTLIGHT list replaces the spotlight tabs on every events page. -->
+      <nav class="vsl-evh__tabs" aria-label="Event types" data-evh-loc="dallas">
+        <div class="vsl-evh__tabs-inner">
+          <a class="vsl-evh__tab" href="https://velocitysimlounge.com/dallas/group-events/"><span class="vsl-evh__tab-name">All Events</span><span class="vsl-evh__tab-hint">Compare options</span></a>
+          <a class="vsl-evh__tab vsl-evh__tab--spotlight" href="https://velocitysimlounge.com/holiday-parties/?loc=dallas" data-evh-spotlight="holiday"><span class="vsl-evh__tab-name">Holiday Parties</span><span class="vsl-evh__tab-hint">Booking now</span></a>
+          <a class="vsl-evh__tab" href="https://velocitysimlounge.com/dallas/corporate-events/" aria-current="page"><span class="vsl-evh__tab-name">Corporate</span><span class="vsl-evh__tab-hint">Teams &amp; clients</span></a>
+          <a class="vsl-evh__tab" href="https://velocitysimlounge.com/dallas/semi-private/"><span class="vsl-evh__tab-name">Semi-Private</span><span class="vsl-evh__tab-hint">15&ndash;50 guests</span></a>
+          <a class="vsl-evh__tab" href="https://velocitysimlounge.com/dallas/buyout/"><span class="vsl-evh__tab-name">Full Buyout</span><span class="vsl-evh__tab-hint">The whole venue</span></a>
+          <a class="vsl-evh__tab" href="https://velocitysimlounge.com/dallas/party-packs/"><span class="vsl-evh__tab-name">Party Packs</span><span class="vsl-evh__tab-hint">Book online</span></a>
+        </div>
+      </nav>
+      <div class="vsl-evh__inner">
+        <div class="vsl-evh__lead">
+        <div class="vsl-evh__copy">
+          <p class="vsl-evh__eyebrow">Dallas &middot; Corporate events</p>
+          <h1 class="vsl-evh__title" id="corp-hero-heading">Corporate Events <span>at Velocity</span></h1>
+          <p class="vsl-evh__sub">From team building to customer appreciation events &mdash; Velocity delivers a high-adrenaline, fully custom event experience your team will never forget.</p>
+          <p class="vsl-evh__facts"><span>Semi-private for 15&ndash;50</span><span>Full buyout for up to 400</span><span>Custom branding</span></p>
+          <div class="vsl-evh__actions">
+            <a class="vsl-evh__btn vsl-evh__btn--ghost" href="#corporate-included" data-evh-scroll data-elementor-open-lightbox="no">What&rsquo;s Included</a>
+            <a class="vsl-evh__link" href="https://velocitysimlounge.com/3d-tour/?loc=dallas">Take the 3D tour</a>
+          </div>
+        </div>
+        <figure class="vsl-evh__media">
+          <img src="https://velocitysimlounge.com/wp-content/uploads/2026/04/Corporate-Events-hero-photo-768x576.webp" alt="Panoramic view of the Velocity Sim Racing Lounge venue set up for a corporate event" decoding="async" width="768" height="576" loading="lazy">
+        </figure>
+        </div>
+        <div class="vsl-evform__panel" id="corporate-inquire" role="region" aria-labelledby="corporate-inquire-heading" data-evform-kind="dynamic">
+          <div class="vsl-evform__head">
+            <h2 class="vsl-evform__head-title" id="corporate-inquire-heading" tabindex="-1">Corporate event inquiry</h2>
+            <span class="vsl-evform__head-loc">Dallas</span>
+          </div>
+          <div class="vsl-evform__frame">
+            <iframe src="https://velocitysimracinglounge.tripleseat.com/dynamic_party_request/3383?hide_banner=1" title="Corporate event inquiry form for Velocity Dallas" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+          </div>
+          <p class="vsl-evform__fallback">Form not loading? <a href="https://velocitysimracinglounge.tripleseat.com/dynamic_party_request/3383?hide_banner=1" target="_blank" rel="noopener noreferrer">Open it in a new tab</a></p>
+        </div>
       </div>
-      <div class="vsl-corp-hero__inner">
-        <h1 class="vsl-corp-hero__title" id="corp-hero-heading">Corporate Events<br><span class="vsl-corp-hero__accent">at Velocity</span></h1>
-        <p class="vsl-corp-hero__sub">From team building to customer appreciation events &mdash; Velocity delivers a high-adrenaline, fully custom event experience your team will never forget.</p>
-        <a class="vsl-corp-hero__cta" href="https://velocitysimracinglounge.tripleseat.com/dynamic_party_request/3383?hide_banner=1" data-vsl-link="inquire" target="_blank" rel="noopener noreferrer">Inquire Now</a>
-      </div>
-      <div class="vsl-corp-hero__finish" role="presentation" aria-hidden="true"></div>
+      <div class="vsl-evh__finish" role="presentation" aria-hidden="true"></div>
     </section>
 
     <!-- ============================================================== -->
@@ -1242,7 +1724,7 @@
             <span class="vsl-corp-venue__highlight">Ideal for groups of 15&ndash;50</span>
             <p class="vsl-corp-venue__closing">This is where work meets play &mdash; start with a meeting, transition into racing, and end with food, drinks, and real connection.</p>
             <div class="vsl-corp-venue__cta">
-              <a class="vsl-corp-btn--primary" href="https://velocitysimracinglounge.tripleseat.com/dynamic_party_request/3383?hide_banner=1" data-vsl-link="inquire" target="_blank" rel="noopener noreferrer">Inquire Now</a>
+              <a class="vsl-corp-btn--primary" href="#corporate-inquire" data-vsl-link="inquire" data-evform-jump>Inquire Now</a>
               <a class="vsl-corp-btn--secondary" href="https://velocitysimlounge.com/dallas/semi-private/" data-vsl-link="semiPrivate" target="_self">Explore Semi-Private</a>
             </div>
           </div>
@@ -1285,7 +1767,7 @@
             </ul>
             <p class="vsl-corp-venue__closing">Perfect for corporate celebrations, holiday parties, product launches, and large-scale team events that need to impress.</p>
             <div class="vsl-corp-venue__cta">
-              <a class="vsl-corp-btn--primary" href="https://velocitysimracinglounge.tripleseat.com/dynamic_party_request/3383?hide_banner=1" data-vsl-link="inquire" target="_blank" rel="noopener noreferrer">Inquire Now</a>
+              <a class="vsl-corp-btn--primary" href="#corporate-inquire" data-vsl-link="inquire" data-evform-jump>Inquire Now</a>
               <a class="vsl-corp-btn--secondary" href="https://velocitysimlounge.com/dallas/buyout/" data-vsl-link="buyout" target="_self">Explore Full Buyout</a>
             </div>
           </div>
@@ -1370,7 +1852,7 @@
             <div class="vsl-corp-perfect-card__icon" aria-hidden="true">
               <svg viewBox="0 0 24 24"><path d="M5 3v6a7 7 0 0 0 14 0V3"/><path d="M5 3h14"/><path d="M9 21h6"/><path d="M12 16v5"/><path d="M5 5H3a3 3 0 0 0 3 3"/><path d="M19 5h2a3 3 0 0 1-3 3"/></svg>
             </div>
-            <h3 class="vsl-corp-perfect-card__title"><a href="https://velocitysimracinglounge.tripleseat.com/dynamic_party_request/3383?hide_banner=1" data-vsl-link="inquire" target="_blank" rel="noopener noreferrer" aria-label="Inquire about Holiday and Year-End Parties at Velocity">Holiday &amp; Year-End Parties</a></h3>
+            <h3 class="vsl-corp-perfect-card__title"><a href="#corporate-inquire" data-vsl-link="inquire" aria-label="Inquire about Holiday and Year-End Parties at Velocity" data-evform-jump>Holiday &amp; Year-End Parties</a></h3>
             <p class="vsl-corp-perfect-card__desc">End the year with a roar. Open bar, full venue buyouts, and your team trading wins on the track instead of small talk.</p>
           </article>
 
@@ -1378,7 +1860,7 @@
             <div class="vsl-corp-perfect-card__icon" aria-hidden="true">
               <svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
             </div>
-            <h3 class="vsl-corp-perfect-card__title"><a href="https://velocitysimracinglounge.tripleseat.com/dynamic_party_request/3383?hide_banner=1" data-vsl-link="inquire" target="_blank" rel="noopener noreferrer" aria-label="Inquire about Team Building and Offsites at Velocity">Team Building &amp; Offsites</a></h3>
+            <h3 class="vsl-corp-perfect-card__title"><a href="#corporate-inquire" data-vsl-link="inquire" aria-label="Inquire about Team Building and Offsites at Velocity" data-evform-jump>Team Building &amp; Offsites</a></h3>
             <p class="vsl-corp-perfect-card__desc">Trade trust falls for trash talk. Live leaderboards, mixed-skill teams, and bragging rights that last well past Monday.</p>
           </article>
 
@@ -1386,7 +1868,7 @@
             <div class="vsl-corp-perfect-card__icon" aria-hidden="true">
               <svg viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
             </div>
-            <h3 class="vsl-corp-perfect-card__title"><a href="https://velocitysimracinglounge.tripleseat.com/dynamic_party_request/3383?hide_banner=1" data-vsl-link="inquire" target="_blank" rel="noopener noreferrer" aria-label="Inquire about Product Launches and Activations at Velocity">Product Launches &amp; Activations</a></h3>
+            <h3 class="vsl-corp-perfect-card__title"><a href="#corporate-inquire" data-vsl-link="inquire" aria-label="Inquire about Product Launches and Activations at Velocity" data-evform-jump>Product Launches &amp; Activations</a></h3>
             <p class="vsl-corp-perfect-card__desc">Brand the racetrack, wrap the cars, and put your product in the fast lane. A launch your customers will actually post about.</p>
           </article>
 
@@ -1394,7 +1876,7 @@
             <div class="vsl-corp-perfect-card__icon" aria-hidden="true">
               <svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 10h.01"/><path d="M12 10h.01"/><path d="M16 10h.01"/></svg>
             </div>
-            <h3 class="vsl-corp-perfect-card__title"><a href="https://velocitysimracinglounge.tripleseat.com/dynamic_party_request/3383?hide_banner=1" data-vsl-link="inquire" target="_blank" rel="noopener noreferrer" aria-label="Inquire about Client Entertaining at Velocity">Client Entertaining</a></h3>
+            <h3 class="vsl-corp-perfect-card__title"><a href="#corporate-inquire" data-vsl-link="inquire" aria-label="Inquire about Client Entertaining at Velocity" data-evform-jump>Client Entertaining</a></h3>
             <p class="vsl-corp-perfect-card__desc">Skip the steakhouse. Treat your top clients to wheel-to-wheel racing, craft cocktails, and conversations that actually close deals.</p>
           </article>
 
@@ -1402,7 +1884,7 @@
             <div class="vsl-corp-perfect-card__icon" aria-hidden="true">
               <svg viewBox="0 0 24 24"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>
             </div>
-            <h3 class="vsl-corp-perfect-card__title"><a href="https://velocitysimracinglounge.tripleseat.com/dynamic_party_request/3383?hide_banner=1" data-vsl-link="inquire" target="_blank" rel="noopener noreferrer" aria-label="Inquire about Sales Kickoffs and Conferences at Velocity">Sales Kickoffs &amp; Conferences</a></h3>
+            <h3 class="vsl-corp-perfect-card__title"><a href="#corporate-inquire" data-vsl-link="inquire" aria-label="Inquire about Sales Kickoffs and Conferences at Velocity" data-evform-jump>Sales Kickoffs &amp; Conferences</a></h3>
             <p class="vsl-corp-perfect-card__desc">Get the team fired up. A/V-ready space for the keynote, then trophies on the podium when the racing starts.</p>
           </article>
 
@@ -1410,7 +1892,7 @@
             <div class="vsl-corp-perfect-card__icon" aria-hidden="true">
               <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
             </div>
-            <h3 class="vsl-corp-perfect-card__title"><a href="https://velocitysimracinglounge.tripleseat.com/dynamic_party_request/3383?hide_banner=1" data-vsl-link="inquire" target="_blank" rel="noopener noreferrer" aria-label="Inquire about Milestones and Celebrations at Velocity">Milestones &amp; Celebrations</a></h3>
+            <h3 class="vsl-corp-perfect-card__title"><a href="#corporate-inquire" data-vsl-link="inquire" aria-label="Inquire about Milestones and Celebrations at Velocity" data-evform-jump>Milestones &amp; Celebrations</a></h3>
             <p class="vsl-corp-perfect-card__desc">Anniversaries, IPOs, big wins &mdash; mark the moment with signature cocktails, custom trophies, and a real championship podium.</p>
           </article>
 
@@ -1455,7 +1937,7 @@
         <h2 class="vsl-corp-section__title vsl-corp-section__title--blue vsl-corp-section__title--center" id="makeyours-heading">Make Your Event Stand Out</h2>
         <p class="vsl-corp-section__sub vsl-corp-section__sub--light vsl-corp-section__sub--center">Take your event to the next level with custom enhancements. These details turn a great event into a memorable experience your team will talk about long after it ends.</p>
         <div class="vsl-corp-makeyours-cta">
-          <a class="vsl-corp-btn--primary" href="https://velocitysimracinglounge.tripleseat.com/dynamic_party_request/3383?hide_banner=1" data-vsl-link="inquire" target="_blank" rel="noopener noreferrer">Inquire Now</a>
+          <a class="vsl-corp-btn--primary" href="#corporate-inquire" data-vsl-link="inquire" data-evform-jump>Inquire Now</a>
         </div>
         <div class="vsl-corp-enhance__grid">
 
@@ -1498,7 +1980,7 @@
         <h2 class="vsl-corp-section__title vsl-corp-section__title--yellow vsl-corp-section__title--center" id="book-heading">Plan Your Fun Corporate Event in Dallas</h2>
         <p class="vsl-corp-section__sub vsl-corp-section__sub--dark vsl-corp-section__sub--center">Ready to book the most unique corporate events in Dallas? Let&rsquo;s create something your team will actually be excited about. Our team is ready to help you plan every detail and deliver an experience that exceeds expectations.</p>
         <div class="vsl-corp-bottom-cta__actions">
-          <a class="vsl-corp-btn--primary" href="https://velocitysimracinglounge.tripleseat.com/dynamic_party_request/3383?hide_banner=1" data-vsl-link="inquire" target="_blank" rel="noopener noreferrer">Inquire Now</a>
+          <a class="vsl-corp-btn--primary" href="#corporate-inquire" data-vsl-link="inquire" data-evform-jump>Inquire Now</a>
         </div>
       </div>
     </section>
@@ -1571,6 +2053,197 @@
       if (attempts >= 20) clearInterval(poller);
     }, 300);
   })();
+</script>
+
+<script>
+/* Events pages: event navigation bar + on-page inquiry form.
+   - Spotlight tabs: when the navbar defines window.VSL_EVENT_SPOTLIGHT, the highlighted tabs are
+     built from that list, so one edit in the navbar updates every events page. Without it, the
+     tabs in this page's markup are used as they are.
+   - Links with data-evform-jump scroll to the inquiry form on this page (and, on the group
+     events page, pick the event type first). Links with data-evh-scroll scroll to another
+     section of this page. */
+(function () {
+  var SEL = '.vsl-corporate';
+
+  function reducedMotion() {
+    try { return window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { return false; }
+  }
+
+  function scrollOnce(el) {
+    if (typeof window.vslScrollToTargetPastStickyNav === 'function') {
+      window.vslScrollToTargetPastStickyNav(el, { updateUrl: false });
+      return;
+    }
+    var nav = document.querySelector('.vsl-navbar');
+    var pad = nav ? Math.round(nav.getBoundingClientRect().height) + 12 : 84;
+    var top = el.getBoundingClientRect().top + (window.pageYOffset || 0) - pad;
+    window.scrollTo({ top: Math.max(0, Math.round(top)), behavior: reducedMotion() ? 'auto' : 'smooth' });
+  }
+
+  var settleTimer = 0;
+  function scrollToEl(el) {
+    if (!el) return;
+    scrollOnce(el);
+    /* Sections above can change height as they scroll into view; line the target up again once
+       the first scroll has settled, unless the visitor has already moved elsewhere. */
+    clearTimeout(settleTimer);
+    settleTimer = setTimeout(function () {
+      var top = el.getBoundingClientRect().top;
+      if (top > -160 && top < 320) scrollOnce(el);
+    }, 1100);
+  }
+
+  function todayISO() {
+    var d = new Date();
+    function two(n) { return (n < 10 ? '0' : '') + n; }
+    return d.getFullYear() + '-' + two(d.getMonth() + 1) + '-' + two(d.getDate());
+  }
+
+  /* Build the spotlight tabs from the navbar's list. Each entry: { id, name, tag, url, from, until,
+     locations }. url may contain {loc}; from / until are YYYY-MM-DD and optional. */
+  function syncSpotlight(root) {
+    var nav = root.querySelector('.vsl-evh__tabs');
+    var strip = nav ? nav.querySelector('.vsl-evh__tabs-inner') : null;
+    var list = window.VSL_EVENT_SPOTLIGHT;
+    if (!strip || !list || typeof list.length !== 'number' || strip._vslSpotlight) return;
+    strip._vslSpotlight = true;
+    var loc = nav.getAttribute('data-evh-loc') || 'houston';
+    var today = todayISO();
+    var kept = {};
+    Array.prototype.slice.call(strip.querySelectorAll('[data-evh-spotlight]')).forEach(function (a) {
+      if (a.getAttribute('aria-current') === 'page') {
+        kept[a.getAttribute('data-evh-spotlight')] = true;
+      } else {
+        a.parentNode.removeChild(a);
+      }
+    });
+    var after = strip.querySelector('.vsl-evh__tab');
+    if (!after) return;
+    for (var i = 0; i < list.length; i++) {
+      var item = list[i];
+      if (!item || !item.name || !item.url) continue;
+      if (item.from && today < item.from) continue;
+      if (item.until && today > item.until) continue;
+      if (item.locations && item.locations.indexOf(loc) === -1) continue;
+      var id = String(item.id || item.name);
+      if (kept[id]) continue;
+      var a = document.createElement('a');
+      a.className = 'vsl-evh__tab vsl-evh__tab--spotlight';
+      a.setAttribute('data-evh-spotlight', id);
+      a.setAttribute('href', String(item.url).replace('{loc}', loc));
+      var name = document.createElement('span');
+      name.className = 'vsl-evh__tab-name';
+      name.textContent = item.name;
+      var tag = document.createElement('span');
+      tag.className = 'vsl-evh__tab-hint';
+      tag.textContent = item.tag || 'Featured';
+      a.appendChild(name);
+      a.appendChild(tag);
+      after.parentNode.insertBefore(a, after.nextSibling);
+      after = a;
+    }
+  }
+
+  function init() {
+    var root = document.querySelector(SEL);
+    if (!root) return;
+    syncSpotlight(root);
+    if (root._vslEvhInit) return;
+    root._vslEvhInit = true;
+
+    var panel = root.querySelector('.vsl-evform__panel');
+    var frame = panel ? panel.querySelector('.vsl-evform__frame') : null;
+    var headTitle = panel ? panel.querySelector('.vsl-evform__head-title') : null;
+
+    function watchFrame(iframe) {
+      if (!iframe || !frame) return;
+      iframe.addEventListener('load', function () { frame.classList.add('is-loaded'); });
+    }
+    if (frame) watchFrame(frame.querySelector('iframe'));
+
+    /* Group events page only: the chooser swaps which Tripleseat form is in the frame. */
+    var opts = panel ? Array.prototype.slice.call(panel.querySelectorAll('[data-evform-opt]')) : [];
+    var chosen = null;
+
+    function choose(type) {
+      var btn = null;
+      opts.forEach(function (o) { if (o.getAttribute('data-evform-opt') === type) btn = o; });
+      if (!btn || !frame) return;
+      opts.forEach(function (o) {
+        var on = o === btn;
+        o.setAttribute('aria-checked', on ? 'true' : 'false');
+        o.tabIndex = on ? 0 : -1;
+      });
+      if (chosen === type) return;
+      chosen = type;
+      var src = btn.getAttribute('data-evform-src');
+      var title = btn.getAttribute('data-evform-title') || 'Event inquiry';
+      panel.setAttribute('data-evform-kind', btn.getAttribute('data-evform-kind') || 'dynamic');
+      if (headTitle) headTitle.textContent = title;
+      /* A fresh iframe per choice keeps form swaps out of the browser's back history. */
+      frame.classList.remove('is-loaded');
+      frame.innerHTML = '';
+      var iframe = document.createElement('iframe');
+      iframe.title = title + ' form';
+      iframe.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
+      watchFrame(iframe);
+      iframe.src = src;
+      frame.appendChild(iframe);
+      frame.hidden = false;
+      var placeholder = panel.querySelector('[data-evform-placeholder]');
+      if (placeholder) placeholder.hidden = true;
+      var fallback = panel.querySelector('.vsl-evform__fallback');
+      if (fallback) {
+        var link = fallback.querySelector('a');
+        if (link) link.setAttribute('href', src);
+        fallback.hidden = false;
+      }
+    }
+
+    opts.forEach(function (btn, i) {
+      btn.tabIndex = i === 0 ? 0 : -1;
+      btn.addEventListener('click', function () { choose(btn.getAttribute('data-evform-opt')); });
+      btn.addEventListener('keydown', function (e) {
+        var step = (e.key === 'ArrowRight' || e.key === 'ArrowDown') ? 1
+          : (e.key === 'ArrowLeft' || e.key === 'ArrowUp') ? -1 : 0;
+        if (!step) return;
+        e.preventDefault();
+        var next = opts[(i + step + opts.length) % opts.length];
+        next.focus();
+        choose(next.getAttribute('data-evform-opt'));
+      });
+    });
+
+    root.addEventListener('click', function (e) {
+      if (e.defaultPrevented || e.button !== 0) return;
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      var node = e.target;
+      if (node && node.nodeType === 3) node = node.parentElement;
+      var a = node && node.closest ? node.closest('a[data-evform-jump], a[data-evh-scroll]') : null;
+      if (!a || !root.contains(a)) return;
+      var id = String(a.getAttribute('href') || '').split('#')[1] || '';
+      var target = id ? document.getElementById(id) : null;
+      if (!target) return;
+      e.preventDefault();
+      if (!a.hasAttribute('data-evform-jump') || !panel) {
+        scrollToEl(target);
+        return;
+      }
+      var type = a.getAttribute('data-evform-type');
+      if (type) choose(type);
+      scrollToEl(panel);
+      if (headTitle) {
+        try { headTitle.focus({ preventScroll: true }); } catch (err) {}
+      }
+    });
+  }
+
+  /* This script sits after the page markup, so the tabs can be set before first paint. */
+  init();
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  window.addEventListener('load', init);
+})();
 </script>
 
 <!--
