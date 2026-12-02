@@ -1,10 +1,11 @@
 <!-- Velocity Sim Racing Lounge — Global Navbar Component (Elementor Custom HTML ready) -->
 <!-- Location helper inlined below — paste this navbar only; no separate vsl-location.js upload -->
-<!-- vsl-navbar build: 20261201a — bump when pasting to WordPress so caches pick up the change -->
+<!-- vsl-navbar build: 20261201b — bump when pasting to WordPress so caches pick up the change -->
 
 <!-- Event spotlight: the seasonal or special events highlighted in yellow in the event navigation
      bar on every events page (Group Events, Corporate, Semi-Private, Buyout, Party Packs, both
-     lounges). This list is the one place to edit; the pages read it when they load.
+     lounges) and as a photo card in the Group Events menu of this navbar. This list is the one
+     place to edit; the pages and the menu read it when they load.
        id         short key, unique per entry
        name       tab label, e.g. 'Holiday Parties'
        tag        the yellow tag under the name, e.g. 'Booking now' (keep it to two or three words)
@@ -12,7 +13,10 @@
        from       first day to show it, 'YYYY-MM-DD' (leave '' to show it now)
        until      last day to show it, 'YYYY-MM-DD' (leave '' for no end date)
        locations  optional, ['houston'] or ['dallas'] to show it for one lounge only
-     Entries show in this order, right after "All Events". An empty list [] shows no spotlight. -->
+       image      optional, photo for the card in the Group Events menu (about 1000px wide)
+       blurb      optional, one short line under the name on that card
+     Entries show in this order, right after "All Events". An empty list [] shows no spotlight.
+     The Group Events menu shows one seasonal card: the first entry in season that has an image. -->
 <script>
 window.VSL_EVENT_SPOTLIGHT = [
   {
@@ -21,7 +25,9 @@ window.VSL_EVENT_SPOTLIGHT = [
     tag: 'Booking now',
     url: 'https://velocitysimlounge.com/holiday-parties/?loc={loc}',
     from: '',
-    until: ''
+    until: '',
+    image: 'https://velocitysimlounge.com/wp-content/uploads/2026/10/velocity-holiday-party-group-circle.webp',
+    blurb: 'Company and team celebrations'
   }
 ];
 </script>
@@ -2980,6 +2986,114 @@ a.vsl-navbar__loc-detail-address:focus-visible {
   color: rgba(226, 224, 240, 0.9) !important;
 }
 
+/* ── Group Events menu: photo cards in a full-width panel (same pattern as the Activities menu) ──
+   It is still the Group Events dropdown, so the existing dropdown logic opens and closes it
+   (hover, click, keyboard, Escape). The cards reuse .vsl-navbar__mega-card. */
+.vsl-navbar__item--evmenu { position: static; }
+.vsl-navbar__dropdown.vsl-navbar__evmenu {
+  top: calc(var(--nav-height) + var(--stripe-h) - 1px);
+  left: 0;
+  right: 0;
+  transform: none;
+  min-width: 0;
+  padding: calc(24px * var(--vsl-ui-scale)) calc(48px * var(--vsl-ui-scale));
+  background: #1a1b4f;
+  border: 0;
+  border-bottom: 1px solid rgba(76,93,205,0.45);
+  border-radius: 0;
+  box-shadow: 0 calc(18px * var(--vsl-ui-scale)) calc(48px * var(--vsl-ui-scale)) rgba(0,0,0,0.42);
+  overflow: visible;
+  transition: opacity 0.14s ease-out, visibility 0.14s ease-out;
+}
+.vsl-navbar__dropdown.vsl-navbar__evmenu::after { content: none; }
+/* A short pause before it shows, so the panel does not flash when the pointer only crosses the item */
+.vsl-navbar__item--open > .vsl-navbar__dropdown.vsl-navbar__evmenu { transition-delay: 0.08s; }
+/* Dim and blur the page under the open panel, like the Activities menu. It ignores the pointer,
+   so moving down onto the page still closes the menu. */
+.vsl-navbar__item--open > .vsl-navbar__dropdown.vsl-navbar__evmenu::before {
+  content: '';
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  height: 100vh;
+  background: rgba(8, 10, 26, 0.18);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  pointer-events: none;
+}
+.vsl-navbar__evmenu-grid {
+  --vsl-ui-scale: 1.38;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-rows: 1fr 1fr;
+  gap: calc(10px * var(--vsl-ui-scale));
+  max-width: calc(1100px * var(--vsl-ui-scale));
+  margin: 0 auto;
+}
+.vsl-navbar__evcard { background-color: #1e2338; }
+/* Large cards: title and line stack from the bottom of the card, so a title that wraps on a
+   narrow window pushes up instead of covering the line under it */
+.vsl-navbar__evcard.vsl-navbar__mega-card--lg .vsl-navbar__mega-card__title {
+  position: relative;
+  left: auto;
+  bottom: auto;
+  max-width: 100%;
+  margin: 0 0 calc(6px * var(--vsl-ui-scale));
+}
+.vsl-navbar__evcard.vsl-navbar__mega-card--lg .vsl-navbar__mega-card__sub {
+  min-height: 0;
+  max-width: 100%;
+}
+.vsl-navbar__evcard:focus-visible {
+  z-index: 2;
+  outline: 3px solid var(--yellow);
+  outline-offset: 2px;
+}
+/* No seasonal card in the list: "All Group Events" takes its column too */
+.vsl-navbar__evmenu-grid:not(.has-spotlight) .vsl-navbar__evcard--all { grid-column: span 2; }
+/* Seasonal card (built from window.VSL_EVENT_SPOTLIGHT) */
+.vsl-navbar__evcard--spotlight { border-color: rgba(253, 199, 12, 0.72); }
+.vsl-navbar__evcard-tag {
+  position: absolute;
+  top: calc(14px * var(--vsl-ui-scale));
+  left: calc(14px * var(--vsl-ui-scale));
+  z-index: 1;
+  padding: calc(4px * var(--vsl-ui-scale)) calc(8px * var(--vsl-ui-scale)) calc(3px * var(--vsl-ui-scale));
+  border-radius: calc(6px * var(--vsl-ui-scale));
+  background: var(--yellow);
+  box-shadow: 0 calc(4px * var(--vsl-ui-scale)) calc(12px * var(--vsl-ui-scale)) rgba(0,0,0,0.35);
+  font-family: var(--font-head);
+  font-weight: 700;
+  font-size: calc(12px * var(--vsl-ui-scale));
+  font-style: italic;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  line-height: 1.1;
+  color: #10182B;
+}
+/* Cards rise into place when the panel opens. "backwards" hands the transform back to the card
+   afterwards, so the hover lift still works. */
+.vsl-navbar__item--open > .vsl-navbar__evmenu .vsl-navbar__evcard {
+  animation: vsl-card-in 0.28s cubic-bezier(0, 0, 0.2, 1) 0.08s backwards;
+}
+.vsl-navbar__item--open > .vsl-navbar__evmenu .vsl-navbar__evcard:nth-child(2) { animation-delay: 0.12s; }
+.vsl-navbar__item--open > .vsl-navbar__evmenu .vsl-navbar__evcard:nth-child(3) { animation-delay: 0.16s; }
+.vsl-navbar__item--open > .vsl-navbar__evmenu .vsl-navbar__evcard:nth-child(4) { animation-delay: 0.2s; }
+.vsl-navbar__item--open > .vsl-navbar__evmenu .vsl-navbar__evcard:nth-child(5) { animation-delay: 0.24s; }
+.vsl-navbar__item--open > .vsl-navbar__evmenu .vsl-navbar__evcard:nth-child(6) { animation-delay: 0.28s; }
+@media (prefers-reduced-motion: reduce) {
+  .vsl-navbar__dropdown.vsl-navbar__evmenu { transition: none; }
+  .vsl-navbar__item--open > .vsl-navbar__evmenu .vsl-navbar__evcard { animation: none; }
+}
+/* Narrower desktop windows: cards at the navbar's own scale so titles stay on one or two lines */
+@media (max-width: 1280px) {
+  .vsl-navbar__evmenu-grid { --vsl-ui-scale: 1.15; }
+}
+@media (max-width: 1100px) {
+  .vsl-navbar__dropdown.vsl-navbar__evmenu { padding: calc(20px * var(--vsl-ui-scale)) calc(24px * var(--vsl-ui-scale)); }
+}
+
 /* ── Sticky Book Now Bar ── */
 .vsl-navbar__sticky {
   position: fixed;
@@ -3771,18 +3885,48 @@ a.vsl-navbar__loc-detail-address:focus-visible {
       <img class="vsl-navbar__logo-mark skip-lazy no-lazyload" src="https://velocitysimlounge.com/wp-content/uploads/2026/07/Velocity-Logomark-Small-Scale-White-Standalone.webp" alt="Velocity Sim Racing Lounge" width="512" height="512" loading="eager" decoding="sync" fetchpriority="high" data-no-lazy="1" data-skip-lazy="1">
     </a>
     <ul class="vsl-navbar__menu">
-      <li class="vsl-navbar__item" data-dropdown>
+      <li class="vsl-navbar__item vsl-navbar__item--evmenu" data-dropdown>
         <a href="https://velocitysimlounge.com/group-events/" class="vsl-navbar__link" aria-haspopup="true" aria-expanded="false">
           Group Events
           <svg class="vsl-navbar__arrow" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4.5L6 8.5L10 4.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </a>
-        <ul class="vsl-navbar__dropdown" role="menu" aria-label="Group event types">
-          <li><a href="https://velocitysimlounge.com/corporate-events/" class="vsl-navbar__dropdown-link" role="menuitem">Corporate Events</a></li>
-          <li><a href="https://velocitysimlounge.com/semi-private/" class="vsl-navbar__dropdown-link" role="menuitem">Semi-Private</a></li>
-          <li><a href="https://velocitysimlounge.com/buyout/" class="vsl-navbar__dropdown-link" role="menuitem">Full Buyout</a></li>
-          <li><a href="https://velocitysimlounge.com/party-packs/" class="vsl-navbar__dropdown-link" role="menuitem">Birthdays</a></li>
-          <li><a href="https://velocitysimlounge.com/party-packs/" class="vsl-navbar__dropdown-link" role="menuitem">Party Packs</a></li>
-        </ul>
+        <!-- Group Events menu: photo cards in a full-width panel, the same pattern as the Activities
+             menu. The seasonal card (Holiday Parties) is added after "All Group Events" by the script
+             from window.VSL_EVENT_SPOTLIGHT at the top of this file. -->
+        <div class="vsl-navbar__dropdown vsl-navbar__evmenu" role="group" aria-label="Group event types">
+          <div class="vsl-navbar__evmenu-grid">
+            <a href="https://velocitysimlounge.com/group-events/" class="vsl-navbar__mega-card vsl-navbar__mega-card--lg vsl-navbar__evcard vsl-navbar__evcard--all">
+              <img class="vsl-navbar__mega-card__bg" src="https://velocitysimlounge.com/wp-content/uploads/2026/10/velocity-group-events-birthdays.webp" alt="" decoding="async" loading="lazy">
+              <span class="vsl-navbar__mega-card__title">All Group Events</span>
+              <span class="vsl-navbar__mega-card__sub">Compare every option</span>
+              <span class="vsl-navbar__mega-card__arrow"><svg viewBox="0 0 24 24"><path d="M8.59 16.59L13.17 12 8.59 7.41 10 6l6 6-6 6z"/></svg></span>
+            </a>
+            <a href="https://velocitysimlounge.com/corporate-events/" class="vsl-navbar__mega-card vsl-navbar__evcard">
+              <img class="vsl-navbar__mega-card__bg" src="https://velocitysimlounge.com/wp-content/uploads/2026/10/velocity-group-events-corporate.webp" alt="" decoding="async" loading="lazy">
+              <span class="vsl-navbar__mega-card__title">Corporate Events</span>
+              <span class="vsl-navbar__mega-card__sub">Team building &amp; client events</span>
+              <span class="vsl-navbar__mega-card__arrow"><svg viewBox="0 0 24 24"><path d="M8.59 16.59L13.17 12 8.59 7.41 10 6l6 6-6 6z"/></svg></span>
+            </a>
+            <a href="https://velocitysimlounge.com/semi-private/" class="vsl-navbar__mega-card vsl-navbar__evcard">
+              <img class="vsl-navbar__mega-card__bg" src="https://velocitysimlounge.com/wp-content/uploads/2026/04/Semi-Private-card-photo-1024x683.webp" alt="" decoding="async" loading="lazy">
+              <span class="vsl-navbar__mega-card__title">Semi-Private</span>
+              <span class="vsl-navbar__mega-card__sub">A reserved area for your group</span>
+              <span class="vsl-navbar__mega-card__arrow"><svg viewBox="0 0 24 24"><path d="M8.59 16.59L13.17 12 8.59 7.41 10 6l6 6-6 6z"/></svg></span>
+            </a>
+            <a href="https://velocitysimlounge.com/buyout/" class="vsl-navbar__mega-card vsl-navbar__evcard">
+              <img class="vsl-navbar__mega-card__bg" src="https://velocitysimlounge.com/wp-content/uploads/2026/04/Full-Buyout-card-photo-1024x683.webp" alt="" decoding="async" loading="lazy">
+              <span class="vsl-navbar__mega-card__title">Full Buyout</span>
+              <span class="vsl-navbar__mega-card__sub">The whole venue, just for you</span>
+              <span class="vsl-navbar__mega-card__arrow"><svg viewBox="0 0 24 24"><path d="M8.59 16.59L13.17 12 8.59 7.41 10 6l6 6-6 6z"/></svg></span>
+            </a>
+            <a href="https://velocitysimlounge.com/party-packs/" class="vsl-navbar__mega-card vsl-navbar__evcard">
+              <img class="vsl-navbar__mega-card__bg" src="https://velocitysimlounge.com/wp-content/uploads/2026/10/velocity-group-events-party-packs.webp" alt="" decoding="async" loading="lazy">
+              <span class="vsl-navbar__mega-card__title">Party Packs</span>
+              <span class="vsl-navbar__mega-card__sub">Birthdays &amp; celebrations</span>
+              <span class="vsl-navbar__mega-card__arrow"><svg viewBox="0 0 24 24"><path d="M8.59 16.59L13.17 12 8.59 7.41 10 6l6 6-6 6z"/></svg></span>
+            </a>
+          </div>
+        </div>
       </li>
       <li class="vsl-navbar__item">
         <a href="https://velocitysimlounge.com/food-and-drink/" class="vsl-navbar__link">Food &amp; Drink</a>
@@ -5788,6 +5932,61 @@ a.vsl-navbar__loc-detail-address:focus-visible {
       dismissNavMenusForNavigation();
     });
   });
+
+  /* Group Events menu: the seasonal card comes from window.VSL_EVENT_SPOTLIGHT (top of this file).
+     The first entry that is in season, applies to this lounge and has an image gets a large card
+     right after "All Group Events". With no such entry, All Group Events takes two columns. */
+  var evMenuGrid = navbar.querySelector('.vsl-navbar__evmenu-grid');
+  function syncEventsMenuSpotlight(evt) {
+    if (!evMenuGrid) return;
+    var old = evMenuGrid.querySelector('[data-evmenu-spotlight]');
+    if (old) old.parentNode.removeChild(old);
+    evMenuGrid.classList.remove('has-spotlight');
+    var list = window.VSL_EVENT_SPOTLIGHT;
+    if (!list || typeof list.length !== 'number') return;
+    var loc = normalizeLocation((evt && evt.detail && evt.detail.location) || currentLocation);
+    var now = new Date();
+    function two(n) { return (n < 10 ? '0' : '') + n; }
+    var today = now.getFullYear() + '-' + two(now.getMonth() + 1) + '-' + two(now.getDate());
+    var pick = null;
+    for (var i = 0; i < list.length && !pick; i++) {
+      var item = list[i];
+      if (!item || !item.name || !item.url || !item.image) continue;
+      if (item.from && today < item.from) continue;
+      if (item.until && today > item.until) continue;
+      if (item.locations && item.locations.indexOf(loc) === -1) continue;
+      pick = item;
+    }
+    if (!pick) return;
+    function span(cls, text) {
+      var el = document.createElement('span');
+      el.className = cls;
+      el.textContent = text;
+      return el;
+    }
+    var card = document.createElement('a');
+    card.className = 'vsl-navbar__mega-card vsl-navbar__mega-card--lg vsl-navbar__evcard vsl-navbar__evcard--spotlight';
+    card.setAttribute('data-evmenu-spotlight', String(pick.id || pick.name));
+    card.setAttribute('href', String(pick.url).replace('{loc}', loc));
+    var img = document.createElement('img');
+    img.className = 'vsl-navbar__mega-card__bg';
+    img.alt = '';
+    img.decoding = 'async';
+    img.src = String(pick.image);
+    card.appendChild(img);
+    if (pick.tag) card.appendChild(span('vsl-navbar__evcard-tag', pick.tag));
+    card.appendChild(span('vsl-navbar__mega-card__title', pick.name));
+    card.appendChild(span('vsl-navbar__mega-card__sub', pick.blurb || 'See what\u2019s on this season'));
+    var arrow = span('vsl-navbar__mega-card__arrow', '');
+    arrow.innerHTML = '<svg viewBox="0 0 24 24"><path d="M8.59 16.59L13.17 12 8.59 7.41 10 6l6 6-6 6z"/></svg>';
+    card.appendChild(arrow);
+    card.addEventListener('click', dismissNavMenusForNavigation);
+    var first = evMenuGrid.querySelector('.vsl-navbar__evcard--all');
+    evMenuGrid.insertBefore(card, first ? first.nextSibling : evMenuGrid.firstChild);
+    evMenuGrid.classList.add('has-spotlight');
+  }
+  syncEventsMenuSpotlight();
+  window.addEventListener('_vslLocationChanged', syncEventsMenuSpotlight);
 
   window.addEventListener('vslReplicaNavigate', dismissNavMenusForNavigation);
   var mobileItems = overlay.querySelectorAll('[data-mobile-dropdown]');
