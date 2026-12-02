@@ -1444,81 +1444,6 @@
       .vsl-corporate a.vsl-evh__btn:active { transform: none; }
     }
 
-    /* Header with the inquiry form in it (group events page and the event pages): page title on
-       the left, form on the right. One column until there is room for the form beside the title. */
-    .vsl-corporate .vsl-evh--form .vsl-evh__inner {
-      grid-template-columns: minmax(0, 1fr);
-      align-items: start;
-      gap: clamp(20px, 3vw, 28px);
-    }
-    .vsl-corporate .vsl-evh__lead { display: contents; }
-    .vsl-corporate .vsl-evh--form .vsl-evh__copy { order: 1; }
-    .vsl-corporate .vsl-evh--form .vsl-evform__panel {
-      order: 2;
-      width: 100%;
-      max-width: 820px;
-    }
-    .vsl-corporate .vsl-evh--form .vsl-evh__media {
-      display: none;
-      order: 3;
-    }
-    /* Forms that are the same height at any width get a 620px column from 1100px up. */
-    @media (min-width: 1100px) {
-      .vsl-corporate .vsl-evh--form:not(.vsl-evh--form-wide) .vsl-evh__inner {
-        grid-template-columns: minmax(0, 1fr) minmax(0, 620px);
-        gap: clamp(32px, 4vw, 56px);
-      }
-      .vsl-corporate .vsl-evh--form:not(.vsl-evh--form-wide) .vsl-evh__lead {
-        position: sticky;
-        top: 6.5rem;
-        display: flex;
-        flex-direction: column;
-        gap: 24px;
-        min-width: 0;
-      }
-      .vsl-corporate .vsl-evh--form:not(.vsl-evh--form-wide) .vsl-evh__media {
-        display: block;
-        width: min(100%, 460px);
-      }
-      .vsl-corporate .vsl-evh--form:not(.vsl-evh--form-wide) .vsl-evform__panel { max-width: none; }
-    }
-    /* The older Tripleseat forms are about 340px shorter once their frame is 768px wide, so those
-       pages wait for 1280px and give the form a 772px column. */
-    @media (min-width: 1280px) {
-      .vsl-corporate .vsl-evh--form-wide .vsl-evh__inner {
-        grid-template-columns: minmax(0, 1fr) minmax(0, 772px);
-        gap: clamp(32px, 4vw, 56px);
-      }
-      .vsl-corporate .vsl-evh--form-wide .vsl-evh__lead {
-        position: sticky;
-        top: 6.5rem;
-        display: flex;
-        flex-direction: column;
-        gap: 24px;
-        min-width: 0;
-      }
-      .vsl-corporate .vsl-evh--form-wide .vsl-evh__media {
-        display: block;
-        width: min(100%, 460px);
-      }
-      .vsl-corporate .vsl-evh--form-wide .vsl-evform__panel { max-width: none; }
-    }
-    /* Short windows: the title column scrolls with the page instead of pinning half off screen */
-    @media (max-height: 719px) {
-      .vsl-corporate .vsl-evh--form:not(.vsl-evh--form-wide) .vsl-evh__lead,
-      .vsl-corporate .vsl-evh--form-wide .vsl-evh__lead { position: static; }
-    }
-    @media (max-width: 760px) {
-      .vsl-corporate .vsl-evh--form .vsl-evh__inner { padding-bottom: 0; }
-      .vsl-corporate .vsl-evh--form .vsl-evform__panel {
-        width: auto;
-        max-width: none;
-        margin-left: calc(-1 * clamp(20px, 5vw, 64px));
-        margin-right: calc(-1 * clamp(20px, 5vw, 64px));
-        border-radius: 0;
-        box-shadow: none;
-      }
-    }
 
     /* ── Events pages: inquiry form panel (Tripleseat iframe) ──
        The form is cross-origin, so the frame cannot size itself. Heights are presets per form
@@ -1653,6 +1578,280 @@
       outline: 3px solid #293893;
       outline-offset: 2px;
     }
+
+    /* ── Event pages (corporate, semi-private, full buyout): story layout ──
+       1100px and wider: the page reads top to bottom in the left column (overview first, then each
+       section as a chapter) and the inquiry form stays in view in a narrower column on the right,
+       scrolling inside its own card. Narrower than that it is one column: title, form, then the
+       sections as full-width bands. */
+    .vsl-corporate .vsl-evs { display: block; }
+    .vsl-corporate .vsl-evs__top {
+      display: flex;
+      flex-direction: column;
+      gap: clamp(20px, 3vw, 28px);
+      width: min(1320px, calc(100% - 2 * clamp(20px, 5vw, 64px)));
+      margin: 0 auto;
+      padding: clamp(26px, 3.6vw, 42px) 0 clamp(28px, 3.8vw, 44px);
+    }
+    .vsl-corporate .vsl-evs__intro {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+      min-width: 0;
+    }
+    .vsl-corporate .vsl-evs__intro .vsl-evh__media { display: none; }
+    .vsl-corporate .vsl-evs .vsl-evform__panel {
+      width: 100%;
+      max-width: 820px;
+    }
+    .vsl-corporate .vsl-evs__end { display: none; }
+    .vsl-corporate .vsl-evform__panel.is-called {
+      outline: 3px solid #FDC70C;
+      outline-offset: 4px;
+    }
+    @media (max-width: 860px) {
+      .vsl-corporate .vsl-evs__top { padding: 22px 0 24px; }
+    }
+    @media (max-width: 760px) {
+      .vsl-corporate .vsl-evs__top { padding-bottom: 0; }
+      .vsl-corporate .vsl-evs .vsl-evform__panel {
+        width: auto;
+        max-width: none;
+        margin-left: calc(-1 * clamp(20px, 5vw, 64px));
+        margin-right: calc(-1 * clamp(20px, 5vw, 64px));
+        border-radius: 0;
+        box-shadow: none;
+      }
+    }
+    @media (min-width: 1100px) {
+      .vsl-corporate .vsl-evs {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 400px);
+        column-gap: clamp(40px, 4.4vw, 72px);
+        row-gap: 0;
+        align-items: start;
+        width: min(1320px, calc(100% - 2 * clamp(20px, 5vw, 64px)));
+        margin: 0 auto;
+        padding: clamp(30px, 3.4vw, 46px) 0 clamp(52px, 5.4vw, 84px);
+      }
+      .vsl-corporate .vsl-evs__top { display: contents; }
+      .vsl-corporate .vsl-evs__break,
+      .vsl-corporate .vsl-evs > div[class*="finish-divider"] { display: none; }
+      .vsl-corporate .vsl-evs__end { display: block; }
+
+      /* Left column, first chapter: what this event is */
+      .vsl-corporate .vsl-evs__intro {
+        grid-column: 1;
+        grid-row: 1;
+        order: -2;
+        gap: clamp(22px, 2.4vw, 30px);
+      }
+      .vsl-corporate .vsl-evs__intro h1.vsl-evh__title { font-size: clamp(3rem, 1.7rem + 1.9vw, 3.75rem) !important; }
+      .vsl-corporate .vsl-evs__intro .vsl-evh__sub {
+        max-width: 62ch;
+        font-size: clamp(1.06rem, 0.9rem + 0.35vw, 1.2rem);
+      }
+      .vsl-corporate .vsl-evs__intro .vsl-evh__media {
+        display: block;
+        width: 100%;
+        aspect-ratio: 16 / 9;
+      }
+
+      /* Left column, the chapters that follow: one background, a hairline between chapters, text
+         left aligned. Each chapter is a size container so its grids fit the column, not the window. */
+      .vsl-corporate .vsl-evs > section {
+        grid-column: 1;
+        min-width: 0;
+        margin: clamp(40px, 4.2vw, 60px) 0 0 !important;
+        padding: clamp(40px, 4.2vw, 60px) 0 0 !important;
+        border-top: 1px solid rgba(234, 234, 234, 0.14);
+        background: none !important;
+        overflow: visible !important;
+        container-type: inline-size;
+        container-name: evstory;
+        scroll-margin-top: 6rem;
+      }
+      .vsl-corporate .vsl-evs > section::before,
+      .vsl-corporate .vsl-evs > section::after { content: none !important; }
+
+      /* Right column: the form, pinned under the navbar, quieter than the story beside it */
+      .vsl-corporate .vsl-evs .vsl-evform__panel {
+        grid-column: 2;
+        grid-row: 1 / span 16;
+        position: sticky;
+        top: 6.5rem;
+        display: flex;
+        flex-direction: column;
+        max-width: none;
+        max-height: calc(100vh - 6.5rem - 24px);
+        border: 1px solid rgba(234, 234, 234, 0.16);
+        border-radius: 14px;
+        box-shadow: 0 14px 36px rgba(0, 0, 0, 0.3);
+      }
+      .vsl-corporate .vsl-evs .vsl-evform__panel::before {
+        flex: 0 0 auto;
+        height: 4px;
+      }
+      .vsl-corporate .vsl-evs .vsl-evform__head {
+        flex: 0 0 auto;
+        padding: 12px 16px 10px;
+      }
+      .vsl-corporate .vsl-evs :is(h2, h3).vsl-evform__head-title { font-size: 1.22rem !important; }
+      .vsl-corporate .vsl-evs .vsl-evform__scroll {
+        flex: 1 1 auto;
+        min-height: 0;
+        overflow-x: hidden;
+        overflow-y: auto;
+        background: var(--evf-bg);
+        scrollbar-width: thin;
+        scrollbar-color: #B2AEBF transparent;
+      }
+      .vsl-corporate .vsl-evs .vsl-evform__fallback {
+        position: relative;
+        z-index: 2;
+        flex: 0 0 auto;
+        padding: 10px 16px 12px;
+        font-size: 0.86rem;
+      }
+      /* Soft shadow over the bottom edge of the form while there is more of it to scroll to */
+      .vsl-corporate .vsl-evs .vsl-evform__fallback::before {
+        content: '';
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 100%;
+        height: 30px;
+        background: linear-gradient(to top, rgba(16, 24, 43, 0.2), rgba(16, 24, 43, 0));
+        pointer-events: none;
+        transition: opacity 0.2s ease;
+      }
+      .vsl-corporate .vsl-evs .vsl-evform__panel.is-scroll-end .vsl-evform__fallback::before { opacity: 0; }
+    }
+    @supports (height: 100dvh) {
+      @media (min-width: 1100px) {
+        .vsl-corporate .vsl-evs .vsl-evform__panel { max-height: calc(100dvh - 6.5rem - 24px); }
+      }
+    }
+    @media (min-width: 1280px) {
+      .vsl-corporate .vsl-evs { grid-template-columns: minmax(0, 1fr) minmax(0, 440px); }
+    }
+    /* Short windows: no room for a pinned form, so it sits at the top of the right column at its
+       full height and scrolls with the page */
+    @media (min-width: 1100px) and (max-height: 639px) {
+      .vsl-corporate .vsl-evs .vsl-evform__panel {
+        position: relative;
+        top: auto;
+        display: block;
+        max-height: none;
+      }
+      .vsl-corporate .vsl-evs .vsl-evform__scroll { overflow: visible; }
+      .vsl-corporate .vsl-evs .vsl-evform__fallback::before { content: none; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .vsl-corporate .vsl-evs .vsl-evform__fallback::before { transition: none; }
+    }
+
+    /* Corporate events in the story layout (1100px and wider) */
+    @media (min-width: 1100px) {
+      /* "What every corporate event includes" comes straight after the overview */
+      .vsl-corporate .vsl-evs > #corporate-included { order: -1; }
+      .vsl-corporate .vsl-evs .vsl-corp-section__title--center,
+      .vsl-corporate .vsl-evs .vsl-corp-section__sub--center,
+      .vsl-corporate .vsl-evs .vsl-corp-included__eyebrow,
+      .vsl-corporate .vsl-evs .vsl-corp-included__title,
+      .vsl-corporate .vsl-evs .vsl-corp-included__sub,
+      .vsl-corporate .vsl-evs .vsl-corp-narrative,
+      .vsl-corporate .vsl-evs .vsl-corp-narrative__eyebrow {
+        margin-left: 0;
+        margin-right: 0;
+        text-align: left;
+      }
+      .vsl-corporate .vsl-evs .vsl-corp-included__sub,
+      .vsl-corporate .vsl-evs .vsl-corp-section__sub--center { max-width: 62ch; }
+      .vsl-corporate .vsl-evs .vsl-corp-narrative { max-width: 68ch; }
+      .vsl-corporate .vsl-evs .vsl-corp-makeyours-cta { justify-content: flex-start; }
+
+      /* What's included: a list that reads down the page instead of five cards */
+      .vsl-corporate .vsl-evs .vsl-corp-included__grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 0;
+      }
+      .vsl-corporate .vsl-evs .vsl-corp-included-item {
+        display: grid;
+        grid-template-columns: 56px minmax(0, 1fr);
+        column-gap: 18px;
+        row-gap: 4px;
+        align-items: start;
+        padding: 18px 0;
+        border: 0;
+        border-top: 1px solid rgba(234, 234, 234, 0.1);
+        border-radius: 0;
+        background: none;
+        box-shadow: none !important;
+        transform: none !important;
+        overflow: visible;
+      }
+      .vsl-corporate .vsl-evs .vsl-corp-included-item:first-child {
+        padding-top: 0;
+        border-top: 0;
+      }
+      .vsl-corporate .vsl-evs .vsl-corp-included-item:last-child { padding-bottom: 0; }
+      .vsl-corporate .vsl-evs .vsl-corp-included-item::before { content: none; }
+      .vsl-corporate .vsl-evs .vsl-corp-included-item__icon {
+        grid-row: 1 / span 2;
+        width: 56px;
+        height: 56px;
+        padding: 5px;
+        border-radius: 12px;
+        box-shadow: none !important;
+        transform: none !important;
+      }
+      .vsl-corporate .vsl-evs .vsl-corp-included-item h3 {
+        align-self: end;
+        font-size: 1.2rem;
+        color: #fff !important;
+        -webkit-text-fill-color: #fff !important;
+      }
+      .vsl-corporate .vsl-evs .vsl-corp-included-item p {
+        font-size: 1rem;
+        line-height: 1.5;
+        color: rgba(234, 234, 234, 0.82);
+      }
+
+      /* Semi-private and full buyout: text first, photo beside it when the column is wide enough */
+      .vsl-corporate .vsl-evs .vsl-corp-venue {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 28px;
+        align-items: start;
+      }
+      .vsl-corporate .vsl-evs .vsl-corp-venue .vsl-corp-venue__body { order: 1; }
+      .vsl-corporate .vsl-evs .vsl-corp-venue .vsl-corp-venue__media { order: 2; }
+      .vsl-corporate .vsl-evs .vsl-corp-venue__media img { aspect-ratio: 2 / 1; }
+      @container evstory (min-width: 700px) {
+        .vsl-corporate .vsl-evs .vsl-corp-venue {
+          grid-template-columns: minmax(0, 1fr) minmax(0, 0.72fr);
+          gap: clamp(28px, 4cqw, 40px);
+        }
+        .vsl-corporate .vsl-evs .vsl-corp-venue__media img { aspect-ratio: 4 / 5; }
+      }
+
+      .vsl-corporate .vsl-evs .vsl-corp-perfect__grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 18px;
+        margin-top: 2rem;
+      }
+      .vsl-corporate .vsl-evs .vsl-corp-perfect-card { padding: 24px 22px; }
+      .vsl-corporate .vsl-evs .vsl-corp-enhance__grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 18px;
+        max-width: none;
+        margin: 2rem 0 0;
+      }
+      .vsl-corporate .vsl-evs .vsl-corp-enhance-card { padding: 26px 22px; }
+      @container evstory (min-width: 700px) {
+        .vsl-corporate .vsl-evs .vsl-corp-enhance__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      }
+    }
 </style>
 
 <div class="vsl-corporate"
@@ -1674,7 +1873,7 @@
     <!-- ============================================================== -->
     <!-- HERO                                                           -->
     <!-- ============================================================== -->
-    <section class="vsl-evh vsl-evh--form vsl-evh--form-wide" id="corporate-hero" aria-labelledby="corp-hero-heading">
+    <section class="vsl-evh vsl-evh--story" id="corporate-hero" aria-labelledby="corp-hero-heading">
       <!-- Event navigation bar. A vsl-evh__tab--spotlight tab is a seasonal or special event.
            The navbar's VSL_EVENT_SPOTLIGHT list replaces the spotlight tabs on every events page. -->
       <nav class="vsl-evh__tabs" aria-label="Event types" data-evh-loc="houston">
@@ -1687,35 +1886,40 @@
           <a class="vsl-evh__tab" href="https://velocitysimlounge.com/party-packs/"><span class="vsl-evh__tab-name">Party Packs</span><span class="vsl-evh__tab-hint">Book online</span></a>
         </div>
       </nav>
-      <div class="vsl-evh__inner">
-        <div class="vsl-evh__lead">
-        <div class="vsl-evh__copy">
-          <p class="vsl-evh__eyebrow">Houston &middot; Corporate events</p>
-          <h1 class="vsl-evh__title" id="corp-hero-heading">Corporate Events <span>at Velocity</span></h1>
-          <p class="vsl-evh__sub">From team building to customer appreciation events &mdash; Velocity delivers a high-adrenaline, fully custom event experience your team will never forget.</p>
-          <p class="vsl-evh__facts"><span>Semi-private for 10&ndash;40</span><span>Full buyout for 270+</span><span>Custom branding</span></p>
-          <div class="vsl-evh__actions">
-            <a class="vsl-evh__btn vsl-evh__btn--ghost" href="#corporate-included" data-evh-scroll data-elementor-open-lightbox="no">What&rsquo;s Included</a>
-            <a class="vsl-evh__link" href="https://velocitysimlounge.com/3d-tour/?loc=houston">Take the 3D tour</a>
+      <!-- Story layout. 1100px and wider: the overview and the sections below read top to bottom in
+           the left column, and the inquiry form stays in view on the right. Narrower: one column,
+           in this order: overview, form, sections. -->
+      <div class="vsl-evs">
+        <div class="vsl-evs__top">
+          <div class="vsl-evs__intro">
+            <div class="vsl-evh__copy">
+              <p class="vsl-evh__eyebrow">Houston &middot; Corporate events</p>
+              <h1 class="vsl-evh__title" id="corp-hero-heading">Corporate Events <span>at Velocity</span></h1>
+              <p class="vsl-evh__sub">From team building to customer appreciation events &mdash; Velocity delivers a high-adrenaline, fully custom event experience your team will never forget.</p>
+              <p class="vsl-evh__facts"><span>Semi-private for 10&ndash;40</span><span>Full buyout for 270+</span><span>Custom branding</span></p>
+              <div class="vsl-evh__actions">
+              <a class="vsl-evh__btn vsl-evh__btn--ghost" href="#corporate-included" data-evh-scroll data-elementor-open-lightbox="no">What&rsquo;s Included</a>
+              <a class="vsl-evh__link" href="https://velocitysimlounge.com/3d-tour/?loc=houston">Take the 3D tour</a>
+              </div>
+            </div>
+            <figure class="vsl-evh__media">
+              <img src="https://velocitysimlounge.com/wp-content/uploads/2026/04/Corporate-Events-hero-photo-768x576.webp" srcset="https://velocitysimlounge.com/wp-content/uploads/2026/04/Corporate-Events-hero-photo-768x576.webp 768w, https://velocitysimlounge.com/wp-content/uploads/2026/04/Corporate-Events-hero-photo-1200x900.webp 1200w" sizes="(min-width: 1100px) min(820px, 58vw), 100vw" alt="Panoramic view of the Velocity Sim Racing Lounge venue set up for a corporate event" decoding="async" width="768" height="576" loading="lazy">
+            </figure>
+          </div>
+          <div class="vsl-evform__panel" id="corporate-inquire" role="region" aria-labelledby="corporate-inquire-heading" data-evform-kind="legacy-corporate">
+            <div class="vsl-evform__head">
+              <h2 class="vsl-evform__head-title" id="corporate-inquire-heading" tabindex="-1">Corporate event inquiry</h2>
+              <span class="vsl-evform__head-loc">Houston</span>
+            </div>
+            <div class="vsl-evform__scroll">
+            <div class="vsl-evform__frame">
+                <iframe src="https://velocitysimracinglounge.tripleseat.com/party_request/49933?hide_banner=1" title="Corporate event inquiry form for Velocity Houston" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+              </div>
+            </div>
+            <p class="vsl-evform__fallback">Form not loading? <a href="https://velocitysimracinglounge.tripleseat.com/party_request/49933?hide_banner=1" target="_blank" rel="noopener noreferrer">Open it in a new tab</a></p>
           </div>
         </div>
-        <figure class="vsl-evh__media">
-          <img src="https://velocitysimlounge.com/wp-content/uploads/2026/04/Corporate-Events-hero-photo-768x576.webp" alt="Panoramic view of the Velocity Sim Racing Lounge venue set up for a corporate event" decoding="async" width="768" height="576" loading="lazy">
-        </figure>
-        </div>
-        <div class="vsl-evform__panel" id="corporate-inquire" role="region" aria-labelledby="corporate-inquire-heading" data-evform-kind="legacy-corporate">
-          <div class="vsl-evform__head">
-            <h2 class="vsl-evform__head-title" id="corporate-inquire-heading" tabindex="-1">Corporate event inquiry</h2>
-            <span class="vsl-evform__head-loc">Houston</span>
-          </div>
-          <div class="vsl-evform__frame">
-            <iframe src="https://velocitysimracinglounge.tripleseat.com/party_request/49933?hide_banner=1" title="Corporate event inquiry form for Velocity Houston" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
-          </div>
-          <p class="vsl-evform__fallback">Form not loading? <a href="https://velocitysimracinglounge.tripleseat.com/party_request/49933?hide_banner=1" target="_blank" rel="noopener noreferrer">Open it in a new tab</a></p>
-        </div>
-      </div>
-      <div class="vsl-evh__finish" role="presentation" aria-hidden="true"></div>
-    </section>
+        <div class="vsl-evh__finish vsl-evs__break" role="presentation" aria-hidden="true"></div>
 
     <!-- ============================================================== -->
     <!-- SEMI-PRIVATE CORPORATE EVENTS                                  -->
@@ -1987,6 +2191,10 @@
       </div>
     </section>
 
+      </div>
+      <div class="vsl-evh__finish vsl-evs__end" role="presentation" aria-hidden="true"></div>
+    </section>
+
     <!-- ============================================================== -->
     <!-- PLAN YOUR FUN CORPORATE EVENT IN HOUSTON                       -->
     <!-- ============================================================== -->
@@ -2078,8 +2286,8 @@ syncLinksAndImages();
      built from that list, so one edit in the navbar updates every events page. Without it, the
      tabs in this page's markup are used as they are.
    - Links with data-evform-jump scroll to the inquiry form on this page (and, on the group
-     events page, pick the event type first). Links with data-evh-scroll scroll to another
-     section of this page. */
+     events page, pick the event type first). Where the form is pinned beside the page, they
+     outline it instead. Links with data-evh-scroll scroll to another section of this page. */
 (function () {
   var SEL = '.vsl-corporate';
 
@@ -2173,9 +2381,46 @@ syncLinksAndImages();
     var frame = panel ? panel.querySelector('.vsl-evform__frame') : null;
     var headTitle = panel ? panel.querySelector('.vsl-evform__head-title') : null;
 
+    /* Event pages on wide screens: the form is pinned beside the page and scrolls inside its card. */
+    var scroller = panel ? panel.querySelector('.vsl-evform__scroll') : null;
+
+    function markScrollEnd() {
+      if (!scroller) return;
+      var left = scroller.scrollHeight - scroller.clientHeight - scroller.scrollTop;
+      if (left < 8) panel.classList.add('is-scroll-end');
+      else panel.classList.remove('is-scroll-end');
+    }
+    if (scroller) {
+      scroller.addEventListener('scroll', markScrollEnd, { passive: true });
+      window.addEventListener('resize', markScrollEnd);
+      markScrollEnd();
+    }
+
+    function panelPinned() {
+      if (!scroller) return false;
+      var pos = '';
+      try { pos = window.getComputedStyle(panel).position; } catch (e) {}
+      if (pos !== 'sticky' && pos !== '-webkit-sticky') return false;
+      var box = panel.getBoundingClientRect();
+      var viewH = window.innerHeight || document.documentElement.clientHeight || 0;
+      return box.top >= 0 && box.top < viewH * 0.5;
+    }
+
+    var callTimer = 0;
+    function callOut() {
+      panel.classList.add('is-called');
+      clearTimeout(callTimer);
+      callTimer = setTimeout(function () { panel.classList.remove('is-called'); }, 1600);
+    }
+
     function watchFrame(iframe) {
       if (!iframe || !frame) return;
-      iframe.addEventListener('load', function () { frame.classList.add('is-loaded'); });
+      iframe.addEventListener('load', function () {
+        frame.classList.add('is-loaded');
+        /* The form reloads after a submit; show its confirmation from the top of the card. */
+        if (scroller) scroller.scrollTop = 0;
+        markScrollEnd();
+      });
     }
     if (frame) watchFrame(frame.querySelector('iframe'));
 
@@ -2249,7 +2494,13 @@ syncLinksAndImages();
       }
       var type = a.getAttribute('data-evform-type');
       if (type) choose(type);
-      scrollToEl(panel);
+      if (panelPinned()) {
+        /* The form is already on screen beside the page: point at it instead of scrolling. */
+        scroller.scrollTop = 0;
+        callOut();
+      } else {
+        scrollToEl(panel);
+      }
       if (headTitle) {
         try { headTitle.focus({ preventScroll: true }); } catch (err) {}
       }

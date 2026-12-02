@@ -1188,7 +1188,7 @@
   .vsl-holiday-hero__lead { min-width: 0; }
   .vsl-holiday .vsl-evform__panel {
     width: 100%;
-    max-width: 760px;
+    max-width: 820px; /* same as the form panel on the other events pages */
   }
   .vsl-holiday .vsl-evform__head {
     flex-wrap: wrap;
@@ -1213,6 +1213,11 @@
     }
     .vsl-holiday-hero__visual { display: block; }
     .vsl-holiday .vsl-evform__panel { max-width: none; }
+  }
+  /* 1280px and up: the same 772px form column as the Houston corporate, semi-private, buyout and
+     group events pages, so the holiday form is not the narrow one of the set */
+  @media (min-width: 1280px) {
+    .vsl-holiday-hero__inner { grid-template-columns: minmax(0, 1fr) minmax(0, 772px); }
   }
   /* The title and photo stay in view beside the form when the window is tall enough for both */
   @media (min-width: 1100px) and (min-height: 820px) {
