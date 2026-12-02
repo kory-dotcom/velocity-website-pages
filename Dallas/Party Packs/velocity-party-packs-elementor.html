@@ -2507,8 +2507,8 @@
      built from that list, so one edit in the navbar updates every events page. Without it, the
      tabs in this page's markup are used as they are.
    - Links with data-evform-jump scroll to the inquiry form on this page (and, on the group
-     events page, pick the event type first). Links with data-evh-scroll scroll to another
-     section of this page. */
+     events page, pick the event type first). Where the form is pinned beside the page, they
+     outline it instead. Links with data-evh-scroll scroll to another section of this page. */
 (function () {
   var SEL = '.vsl-partypack';
 
@@ -2602,9 +2602,46 @@
     var frame = panel ? panel.querySelector('.vsl-evform__frame') : null;
     var headTitle = panel ? panel.querySelector('.vsl-evform__head-title') : null;
 
+    /* Event pages on wide screens: the form is pinned beside the page and scrolls inside its card. */
+    var scroller = panel ? panel.querySelector('.vsl-evform__scroll') : null;
+
+    function markScrollEnd() {
+      if (!scroller) return;
+      var left = scroller.scrollHeight - scroller.clientHeight - scroller.scrollTop;
+      if (left < 8) panel.classList.add('is-scroll-end');
+      else panel.classList.remove('is-scroll-end');
+    }
+    if (scroller) {
+      scroller.addEventListener('scroll', markScrollEnd, { passive: true });
+      window.addEventListener('resize', markScrollEnd);
+      markScrollEnd();
+    }
+
+    function panelPinned() {
+      if (!scroller) return false;
+      var pos = '';
+      try { pos = window.getComputedStyle(panel).position; } catch (e) {}
+      if (pos !== 'sticky' && pos !== '-webkit-sticky') return false;
+      var box = panel.getBoundingClientRect();
+      var viewH = window.innerHeight || document.documentElement.clientHeight || 0;
+      return box.top >= 0 && box.top < viewH * 0.5;
+    }
+
+    var callTimer = 0;
+    function callOut() {
+      panel.classList.add('is-called');
+      clearTimeout(callTimer);
+      callTimer = setTimeout(function () { panel.classList.remove('is-called'); }, 1600);
+    }
+
     function watchFrame(iframe) {
       if (!iframe || !frame) return;
-      iframe.addEventListener('load', function () { frame.classList.add('is-loaded'); });
+      iframe.addEventListener('load', function () {
+        frame.classList.add('is-loaded');
+        /* The form reloads after a submit; show its confirmation from the top of the card. */
+        if (scroller) scroller.scrollTop = 0;
+        markScrollEnd();
+      });
     }
     if (frame) watchFrame(frame.querySelector('iframe'));
 
@@ -2678,7 +2715,13 @@
       }
       var type = a.getAttribute('data-evform-type');
       if (type) choose(type);
-      scrollToEl(panel);
+      if (panelPinned()) {
+        /* The form is already on screen beside the page: point at it instead of scrolling. */
+        scroller.scrollTop = 0;
+        callOut();
+      } else {
+        scrollToEl(panel);
+      }
       if (headTitle) {
         try { headTitle.focus({ preventScroll: true }); } catch (err) {}
       }
