@@ -1,0 +1,2443 @@
+<!--
+Velocity Sim Racing Lounge — New Year's Eve Party + NYE 26 Grand Prix (Houston)
+  Elementor Custom HTML module  ·  v1.3.1  ·  build 20261207b
+  v1.3.1: opening the order step in one card no longer spreads out the lists in
+  the other two.
+  v1.3.0: the page sells tickets and tables itself, and its text, prices and
+  counts come from the Control Panel (see "How it works" and "Config" below).
+  v1.2.0: motion pass (see "Motion" below).
+  v1.1.0: the first screen now carries the pitch. The hero lists what's on (six
+  items) in place of the stats row, and the poster shows the night's schedule
+  under the countdown.
+  Brief: "New Years Party 2026" (public section only). The private party below
+  the "IGNORE THIS" line in that doc is deliberately not on this page.
+
+  ── Built from (made with the /newpage skill) ──
+  Page shell, hero, poster frame, photo band, FAQ ... Halloween/velocity-spookeasy-elementor.html
+  Light tiles, closing CTA .......................... Halloween/velocity-halloween-elementor.html
+  Ticket cards ...................................... Black Friday/velocity-blackfriday-elementor.html
+  Timeline node ..................................... Le Mans Endurance/velocity-le-mans-elementor.html
+  New here: champagne accent, sparks motif, live countdown to midnight in the hero poster.
+
+  ── SEO Handoff ──
+  Meta title:    New Year's Eve Party 2026 | Velocity Sim Racing Lounge Houston
+  Meta desc:     Ring in 2027 at Velocity Houston. Thu Dec 31, 8pm–1am: unlimited sim racing, bites, live DJ, caricatures and the NYE 26 Grand Prix. Tickets $25, 300 guests.
+  Canonical:     https://velocitysimlounge.com/nye/
+  OG image:      https://velocitysimlounge.com/wp-content/uploads/2026/04/Untitled_design-17-2048x1365.webp
+  Robots:        noindex after January 1, 2027 (one-night event)
+  Schema:        Event (startDate 2026-12-31T20:00-06:00, endDate 2027-01-01T01:00-06:00, location: Velocity Houston,
+                 offers: $25 GA, $150 and $250 tables). Add at page level via Rank Math once the ticket URL exists.
+
+  ── How it works ──
+  Houston-only page (the brief names no lounge; see CONFIRM). There is no lounge
+  toggle and the navbar's saved city is ignored. The hero poster counts down to
+  midnight Houston time and switches to "Happy New Year" when it arrives; under it
+  is the night's schedule (the full version is in the Grand Prix band).
+
+  ── Selling, and what staff can change without a paste ──
+  On load the script asks the members app for the page settings (GET {api}/page).
+  Staff edit them in the Control Panel: Program Management → Events → New Year's
+  Eve Party → Page. The answer sets:
+  · whether sales are Coming soon, On sale or Closed (the three card buttons)
+  · the three prices, everywhere they appear, and the per-guest table lines
+  · what is left: "Sold out", "N of 6 left" on a table card, "Only N left" on GA
+    once it is under the low-stock number set in the panel
+  · the hero text, the schedule (race night schedule + the first four rows on
+    the poster), the guest-cap lines, the table notice, the table deadline
+    answer in Good to know, and the line under the closing headline
+  Markup hooks: data-nye-f (a text field), data-nye-price (a price),
+  data-nye-cap (shown only while the guest cap is stated), data-nye-left (ribbon).
+  When sales are on, a card button opens an order step inside its card: a name
+  for the door list, a ticket count for GA, then "Continue to payment". That posts
+  to {api}/checkout, which holds the tickets or the next open table of that kind
+  and answers with a Stripe Checkout URL (Houston account); the browser goes
+  there. After paying, the buyer lands on the members app's order page and gets
+  a confirmation email. Orders, tables and refunds are on the panel's Bookings
+  screen.
+  If the settings cannot be loaded, the page stays exactly as written below and
+  the buttons read "On sale soon": the markup is the fallback, so keep its copy
+  and prices sensible. Everything from the API is written as text, never HTML.
+
+  ── Motion (all of it is decoration; every fact is in the markup without it) ──
+  · Hero: the headline, the six highlights and the buttons come up in turn, the
+    poster drops in, fireworks bloom behind it, and the photo pushes in slowly
+    around the faces.
+  · Countdown: each number drops into its cell when it changes.
+  · Poster schedule: a highlight steps down the four rows every few seconds. It
+    holds while the poster is hovered or the hero is scrolled out of view.
+  · Sections rise in as they are scrolled to. The ticket checklists tick in, the
+    "NYE 26" sign flickers on, the race night schedule plays node by node, and
+    the closing headline rolls 2026 over to 2027.
+  The script adds .vsl-nye-motion to the wrapper only when the visitor has not
+  asked for reduced motion. Without that class (or without JavaScript) the page
+  is fully visible and only the sparks twinkle.
+
+  ── Config (data-vsl-config on .vsl-nye) ──
+  api        https:// base of the settings and checkout API on the members app
+             ({api}/page and {api}/checkout). Empty = the page never calls out.
+  ticketUrl  Fallback only, used when the API has not answered: an https:// URL
+             the GA button opens in a new tab (and the table buttons, when
+             tableUrl is empty). Normally empty.
+  tableUrl   Fallback only: a separate https:// URL for table reservations.
+  soldOut    Fallback only: any of "ga", "square", "high" read "Sold out" until
+             the API answers. The panel's sold-out switches are the real control.
+  saleEnds   Last calendar day tickets are sold (Chicago time). The day after,
+             the buttons read "Party has ended" and the in-page CTAs hide.
+  midnight   ISO time the countdown runs to.
+
+  ── CONFIRM before launch (search "CONFIRM") ──
+  · Sales start switched off. Nothing can be bought until the members app and
+    Control Panel changes are deployed and "Sales on the website" is set to
+    On sale in the panel.
+  · Lounge: built as Velocity Houston. If the party is in Dallas or both, say so.
+  · Tables include entry for the guests seated at them (the brief prices tables
+    per guest, so this is how it was read).
+  · "SOR" in the brief was read as standing room for GA.
+  · Table deadline: book by Friday, Dec 25; $100 more after that (Viet's comment).
+  · "Bubbly" is used instead of "champagne" because the brief's bottle is a prosecco.
+  · Age policy: the brief gives none, so the page states none.
+  · Prize: "1-year Velocity membership"; the brief does not name the tier.
+
+  ── ASSET ──
+  Photos are existing Media Library assets. If NYE artwork is produced, swap the
+  hero <img>, the preload link and the OG image.
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="dns-prefetch" href="https://velocitysimlounge.com">
+<link rel="preload" as="image" href="https://velocitysimlounge.com/wp-content/uploads/2026/04/Untitled_design-17-2048x1365.webp" fetchpriority="high">
+<link href="https://fonts.googleapis.com/css2?family=Khand:wght@400;500;600;700&family=Archivo+Narrow:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&display=swap" rel="stylesheet">
+<style>
+  .elementor-widget-html a[class*="vsl-nye"] {
+    text-decoration: none !important;
+    text-decoration-line: none !important;
+  }
+
+  /* ── Page shell: full-bleed like the other Velocity modules ──────────── */
+  .vsl-nye {
+    --navy: #10182B;
+    --deep-indigo: #191B4D;
+    --magenta: #EE265F;
+    --blue: #293893;
+    --yellow: #FDC70C;
+    --red: #D22026;
+    --circuit-white: #EAEAEA;
+    --silver: #DFDFDE;
+    --mist: #B2AEBF;
+    --slate-violet: #5F5782;
+    --ink: #393452;
+    --muted: #574E76;
+    /* Seasonal accent for this page only (not part of the brand 60-30-10 palette):
+       champagne on dark surfaces, --champagne-ink where it has to read as text on white. */
+    --champagne: #F1D08A;
+    --champagne-deep: #D9B15C;
+    --champagne-ink: #8C6A12;
+    --champagne-rgb: 241, 208, 138;
+    --gutter: 24px;
+    --font-fine: 'Inter', system-ui, sans-serif;
+    --page-margin: 64px;
+    --font-display: 'Khand', system-ui, sans-serif;
+    --font-body: 'Archivo Narrow', 'Inter', system-ui, sans-serif;
+    --text-section: clamp(1.9rem, 0.85rem + 4.8vw, 3.15rem);
+    --text-section-sub: clamp(1rem, 0.86rem + 0.42vw, 1.125rem);
+    --vsl-hero-finish: url("https://velocitysimlounge.com/wp-content/uploads/2026/03/Finish-LineAsset-179@300x.png");
+    --vsl-hero-finish-h: clamp(16px, 2.8vw + 9px, 39px);
+    --nye-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+
+    font-family: var(--font-body);
+    color: var(--navy);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    box-sizing: border-box;
+    position: relative;
+    width: 100vw;
+    max-width: 100vw;
+    margin-left: calc(50% - 50vw);
+    margin-right: calc(50% - 50vw);
+    margin-top: 0;
+    margin-bottom: 0;
+    padding: 0;
+    overflow: visible;
+  }
+  .vsl-nye *,
+  .vsl-nye *::before,
+  .vsl-nye *::after { box-sizing: border-box; }
+  :where(.vsl-nye) :where(h1, h2, h3, h4, p, ul, ol, dl, dd, figure) {
+    margin: 0;
+    padding: 0;
+  }
+  .vsl-nye ul, .vsl-nye ol { list-style: none; }
+  /* In-page anchors (tickets, schedule) land below the fixed navbar. */
+  .vsl-nye [id^="nye-"] { scroll-margin-top: 6rem; }
+  .vsl-nye button { font: inherit; }
+  .vsl-nye svg { display: block; }
+  .vsl-nye > main {
+    display: block;
+    margin: 0;
+    padding: 0;
+    background-color: var(--navy);
+    overflow: visible;
+    min-height: min-content;
+  }
+  .elementor-widget-html .elementor-widget-container:has(> .vsl-nye) {
+    padding: 0 !important;
+    margin: 0 !important;
+    max-width: none !important;
+    overflow: visible !important;
+  }
+  .elementor-section:has(.vsl-nye),
+  .elementor-container:has(.vsl-nye),
+  .elementor-column:has(.vsl-nye),
+  .elementor-column-wrap:has(.vsl-nye),
+  .elementor-widget-wrap:has(.vsl-nye),
+  .elementor-widget:has(.vsl-nye),
+  .e-con:has(.vsl-nye),
+  .e-con-inner:has(.vsl-nye) {
+    padding: 0 !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    margin-top: 0 !important;
+    max-width: 100% !important;
+    width: 100% !important;
+    overflow: visible !important;
+    height: auto !important;
+    max-height: none !important;
+  }
+  html:has(.vsl-nye),
+  body:has(.vsl-nye) {
+    overflow-x: clip;
+    max-width: 100%;
+  }
+
+  .vsl-nye-grid {
+    position: relative;
+    z-index: 2;
+    width: min(1320px, calc(100% - 2 * clamp(20px, 5vw, var(--page-margin))));
+    margin-inline: auto;
+  }
+  .vsl-nye-section-title {
+    margin: 0 auto 0.3em;
+    font-family: var(--font-display);
+    font-size: var(--text-section);
+    font-weight: 700;
+    font-style: italic;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    line-height: 1.15;
+    text-align: center;
+    text-wrap: balance;
+    color: var(--circuit-white);
+  }
+  .vsl-nye-section-title em { font-style: italic; color: var(--magenta); }
+  .vsl-nye-section-title .vsl-nye-accent { color: var(--champagne); }
+  .vsl-nye-section-sub {
+    margin: 0 auto clamp(2rem, 3.5vh, 2.75rem);
+    text-align: center;
+    font-size: var(--text-section-sub);
+    font-weight: 500;
+    line-height: 1.55;
+    max-width: 58ch;
+    color: rgba(234,234,234,0.78);
+  }
+  .vsl-nye-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 48px;
+    padding: 12px 30px;
+    font-family: var(--font-display);
+    font-size: 1rem;
+    font-weight: 700;
+    font-style: italic;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: #fff !important;
+    -webkit-text-fill-color: #fff !important;
+    cursor: pointer;
+    border: 2px solid var(--magenta);
+    border-radius: 8px;
+    background-color: var(--magenta);
+    box-shadow: 0 4px 16px rgba(238,38,95,0.25);
+    transition: background-color 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease, transform 0.14s ease;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .vsl-nye-btn:hover { background-color: #d41e52; border-color: #d41e52; box-shadow: 0 8px 28px rgba(238,38,95,0.35); }
+  .vsl-nye-btn:active { transform: scale(0.98); }
+  .vsl-nye-btn:focus-visible { outline: 3px solid var(--yellow); outline-offset: 4px; }
+  .vsl-nye-btn--ghost {
+    background: transparent;
+    border-color: rgba(234,234,234,0.35);
+    box-shadow: none;
+  }
+  .vsl-nye-btn--ghost:hover { background: rgba(255,255,255,0.08); border-color: rgba(234,234,234,0.6); box-shadow: none; }
+
+  /* ── Hero ────────────────────────────────────────────────────────────── */
+  .vsl-nye-hero {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    overflow: clip;
+    isolation: isolate;
+    width: 100%;
+    min-height: 72vh;
+    min-height: 72svh;
+    background-color: var(--navy);
+    color: var(--circuit-white);
+  }
+  .vsl-nye-hero__photo {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+    pointer-events: none;
+    background-color: var(--navy);
+  }
+  /* The three faces in the photo are placed in the open space of the hero
+     (right of the headline, above the highlights) instead of wherever a plain
+     "cover" crop would put them. --hp-x0/x1/y0/y1 describe that open space from
+     the same numbers the layout uses; the photo is sized so the faces fit in
+     it and moved so they sit in its middle. The faces are at 57.2% across and
+     27.4% (of the width) down the photo, and span 16.8% by 20.5% of its width. */
+  .vsl-nye-hero {
+    --hero-f: clamp(2.7rem, min(1rem + 7vw, 11vh), 5.4rem);
+    --hero-f2: clamp(1.4rem, min(0.8rem + 3vw, 5.4vh), 2.6rem);
+    --hp-padt: clamp(36px, 7vh, 72px);
+    --hp-pad: clamp(20px, 5vw, var(--page-margin));
+    --hp-gap: clamp(28px, 4vw, 56px);
+    --hp-inner: min(100vw, 1480px);
+    --hp-title: max(4.6 * var(--hero-f), 10.1 * var(--hero-f2));  /* widest headline line */
+    --hp-x0: calc(var(--hp-pad) + var(--hp-title));
+    --hp-x1: calc(100vw - var(--hp-pad));
+    --hp-y0: 0px;
+    --hp-y1: calc(var(--hp-padt) + 114px + 1.9 * var(--hero-f) + 0.95 * var(--hero-f2));
+    --hp-fade: 62%;
+    --hp-cx: calc((var(--hp-x0) + var(--hp-x1)) / 2);
+    --hp-cy: calc((var(--hp-y0) + var(--hp-y1)) / 2);
+    --hp-fit: min(4.8 * (var(--hp-x1) - var(--hp-x0)), 3.9 * (var(--hp-y1) - var(--hp-y0)));
+    --hp-img: min(1520px, max(1.75 * var(--hp-cx), var(--hp-fit)));
+    --hp-tx: calc(var(--hp-cx) - 0.572 * var(--hp-img));
+    --hp-ty: calc(var(--hp-cy) - 0.274 * var(--hp-img));
+  }
+  @media (min-width: 1025px) {
+    /* Two columns: the open space ends where the poster starts. */
+    .vsl-nye-hero {
+      --hp-side: calc((100vw - var(--hp-inner)) / 2 + var(--hp-pad));
+      --hp-x0: calc(var(--hp-side) + var(--hp-title));
+      --hp-x1: calc(var(--hp-side) + (var(--hp-inner) - 2 * var(--hp-pad) - var(--hp-gap)) * 0.6 + var(--hp-gap));
+      --hp-fade: 72%;
+    }
+  }
+  @media (max-width: 640px) {
+    /* Phones: the date tag runs across the top, so the open space starts under it and ends at the intro line. */
+    .vsl-nye-hero {
+      --hp-padt: 32px;
+      --hp-y0: calc(var(--hp-padt) + 36px);
+      --hp-y1: calc(var(--hp-padt) + 68px + 1.9 * var(--hero-f) + 0.95 * var(--hero-f2));
+    }
+  }
+  .vsl-nye-hero__photo img {
+    display: block;
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: var(--hp-img);
+    max-width: none;
+    height: auto;
+    transform: translate(var(--hp-tx), var(--hp-ty));
+    /* The middle of the faces, so the slow push in (see Motion) keeps them where they are. */
+    transform-origin: 57.2% 41.1%;
+    filter: saturate(0.9);
+    /* Soft edges, so the photo melts into the navy wherever it stops short of the hero. */
+    -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 7%, #000 78%, transparent 96%), linear-gradient(180deg, #000 var(--hp-fade), transparent 100%);
+    mask-image: linear-gradient(90deg, transparent 0%, #000 7%, #000 78%, transparent 96%), linear-gradient(180deg, #000 var(--hp-fade), transparent 100%);
+    -webkit-mask-composite: source-in;
+    mask-composite: intersect;
+  }
+  .vsl-nye-hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background:
+      linear-gradient(180deg, rgba(16,24,43,0.3) 0%, rgba(16,24,43,0.5) 45%, rgba(16,24,43,0.9) 100%),
+      linear-gradient(90deg, rgba(16,24,43,0.78) 0%, rgba(16,24,43,0.45) 45%, rgba(16,24,43,0.1) 70%, rgba(16,24,43,0.3) 100%),
+      radial-gradient(ellipse 55% 45% at 80% 12%, rgba(var(--champagne-rgb), 0.3) 0%, transparent 65%),
+      radial-gradient(ellipse 60% 30% at 50% 100%, rgba(var(--champagne-rgb), 0.22) 0%, transparent 70%),
+      radial-gradient(ellipse 45% 40% at 10% 90%, rgba(238,38,95,0.2) 0%, transparent 70%);
+  }
+  .vsl-nye-hero__inner {
+    position: relative;
+    z-index: 3;
+    flex: 1 1 auto;
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(320px, 0.8fr);
+    align-items: center;
+    gap: var(--hp-gap);
+    /* Sized against the viewport height so the whole pitch (title, what's on,
+       price, button) is on screen before any scrolling. */
+    padding: var(--hp-padt) var(--hp-pad) clamp(36px, 6vh, 56px);
+    width: min(1480px, 100%);
+    margin: 0 auto;
+  }
+  .vsl-nye-hero__copy { display: flex; flex-direction: column; align-items: flex-start; min-width: 0; }
+  .vsl-nye-hero__eyebrow {
+    display: inline-block;
+    margin: 0 0 14px;
+    padding: 7px 18px;
+    font-family: var(--font-display);
+    font-size: clamp(0.9rem, 0.7rem + 0.9vw, 1.1rem);
+    font-weight: 700;
+    font-style: italic;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--navy);
+    background: var(--champagne);
+  }
+  .vsl-nye-hero__title {
+    margin: 0 0 14px;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-style: italic;
+    text-transform: uppercase;
+    line-height: 0.95;
+    letter-spacing: 0.02em;
+    color: #fff;
+  }
+  .vsl-nye-hero__title-line {
+    display: block;
+    font-size: var(--hero-f);
+    text-shadow: 0 12px 40px rgba(0,0,0,0.4);
+  }
+  .vsl-nye-hero__title-line--glow {
+    color: var(--champagne);
+    text-shadow: 0 0 18px rgba(var(--champagne-rgb), 0.45), 0 12px 40px rgba(0,0,0,0.4);
+  }
+  .vsl-nye-hero__title-line--small {
+    font-size: var(--hero-f2);
+    letter-spacing: 0.08em;
+    color: var(--circuit-white);
+    margin-top: 0.1em;
+  }
+  .vsl-nye-hero__sub {
+    margin: 0 0 1.1rem;
+    font-size: clamp(1.02rem, 0.94rem + 0.4vw, 1.18rem);
+    line-height: 1.5;
+    color: rgba(234,234,234,0.9);
+    max-width: 760px;
+    text-wrap: pretty;
+  }
+  .vsl-nye-hero__sub strong { color: #fff; font-weight: 700; }
+  /* What's on, at a glance: six things, each a label and a few words. */
+  .vsl-nye-perks {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+    width: 100%;
+    max-width: 760px;
+    margin: 0 0 1.4rem;
+  }
+  .vsl-nye-perks li {
+    display: grid;
+    grid-template-columns: 22px minmax(0, 1fr);
+    column-gap: 10px;
+    row-gap: 3px;
+    align-content: start;
+    padding: 10px 12px;
+    border-radius: 10px;
+    background: rgba(16,24,43,0.55);
+    border: 1px solid rgba(234,234,234,0.16);
+    backdrop-filter: blur(6px);
+  }
+  .vsl-nye-perks svg {
+    grid-row: 1 / span 2;
+    width: 22px;
+    height: 22px;
+    fill: none;
+    stroke: var(--champagne);
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .vsl-nye-perks strong {
+    font-family: var(--font-display);
+    font-size: 1.1rem;
+    font-weight: 700;
+    font-style: italic;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    line-height: 1.05;
+    color: #fff;
+  }
+  .vsl-nye-perks span { grid-column: 2; font-size: 0.9rem; line-height: 1.3; color: rgba(234,234,234,0.8); }
+  .vsl-nye-perks li.is-accent { border-color: rgba(var(--champagne-rgb), 0.6); background: rgba(var(--champagne-rgb), 0.14); }
+  .vsl-nye-perks li.is-accent strong { color: var(--champagne); }
+  .vsl-nye-hero__actions { display: flex; flex-wrap: wrap; gap: 12px 14px; align-items: center; }
+
+  /* Hero poster visual */
+  .vsl-nye-hero__visual { display: flex; justify-content: center; align-items: center; min-width: 0; position: relative; }
+  .vsl-nye-poster {
+    --tk-check: 20px;
+    position: relative;
+    width: 100%;
+    max-width: 560px;
+    border-radius: 24px;
+    overflow: hidden;
+    isolation: isolate;
+    background:
+      radial-gradient(ellipse 70% 55% at 18% -4%, rgba(255,255,255,0.10) 0%, transparent 62%),
+      linear-gradient(135deg, var(--deep-indigo) 0%, var(--navy) 100%);
+    border: 1px solid rgba(234,234,234,0.16);
+    box-shadow: 0 8px 16px rgba(0,0,0,0.18), 0 26px 60px rgba(0,0,0,0.4);
+    color: #fff;
+    transform: rotate(2deg);
+  }
+  .vsl-nye-poster::before,
+  .vsl-nye-poster::after {
+    content: '';
+    position: absolute;
+    left: 0; right: 0;
+    height: var(--tk-check);
+    background: repeating-conic-gradient(rgba(255,255,255,0.92) 0 25%, transparent 0 50%);
+    background-size: var(--tk-check) var(--tk-check);
+    z-index: 1;
+  }
+  .vsl-nye-poster::before { top: 0; }
+  .vsl-nye-poster::after { bottom: 0; }
+  .vsl-nye-poster__top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: calc(var(--tk-check) + 20px) 28px 0;
+  }
+  .vsl-nye-poster__logo {
+    display: block;
+    height: 40px;
+    width: calc(40px * 230 / 48);
+    background-color: #fff;
+    -webkit-mask-image: url("https://velocitysimlounge.com/wp-content/uploads/2026/05/Asset-36@300x.png");
+    mask-image: url("https://velocitysimlounge.com/wp-content/uploads/2026/05/Asset-36@300x.png");
+    -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat;
+    -webkit-mask-position: left center; mask-position: left center;
+    -webkit-mask-size: contain; mask-size: contain;
+  }
+  .vsl-nye-poster__tag {
+    font-family: var(--font-display);
+    font-size: 1rem;
+    font-weight: 700;
+    font-style: italic;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--champagne);
+    white-space: nowrap;
+  }
+  .vsl-nye-poster__body { padding: 14px 28px 0; }
+  .vsl-nye-poster__title {
+    font-family: var(--font-display);
+    font-size: clamp(1.6rem, 1.1rem + 1.2vw, 2.1rem);
+    font-weight: 700;
+    font-style: italic;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    line-height: 0.95;
+  }
+  .vsl-nye-poster__title em { font-style: italic; color: var(--champagne); }
+  /* The night in four lines, under the countdown. */
+  .vsl-nye-poster__rows { padding: 14px 28px calc(var(--tk-check) + 16px); }
+  .vsl-nye-poster__rows li {
+    display: grid;
+    grid-template-columns: 3.4rem minmax(0, 1fr);
+    column-gap: 14px;
+    row-gap: 2px;
+    padding: 9px 0;
+    border-top: 1px solid rgba(234,234,234,0.14);
+  }
+  .vsl-nye-poster__rows b {
+    grid-row: 1 / span 2;
+    font-family: var(--font-display);
+    font-size: 1.3rem;
+    font-weight: 700;
+    font-style: italic;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    line-height: 1.05;
+    color: var(--champagne);
+  }
+  .vsl-nye-poster__rows strong {
+    font-family: var(--font-display);
+    font-size: 1.15rem;
+    font-weight: 700;
+    font-style: italic;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    line-height: 1.05;
+    color: #fff;
+  }
+  .vsl-nye-poster__rows span { grid-column: 2; font-size: 0.9rem; line-height: 1.3; color: var(--mist); }
+  .vsl-nye-hero__finish {
+    position: relative;
+    z-index: 4;
+    flex-shrink: 0;
+    width: 100%;
+    height: var(--vsl-hero-finish-h);
+    background-color: var(--navy);
+    background-image: var(--vsl-hero-finish);
+    background-repeat: repeat-x;
+    background-position: center bottom;
+    background-size: auto 100%;
+    border-bottom: 1px solid #000;
+  }
+
+  /* ── Grand Prix band ─────────────────────────────────────────────────── */
+  .vsl-nye-gp {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    padding: clamp(64px, 9vh, 112px) 0;
+    color: var(--circuit-white);
+    background: var(--navy);
+  }
+  .vsl-nye-gp__photo {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+  }
+  .vsl-nye-gp__photo img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 50%;
+    filter: saturate(0.6);
+  }
+  .vsl-nye-gp::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background:
+      linear-gradient(90deg, rgba(16,24,43,0.96) 0%, rgba(16,24,43,0.88) 48%, rgba(25,27,77,0.72) 100%),
+      radial-gradient(ellipse 50% 60% at 85% 50%, rgba(238,38,95,0.28) 0%, transparent 65%);
+  }
+  .vsl-nye-gp__inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(300px, 0.95fr);
+    gap: clamp(28px, 4vw, 64px);
+    align-items: start;
+  }
+  .vsl-nye-gp__kicker {
+    display: inline-block;
+    margin: 0 0 14px;
+    padding: 8px 18px;
+    font-family: var(--font-display);
+    font-size: 0.95rem;
+    font-weight: 700;
+    font-style: italic;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: #fff;
+    background: linear-gradient(135deg, var(--red) 0%, var(--magenta) 100%);
+  }
+  .vsl-nye-gp .vsl-nye-section-title { text-align: left; margin-left: 0; }
+  .vsl-nye-gp__neon {
+    display: block;
+    font-size: clamp(3rem, 1.4rem + 7vw, 5.6rem);
+    line-height: 0.9;
+    color: var(--champagne);
+    text-shadow: 0 0 18px rgba(var(--champagne-rgb), 0.45);
+  }
+  .vsl-nye-gp__room {
+    display: block;
+    margin-top: 0.1em;
+    font-size: clamp(1.3rem, 0.9rem + 1.6vw, 2rem);
+    letter-spacing: 0.18em;
+    color: var(--circuit-white);
+  }
+  .vsl-nye-gp .vsl-nye-section-sub { text-align: left; margin-left: 0; max-width: 54ch; margin-bottom: 1.4rem; }
+  .vsl-nye-gp__actions { margin-top: 1.4rem; display: flex; flex-wrap: wrap; gap: 12px 14px; }
+
+  .vsl-nye-gp__panel {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    padding: clamp(22px, 3vw, 32px);
+    border-radius: 20px;
+    background: rgba(234,234,234,0.04);
+    border: 1px solid rgba(234,234,234,0.16);
+    backdrop-filter: blur(8px);
+    box-shadow: 0 26px 60px rgba(0,0,0,0.4);
+  }
+  .vsl-nye-gp__panel-title {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    font-weight: 700;
+    font-style: italic;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: #fff;
+  }
+  .vsl-nye-gp__panel-title .vsl-nye-gp__panel-price {
+    font-size: 2.2rem;
+    line-height: 1;
+    color: var(--champagne);
+  }
+
+  /* ── Good to know ────────────────────────────────────────────────────── */
+  .vsl-nye-faq { position: relative; background: #F4F5F9; padding: clamp(56px, 8vh, 96px) 0; color: var(--navy); overflow: hidden; }
+  .vsl-nye-faq .vsl-nye-section-title { color: var(--navy); }
+  .vsl-nye-faq .vsl-nye-section-sub { color: var(--muted); }
+  .vsl-nye-faq dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(14px, 2vw, 22px); max-width: 1040px; margin-inline: auto; }
+  .vsl-nye-faq__item { padding: 22px 24px; border-radius: 14px; background: #fff; border: 1px solid rgba(41,56,147,0.12); box-shadow: 0 16px 40px -28px rgba(16,24,43,0.4); }
+  .vsl-nye-faq dt {
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    font-weight: 700;
+    font-style: italic;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    line-height: 1.1;
+    color: var(--navy);
+  }
+  .vsl-nye-faq dd { margin-top: 8px; font-size: 1rem; line-height: 1.55; color: var(--muted); }
+  .vsl-nye-faq dd a { color: var(--magenta); font-weight: 700; text-decoration: underline; text-underline-offset: 2px; }
+  .vsl-nye-gp .vsl-nye-section-sub a { color: var(--champagne); font-weight: 700; text-decoration: underline; text-underline-offset: 2px; }
+
+  .vsl-nye [hidden] { display: none !important; }
+
+  /* The site reveal script shifts sections with translateX(-40px) until an
+     observer fires. On mobile that observer can miss, so the page loads
+     sitting off to the left. Keep every section in place. */
+  .vsl-nye [class*="vsl-reveal"],
+  .vsl-nye [class*="vsl-reveal"] [data-vsl-stagger] {
+    opacity: 1 !important;
+    transform: none !important;
+    visibility: visible !important;
+    transition: none !important;
+    animation: none !important;
+  }
+
+  /* Lifted from Halloween/velocity-halloween-elementor.html */
+  /* ── The night (light tiles) ─────────────────────────────────────────── */
+  .vsl-nye-night {
+    position: relative;
+    background: #F4F5F9;
+    padding: clamp(56px, 8vh, 96px) 0;
+    color: var(--navy);
+    overflow: hidden;
+  }
+  .vsl-nye-night .vsl-nye-section-title { color: var(--navy); }
+  .vsl-nye-night .vsl-nye-section-sub { color: var(--muted); }
+  .vsl-nye-tiles {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    grid-auto-flow: dense;
+    gap: clamp(16px, 2.4vw, 24px);
+  }
+  .vsl-nye-tile {
+    position: relative;
+    grid-column: span 2;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 26px 24px 24px;
+    border-radius: 16px;
+    background: #fff;
+    border: 1px solid rgba(41,56,147,0.12);
+    box-shadow: 0 16px 40px -28px rgba(16,24,43,0.4);
+  }
+  .vsl-nye-tile__icon {
+    display: grid;
+    place-items: center;
+    width: 52px;
+    height: 52px;
+    border-radius: 14px;
+    background: var(--navy);
+    color: var(--champagne);
+  }
+  .vsl-nye-tile__icon svg { width: 28px; height: 28px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .vsl-nye-tile__time {
+    display: inline-block;
+    align-self: flex-start;
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-family: var(--font-display);
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    background: rgba(var(--champagne-rgb), 0.38);
+    color: var(--champagne-ink);
+  }
+  .vsl-nye h3.vsl-nye-tile__title {
+    font-family: var(--font-display);
+    font-size: clamp(1.4rem, 1.1rem + 0.8vw, 1.75rem);
+    font-weight: 700;
+    font-style: italic;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    line-height: 1;
+    color: var(--navy);
+  }
+  .vsl-nye-tile__text { font-size: 1rem; line-height: 1.55; color: var(--muted); }
+  .vsl-nye-tile__text strong { color: var(--navy); }
+
+  /* The night (light tiles): rules that lived in other blocks of the source */
+  .vsl-nye-tile__text a { color: var(--magenta); font-weight: 700; text-decoration: underline; text-underline-offset: 2px; }
+  @media (max-width: 1100px) {
+    .vsl-nye-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .vsl-nye-tile { grid-column: span 1; }
+  }
+  @media (max-width: 720px) {
+    .vsl-nye-tiles { grid-template-columns: minmax(0, 1fr); max-width: 560px; margin-inline: auto; }
+    .vsl-nye-tile { grid-column: span 1; }
+  }
+
+  /* ── Closing CTA ─────────────────────────────────────────────────────── */
+  .vsl-nye-cta {
+    position: relative;
+    overflow: hidden;
+    background:
+      radial-gradient(ellipse 60% 80% at 10% 50%, rgba(var(--champagne-rgb), 0.2) 0%, transparent 60%),
+      radial-gradient(ellipse 60% 80% at 90% 50%, rgba(238,38,95,0.22) 0%, transparent 60%),
+      linear-gradient(160deg, var(--deep-indigo) 0%, var(--navy) 100%);
+    padding: clamp(56px, 8vh, 96px) 0 clamp(72px, 10vh, 120px);
+    color: #fff;
+    text-align: center;
+    border-top: 1px solid rgba(234,234,234,0.1);
+  }
+  .vsl-nye-cta::before {
+    content: '';
+    position: absolute;
+    left: 0; right: 0; top: 0;
+    height: 10px;
+    background: repeating-conic-gradient(rgba(255,255,255,0.85) 0 25%, transparent 0 50%);
+    background-size: 10px 10px;
+    opacity: 0.8;
+  }
+  .vsl-nye-cta .vsl-nye-section-sub { margin-bottom: 1.6rem; }
+  .vsl-nye-cta__actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px 14px; }
+
+  .vsl-nye-tile__text a { color: var(--magenta); font-weight: 700; text-decoration: underline; text-underline-offset: 2px; }
+  /* Closing CTA: rules that lived in other blocks of the source */
+  .vsl-nye-tile__text { font-size: 1rem; line-height: 1.55; color: var(--muted); }
+  .vsl-nye-tile__text strong { color: var(--navy); }
+  @media (max-width: 640px) {
+    .vsl-nye-cta__actions .vsl-nye-btn { width: 100%; }
+  }
+
+  /* Lifted from Black Friday/velocity-blackfriday-elementor.html */
+  /* ── Ticket cards ── */
+  .vsl-nye-tiers { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gutter); align-items: stretch; }
+  .vsl-nye-tier {
+    position: relative; display: flex; flex-direction: column;
+    padding: 28px 24px 26px; border-radius: 14px;
+    background: #fff; color: var(--navy);
+    border: 1px solid rgba(16, 24, 43, 0.15); box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+    overflow: hidden;
+  }
+  .vsl-nye-tier :is(p, span, li, em, strong, ul, hr, small, b) { text-decoration: none !important; }
+  .vsl-nye-tier::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 5px; background: rgba(16, 24, 43, 0.35); }
+  .vsl-nye-tier--square::before { background: linear-gradient(90deg, var(--slate-violet) 0%, var(--mist) 100%); }
+  .vsl-nye-tier--ga::before { background: linear-gradient(90deg, var(--red) 0%, var(--magenta) 100%); }
+  .vsl-nye-tier--high::before { background: var(--champagne-deep); }
+  .vsl-nye-tier--ga { border-color: rgba(238, 38, 95, 0.55); box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35), 0 0 60px rgba(238, 38, 95, 0.18); }
+  .vsl-nye-tier__ribbon {
+    align-self: flex-start; display: inline-flex; align-items: center; gap: 8px;
+    padding: 5px 10px 4px; border-radius: 999px; background: rgba(16, 24, 43, 0.07);
+    font-family: var(--font-display); font-size: 0.78rem; font-weight: 700; font-style: italic; letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--navy) !important; -webkit-text-fill-color: var(--navy) !important;
+  }
+  .vsl-nye-tier__ribbon::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: var(--slate-violet); }
+  .vsl-nye-tier--ga .vsl-nye-tier__ribbon { background: var(--magenta); color: #fff !important; -webkit-text-fill-color: #fff !important; }
+  .vsl-nye-tier--ga .vsl-nye-tier__ribbon::before { background: #fff; }
+  .vsl-nye-tier--high .vsl-nye-tier__ribbon { background: rgba(var(--champagne-rgb), 0.35); border: 1px solid rgba(140, 106, 18, 0.4); }
+  .vsl-nye-tier--high .vsl-nye-tier__ribbon::before { background: var(--champagne-ink); }
+  .vsl-nye .vsl-nye-tier__name { margin-top: 14px; font-family: var(--font-display); font-size: 1.6rem; font-weight: 700; font-style: italic; text-transform: uppercase; letter-spacing: 0.06em; line-height: 1; color: var(--navy) !important; -webkit-text-fill-color: var(--navy) !important; }
+  .vsl-nye .vsl-nye-tier__price {
+    margin-top: 4px; display: flex; align-items: baseline; gap: 8px;
+    font-family: var(--font-display); font-size: clamp(2.4rem, 1.9rem + 1.8vw, 3.3rem); font-weight: 700; font-style: italic; line-height: 1;
+    color: var(--magenta) !important; -webkit-text-fill-color: var(--magenta) !important;
+  }
+  .vsl-nye-tier--square .vsl-nye-tier__price { color: var(--navy) !important; -webkit-text-fill-color: var(--navy) !important; }
+  .vsl-nye-tier--high .vsl-nye-tier__price { color: var(--champagne-ink) !important; -webkit-text-fill-color: var(--champagne-ink) !important; }
+  .vsl-nye-tier__price small { font-size: 0.38em; font-weight: 600; color: var(--slate-violet) !important; -webkit-text-fill-color: var(--slate-violet) !important; letter-spacing: 0.04em; }
+  .vsl-nye-tier__then { margin-top: 6px; font-size: 0.95rem; color: var(--slate-violet); }
+  .vsl-nye-tier__then strong { color: var(--navy); font-weight: 600; }
+  .vsl-nye-tier__rule { height: 1px; border: 0; background: rgba(16, 24, 43, 0.14); margin: 18px 0; }
+  /* The list takes the card's spare height; its rows stay packed at the top when a taller neighbour stretches the card. */
+  .vsl-nye-tier__list { display: grid; gap: 11px; flex: 1; align-content: start; }
+  .vsl-nye-tier__list li { position: relative; padding-left: 24px; font-size: 0.98rem; line-height: 1.4; color: var(--slate-violet); }
+  .vsl-nye-tier__list li strong { color: var(--navy); font-weight: 600; }
+  .vsl-nye-tier__list li::before {
+    content: ''; position: absolute; left: 0; top: 0.32em; width: 14px; height: 14px; border-radius: 50%; background: var(--navy);
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M20 6 9 17l-5-5' fill='none' stroke='%23000' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M20 6 9 17l-5-5' fill='none' stroke='%23000' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+  }
+  .vsl-nye-tier--ga .vsl-nye-tier__list li::before { background: var(--magenta); }
+  .vsl-nye-tier--high .vsl-nye-tier__list li::before { background: var(--champagne-ink); }
+  .vsl-nye-tier .vsl-nye-btn { width: 100%; margin-top: 24px; }
+  .vsl-nye-tier--square .vsl-nye-btn { background: var(--navy); border-color: var(--navy); }
+  .vsl-nye-tier--high .vsl-nye-btn { background: var(--navy); border-color: var(--navy); }
+  @media (max-width: 900px) {
+    .vsl-nye-tiers { grid-template-columns: 1fr; max-width: 480px; margin: 0 auto; }
+    .vsl-nye-tiers .vsl-nye-tier--ga { order: -1; }
+  }
+  @media (max-width: 560px) {
+    .vsl-nye-tier { padding: 26px 20px 24px; }
+  }
+
+  /* ── Tickets section ─────────────────────────────────────────────────── */
+  .vsl-nye-tickets {
+    position: relative;
+    overflow: hidden;
+    padding: clamp(56px, 8vh, 96px) 0;
+    color: var(--circuit-white);
+    background: linear-gradient(180deg, var(--navy) 0%, var(--deep-indigo) 100%);
+  }
+  .vsl-nye-tiers { max-width: 1160px; margin-inline: auto; }
+  .vsl-nye-tier.is-soldout { opacity: 0.6; }
+  .vsl-nye-btn.is-waiting { opacity: 0.55; cursor: default; pointer-events: none; box-shadow: none; }
+  .vsl-nye-notice {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    max-width: 1160px;
+    margin: clamp(20px, 3vw, 28px) auto 0;
+    padding: 14px 18px;
+    border-radius: 12px;
+    border: 1px solid rgba(var(--champagne-rgb), 0.4);
+    background: rgba(var(--champagne-rgb), 0.08);
+    font-size: 1rem;
+    line-height: 1.5;
+    color: rgba(234,234,234,0.9);
+  }
+  .vsl-nye-notice strong { color: #fff; }
+  .vsl-nye-notice svg { flex: 0 0 22px; width: 22px; height: 22px; margin-top: 1px; fill: none; stroke: var(--champagne); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .vsl-nye-notice--plain { border-color: rgba(234,234,234,0.2); background: rgba(234,234,234,0.04); }
+  .vsl-nye-notice a { color: var(--champagne) !important; -webkit-text-fill-color: var(--champagne) !important; text-decoration: underline !important; }
+
+  /* ── Order step: opens inside a ticket card when its button is pressed ── */
+  .vsl-nye-tier.is-ordering > .vsl-nye-btn { display: none; }
+  .vsl-nye .vsl-nye-order {
+    display: grid;
+    gap: 12px;
+    margin: 20px 0 0;
+    padding: 18px 0 0;
+    border-top: 1px solid rgba(16, 24, 43, 0.14);
+  }
+  .vsl-nye .vsl-nye-order__title {
+    font-family: var(--font-display); font-size: 1.25rem; font-weight: 700; font-style: italic;
+    text-transform: uppercase; letter-spacing: 0.06em; line-height: 1.1;
+    color: var(--navy) !important; -webkit-text-fill-color: var(--navy) !important;
+  }
+  .vsl-nye .vsl-nye-order__field { display: grid; gap: 5px; margin: 0; font-size: 0.92rem; font-weight: 600; color: var(--navy); }
+  .vsl-nye .vsl-nye-order__field :is(input, select) {
+    width: 100%;
+    min-height: 48px;
+    margin: 0;
+    padding: 10px 12px;
+    border: 1px solid rgba(16, 24, 43, 0.4);
+    border-radius: 8px;
+    background-color: #fff;
+    color: var(--navy);
+    -webkit-text-fill-color: var(--navy);
+    font-family: var(--font-body);
+    font-size: 1rem; /* 16px keeps iOS from zooming the page on focus */
+    font-weight: 500;
+    line-height: 1.3;
+    box-shadow: none;
+  }
+  .vsl-nye .vsl-nye-order__field :is(input, select):focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; border-color: var(--blue); }
+  .vsl-nye .vsl-nye-order__hint { font-size: 0.86rem; font-weight: 400; line-height: 1.4; color: var(--muted); }
+  .vsl-nye .vsl-nye-order__total { font-size: 1.02rem; font-weight: 600; line-height: 1.4; color: var(--navy); }
+  .vsl-nye .vsl-nye-order__error {
+    padding: 10px 12px;
+    border-radius: 8px;
+    border: 1px solid rgba(210, 32, 38, 0.45);
+    background: rgba(210, 32, 38, 0.07);
+    font-size: 0.94rem;
+    line-height: 1.4;
+    color: var(--red);
+  }
+  /* `.vsl-nye button { font: inherit }` would flatten a button styled as .vsl-nye-btn. */
+  .vsl-nye button.vsl-nye-btn { font-family: var(--font-display); font-size: 1rem; font-weight: 700; font-style: italic; line-height: 1.5; }
+  .vsl-nye .vsl-nye-order .vsl-nye-btn { margin-top: 2px; }
+  .vsl-nye .vsl-nye-order .vsl-nye-btn[disabled] { opacity: 0.6; cursor: progress; box-shadow: none; }
+  .vsl-nye .vsl-nye-order__back {
+    justify-self: center;
+    min-height: 44px;
+    padding: 8px 14px;
+    border: 0;
+    border-radius: 8px;
+    background: none;
+    box-shadow: none;
+    font-size: 0.94rem;
+    font-weight: 600;
+    text-decoration: underline;
+    color: var(--muted);
+    cursor: pointer;
+  }
+  .vsl-nye .vsl-nye-order__back:hover { color: var(--navy); background: none; }
+  .vsl-nye .vsl-nye-order__back:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+
+  /* ── Timeline (adapted from Le Mans .vsl-lm-node: dot + display lead) ── */
+  .vsl-nye-timeline { list-style: none; margin: 0; padding: 0; }
+  .vsl-nye-node {
+    position: relative;
+    display: grid;
+    grid-template-columns: 4.2rem minmax(0, 1fr);
+    column-gap: 30px;
+    padding-bottom: 22px;
+  }
+  .vsl-nye-node:last-child { padding-bottom: 0; }
+  .vsl-nye-node::before {
+    content: '';
+    position: absolute;
+    z-index: 1;
+    left: calc(4.2rem + 8px);
+    top: 4px;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: var(--magenta);
+    box-shadow: 0 0 0 4px rgba(16, 24, 43, 0.35);
+  }
+  .vsl-nye-node::after {
+    content: '';
+    position: absolute;
+    left: calc(4.2rem + 14px);
+    top: 8px;
+    bottom: -8px;
+    width: 2px;
+    background: rgba(234, 234, 234, 0.16);
+  }
+  .vsl-nye-node:last-child::after { display: none; }
+  .vsl-nye-node--midnight::before {
+    background: var(--champagne);
+    box-shadow: 0 0 0 4px rgba(16, 24, 43, 0.35), 0 0 16px rgba(var(--champagne-rgb), 0.8);
+  }
+  .vsl-nye-node__time {
+    font-family: var(--font-display);
+    font-size: 1.35rem;
+    font-weight: 700;
+    font-style: italic;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    line-height: 1.05;
+    white-space: nowrap;
+    color: var(--champagne);
+  }
+  .vsl-nye-node__body strong {
+    display: block;
+    font-family: var(--font-display);
+    font-size: 1.15rem;
+    font-weight: 700;
+    font-style: italic;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    line-height: 1.05;
+    color: #fff;
+  }
+  .vsl-nye-node__body span { display: block; margin-top: 3px; font-size: 0.95rem; line-height: 1.45; color: rgba(234,234,234,0.78); }
+
+  /* ── Countdown (new on this page: live clock to midnight in the hero poster) ── */
+  .vsl-nye-count {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+    padding: 14px 28px 0;
+  }
+  .vsl-nye-count__cell {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    padding: 10px 6px 8px;
+    border-radius: 12px;
+    background: rgba(16, 24, 43, 0.55);
+    border: 1px solid rgba(var(--champagne-rgb), 0.35);
+  }
+  .vsl-nye-count__cell b {
+    font-family: var(--font-display);
+    font-size: clamp(1.7rem, 1.1rem + 1.5vw, 2.4rem);
+    font-weight: 700;
+    font-style: italic;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+    color: var(--champagne);
+    text-shadow: 0 0 18px rgba(var(--champagne-rgb), 0.45);
+  }
+  .vsl-nye-count__cell span {
+    font-family: var(--font-display);
+    font-size: 0.78rem;
+    font-weight: 700;
+    font-style: italic;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--mist);
+  }
+  .vsl-nye-count__done {
+    padding: 18px 28px 0;
+    font-family: var(--font-display);
+    font-size: 2.4rem;
+    font-weight: 700;
+    font-style: italic;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    line-height: 1;
+    color: var(--champagne);
+  }
+
+  /* ── Sparks (this page's motif: champagne sparks and one firework burst) ── */
+  .vsl-nye-sparks { position: absolute; inset: 0; z-index: 2; overflow: hidden; pointer-events: none; }
+  .vsl-nye-spark {
+    position: absolute;
+    width: var(--s, 22px);
+    height: var(--s, 22px);
+    color: var(--champagne);
+    fill: currentColor;
+    filter: drop-shadow(0 0 8px rgba(var(--champagne-rgb), 0.7));
+    animation: vsl-nye-twinkle var(--d, 3.6s) ease-in-out infinite;
+    animation-delay: var(--delay, 0s);
+  }
+  .vsl-nye-spark--white { color: #fff; }
+  .vsl-nye-burst {
+    position: absolute;
+    width: var(--b, 380px);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    opacity: 0.5;
+    background: repeating-conic-gradient(from 0deg, rgba(var(--burst-rgb, var(--champagne-rgb)), 0.6) 0deg 1.1deg, transparent 1.1deg 15deg);
+    -webkit-mask: radial-gradient(circle, transparent 0 16%, #000 30%, transparent 68%);
+    mask: radial-gradient(circle, transparent 0 16%, #000 30%, transparent 68%);
+  }
+  /* Fireworks that only exist with motion: placed by their middle, invisible until they bloom. */
+  .vsl-nye-burst--pop {
+    margin: calc(var(--b, 380px) / -2) 0 0 calc(var(--b, 380px) / -2);
+    opacity: 0;
+    background: repeating-conic-gradient(from 4deg, rgb(var(--burst-rgb, var(--champagne-rgb))) 0deg 1.6deg, transparent 1.6deg 12deg);
+    -webkit-mask: radial-gradient(circle, transparent 0 8%, #000 24%, transparent 70%);
+    mask: radial-gradient(circle, transparent 0 8%, #000 24%, transparent 70%);
+    filter: drop-shadow(0 0 6px rgba(var(--burst-rgb, var(--champagne-rgb)), 0.9));
+  }
+  .vsl-nye-stripe {
+    position: absolute;
+    left: 0; right: 0; top: 0;
+    height: 8px;
+    z-index: 3;
+    background: repeating-linear-gradient(90deg, var(--champagne) 0 28px, var(--navy) 28px 56px, #fff 56px 84px);
+    pointer-events: none;
+  }
+  @keyframes vsl-nye-twinkle {
+    0%, 100% { opacity: 0.25; transform: scale(0.7) rotate(0deg); }
+    50%      { opacity: 1; transform: scale(1) rotate(18deg); }
+  }
+
+  /* ── Responsive ──────────────────────────────────────────────────────── */
+  @media (max-width: 1240px) {
+    .vsl-nye-perks { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 1024px) {
+    .vsl-nye-hero__inner { grid-template-columns: minmax(0, 1fr); }
+    /* Narrow screens: the poster drops below the buttons as a flat card with the countdown and the schedule. */
+    .vsl-nye-hero__visual { justify-content: flex-start; }
+    .vsl-nye-poster { max-width: 640px; transform: none; }
+    .vsl-nye-poster__top { display: none; }
+    .vsl-nye-poster__body { padding-top: calc(var(--tk-check) + 18px); }
+    .vsl-nye .vsl-nye-spark--mid { display: none; }
+    .vsl-nye-hero__copy { max-width: 640px; }
+    .vsl-nye-gp__inner { grid-template-columns: minmax(0, 1fr); }
+  }
+  @media (max-width: 860px) {
+    .vsl-nye-faq dl { grid-template-columns: minmax(0, 1fr); }
+  }
+  @media (max-width: 640px) {
+    .vsl-nye-hero { min-height: 0; }
+    .vsl-nye-hero__inner { padding-bottom: 64px; }
+    /* Phones: one panel, one line per item (label left, detail right), so all six fit above the button. */
+    .vsl-nye-perks {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0;
+      overflow: hidden;
+      border-radius: 12px;
+      border: 1px solid rgba(234,234,234,0.16);
+      background: rgba(16,24,43,0.6);
+      backdrop-filter: blur(6px);
+    }
+    .vsl-nye-perks li {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 12px;
+      border: 0;
+      border-top: 1px solid rgba(234,234,234,0.12);
+      border-radius: 0;
+      background: none;
+      backdrop-filter: none;
+    }
+    .vsl-nye-perks li:first-child { border-top: 0; }
+    .vsl-nye-perks svg { flex: 0 0 20px; width: 20px; height: 20px; }
+    .vsl-nye-perks strong { font-size: 1.05rem; white-space: nowrap; }
+    .vsl-nye-perks span { margin-left: auto; text-align: right; font-size: 0.86rem; }
+    .vsl-nye-hero__actions .vsl-nye-btn,
+    .vsl-nye-cta__actions .vsl-nye-btn,
+    .vsl-nye-gp__actions .vsl-nye-btn { width: 100%; }
+    .vsl-nye-poster__rows, .vsl-nye-count, .vsl-nye-count__done, .vsl-nye-poster__body { padding-left: 20px; padding-right: 20px; }
+  }
+  /* ── Motion ──────────────────────────────────────────────────────────────
+     Decoration only: every fact is in the markup without it. The script adds
+     .vsl-nye-motion to the wrapper unless the visitor asked for reduced
+     motion. Without that class (or without JavaScript) nothing here applies,
+     so nothing is hidden and only the sparks twinkle. */
+
+  /* Order of an item inside its list (highlights, ticket checklists, timeline). */
+  .vsl-nye-perks li:nth-child(2), .vsl-nye-tier__list li:nth-child(2), .vsl-nye-node:nth-child(2) { --nye-n: 1; }
+  .vsl-nye-perks li:nth-child(3), .vsl-nye-tier__list li:nth-child(3), .vsl-nye-node:nth-child(3) { --nye-n: 2; }
+  .vsl-nye-perks li:nth-child(4), .vsl-nye-tier__list li:nth-child(4), .vsl-nye-node:nth-child(4) { --nye-n: 3; }
+  .vsl-nye-perks li:nth-child(5), .vsl-nye-tier__list li:nth-child(5), .vsl-nye-node:nth-child(5) { --nye-n: 4; }
+  .vsl-nye-perks li:nth-child(6) { --nye-n: 5; }
+
+  /* Hero: the copy comes up in turn and the poster drops in. All of it is
+     on screen within about a second. */
+  .vsl-nye.vsl-nye-motion .vsl-nye-hero__eyebrow { animation: vsl-nye-rise 0.6s var(--nye-ease) backwards; }
+  .vsl-nye.vsl-nye-motion .vsl-nye-hero__title-line { animation: vsl-nye-line 0.7s var(--nye-ease) 80ms backwards; }
+  .vsl-nye.vsl-nye-motion .vsl-nye-hero__title-line--glow {
+    animation: vsl-nye-line 0.7s var(--nye-ease) 170ms backwards, vsl-nye-flare 1.6s ease-out 0.75s;
+  }
+  .vsl-nye.vsl-nye-motion .vsl-nye-hero__title-line--small { animation-delay: 260ms; }
+  .vsl-nye.vsl-nye-motion .vsl-nye-perks li {
+    animation: vsl-nye-pop 0.5s var(--nye-ease) backwards;
+    animation-delay: calc(380ms + var(--nye-n, 0) * 55ms);
+  }
+  .vsl-nye.vsl-nye-motion .vsl-nye-hero__actions { animation: vsl-nye-rise 0.6s var(--nye-ease) 620ms backwards; }
+  .vsl-nye.vsl-nye-motion .vsl-nye-poster { animation: vsl-nye-drop 0.9s var(--nye-ease) 280ms backwards; }
+
+  /* Hero photo: a slow push in around the faces. */
+  .vsl-nye.vsl-nye-motion .vsl-nye-hero__photo img { animation: vsl-nye-drift 26s ease-in-out infinite alternate; }
+
+  /* Countdown: a number that changed drops into its cell. */
+  .vsl-nye.vsl-nye-motion .vsl-nye-count__cell { overflow: hidden; }
+  .vsl-nye.vsl-nye-motion .vsl-nye-count__cell b.is-tick { animation: vsl-nye-tick 0.4s var(--nye-ease); }
+
+  /* Poster schedule: a highlight steps down the rows. The bar's own animation
+     is the timer, so hovering the poster or "hold" pauses it here in CSS. */
+  .vsl-nye.vsl-nye-motion .vsl-nye-poster__rows li { position: relative; z-index: 0; }
+  .vsl-nye.vsl-nye-motion .vsl-nye-poster__rows li::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    inset: 0 -14px;
+    border-radius: 8px;
+    background: rgba(var(--champagne-rgb), 0.12);
+    opacity: 0;
+    transition: opacity 0.35s ease;
+  }
+  .vsl-nye.vsl-nye-motion .vsl-nye-poster__rows li::after {
+    content: '';
+    position: absolute;
+    left: -14px;
+    top: 7px;
+    bottom: 7px;
+    width: 3px;
+    border-radius: 2px;
+    background: var(--champagne);
+    transform: scaleY(0);
+    transform-origin: 50% 0;
+  }
+  .vsl-nye.vsl-nye-motion .vsl-nye-poster__rows li.is-now::before { opacity: 1; }
+  .vsl-nye.vsl-nye-motion .vsl-nye-poster__rows li.is-now::after { animation: vsl-nye-fill-y 3.6s linear both; }
+  .vsl-nye.vsl-nye-motion .vsl-nye-poster:hover .vsl-nye-poster__rows li::after,
+  .vsl-nye.vsl-nye-motion .vsl-nye-poster.is-hold .vsl-nye-poster__rows li::after { animation-play-state: paused; }
+
+  /* Fireworks: the big one blooms once and then turns slowly; the others
+     bloom, fade and rest, each on its own clock. */
+  .vsl-nye.vsl-nye-motion .vsl-nye-burst--ambient {
+    animation: vsl-nye-bloom-in 1.6s var(--nye-ease) 0.2s backwards, vsl-nye-spin 140s linear infinite;
+  }
+  .vsl-nye.vsl-nye-motion .vsl-nye-hero .vsl-nye-burst--pop,
+  .vsl-nye.vsl-nye-motion [data-nye-reveal].is-in .vsl-nye-burst--pop {
+    animation: vsl-nye-bloom var(--bd, 9s) ease-out var(--bdelay, 0s) infinite;
+  }
+
+  /* Sections come in as they are scrolled to. --nye-i is the item's place in
+     the group that arrived together (set by the script). */
+  .vsl-nye.vsl-nye-motion [data-nye-reveal="rise"]:not(.is-in),
+  .vsl-nye.vsl-nye-motion [data-nye-reveal="left"]:not(.is-in),
+  .vsl-nye.vsl-nye-motion [data-nye-reveal="right"]:not(.is-in) { opacity: 0; }
+  .vsl-nye.vsl-nye-motion [data-nye-reveal="rise"].is-in {
+    animation: vsl-nye-rise 0.7s var(--nye-ease) backwards;
+    animation-delay: calc(var(--nye-i, 0) * 90ms);
+  }
+  .vsl-nye.vsl-nye-motion [data-nye-reveal="left"].is-in { animation: vsl-nye-from-left 0.8s var(--nye-ease) backwards; }
+  .vsl-nye.vsl-nye-motion [data-nye-reveal="right"].is-in { animation: vsl-nye-from-right 0.8s var(--nye-ease) 0.12s backwards; }
+
+  /* Tickets: the checklist ticks in after its card lands; the GA tag pings. */
+  .vsl-nye.vsl-nye-motion .vsl-nye-tier.is-in .vsl-nye-tier__list li {
+    animation: vsl-nye-row 0.45s var(--nye-ease) backwards;
+    animation-delay: calc(var(--nye-i, 0) * 90ms + 320ms + var(--nye-n, 0) * 70ms);
+  }
+  .vsl-nye.vsl-nye-motion .vsl-nye-tier--ga:not(.is-soldout) .vsl-nye-tier__ribbon::before { animation: vsl-nye-ping 1.9s ease-out infinite; }
+
+  /* The night: each tile's icon pops after the tile lands; the stripe runs. */
+  .vsl-nye.vsl-nye-motion .vsl-nye-tile.is-in .vsl-nye-tile__icon {
+    animation: vsl-nye-pop 0.55s var(--nye-ease) backwards;
+    animation-delay: calc(var(--nye-i, 0) * 90ms + 260ms);
+  }
+  .vsl-nye.vsl-nye-motion .vsl-nye-stripe { left: -84px; animation: vsl-nye-slide 7s linear infinite; }
+
+  /* Grand Prix: the sign flickers on, the photo pushes in, and the schedule
+     plays node by node (dot, line, text). Midnight keeps a ring going. */
+  .vsl-nye.vsl-nye-motion [data-nye-reveal].is-in .vsl-nye-gp__neon { animation: vsl-nye-neon 1.1s linear 0.45s backwards; }
+  .vsl-nye.vsl-nye-motion .vsl-nye-gp__photo img { animation: vsl-nye-zoom 30s ease-in-out infinite alternate; }
+  .vsl-nye.vsl-nye-motion .vsl-nye-node { --nye-at: calc(450ms + var(--nye-n, 0) * 280ms); }
+  .vsl-nye.vsl-nye-motion .vsl-nye-gp__panel.is-in .vsl-nye-node__time,
+  .vsl-nye.vsl-nye-motion .vsl-nye-gp__panel.is-in .vsl-nye-node__body {
+    animation: vsl-nye-row 0.5s var(--nye-ease) backwards;
+    animation-delay: var(--nye-at);
+  }
+  .vsl-nye.vsl-nye-motion .vsl-nye-gp__panel.is-in .vsl-nye-node::before {
+    animation: vsl-nye-dot 0.4s var(--nye-ease) backwards;
+    animation-delay: var(--nye-at);
+  }
+  .vsl-nye.vsl-nye-motion .vsl-nye-gp__panel.is-in .vsl-nye-node::after {
+    transform-origin: 50% 0;
+    animation: vsl-nye-fill-y 0.3s linear backwards;
+    animation-delay: calc(var(--nye-at) + 120ms);
+  }
+  .vsl-nye.vsl-nye-motion .vsl-nye-gp__panel.is-in .vsl-nye-node--midnight::before {
+    animation: vsl-nye-dot 0.4s var(--nye-ease) var(--nye-at) backwards, vsl-nye-ring 2.4s ease-out calc(var(--nye-at) + 500ms) infinite;
+  }
+
+  /* Closing headline: the year rolls over from 2026 to 2027. The heading
+     text is "2027"; the old year is drawn by CSS and is not read out. */
+  .vsl-nye.vsl-nye-motion .vsl-nye-roll {
+    display: inline-block;
+    overflow: hidden;
+    vertical-align: top;
+    padding: 0 0.12em;
+    margin: 0 -0.12em;
+  }
+  .vsl-nye.vsl-nye-motion .vsl-nye-roll__in { display: block; position: relative; }
+  .vsl-nye.vsl-nye-motion .vsl-nye-roll__in::before {
+    content: attr(data-nye-from);
+    content: attr(data-nye-from) / '';
+    position: absolute;
+    left: 0;
+    bottom: 100%;
+  }
+  .vsl-nye.vsl-nye-motion [data-nye-reveal]:not(.is-in) .vsl-nye-roll__in { transform: translateY(100%); }
+  .vsl-nye.vsl-nye-motion [data-nye-reveal].is-in .vsl-nye-roll__in {
+    animation: vsl-nye-roll 0.9s cubic-bezier(0.3, 1.35, 0.45, 1) 0.75s backwards;
+  }
+
+  /* Cards lift under the pointer. */
+  @media (hover: hover) {
+    .vsl-nye.vsl-nye-motion .vsl-nye-tier,
+    .vsl-nye.vsl-nye-motion .vsl-nye-tile,
+    .vsl-nye.vsl-nye-motion .vsl-nye-faq__item { transition: transform 0.25s var(--nye-ease), box-shadow 0.25s ease; }
+    .vsl-nye.vsl-nye-motion .vsl-nye-tier:hover { transform: translateY(-6px); }
+    .vsl-nye.vsl-nye-motion .vsl-nye-tile:hover,
+    .vsl-nye.vsl-nye-motion .vsl-nye-faq__item:hover { transform: translateY(-4px); box-shadow: 0 24px 44px -26px rgba(16, 24, 43, 0.55); }
+    .vsl-nye.vsl-nye-motion .vsl-nye-tile__icon { transition: transform 0.3s var(--nye-ease); }
+    .vsl-nye.vsl-nye-motion .vsl-nye-tile:hover .vsl-nye-tile__icon { transform: rotate(-8deg) scale(1.08); }
+  }
+
+  /* One column: the poster is flat, so it rises; sideways reveals rise too. */
+  @media (max-width: 1024px) {
+    .vsl-nye.vsl-nye-motion .vsl-nye-poster { animation-name: vsl-nye-rise; }
+    .vsl-nye.vsl-nye-motion [data-nye-reveal="left"].is-in,
+    .vsl-nye.vsl-nye-motion [data-nye-reveal="right"].is-in { animation-name: vsl-nye-rise; }
+    .vsl-nye .vsl-nye-burst--far { display: none; }
+  }
+  /* Phones: the highlights are rows of one panel, so they slide in, not pop. */
+  @media (max-width: 640px) {
+    .vsl-nye.vsl-nye-motion .vsl-nye-perks li { animation-name: vsl-nye-row; }
+  }
+
+  @keyframes vsl-nye-rise {
+    from { opacity: 0; transform: translateY(30px); }
+  }
+  @keyframes vsl-nye-line {
+    from { opacity: 0; transform: translateY(0.45em) skewX(-7deg); }
+  }
+  @keyframes vsl-nye-flare {
+    30% { text-shadow: 0 0 38px rgba(var(--champagne-rgb), 1), 0 12px 40px rgba(0,0,0,0.4); }
+  }
+  @keyframes vsl-nye-pop {
+    0% { opacity: 0; transform: scale(0.82); }
+    60% { opacity: 1; transform: scale(1.05); }
+  }
+  @keyframes vsl-nye-row {
+    from { opacity: 0; transform: translateX(-12px); }
+  }
+  @keyframes vsl-nye-drop {
+    0% { opacity: 0; transform: translateY(-44px) rotate(-3deg); }
+    60% { opacity: 1; transform: translateY(6px) rotate(3.2deg); }
+  }
+  @keyframes vsl-nye-drift {
+    from { transform: translate(var(--hp-tx), var(--hp-ty)) scale(1); }
+    to { transform: translate(var(--hp-tx), var(--hp-ty)) scale(1.05); }
+  }
+  @keyframes vsl-nye-zoom {
+    to { transform: scale(1.08); }
+  }
+  @keyframes vsl-nye-tick {
+    from { opacity: 0; transform: translateY(-55%); }
+  }
+  @keyframes vsl-nye-fill-y {
+    from { transform: scaleY(0); }
+    to { transform: scaleY(1); }
+  }
+  @keyframes vsl-nye-bloom-in {
+    from { opacity: 0; scale: 0.2; }
+  }
+  @keyframes vsl-nye-spin {
+    to { rotate: 360deg; }
+  }
+  @keyframes vsl-nye-bloom {
+    0% { opacity: 0; transform: scale(0.12); }
+    4% { opacity: 1; }
+    24% { opacity: 0.7; transform: scale(1); }
+    34%, 100% { opacity: 0; transform: scale(1.08); }
+  }
+  @keyframes vsl-nye-from-left {
+    from { opacity: 0; transform: translateX(-70px); }
+  }
+  @keyframes vsl-nye-from-right {
+    from { opacity: 0; transform: translateX(70px); }
+  }
+  @keyframes vsl-nye-ping {
+    0% { box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.7); }
+    100% { box-shadow: 0 0 0 7px rgba(255, 255, 255, 0); }
+  }
+  @keyframes vsl-nye-slide {
+    to { transform: translateX(84px); }
+  }
+  @keyframes vsl-nye-neon {
+    0% { opacity: 0.12; text-shadow: none; }
+    18% { opacity: 1; }
+    26% { opacity: 0.25; text-shadow: none; }
+    40% { opacity: 1; }
+    52% { opacity: 0.5; }
+    64%, 100% { opacity: 1; }
+  }
+  @keyframes vsl-nye-dot {
+    from { transform: scale(0); }
+  }
+  @keyframes vsl-nye-ring {
+    0% { box-shadow: 0 0 0 4px rgba(16, 24, 43, 0.35), 0 0 16px rgba(var(--champagne-rgb), 0.8), 0 0 0 0 rgba(var(--champagne-rgb), 0.7); }
+    100% { box-shadow: 0 0 0 4px rgba(16, 24, 43, 0.35), 0 0 16px rgba(var(--champagne-rgb), 0.8), 0 0 0 16px rgba(var(--champagne-rgb), 0); }
+  }
+  @keyframes vsl-nye-roll {
+    from { transform: translateY(100%); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .vsl-nye *,
+    .vsl-nye *::before,
+    .vsl-nye *::after { transition: none !important; animation: none !important; }
+    .vsl-nye-hero__title-line--glow { text-shadow: 0 0 18px rgba(var(--champagne-rgb), 0.55); }
+  }
+</style>
+
+<div class="vsl-nye" data-vsl-config='{"api":"https://members.velocitysimlounge.com/api/nye","ticketUrl":"","tableUrl":"","soldOut":[],"saleEnds":"2026-12-31","midnight":"2027-01-01T00:00:00-06:00"}'>
+  <main id="primary-content">
+
+    <!-- Reusable SVG symbols -->
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+      <defs>
+        <symbol id="vsl-nye-sym-spark" viewBox="0 0 24 24">
+          <path d="M12 0c.9 6.2 4.9 10.2 12 12-7.1 1.8-11.1 5.8-12 12-.9-6.2-4.9-10.2-12-12 7.1-1.8 11.1-5.8 12-12z"/>
+        </symbol>
+      </defs>
+    </svg>
+
+    <!-- ═══════ HERO ═══════ -->
+    <section class="vsl-nye-hero" id="nye-hero" aria-labelledby="nye-hero-title">
+      <div class="vsl-nye-hero__photo" aria-hidden="true">
+        <img src="https://velocitysimlounge.com/wp-content/uploads/2026/04/Untitled_design-17-2048x1365.webp" alt="" width="2048" height="1365" decoding="async" fetchpriority="high">
+      </div>
+      <div class="vsl-nye-sparks" aria-hidden="true">
+        <div class="vsl-nye-burst vsl-nye-burst--ambient" style="top:-90px;right:4%;--b:clamp(240px,30vw,440px)"></div>
+        <div class="vsl-nye-burst vsl-nye-burst--pop vsl-nye-burst--far" style="left:59%;top:84%;--b:clamp(200px,22vw,320px);--burst-rgb:238,38,95;--bd:9s;--bdelay:1.2s"></div>
+        <div class="vsl-nye-burst vsl-nye-burst--pop vsl-nye-burst--far" style="left:96%;top:84%;--b:clamp(180px,18vw,270px);--burst-rgb:255,255,255;--bd:11s;--bdelay:2.6s"></div>
+        <svg class="vsl-nye-spark vsl-nye-spark--mid" style="top:3%;left:64%;--s:22px;--d:3.4s"><use href="#vsl-nye-sym-spark"/></svg>
+        <svg class="vsl-nye-spark vsl-nye-spark--white vsl-nye-spark--mid" style="top:90%;left:61%;--s:14px;--d:4.2s;--delay:-1.2s"><use href="#vsl-nye-sym-spark"/></svg>
+        <svg class="vsl-nye-spark vsl-nye-spark--mid" style="top:5%;left:78%;--s:18px;--d:3.8s;--delay:-2s"><use href="#vsl-nye-sym-spark"/></svg>
+        <svg class="vsl-nye-spark vsl-nye-spark--white" style="top:20%;left:92%;--s:22px;--d:4.6s;--delay:-0.6s"><use href="#vsl-nye-sym-spark"/></svg>
+        <svg class="vsl-nye-spark" style="top:78%;left:3%;--s:16px;--d:4s;--delay:-2.6s"><use href="#vsl-nye-sym-spark"/></svg>
+      </div>
+      <div class="vsl-nye-hero__inner">
+        <div class="vsl-nye-hero__copy">
+          <span class="vsl-nye-hero__eyebrow" data-nye-f="eyebrow">Thu Dec 31 &middot; 8pm&ndash;1am &middot; Houston</span>
+          <h1 class="vsl-nye-hero__title" id="nye-hero-title">
+            <span class="vsl-nye-hero__title-line" data-nye-f="titleLine1">New Year&rsquo;s</span>
+            <span class="vsl-nye-hero__title-line vsl-nye-hero__title-line--glow" data-nye-f="titleLine2">Eve Party</span>
+            <span class="vsl-nye-hero__title-line vsl-nye-hero__title-line--small" data-nye-f="titleLine3">&amp; NYE 26 Grand Prix</span>
+          </h1>
+          <p class="vsl-nye-hero__sub">
+            <span data-nye-f="lead">Ring in 2027 at Velocity Houston.</span> <strong data-nye-f="leadBold">One $25 ticket covers all of it.</strong>
+          </p>
+          <ul class="vsl-nye-perks" aria-label="What&rsquo;s on">
+            <li>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4v3M12 17v3M4 12h3M17 12h3"/><circle cx="12" cy="12" r="2.5"/></svg>
+              <strong>Unlimited racing</strong><span>Rounds run all night</span>
+            </li>
+            <li class="is-accent">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v4a5 5 0 0 1-10 0V4z"/><path d="M7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4M12 13v4M8.5 20h7M10 17h4"/></svg>
+              <strong>NYE 26 Grand Prix</strong><span>Win a 1-year membership</span>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="1.5"/><path d="M12 4a8 8 0 0 1 8 8"/></svg>
+              <strong>Live DJ and MC</strong><span>8pm to 1am</span>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13h16M6 13a6 6 0 0 1 12 0"/><path d="M3 17h18M12 7V5"/></svg>
+              <strong>Hors d&rsquo;oeuvres</strong><span>Light bites all evening</span>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l4-1L19 8l-3-3L5 16l-1 4z"/><path d="M14 7l3 3"/></svg>
+              <strong>Caricatures</strong><span>Get your portrait drawn</span>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="7.5"/><path d="M12 13V8.5M12 2.5v3M9.5 2.5h5"/></svg>
+              <strong>Midnight</strong><span>Ring in 2027 together</span>
+            </li>
+          </ul>
+          <div class="vsl-nye-hero__actions">
+            <!-- The button is a flex row: one outer span keeps label and price a single item. -->
+            <a class="vsl-nye-btn" href="#nye-tickets" data-nye-scroll data-nye-sale><span>Get tickets &middot; <span data-nye-price="ga">$25</span></span></a>
+            <a class="vsl-nye-btn vsl-nye-btn--ghost" href="#nye-tables" data-nye-scroll data-nye-sale><span>Tables from <span data-nye-price="from">$150</span></span></a>
+          </div>
+        </div>
+        <div class="vsl-nye-hero__visual" aria-hidden="true">
+          <div class="vsl-nye-poster">
+            <div class="vsl-nye-poster__top">
+              <span class="vsl-nye-poster__logo"></span>
+              <span class="vsl-nye-poster__tag">One night only</span>
+            </div>
+            <div class="vsl-nye-poster__body">
+              <p class="vsl-nye-poster__title">Countdown to <em>2027</em></p>
+            </div>
+            <div class="vsl-nye-count" data-nye-count>
+              <div class="vsl-nye-count__cell"><b data-nye-unit="d">--</b><span>Days</span></div>
+              <div class="vsl-nye-count__cell"><b data-nye-unit="h">--</b><span>Hrs</span></div>
+              <div class="vsl-nye-count__cell"><b data-nye-unit="m">--</b><span>Min</span></div>
+              <div class="vsl-nye-count__cell"><b data-nye-unit="s">--</b><span>Sec</span></div>
+            </div>
+            <p class="vsl-nye-count__done" data-nye-count-done hidden>Happy New Year</p>
+            <ol class="vsl-nye-poster__rows">
+              <li><b>8pm</b><strong>Doors open</strong><span>Grand Prix qualifying starts</span></li>
+              <li><b>10pm</b><strong>NYE 26 Grand Prix</strong><span>The qualifiers race</span></li>
+              <li><b>11pm</b><strong>Podium ceremony</strong><span>Winner gets a 1-year membership</span></li>
+              <li><b>12am</b><strong>New Year&rsquo;s celebration</strong><span>The whole lounge counts down</span></li>
+            </ol>
+          </div>
+        </div>
+      </div>
+      <div class="vsl-nye-hero__finish" role="presentation" aria-hidden="true"></div>
+    </section>
+
+    <!-- ═══════ TICKETS ═══════ -->
+    <section class="vsl-nye-tickets" id="nye-tickets" aria-labelledby="nye-tickets-title">
+      <div class="vsl-nye-grid">
+        <!-- The site's own reveal script pins h2 and p that sit directly in a section, so the wrapper is what moves. -->
+        <div data-nye-reveal="rise">
+          <h2 class="vsl-nye-section-title" id="nye-tickets-title">Pick your <span class="vsl-nye-accent">way in</span></h2>
+          <p class="vsl-nye-section-sub">Come solo on a <span data-nye-price="ga">$25</span> ticket, or bring the group and reserve a table with bubbly and food.</p>
+        </div>
+
+        <div class="vsl-nye-tiers">
+          <article class="vsl-nye-tier vsl-nye-tier--ga" data-nye-option="ga" data-nye-reveal="rise">
+            <span class="vsl-nye-tier__ribbon" data-nye-left>General admission</span>
+            <h3 class="vsl-nye-tier__name">GA ticket</h3>
+            <p class="vsl-nye-tier__price"><span data-nye-price="ga">$25</span> <small>per guest</small></p>
+            <!-- CONFIRM: "standing room" is how the brief's "everything else would be SOR" was read. -->
+            <p class="vsl-nye-tier__then">Standing room.<span data-nye-cap> <strong data-nye-f="guestCapLine">300 guests max.</strong></span></p>
+            <hr class="vsl-nye-tier__rule">
+            <ul class="vsl-nye-tier__list">
+              <li><strong>Unlimited sim racing</strong> in 10 to 15 minute rounds, all night</li>
+              <li><strong>Light hors d&rsquo;oeuvres</strong> through the evening</li>
+              <li><strong>Live DJ and MC</strong>, plus caricatures</li>
+              <li><strong>A shot at the NYE 26 Grand Prix</strong> and the 1-year membership</li>
+            </ul>
+            <a class="vsl-nye-btn is-waiting" role="link" aria-disabled="true" data-nye-buy="ga" data-nye-label="Get GA tickets">On sale soon</a>
+          </article>
+
+          <article class="vsl-nye-tier vsl-nye-tier--square" id="nye-tables" data-nye-option="square" data-nye-reveal="rise">
+            <span class="vsl-nye-tier__ribbon" data-nye-left>Only 6 tables</span>
+            <h3 class="vsl-nye-tier__name">Square table</h3>
+            <p class="vsl-nye-tier__price"><span data-nye-price="square">$150</span> <small>seats 4</small></p>
+            <p class="vsl-nye-tier__then"><strong><span data-nye-price="square-per">$37.50</span> per guest</strong>, plus tax.</p>
+            <hr class="vsl-nye-tier__rule">
+            <ul class="vsl-nye-tier__list">
+              <!-- CONFIRM: the brief prices tables per guest, so the table is read as covering entry for its seats. -->
+              <li><strong>Entry for 4</strong> with everything in GA</li>
+              <li><strong>Your own reserved table</strong> for the night</li>
+              <li><strong>1 bottle of bubbly</strong></li>
+              <li><strong>1 charcuterie board</strong></li>
+              <li><strong>1 Triple Crown Platter</strong>: cheesy sliders, chicken taquitos, chips &amp; queso</li>
+            </ul>
+            <a class="vsl-nye-btn is-waiting" role="link" aria-disabled="true" data-nye-buy="square" data-nye-label="Reserve a square table">On sale soon</a>
+          </article>
+
+          <article class="vsl-nye-tier vsl-nye-tier--high" data-nye-option="high" data-nye-reveal="rise">
+            <span class="vsl-nye-tier__ribbon" data-nye-left>Only 4 tables</span>
+            <h3 class="vsl-nye-tier__name">High-top table</h3>
+            <p class="vsl-nye-tier__price"><span data-nye-price="high">$250</span> <small>seats 6 to 8</small></p>
+            <p class="vsl-nye-tier__then"><strong><span data-nye-price="high-per">$31.25</span> per guest</strong> for a group of 8, plus tax.</p>
+            <hr class="vsl-nye-tier__rule">
+            <ul class="vsl-nye-tier__list">
+              <li><strong>Entry for up to 8</strong> with everything in GA</li>
+              <li><strong>Your own reserved high-top</strong> for the night</li>
+              <li><strong>2 bottles of bubbly</strong></li>
+              <li><strong>2 charcuterie boards</strong></li>
+              <li><strong>2 Triple Crown Platters</strong></li>
+            </ul>
+            <a class="vsl-nye-btn is-waiting" role="link" aria-disabled="true" data-nye-buy="high" data-nye-label="Reserve a high-top">On sale soon</a>
+          </article>
+        </div>
+
+        <!-- CONFIRM: Dec 25 cutoff and the $100 late price come from Viet's comment in the brief. -->
+        <div data-nye-reveal="rise">
+          <p class="vsl-nye-notice" data-nye-sale>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>
+            <span data-nye-f="tableNotice"><strong>Tables are by reservation only. Book by Friday, December 25.</strong> Any table reserved after that is $100 more.</span>
+          </p>
+          <p class="vsl-nye-notice vsl-nye-notice--plain" data-nye-when="waiting">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l2.5 2"/></svg>
+            <span><strong>Tickets go on sale soon.</strong> Check back here to buy yours.</span>
+          </p>
+          <p class="vsl-nye-notice vsl-nye-notice--plain" data-nye-when="closed" hidden>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l2.5 2"/></svg>
+            <span><strong>Online sales are closed.</strong> Questions? Call Velocity Houston at <a href="tel:+18326274981">832-627-4981</a>.</span>
+          </p>
+          <p class="vsl-nye-notice vsl-nye-notice--plain" data-nye-when="over" hidden>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l2.5 2"/></svg>
+            <span><strong>This party has ended.</strong> Thanks for ringing in 2027 with us. <a href="https://velocitysimlounge.com/book-now/">Book your next race</a>.</span>
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════ THE NIGHT ═══════ -->
+    <section class="vsl-nye-night" id="nye-night" aria-labelledby="nye-night-title">
+      <div class="vsl-nye-stripe" aria-hidden="true"></div>
+      <div class="vsl-nye-grid">
+        <div data-nye-reveal="rise">
+          <h2 class="vsl-nye-section-title" id="nye-night-title">Five hours, <em>all included</em></h2>
+          <p class="vsl-nye-section-sub">Doors open at 8pm. Everything here comes with every ticket and every table.</p>
+        </div>
+        <div class="vsl-nye-tiles">
+
+          <article class="vsl-nye-tile" data-nye-reveal="rise">
+            <span class="vsl-nye-tile__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 4v3M12 17v3M4 12h3M17 12h3"/><circle cx="12" cy="12" r="2.5"/></svg>
+            </span>
+            <span class="vsl-nye-tile__time">All night</span>
+            <h3 class="vsl-nye-tile__title">Unlimited sim racing</h3>
+            <p class="vsl-nye-tile__text">Driving rounds run 10 to 15 minutes, back to back until 1am. <strong>Race as many as you like.</strong></p>
+          </article>
+
+          <article class="vsl-nye-tile" data-nye-reveal="rise">
+            <span class="vsl-nye-tile__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M4 21V4"/><path d="M4 4h13l-2.5 4L17 12H4"/></svg>
+            </span>
+            <span class="vsl-nye-tile__time">Qualifying from 8pm</span>
+            <h3 class="vsl-nye-tile__title">NYE 26 Grand Prix</h3>
+            <p class="vsl-nye-tile__text">Qualify, race at 10pm, podium at 11pm. <strong>The winner gets a 1-year membership.</strong> <a href="#nye-grand-prix" data-nye-scroll>See the schedule</a></p>
+          </article>
+
+          <article class="vsl-nye-tile" data-nye-reveal="rise">
+            <span class="vsl-nye-tile__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M4 13h16M6 13a6 6 0 0 1 12 0"/><path d="M3 17h18M12 7V5"/></svg>
+            </span>
+            <span class="vsl-nye-tile__time">Through the evening</span>
+            <h3 class="vsl-nye-tile__title">Hors d&rsquo;oeuvres</h3>
+            <p class="vsl-nye-tile__text">Light bites served throughout the party, included with your ticket.</p>
+          </article>
+
+          <article class="vsl-nye-tile" data-nye-reveal="rise">
+            <span class="vsl-nye-tile__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="1.5"/><path d="M12 4a8 8 0 0 1 8 8"/></svg>
+            </span>
+            <span class="vsl-nye-tile__time">8pm&ndash;1am</span>
+            <h3 class="vsl-nye-tile__title">Live DJ and MC</h3>
+            <p class="vsl-nye-tile__text">A live DJ and an MC run the room for all five hours, from the first lap to last call.</p>
+          </article>
+
+          <article class="vsl-nye-tile" data-nye-reveal="rise">
+            <span class="vsl-nye-tile__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M4 20l4-1L19 8l-3-3L5 16l-1 4z"/><path d="M14 7l3 3"/></svg>
+            </span>
+            <span class="vsl-nye-tile__time">During the party</span>
+            <h3 class="vsl-nye-tile__title">Caricatures</h3>
+            <p class="vsl-nye-tile__text">Sit down with a caricature artist between races and get your portrait drawn.</p>
+          </article>
+
+          <article class="vsl-nye-tile" data-nye-reveal="rise">
+            <span class="vsl-nye-tile__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="7.5"/><path d="M12 13V8.5M12 2.5v3M9.5 2.5h5"/></svg>
+            </span>
+            <span class="vsl-nye-tile__time">12am</span>
+            <h3 class="vsl-nye-tile__title">Midnight celebration</h3>
+            <p class="vsl-nye-tile__text">The whole lounge counts down together and rings in 2027.</p>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════ GRAND PRIX ═══════ -->
+    <section class="vsl-nye-gp" id="nye-grand-prix" aria-labelledby="nye-gp-title">
+      <div class="vsl-nye-gp__photo" aria-hidden="true">
+        <img src="https://velocitysimlounge.com/wp-content/uploads/2026/04/Velocity_610Launch_QUITNGUYEN_DSCF3105.webp" alt="" width="2000" height="1333" loading="lazy" decoding="async">
+      </div>
+      <div class="vsl-nye-sparks" aria-hidden="true">
+        <svg class="vsl-nye-spark" style="top:10%;left:44%;--s:18px;--d:4s;--delay:-1s"><use href="#vsl-nye-sym-spark"/></svg>
+        <svg class="vsl-nye-spark vsl-nye-spark--white" style="bottom:12%;left:6%;--s:14px;--d:4.4s;--delay:-2.4s"><use href="#vsl-nye-sym-spark"/></svg>
+      </div>
+      <div class="vsl-nye-grid">
+        <div class="vsl-nye-gp__inner">
+          <div data-nye-reveal="left">
+            <span class="vsl-nye-gp__kicker">The last race of 2026</span>
+            <h2 class="vsl-nye-section-title" id="nye-gp-title">
+              <span class="vsl-nye-gp__neon">NYE 26</span>
+              <span class="vsl-nye-gp__room">Grand Prix</span>
+            </h2>
+            <p class="vsl-nye-section-sub">
+              Every ticket comes with a chance to qualify. Set your time between 8 and 10pm, the race goes green
+              at 10pm, and the podium ceremony is at 11pm, an hour before midnight.
+            </p>
+            <!-- CONFIRM: the brief says "1-year membership" without naming the tier. -->
+            <p class="vsl-nye-notice">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v4a5 5 0 0 1-10 0V4z"/><path d="M7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4M12 13v4M8.5 20h7M10 17h4"/></svg>
+              <span><strong>The prize: a 1-year Velocity membership.</strong> The Grand Prix winner starts 2027 as a member.</span>
+            </p>
+            <div class="vsl-nye-gp__actions">
+              <a class="vsl-nye-btn" href="#nye-tickets" data-nye-scroll data-nye-sale><span>Get tickets &middot; <span data-nye-price="ga">$25</span></span></a>
+            </div>
+          </div>
+
+          <aside class="vsl-nye-gp__panel" aria-label="Race night schedule" data-nye-reveal="right">
+            <p class="vsl-nye-gp__panel-title"><span>Race night schedule</span><span class="vsl-nye-gp__panel-price">Dec 31</span></p>
+            <ol class="vsl-nye-timeline">
+              <li class="vsl-nye-node">
+                <span class="vsl-nye-node__time">8pm</span>
+                <div class="vsl-nye-node__body"><strong>Doors and qualifying</strong><span>The party starts and qualifying opens. It runs until 10pm.</span></div>
+              </li>
+              <li class="vsl-nye-node">
+                <span class="vsl-nye-node__time">10pm</span>
+                <div class="vsl-nye-node__body"><strong>The Grand Prix</strong><span>Qualifiers take the grid. The race runs until 11pm.</span></div>
+              </li>
+              <li class="vsl-nye-node">
+                <span class="vsl-nye-node__time">11pm</span>
+                <div class="vsl-nye-node__body"><strong>Podium ceremony</strong><span>The winner is crowned and takes the 1-year membership.</span></div>
+              </li>
+              <li class="vsl-nye-node vsl-nye-node--midnight">
+                <span class="vsl-nye-node__time">12am</span>
+                <div class="vsl-nye-node__body"><strong>New Year&rsquo;s celebration</strong><span>Countdown to midnight. Hello, 2027.</span></div>
+              </li>
+              <li class="vsl-nye-node">
+                <span class="vsl-nye-node__time">1am</span>
+                <div class="vsl-nye-node__body"><strong>Last call</strong><span>The party wraps. Please plan a safe ride home.</span></div>
+              </li>
+            </ol>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════ GOOD TO KNOW ═══════ -->
+    <section class="vsl-nye-faq" id="nye-faq" aria-labelledby="nye-faq-title">
+      <div class="vsl-nye-grid">
+        <div data-nye-reveal="rise">
+          <h2 class="vsl-nye-section-title" id="nye-faq-title">Good to know</h2>
+          <p class="vsl-nye-section-sub">The short version of the fine print.</p>
+        </div>
+        <dl>
+          <div class="vsl-nye-faq__item" data-nye-reveal="rise">
+            <dt>What does the <span data-nye-price="ga">$25</span> ticket include?</dt>
+            <dd>Entry from 8pm to 1am, unlimited sim racing, light hors d&rsquo;oeuvres, the live DJ and MC, caricatures, and a chance to qualify for the NYE 26 Grand Prix.</dd>
+          </div>
+          <div class="vsl-nye-faq__item" data-nye-reveal="rise">
+            <dt>How does unlimited racing work?</dt>
+            <dd>Driving rounds run 10 to 15 minutes each, all night long, so everyone gets time on the sims. Race as many rounds as you like.</dd>
+          </div>
+          <div class="vsl-nye-faq__item" data-nye-reveal="rise">
+            <dt>How do tables work?</dt>
+            <dd>Tables are by reservation only. A square table seats 4 for <span data-nye-price="square">$150</span>. A high-top seats 6 to 8 for <span data-nye-price="high">$250</span>. Both come with bubbly, charcuterie, and Triple Crown Platters, plus tax. <span data-nye-f="tableCount">There are 6 square tables and 4 high-tops.</span></dd>
+          </div>
+          <div class="vsl-nye-faq__item" data-nye-reveal="rise">
+            <dt>When do I need to book a table?</dt>
+            <dd><span data-nye-f="deadline">By Friday, December 25. Any table reserved after that is $100 more</span>, so <a href="#nye-tickets" data-nye-scroll>lock yours in early</a>.</dd>
+          </div>
+          <div class="vsl-nye-faq__item" data-nye-reveal="rise">
+            <dt>How do I get into the Grand Prix?</dt>
+            <dd>Qualifying runs from 8 to 10pm and is open to every guest. The race is at 10pm, the podium ceremony is at 11pm, and the winner takes home a 1-year Velocity membership.</dd>
+          </div>
+          <div class="vsl-nye-faq__item" data-nye-reveal="rise">
+            <dt>Where is it<span data-nye-cap>, and how many people</span>?</dt>
+            <dd>Velocity Houston, 2110 Edwards St in Sawyer Yards, Houston, TX 77007. <span data-nye-cap>The party is limited to <span data-nye-f="guestCap">300</span> guests. </span>Questions? Call <a href="tel:+18326274981">832-627-4981</a>.</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- ═══════ CTA ═══════ -->
+    <section class="vsl-nye-cta" aria-labelledby="nye-cta-title">
+      <div class="vsl-nye-sparks" aria-hidden="true" data-nye-reveal="play">
+        <div class="vsl-nye-burst vsl-nye-burst--pop" style="left:7%;top:8%;--b:clamp(180px,22vw,320px);--bd:8s;--bdelay:0.3s"></div>
+        <div class="vsl-nye-burst vsl-nye-burst--pop" style="left:93%;top:92%;--b:clamp(160px,20vw,280px);--burst-rgb:238,38,95;--bd:10s;--bdelay:1.3s"></div>
+        <svg class="vsl-nye-spark" style="top:22%;left:9%;--s:24px;--d:3.6s"><use href="#vsl-nye-sym-spark"/></svg>
+        <svg class="vsl-nye-spark vsl-nye-spark--white" style="top:58%;left:16%;--s:14px;--d:4.4s;--delay:-1.4s"><use href="#vsl-nye-sym-spark"/></svg>
+        <svg class="vsl-nye-spark" style="top:30%;right:10%;--s:20px;--d:4s;--delay:-2.2s"><use href="#vsl-nye-sym-spark"/></svg>
+        <svg class="vsl-nye-spark vsl-nye-spark--white" style="top:66%;right:18%;--s:14px;--d:4.8s;--delay:-0.8s"><use href="#vsl-nye-sym-spark"/></svg>
+      </div>
+      <div class="vsl-nye-grid">
+        <div data-nye-reveal="rise">
+          <h2 class="vsl-nye-section-title" id="nye-cta-title">Start <span class="vsl-nye-roll"><span class="vsl-nye-roll__in" data-nye-from="2026">2027</span></span> <span class="vsl-nye-accent">at full speed</span></h2>
+          <p class="vsl-nye-section-sub" data-nye-f="closingLine">Thursday, December 31, 8pm to 1am at Velocity Houston. 300 tickets and 10 tables, then it&rsquo;s sold out.</p>
+        </div>
+        <div class="vsl-nye-cta__actions" data-nye-reveal="rise">
+          <a class="vsl-nye-btn" href="#nye-tickets" data-nye-scroll data-nye-sale><span>Get tickets &middot; <span data-nye-price="ga">$25</span></span></a>
+          <a class="vsl-nye-btn vsl-nye-btn--ghost" href="#nye-grand-prix" data-nye-scroll>See the schedule</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  function chicagoToday() {
+    try {
+      return new Intl.DateTimeFormat('en-CA', {
+        timeZone: 'America/Chicago', year: 'numeric', month: '2-digit', day: '2-digit'
+      }).format(new Date());
+    } catch (e) {
+      var d = new Date();
+      return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+    }
+  }
+
+  function httpsUrl(value) {
+    return /^https:\/\//.test(String(value || '')) ? String(value) : '';
+  }
+
+  function init() {
+    var root = document.querySelector('.vsl-nye');
+    if (!root || root._vslNyeInit) return;
+    root._vslNyeInit = true;
+
+    var config = {};
+    try { config = JSON.parse(root.getAttribute('data-vsl-config') || '{}') || {}; } catch (e) { config = {}; }
+    var API = httpsUrl(config.api).replace(/\/+$/, '');
+    var TICKET_URL = httpsUrl(config.ticketUrl);
+    var TABLE_URL = httpsUrl(config.tableUrl) || TICKET_URL;
+    var SOLD_OUT = Array.isArray(config.soldOut) ? config.soldOut : [];
+    var SALE_ENDS = config.saleEnds || '2026-12-31';
+    var MIDNIGHT = Date.parse(config.midnight || '2027-01-01T00:00:00-06:00');
+    var over = chicagoToday() > SALE_ENDS;
+
+    /* Motion is opt-out: the class that switches it on is only added when the
+       visitor has not asked for reduced motion. */
+    var reduce = false;
+    try { reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (err0) {}
+    var motion = !reduce;
+    var wired = false;
+    if (motion) {
+      root.classList.add('vsl-nye-motion');
+      /* If anything below throws before the reveals are wired, take the class
+         back off so no section is left waiting to be shown. */
+      window.setTimeout(function () { if (!wired) root.classList.remove('vsl-nye-motion'); }, 0);
+    }
+
+    /* Smooth-scroll the in-page CTAs (offset for the fixed navbar). */
+    root.querySelectorAll('[data-nye-scroll]').forEach(function (a) {
+      a.addEventListener('click', function (e) {
+        var target = root.querySelector(a.getAttribute('href'));
+        if (!target) return;
+        e.preventDefault();
+        var nav = document.querySelector('.vsl-navbar, header');
+        var navH = nav ? Math.round(nav.getBoundingClientRect().height) : 72;
+        var top = target.getBoundingClientRect().top + window.pageYOffset - navH - 16;
+        try { window.scrollTo({ top: top, behavior: reduce ? 'auto' : 'smooth' }); } catch (err) { window.scrollTo(0, top); }
+      });
+    });
+
+    /* ── Sales and page settings ──
+       What the page says and sells comes from the settings API (Control Panel:
+       New Year's Eve, Page screen). Until it answers, and whenever it cannot be
+       reached, the page stays as it was built and the buttons read "On sale
+       soon". Every value from the API is written as text, never as HTML. */
+    var PHONE = '832-627-4981';
+    var ITEMS = ['ga', 'square', 'high'];
+    var live = null;   /* last good answer from the API */
+    var lastLoad = 0;
+    var order = null;  /* the open order step, if any */
+    var state = { sale: over ? 'over' : 'soon', soldOut: {} };
+    ITEMS.forEach(function (k) { state.soldOut[k] = SOLD_OUT.indexOf(k) !== -1; });
+
+    var all = function (sel) { return Array.prototype.slice.call(root.querySelectorAll(sel)); };
+    var tidy = function (v) { return String(v == null ? '' : v).replace(/\s+/g, ' ').trim(); };
+    var make = function (tag, cls, text) {
+      var el = document.createElement(tag);
+      if (cls) el.className = cls;
+      if (text != null) el.textContent = text;
+      return el;
+    };
+    /* Write only what changed, so a setting nobody edited never touches the page. */
+    var setText = function (el, text) { if (tidy(el.textContent) !== text) el.textContent = text; };
+    var setField = function (key, value, keepWhenEmpty) {
+      var text = tidy(value);
+      all('[data-nye-f="' + key + '"]').forEach(function (el) {
+        if (!text) { if (!keepWhenEmpty) el.hidden = true; return; }
+        el.hidden = false;
+        setText(el, text);
+      });
+    };
+    var money = function (cents) {
+      var n = Math.round(Number(cents));
+      if (!isFinite(n) || n < 0) return '';
+      var whole = n % 100 === 0;
+      try {
+        return '$' + (n / 100).toLocaleString('en-US', { minimumFractionDigits: whole ? 0 : 2, maximumFractionDigits: 2 });
+      } catch (e) {
+        return '$' + (whole ? String(n / 100) : (n / 100).toFixed(2));
+      }
+    };
+    /* "2026-12-25" → "Friday, December 25" */
+    var dayLabel = function (ymd) {
+      var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(ymd || ''));
+      if (!m) return '';
+      try {
+        return new Intl.DateTimeFormat('en-US', { weekday: 'long', month: 'long', day: 'numeric', timeZone: 'UTC' })
+          .format(new Date(Date.UTC(+m[1], +m[2] - 1, +m[3], 12)));
+      } catch (e) { return ''; }
+    };
+
+    var buyButtons = all('[data-nye-buy]');
+    all('[data-nye-left]').forEach(function (el) { el.setAttribute('data-nye-built', tidy(el.textContent)); });
+
+    var ribbonText = function (option, el) {
+      var built = el.getAttribute('data-nye-built') || '';
+      if (state.sale === 'over') return built;
+      if (state.soldOut[option]) return 'Sold out';
+      var item = live ? live.items[option] : null;
+      if (!item) return built;
+      if (option === 'ga') return item.remaining != null && item.remaining > 0 ? 'Only ' + item.remaining + ' left' : built;
+      var total = Number(item.total);
+      var left = Number(item.remaining);
+      if (!(total > 0) || !(left >= 0)) return built;
+      if (left < total) return left + ' of ' + total + ' left';
+      return 'Only ' + total + (total === 1 ? ' table' : ' tables');
+    };
+
+    /* The order step: a name (and a ticket count for GA), then Stripe. */
+    var orderMax = function () {
+      var max = parseInt(live && live.gaMaxPerOrder, 10);
+      if (!(max >= 1)) max = 1;
+      if (max > 20) max = 20;
+      var left = live ? live.items.ga.remaining : null;
+      if (left != null && left >= 1 && left < max) max = left;
+      return max;
+    };
+    var refreshOrder = function () {
+      if (!order || !live) return;
+      var item = live.items[order.option];
+      if (!item) return;
+      if (order.qty) {
+        var max = orderMax();
+        var want = Math.min(parseInt(order.qty.value, 10) || 1, max);
+        if (order.qty.options.length !== max) {
+          order.qty.textContent = '';
+          for (var n = 1; n <= max; n++) {
+            var opt = make('option', '', n === 1 ? '1 ticket' : n + ' tickets');
+            opt.value = String(n);
+            order.qty.appendChild(opt);
+          }
+        }
+        order.qty.value = String(want);
+        var each = money(item.priceCents);
+        order.total.textContent = want === 1
+          ? '1 ticket: ' + each + ', plus tax.'
+          : want + ' tickets: ' + money(item.priceCents * want) + ', plus tax (' + each + ' each).';
+      } else {
+        order.total.textContent = (order.option === 'square' ? 'Square table for 4: ' : 'High-top table for up to 8: ') +
+          money(item.priceCents) + ', plus tax.';
+      }
+    };
+    var closeOrder = function (focusBack) {
+      if (!order) return;
+      var was = order;
+      order = null;
+      if (was.form.parentNode) was.form.parentNode.removeChild(was.form);
+      was.card.classList.remove('is-ordering');
+      if (focusBack && was.button) { try { was.button.focus(); } catch (e) {} }
+    };
+    var openOrder = function (option) {
+      if (!live || !API || state.sale !== 'open' || state.soldOut[option]) return;
+      if (order && order.option === option) { order.name.focus(); return; }
+      closeOrder(false);
+      var card = root.querySelector('[data-nye-option="' + option + '"]');
+      if (!card) return;
+      var ga = option === 'ga';
+
+      var form = make('form', 'vsl-nye-order');
+      form.noValidate = true; /* problems are reported in the page, in one place */
+      form.setAttribute('aria-label', ga ? 'Order GA tickets' : option === 'square' ? 'Reserve a square table' : 'Reserve a high-top table');
+      form.appendChild(make('p', 'vsl-nye-order__title', ga ? 'Your tickets' : 'Your table'));
+
+      var nameField = make('label', 'vsl-nye-order__field', 'First and last name');
+      var name = make('input');
+      name.type = 'text';
+      name.name = 'name';
+      name.autocomplete = 'name';
+      name.maxLength = 80;
+      name.required = true;
+      name.setAttribute('autocapitalize', 'words');
+      nameField.appendChild(name);
+      nameField.appendChild(make('span', 'vsl-nye-order__hint', ga ? 'The name we check at the door.' : 'The name the table is held under.'));
+      form.appendChild(nameField);
+
+      var qty = null;
+      if (ga) {
+        var qtyField = make('label', 'vsl-nye-order__field', 'How many tickets');
+        qty = make('select');
+        qty.name = 'quantity';
+        qty.addEventListener('change', function () { refreshOrder(); });
+        qtyField.appendChild(qty);
+        form.appendChild(qtyField);
+      }
+
+      var total = make('p', 'vsl-nye-order__total');
+      total.setAttribute('aria-live', 'polite');
+      form.appendChild(total);
+      var error = make('p', 'vsl-nye-order__error');
+      error.setAttribute('role', 'alert');
+      error.hidden = true;
+      form.appendChild(error);
+      var submit = make('button', 'vsl-nye-btn', 'Continue to payment');
+      submit.type = 'submit';
+      form.appendChild(submit);
+      form.appendChild(make('p', 'vsl-nye-order__hint',
+        'You pay by card on Stripe\u2019s secure checkout. ' + (ga ? 'Your tickets are' : 'Your table is') + ' held for 30 minutes while you pay.'));
+      var back = make('button', 'vsl-nye-order__back', 'Not now');
+      back.type = 'button';
+      form.appendChild(back);
+
+      var mine = {
+        option: option, card: card, button: card.querySelector('[data-nye-buy]'),
+        form: form, name: name, qty: qty, total: total, busy: false
+      };
+      var showError = function (msg) { error.textContent = msg || ''; error.hidden = !msg; };
+      mine.setBusy = function (busy) {
+        mine.busy = busy;
+        submit.disabled = busy;
+        submit.textContent = busy ? 'Opening checkout\u2026' : 'Continue to payment';
+      };
+
+      back.addEventListener('click', function () { closeOrder(true); });
+      form.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' || e.key === 'Esc') { e.preventDefault(); closeOrder(true); }
+      });
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        if (mine.busy) return;
+        var buyer = tidy(name.value);
+        if (buyer.length < 2) {
+          showError('Enter the first and last name for the door list.');
+          name.focus();
+          return;
+        }
+        showError('');
+        mine.setBusy(true);
+        var fail = function (msg) {
+          if (order !== mine) return; /* closed while the request was out */
+          mine.setBusy(false);
+          showError(msg);
+        };
+        window.fetch(API + '/checkout', {
+          method: 'POST',
+          credentials: 'omit',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            item: option,
+            quantity: qty ? parseInt(qty.value, 10) || 1 : 1,
+            name: buyer,
+            cancelUrl: window.location.href.split('#')[0] + '#nye-tickets'
+          })
+        }).then(function (res) {
+          return res.json().catch(function () { return {}; }).then(function (body) {
+            var url = res.ok ? httpsUrl(body && body.url) : '';
+            if (url) { window.location.assign(url); return; } /* stays busy while the browser leaves */
+            fail((body && typeof body.error === 'string' && body.error) ||
+              'Checkout could not be opened. Try again, or call ' + PHONE + '.');
+            /* Sold out, or fewer left than asked for: show what is true now. */
+            if (res.status === 409) loadLive();
+          });
+        }).catch(function () {
+          fail('Could not reach checkout. Check your connection and try again, or call ' + PHONE + '.');
+        });
+      });
+
+      order = mine;
+      card.classList.add('is-ordering');
+      card.appendChild(form);
+      refreshOrder();
+      try { name.focus(); } catch (e) {}
+    };
+
+    buyButtons.forEach(function (btn) {
+      var option = btn.getAttribute('data-nye-buy');
+      btn.addEventListener('click', function (e) {
+        if (btn.getAttribute('role') !== 'button') return; /* a plain link, or a label */
+        e.preventDefault();
+        openOrder(option);
+      });
+      btn.addEventListener('keydown', function (e) {
+        if (btn.getAttribute('role') !== 'button') return;
+        if (e.key === ' ' || e.key === 'Spacebar') { e.preventDefault(); openOrder(option); }
+      });
+    });
+
+    /* Buttons, ribbons and notices for the current sale state. Each button is
+       one of: a label (not on sale, sold out, closed, over), the order step
+       (API says on sale), or a plain link to ticketUrl / tableUrl when the API
+       has not answered and one of those is set in the config. */
+    var renderSale = function () {
+      var sale = state.sale;
+      buyButtons.forEach(function (btn) {
+        var option = btn.getAttribute('data-nye-buy');
+        var card = btn.closest('[data-nye-option]');
+        var sold = sale !== 'over' && !!state.soldOut[option];
+        var label = btn.getAttribute('data-nye-label') || 'Get tickets';
+        var linkUrl = option === 'ga' ? TICKET_URL : TABLE_URL;
+        var mode = 'label';
+        var text = 'On sale soon';
+        if (sale === 'over') text = 'Party has ended';
+        else if (sold) text = 'Sold out';
+        else if (sale === 'closed') text = 'Sales closed';
+        else if (sale === 'open' && live) { mode = 'order'; text = label; }
+        else if (!live && linkUrl) { mode = 'link'; text = label; }
+        setText(btn, text);
+        btn.classList.toggle('is-waiting', mode === 'label');
+        if (mode === 'label') {
+          btn.removeAttribute('href');
+          btn.removeAttribute('target');
+          btn.removeAttribute('rel');
+          btn.setAttribute('role', 'link');
+          btn.setAttribute('aria-disabled', 'true');
+        } else if (mode === 'link') {
+          btn.setAttribute('href', linkUrl);
+          btn.setAttribute('target', '_blank');
+          btn.setAttribute('rel', 'noopener');
+          btn.removeAttribute('role');
+          btn.removeAttribute('aria-disabled');
+        } else {
+          btn.setAttribute('href', '#nye-tickets');
+          btn.removeAttribute('target');
+          btn.removeAttribute('rel');
+          btn.setAttribute('role', 'button');
+          btn.removeAttribute('aria-disabled');
+        }
+        if (card) {
+          card.classList.toggle('is-soldout', sold);
+          var left = card.querySelector('[data-nye-left]');
+          if (left) setText(left, ribbonText(option, left));
+        }
+        if (order && order.option === option && mode !== 'order') closeOrder(false);
+      });
+      var linking = !live && !!(TICKET_URL || TABLE_URL);
+      all('[data-nye-when]').forEach(function (note) {
+        var when = note.getAttribute('data-nye-when');
+        note.hidden = when === 'over' ? sale !== 'over'
+          : when === 'closed' ? sale !== 'closed'
+          : (sale !== 'soon' || linking);
+      });
+      all('[data-nye-sale]').forEach(function (el) {
+        el.hidden = sale === 'over' || el.hasAttribute('data-nye-empty');
+      });
+      refreshOrder();
+    };
+
+    /* The schedule from the settings. Left alone while it matches the race
+       night schedule as built; once it differs, that list is rewritten row by
+       row and the first four rows go on the hero poster (time, title, and the
+       first sentence of the detail). */
+    var applySchedule = function (list) {
+      var timeline = root.querySelector('.vsl-nye-timeline');
+      if (!timeline || !Array.isArray(list)) return;
+      var rowsIn = list.map(function (r) {
+        return { time: tidy(r && r.time), title: tidy(r && r.title), detail: tidy(r && r.detail) };
+      }).filter(function (r) { return r.time && r.title; }).slice(0, 8);
+      if (!rowsIn.length) return;
+      var nodes = Array.prototype.slice.call(timeline.querySelectorAll('.vsl-nye-node'));
+      var part = function (li, sel) { var el = li.querySelector(sel); return el && !el.hidden ? tidy(el.textContent) : ''; };
+      var same = nodes.length === rowsIn.length && nodes.every(function (li, i) {
+        return part(li, '.vsl-nye-node__time') === rowsIn[i].time &&
+          part(li, '.vsl-nye-node__body strong') === rowsIn[i].title &&
+          part(li, '.vsl-nye-node__body span') === rowsIn[i].detail;
+      });
+      if (same) return;
+
+      rowsIn.forEach(function (r, i) {
+        var li = nodes[i];
+        if (!li) {
+          li = make('li', 'vsl-nye-node');
+          li.appendChild(make('span', 'vsl-nye-node__time'));
+          var body = make('div', 'vsl-nye-node__body');
+          body.appendChild(make('strong'));
+          body.appendChild(make('span'));
+          li.appendChild(body);
+          timeline.appendChild(li);
+        }
+        setText(li.querySelector('.vsl-nye-node__time'), r.time);
+        setText(li.querySelector('.vsl-nye-node__body strong'), r.title);
+        var detail = li.querySelector('.vsl-nye-node__body span');
+        detail.hidden = !r.detail;
+        setText(detail, r.detail);
+        li.classList.toggle('vsl-nye-node--midnight', /^(12\s*am|midnight)$/i.test(r.time));
+      });
+      nodes.slice(rowsIn.length).forEach(function (li) { timeline.removeChild(li); });
+
+      all('.vsl-nye-poster__rows li').forEach(function (li, i) {
+        var r = rowsIn[i];
+        li.hidden = !r;
+        if (!r) return;
+        var cut = /^(.+?[.!?])(\s|$)/.exec(r.detail);
+        var brief = (cut ? cut[1] : r.detail).replace(/\.$/, '');
+        setText(li.querySelector('b'), r.time);
+        setText(li.querySelector('strong'), r.title);
+        var line = li.querySelector('span');
+        line.hidden = !brief;
+        setText(line, brief);
+      });
+    };
+
+    var applyLive = function (data) {
+      var items = data && typeof data === 'object' ? data.items : null;
+      if (!items || !items.ga || !items.square || !items.high) return;
+      live = data;
+      try {
+        var hero = data.hero || {};
+        setField('eyebrow', hero.eyebrow, true);
+        setField('titleLine1', hero.titleLine1, true);
+        setField('titleLine2', hero.titleLine2, true);
+        setField('titleLine3', hero.titleLine3);
+        setField('lead', hero.lead, true);
+        setField('leadBold', hero.leadBold);
+
+        /* "Tables from": the cheaper kind that can still be bought (either, once both are gone). */
+        var tablesLeft = ['square', 'high'].filter(function (k) { return !items[k].soldOut; });
+        if (!tablesLeft.length) tablesLeft = ['square', 'high'];
+        var price = {
+          ga: items.ga.priceCents,
+          square: items.square.priceCents,
+          high: items.high.priceCents,
+          'square-per': Number(items.square.priceCents) / 4,
+          'high-per': Number(items.high.priceCents) / 8,
+          from: Math.min.apply(null, tablesLeft.map(function (k) { return Number(items[k].priceCents); }))
+        };
+        all('[data-nye-price]').forEach(function (el) {
+          var text = money(price[el.getAttribute('data-nye-price')]);
+          if (text) setText(el, text);
+        });
+
+        var msg = data.messaging || {};
+        all('[data-nye-cap]').forEach(function (el) { el.hidden = !msg.showGuestCap; });
+        setField('guestCapLine', msg.guestCapLine);
+        if (data.guestCap != null) setField('guestCap', String(data.guestCap), true);
+        setField('closingLine', msg.closingLine);
+
+        var notice = tidy(msg.tableNotice);
+        all('[data-nye-f="tableNotice"]').forEach(function (el) {
+          var box = el.closest('.vsl-nye-notice');
+          if (box) {
+            if (notice) box.removeAttribute('data-nye-empty');
+            else box.setAttribute('data-nye-empty', '');
+          }
+          if (!notice || tidy(el.textContent) === notice) return;
+          var cut = /^(.+?[.!?])\s+(.+)$/.exec(notice);
+          el.textContent = '';
+          el.appendChild(make('strong', '', cut ? cut[1] : notice));
+          if (cut) el.appendChild(document.createTextNode(' ' + cut[2]));
+        });
+
+        var sq = Number(items.square.total) || 0;
+        var hi = Number(items.high.total) || 0;
+        var kinds = [];
+        if (sq > 0) kinds.push(sq + (sq === 1 ? ' square table' : ' square tables'));
+        if (hi > 0) kinds.push(hi + (hi === 1 ? ' high-top' : ' high-tops'));
+        setField('tableCount', kinds.length ? 'There ' + ((sq || hi) === 1 ? 'is ' : 'are ') + kinds.join(' and ') + '.' : '');
+
+        var day = dayLabel(data.tableDeadline);
+        var fee = Number(data.tableLateFeeCents) || 0;
+        if (!day || fee <= 0) setField('deadline', 'As soon as you can. Tables are limited', true);
+        else if (data.tableLate) setField('deadline', 'The regular price ended ' + day + '. Table prices now include the ' + money(fee) + ' late fee', true);
+        else setField('deadline', 'By ' + day + '. Any table reserved after that is ' + money(fee) + ' more', true);
+
+        applySchedule(data.schedule);
+      } catch (e) { /* a field that will not apply must not stop the sale state */ }
+
+      state.sale = over || data.sale === 'over' ? 'over'
+        : (data.sale === 'open' || data.sale === 'closed') ? data.sale : 'soon';
+      ITEMS.forEach(function (k) { state.soldOut[k] = !!items[k].soldOut; });
+      renderSale();
+    };
+
+    function loadLive() {
+      if (!API || typeof window.fetch !== 'function') return;
+      lastLoad = Date.now();
+      var ctl = null;
+      try { ctl = new AbortController(); } catch (e) {}
+      var timeout = window.setTimeout(function () { if (ctl) ctl.abort(); }, 8000);
+      window.fetch(API + '/page', { credentials: 'omit', cache: 'no-store', signal: ctl ? ctl.signal : undefined })
+        .then(function (res) {
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          return res.json();
+        })
+        .then(function (data) {
+          window.clearTimeout(timeout);
+          if (document.documentElement.contains(root)) applyLive(data);
+        })
+        .catch(function () { window.clearTimeout(timeout); /* the page stays as it is */ });
+    }
+
+    /* Coming back to the tab (or back from Stripe): show what is true now. */
+    function onShow(e) {
+      if (!document.documentElement.contains(root)) {
+        window.removeEventListener('pageshow', onShow);
+        document.removeEventListener('visibilitychange', onShow);
+        return;
+      }
+      var restored = !!(e && e.persisted);
+      if (restored && order) order.setBusy(false);
+      if (document.visibilityState === 'hidden') return;
+      if (restored || Date.now() - lastLoad > 60000) loadLive();
+    }
+    window.addEventListener('pageshow', onShow);
+    document.addEventListener('visibilitychange', onShow);
+
+    renderSale();
+    loadLive();
+
+    /* Countdown to midnight, Houston time. Stops itself when the page module is
+       swapped out (staging router) or when the new year arrives. */
+    var count = root.querySelector('[data-nye-count]');
+    var done = root.querySelector('[data-nye-count-done]');
+    if (count && done && !isNaN(MIDNIGHT)) {
+      var units = {};
+      count.querySelectorAll('[data-nye-unit]').forEach(function (el) { units[el.getAttribute('data-nye-unit')] = el; });
+      var timer = 0;
+      var two = function (n) { return (n < 10 ? '0' : '') + n; };
+      /* Write a number only when it changed, and let it drop into its cell. */
+      var setUnit = function (el, text) {
+        if (!el || el.textContent === text) return;
+        el.textContent = text;
+        if (!motion) return;
+        el.classList.remove('is-tick');
+        void el.offsetWidth; /* restart the drop */
+        el.classList.add('is-tick');
+      };
+      var tick = function () {
+        if (!document.documentElement.contains(root)) { window.clearInterval(timer); return; }
+        var sec = Math.floor((MIDNIGHT - Date.now()) / 1000);
+        if (sec <= 0) {
+          count.hidden = true;
+          done.hidden = false;
+          window.clearInterval(timer);
+          return;
+        }
+        setUnit(units.d, String(Math.floor(sec / 86400)));
+        setUnit(units.h, two(Math.floor(sec % 86400 / 3600)));
+        setUnit(units.m, two(Math.floor(sec % 3600 / 60)));
+        setUnit(units.s, two(sec % 60));
+      };
+      tick();
+      timer = window.setInterval(tick, 1000);
+    }
+
+    if (!motion) return;
+
+    /* Poster schedule: a highlight steps down the rows. Each row's bar is a
+       CSS animation and its end moves the highlight on, so pausing the bar
+       (poster hovered, hero scrolled away) pauses the stepping too. */
+    var hero = root.querySelector('.vsl-nye-hero');
+    var poster = root.querySelector('.vsl-nye-poster');
+    var rows = poster ? Array.prototype.slice.call(poster.querySelectorAll('.vsl-nye-poster__rows li')) : [];
+    var now = -1;
+    var stepTo = function (i) {
+      /* Rows the schedule settings left unused are hidden: step past them. */
+      for (var tries = 0; tries < rows.length; tries++) {
+        now = (i + tries + rows.length) % rows.length;
+        if (!rows[now].hidden) break;
+      }
+      rows.forEach(function (li, k) { li.classList.toggle('is-now', k === now); });
+    };
+    if (rows.length > 1 && !over) {
+      rows.forEach(function (li, k) {
+        li.addEventListener('animationend', function (e) {
+          if (e.animationName === 'vsl-nye-fill-y' && k === now) stepTo(now + 1);
+        });
+      });
+      window.setTimeout(function () { stepTo(0); }, 1500); /* once the poster has landed */
+    }
+
+    /* Reveals. A scroll check instead of an observer: it cannot miss, and
+       anything already on screen at load shows straight away. Items that
+       arrive in the same pass come in one after another (--nye-i). */
+    var pending = Array.prototype.slice.call(root.querySelectorAll('[data-nye-reveal]'));
+    var ticking = false;
+    var check = function () {
+      ticking = false;
+      if (!document.documentElement.contains(root)) {
+        window.removeEventListener('scroll', onScroll);
+        window.removeEventListener('resize', onScroll);
+        return;
+      }
+      var vh = window.innerHeight || document.documentElement.clientHeight;
+      var place = 0;
+      pending = pending.filter(function (el) {
+        var r = el.getBoundingClientRect();
+        var seen = r.top < vh * 0.9 && r.bottom > 0;
+        /* Still below the screen: keep waiting. Above it (an anchor jump went
+           past, or the element is hidden): show it without a delay. */
+        if (!seen && r.bottom > 0) return true;
+        el.style.setProperty('--nye-i', seen ? Math.min(place++, 7) : 0);
+        el.classList.add('is-in');
+        return false;
+      });
+      if (poster && hero) poster.classList.toggle('is-hold', hero.getBoundingClientRect().bottom < 120);
+    };
+    function onScroll() {
+      if (ticking) return;
+      ticking = true;
+      if (window.requestAnimationFrame) window.requestAnimationFrame(check);
+      else window.setTimeout(check, 16);
+    }
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+    check();
+    wired = true;
+    window.setTimeout(check, 600);
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+})();
+</script>
