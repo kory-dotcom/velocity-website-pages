@@ -1,6 +1,8 @@
 <!--
 Velocity Sim Racing Lounge — New Year's Eve Party + NYE 26 Grand Prix (Houston)
-  Elementor Custom HTML module  ·  v1.3.0  ·  build 20261207a
+  Elementor Custom HTML module  ·  v1.3.1  ·  build 20261207b
+  v1.3.1: opening the order step in one card no longer spreads out the lists in
+  the other two.
   v1.3.0: the page sells tickets and tables itself, and its text, prices and
   counts come from the Control Panel (see "How it works" and "Config" below).
   v1.2.0: motion pass (see "Motion" below).
@@ -872,7 +874,8 @@ Velocity Sim Racing Lounge — New Year's Eve Party + NYE 26 Grand Prix (Houston
   .vsl-nye-tier__then { margin-top: 6px; font-size: 0.95rem; color: var(--slate-violet); }
   .vsl-nye-tier__then strong { color: var(--navy); font-weight: 600; }
   .vsl-nye-tier__rule { height: 1px; border: 0; background: rgba(16, 24, 43, 0.14); margin: 18px 0; }
-  .vsl-nye-tier__list { display: grid; gap: 11px; flex: 1; }
+  /* The list takes the card's spare height; its rows stay packed at the top when a taller neighbour stretches the card. */
+  .vsl-nye-tier__list { display: grid; gap: 11px; flex: 1; align-content: start; }
   .vsl-nye-tier__list li { position: relative; padding-left: 24px; font-size: 0.98rem; line-height: 1.4; color: var(--slate-violet); }
   .vsl-nye-tier__list li strong { color: var(--navy); font-weight: 600; }
   .vsl-nye-tier__list li::before {
