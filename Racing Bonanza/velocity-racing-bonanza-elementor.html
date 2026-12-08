@@ -1,0 +1,1771 @@
+<!--
+Velocity Sim Racing Lounge — 2026 End of Year Racing Bonanza (Houston & Dallas)
+  Elementor Custom HTML module  ·  v2.0.0  ·  build 20261205c
+
+  Built from the pre-race 3-Hour Le Mans Endurance module (page shell, buttons,
+  section titles). Everything else is this page's own: the start lights, the
+  race spotlight, the ticker, the starting-grid cards, the running-order track
+  and the Houston vs Dallas panels. Source: "EOY Proposal" PDF.
+
+  ── SEO Handoff ──
+  Meta title:    2026 End of Year Racing Bonanza | Velocity Sim Racing Lounge
+  Meta desc:     Four sim races on Sunday, Dec 27, 2026 at Velocity Houston and Dallas: women's, student, open class and an intercity finale. Entry from $15.
+  Canonical:     https://velocitysimlounge.com/2026-racing-bonanza/
+  OG image:      https://velocitysimlounge.com/wp-content/uploads/2026/04/Dedicated_Sims-2048x1365.webp
+  Robots:        noindex after December 27, 2026 (one-day event)
+
+  Schema (page level, SEO plugin):
+  SportsEvent "2026 End of Year Racing Bonanza", startDate 2026-12-27T12:00-06:00,
+  endDate 2026-12-27T17:00-06:00, eventAttendanceMode Offline, two Places:
+    Velocity Houston, 2110 Edwards St, Houston, TX 77007
+    Velocity Dallas, 9830 N Central Expy #400, Dallas, TX 75231
+  Four Offer nodes (priceCurrency USD):
+    Women's Race of Champions, 15
+    Student Race of Champions, 25
+    Open Class, 35
+    Intercity Finale, 35
+
+  ── How it works ──
+  One page for both lounges. The schedule, cars, tracks, spots and prices are
+  the same in Houston and Dallas, so there is no lounge toggle. The lounge
+  panel that matches the navbar's saved city gets a "Your lounge" tag
+  (readStoredLocation / localStorage vslPreferredLocation). This page never
+  writes the navbar's city.
+
+  Motion (all of it is decoration; every fact is in the markup without it):
+  · Start lights: five red lights come on, go out, then turn green and the
+    title launches. Click the lights to run them again.
+  · Race spotlight (desktop hero): steps through the four races every 5
+    seconds. It stops when someone picks a race or presses Pause, and holds
+    while hovered, focused or scrolled out of view.
+  · Ticker, section reveals, running-order track, VS panels.
+  The script adds .vsl-bz-motion to the wrapper only when the visitor has not
+  asked for reduced motion. Without that class (or without JavaScript) the
+  page is fully visible and still.
+
+  ── Config (data-vsl-config on .vsl-bonanza) ──
+  register.houston / register.dallas
+      Sign-up link for that lounge (https only). Empty = the lounge button
+      calls the front desk. When a link is set the button reads
+      "Reserve in Houston" / "Reserve in Dallas" and opens that link.
+
+  ── CONFIRM before launch (search "CONFIRM") ──
+  · Date. The PDF says Dec 27, 2026 twice, but its intro paragraph talks about
+    Dec 30 vs Dec 31. This page uses Sunday, Dec 27.
+  · Sign-up. The PDF does not say how drivers reserve a spot. Until
+    register.* is filled in, the buttons call each lounge.
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="dns-prefetch" href="https://velocitysimlounge.com">
+<link rel="preload" as="image" href="https://velocitysimlounge.com/wp-content/uploads/2026/04/Dedicated_Sims-2048x1365.webp" fetchpriority="high">
+<link href="https://fonts.googleapis.com/css2?family=Khand:wght@400;500;600;700&family=Archivo+Narrow:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&display=swap" rel="stylesheet">
+<style>
+  .elementor-widget-html .vsl-bonanza a.vsl-bz-btn {
+    text-decoration: none !important;
+    text-decoration-line: none !important;
+    color: #fff !important;
+    -webkit-text-fill-color: #fff !important;
+  }
+
+  /* ── Page shell: full-bleed like the other Velocity modules ──────────── */
+  .vsl-bonanza {
+    --navy: #10182B;
+    --deep-indigo: #191B4D;
+    --magenta: #EE265F;
+    --blue: #293893;
+    --yellow: #FDC70C;
+    --red: #D22026;
+    --circuit-white: #EAEAEA;
+    --mist: #B2AEBF;
+    --slate-violet: #5F5782;
+    --ink: #393452;
+    --muted: #574E76;
+    --page-margin: 64px;
+    --font-display: 'Khand', system-ui, sans-serif;
+    --font-body: 'Archivo Narrow', 'Inter', system-ui, sans-serif;
+    --text-section: clamp(1.9rem, 0.85rem + 4.8vw, 3.15rem);
+    --text-section-sub: clamp(1rem, 0.86rem + 0.42vw, 1.125rem);
+    --bz-hero: url("https://velocitysimlounge.com/wp-content/uploads/2026/04/Dedicated_Sims-2048x1365.webp");
+    --bz-finish: url("https://velocitysimlounge.com/wp-content/uploads/2026/03/Finish-LineAsset-179@300x.png");
+    --bz-finish-h: clamp(16px, 2.8vw + 9px, 39px);
+    /* Green flag: this page's accent. Used on dark surfaces only. */
+    --flag: #3CE08C;
+    --flag-rgb: 60, 224, 140;
+    --bz-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+
+    font-family: var(--font-body);
+    font-size: 16px;
+    color: var(--navy);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    box-sizing: border-box;
+    position: relative;
+    width: 100vw;
+    max-width: 100vw;
+    margin-left: calc(50% - 50vw);
+    margin-right: calc(50% - 50vw);
+    margin-top: 0;
+    margin-bottom: 0;
+    padding: 0;
+    overflow: visible;
+  }
+  .vsl-bonanza *,
+  .vsl-bonanza *::before,
+  .vsl-bonanza *::after { box-sizing: border-box; }
+  :where(.vsl-bonanza) :where(h1, h2, h3, p, ul, ol, dl, dt, dd) {
+    margin: 0;
+    padding: 0;
+  }
+  .vsl-bonanza ul,
+  .vsl-bonanza ol { list-style: none; }
+  .vsl-bonanza > main {
+    display: block;
+    margin: 0;
+    padding: 0;
+    background-color: var(--navy);
+    overflow: visible;
+    min-height: min-content;
+  }
+  .elementor-widget-html .elementor-widget-container:has(> .vsl-bonanza) {
+    padding: 0 !important;
+    margin: 0 !important;
+    max-width: none !important;
+    overflow: visible !important;
+  }
+  .elementor-section:has(.vsl-bonanza),
+  .elementor-container:has(.vsl-bonanza),
+  .elementor-column:has(.vsl-bonanza),
+  .elementor-column-wrap:has(.vsl-bonanza),
+  .elementor-widget-wrap:has(.vsl-bonanza),
+  .elementor-widget:has(.vsl-bonanza),
+  .e-con:has(.vsl-bonanza),
+  .e-con-inner:has(.vsl-bonanza) {
+    padding: 0 !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    margin-top: 0 !important;
+    max-width: 100% !important;
+    width: 100% !important;
+    overflow: visible !important;
+    height: auto !important;
+    max-height: none !important;
+  }
+  html:has(.vsl-bonanza),
+  body:has(.vsl-bonanza) {
+    overflow-x: clip;
+    max-width: 100%;
+  }
+
+  .vsl-bonanza .vsl-bz-grid {
+    width: min(1320px, calc(100% - 2 * clamp(20px, 5vw, var(--page-margin))));
+    margin-inline: auto;
+  }
+  .vsl-bonanza #bz-races,
+  .vsl-bonanza #bz-day,
+  .vsl-bonanza #bz-enter { scroll-margin-top: 96px; }
+
+  .vsl-bonanza .vsl-bz-section-title {
+    margin: 0 auto 0.3em;
+    font-family: var(--font-display);
+    font-size: var(--text-section);
+    font-weight: 700;
+    font-style: italic;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    line-height: 1.15;
+    text-align: center;
+    text-wrap: balance;
+    color: var(--circuit-white);
+  }
+  .vsl-bonanza .vsl-bz-section-title em { font-style: italic; color: var(--magenta); }
+  .vsl-bonanza .vsl-bz-section-sub {
+    margin: 0 auto clamp(2rem, 3.5vh, 2.75rem);
+    text-align: center;
+    text-wrap: balance;
+    font-size: var(--text-section-sub);
+    font-weight: 500;
+    line-height: 1.45;
+    max-width: 62ch;
+    color: rgba(234, 234, 234, 0.78);
+  }
+
+  .vsl-bonanza .vsl-bz-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 48px;
+    padding: 12px 30px;
+    font-family: var(--font-display);
+    font-size: 1rem;
+    font-weight: 700;
+    font-style: italic;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: #fff;
+    cursor: pointer;
+    border: 2px solid var(--magenta);
+    border-radius: 8px;
+    background-color: var(--magenta);
+    box-shadow: 0 4px 16px rgba(238, 38, 95, 0.25);
+    transition: background-color 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease, transform 0.14s ease;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .vsl-bonanza .vsl-bz-btn:hover {
+    background-color: #d41e52;
+    border-color: #d41e52;
+    box-shadow: 0 8px 28px rgba(238, 38, 95, 0.35);
+  }
+  .vsl-bonanza .vsl-bz-btn:active { transform: scale(0.98); }
+  .vsl-bonanza .vsl-bz-btn:focus-visible { outline: 3px solid var(--yellow); outline-offset: 4px; }
+  .vsl-bonanza .vsl-bz-btn--ghost {
+    background: transparent;
+    border-color: rgba(234, 234, 234, 0.35);
+    box-shadow: none;
+    color: #fff;
+  }
+  .vsl-bonanza .vsl-bz-btn--ghost:hover {
+    background: rgba(255, 255, 255, 0.08);
+    border-color: rgba(234, 234, 234, 0.6);
+    box-shadow: none;
+  }
+
+  /* White button for the red and blue lounge panels. */
+  .elementor-widget-html .vsl-bonanza a.vsl-bz-btn.vsl-bz-btn--light {
+    color: #10182B !important;
+    -webkit-text-fill-color: #10182B !important;
+  }
+  .vsl-bonanza .vsl-bz-btn--light {
+    background-color: #fff;
+    border-color: #fff;
+    color: var(--navy);
+    box-shadow: 0 6px 20px rgba(16, 24, 43, 0.28);
+  }
+  .vsl-bonanza .vsl-bz-btn--light:hover {
+    background-color: var(--circuit-white);
+    border-color: var(--circuit-white);
+    box-shadow: 0 10px 28px rgba(16, 24, 43, 0.36);
+  }
+
+  /* ── Hero ────────────────────────────────────────────────────────────── */
+  .vsl-bonanza .vsl-bz-hero {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    overflow: clip;
+    isolation: isolate;
+    width: 100%;
+    min-height: 68vh;
+    min-height: 68svh;
+    color: var(--circuit-white);
+    background-color: var(--navy);
+  }
+  .vsl-bonanza .vsl-bz-hero__bg {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    background-image: var(--bz-hero);
+    background-repeat: no-repeat;
+    background-position: center 42%;
+    background-size: cover;
+    transform-origin: 62% 40%;
+  }
+  .vsl-bonanza.vsl-bz-motion .vsl-bz-hero__bg { animation: vsl-bz-drift 28s ease-in-out infinite alternate; }
+  .vsl-bonanza .vsl-bz-hero::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background: linear-gradient(165deg, rgba(16, 24, 43, 0.92) 0%, rgba(16, 24, 43, 0.78) 42%, rgba(25, 27, 77, 0.93) 100%);
+  }
+  .vsl-bonanza .vsl-bz-hero__inner {
+    position: relative;
+    z-index: 3;
+    flex: 1 1 auto;
+    display: grid;
+    grid-template-columns: minmax(0, 0.95fr) minmax(320px, 1.05fr);
+    align-items: center;
+    gap: clamp(28px, 4vw, 56px);
+    padding: clamp(56px, 12vw, 108px) clamp(20px, 5vw, var(--page-margin)) clamp(40px, 7vw, 64px);
+    width: min(1480px, 100%);
+    margin: 0 auto;
+  }
+  .vsl-bonanza .vsl-bz-hero__copy {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    min-width: 0;
+  }
+
+  /* Start lights. Red one by one, out, then green. Click to run again. */
+  .vsl-bonanza .vsl-bz-hero button.vsl-bz-lights,
+  .vsl-bonanza .vsl-bz-hero button.vsl-bz-lights:hover,
+  .vsl-bonanza .vsl-bz-hero button.vsl-bz-lights:focus {
+    -webkit-appearance: none;
+    appearance: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0 0 16px;
+    padding: 10px 14px;
+    min-height: 0;
+    border: 1px solid rgba(234, 234, 234, 0.2);
+    border-radius: 999px;
+    background: rgba(16, 24, 43, 0.78);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.3);
+    cursor: pointer;
+    line-height: 0;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .vsl-bonanza .vsl-bz-hero button.vsl-bz-lights:hover { border-color: rgba(234, 234, 234, 0.45); }
+  .vsl-bonanza .vsl-bz-hero button.vsl-bz-lights:focus-visible { outline: 3px solid var(--yellow); outline-offset: 4px; }
+  .vsl-bonanza .vsl-bz-lights__pod {
+    display: block;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background-color: rgba(234, 234, 234, 0.14);
+    box-shadow: inset 0 0 0 1px rgba(234, 234, 234, 0.18);
+    transition: background-color 0.1s linear, box-shadow 0.1s linear;
+  }
+  .vsl-bonanza .vsl-bz-lights__pod.is-red {
+    background-color: var(--red);
+    box-shadow: 0 0 14px 2px rgba(210, 32, 38, 0.8);
+  }
+  .vsl-bonanza .vsl-bz-lights.is-go .vsl-bz-lights__pod {
+    background-color: var(--flag);
+    box-shadow: 0 0 12px 1px rgba(var(--flag-rgb), 0.55);
+  }
+
+  .vsl-bonanza .vsl-bz-hero__eyebrow {
+    display: inline-block;
+    margin: 0 0 18px;
+    padding: 8px 20px;
+    font-family: var(--font-display);
+    font-size: clamp(0.9rem, 0.7rem + 0.9vw, 1.1rem);
+    font-weight: 700;
+    font-style: italic;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: #fff;
+    background: linear-gradient(135deg, #D22026, #EE265F);
+    border-radius: 999px;
+  }
+  .vsl-bonanza .vsl-bz-hero__title {
+    margin: 0 0 0.4em;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-style: italic;
+    text-transform: uppercase;
+    line-height: 0.92;
+    letter-spacing: 0.02em;
+    color: #fff;
+  }
+  .vsl-bonanza .vsl-bz-hero__pre {
+    display: block;
+    font-size: clamp(1.5rem, 0.7rem + 3.4vw, 2.6rem);
+    letter-spacing: 0.08em;
+    color: var(--flag);
+  }
+  .vsl-bonanza .vsl-bz-hero__name {
+    display: block;
+    margin-top: 0.1em;
+    font-size: clamp(3rem, 0.9rem + 8vw, 5.4rem);
+    letter-spacing: 0.01em;
+  }
+  /* Lights out: the title kicks forward and the stat chips pop in turn. */
+  .vsl-bonanza.vsl-bz-motion .vsl-bz-hero.is-launched .vsl-bz-hero__name {
+    animation: vsl-bz-kick 0.6s var(--bz-ease) both;
+  }
+  .vsl-bonanza.vsl-bz-motion .vsl-bz-hero.is-launched .vsl-bz-stats li {
+    animation: vsl-bz-pop 0.5s var(--bz-ease) both;
+    animation-delay: calc(var(--bz-i, 0) * 70ms + 140ms);
+  }
+  .vsl-bonanza .vsl-bz-hero__sub {
+    margin: 0 0 1.4rem;
+    font-size: clamp(1.02rem, 0.94rem + 0.4vw, 1.18rem);
+    line-height: 1.55;
+    color: rgba(234, 234, 234, 0.9);
+    max-width: 46ch;
+  }
+  .vsl-bonanza .vsl-bz-stats {
+    display: grid;
+    grid-template-columns: repeat(4, auto);
+    gap: 10px;
+    margin: 0 0 1.5rem;
+  }
+  .vsl-bonanza .vsl-bz-stats li {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: 10px 16px;
+    border-radius: 10px;
+    background: rgba(234, 234, 234, 0.06);
+    border: 1px solid rgba(234, 234, 234, 0.16);
+    text-align: left;
+  }
+  .vsl-bonanza .vsl-bz-stats li:nth-child(2) { --bz-i: 1; }
+  .vsl-bonanza .vsl-bz-stats li:nth-child(3) { --bz-i: 2; }
+  .vsl-bonanza .vsl-bz-stats li:nth-child(4) { --bz-i: 3; }
+  .vsl-bonanza .vsl-bz-stats span {
+    font-family: var(--font-display);
+    font-size: 0.78rem;
+    font-weight: 700;
+    font-style: italic;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--mist);
+  }
+  .vsl-bonanza .vsl-bz-stats strong {
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    font-weight: 700;
+    line-height: 1.05;
+    color: #fff;
+    white-space: nowrap;
+  }
+  .vsl-bonanza .vsl-bz-hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 14px;
+    align-items: center;
+  }
+
+  /* ── Race spotlight (hero, desktop). Steps through the four races. ───── */
+  .vsl-bonanza .vsl-bz-spot {
+    position: relative;
+    width: 100%;
+    max-width: 580px;
+    margin-inline: auto;
+    padding: 22px 26px 20px;
+    border-radius: 20px;
+    overflow: hidden;
+    color: var(--circuit-white);
+    border: 1px solid rgba(234, 234, 234, 0.16);
+    background-color: var(--navy);
+    background-image:
+      linear-gradient(rgba(234, 234, 234, 0.04), rgba(234, 234, 234, 0.04)),
+      linear-gradient(160deg, var(--deep-indigo) 0%, var(--navy) 100%);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.18), 0 26px 60px rgba(0, 0, 0, 0.35);
+  }
+  .vsl-bonanza .vsl-bz-spot__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-style: italic;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    line-height: 1;
+  }
+  .vsl-bonanza .vsl-bz-spot__label {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 1.05rem;
+    color: #fff;
+  }
+  .vsl-bonanza .vsl-bz-spot__label::before {
+    content: '';
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--flag);
+    box-shadow: 0 0 0 0 rgba(var(--flag-rgb), 0.6);
+  }
+  .vsl-bonanza.vsl-bz-motion .vsl-bz-spot.is-auto .vsl-bz-spot__label::before { animation: vsl-bz-pulse 1.8s ease-out infinite; }
+  .vsl-bonanza .vsl-bz-spot button.vsl-bz-spot__toggle,
+  .vsl-bonanza .vsl-bz-spot button.vsl-bz-spot__toggle:hover,
+  .vsl-bonanza .vsl-bz-spot button.vsl-bz-spot__toggle:focus {
+    -webkit-appearance: none;
+    appearance: none;
+    margin: 0;
+    padding: 6px 12px;
+    min-height: 0;
+    border: 1px solid rgba(234, 234, 234, 0.22);
+    border-radius: 999px;
+    background: transparent;
+    box-shadow: none;
+    font-family: var(--font-display);
+    font-size: 0.8rem;
+    font-weight: 700;
+    font-style: italic;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    line-height: 1.2;
+    color: var(--mist);
+    cursor: pointer;
+  }
+  .vsl-bonanza .vsl-bz-spot button.vsl-bz-spot__toggle:hover { color: #fff; border-color: rgba(234, 234, 234, 0.5); }
+  .vsl-bonanza .vsl-bz-spot button.vsl-bz-spot__toggle:focus-visible,
+  .vsl-bonanza .vsl-bz-spot button.vsl-bz-spot__tab:focus-visible { outline: 3px solid var(--yellow); outline-offset: 3px; }
+
+  .vsl-bonanza .vsl-bz-spot__tabs {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 8px;
+    margin: 12px 0 18px;
+  }
+  .vsl-bonanza .vsl-bz-spot button.vsl-bz-spot__tab,
+  .vsl-bonanza .vsl-bz-spot button.vsl-bz-spot__tab:hover,
+  .vsl-bonanza .vsl-bz-spot button.vsl-bz-spot__tab:focus {
+    -webkit-appearance: none;
+    appearance: none;
+    display: block;
+    width: 100%;
+    margin: 0;
+    padding: 10px 0 6px;
+    min-height: 0;
+    border: 0;
+    border-radius: 4px;
+    background: transparent;
+    box-shadow: none;
+    font-family: var(--font-display);
+    font-size: 0.9rem;
+    font-weight: 700;
+    font-style: italic;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    text-align: left;
+    line-height: 1;
+    cursor: pointer;
+  }
+  .vsl-bonanza .vsl-bz-spot button.vsl-bz-spot__tab { color: var(--mist); }
+  .vsl-bonanza .vsl-bz-spot button.vsl-bz-spot__tab:hover,
+  .vsl-bonanza .vsl-bz-spot button.vsl-bz-spot__tab.is-active { color: #fff; }
+  .vsl-bonanza .vsl-bz-spot__bar {
+    display: block;
+    height: 4px;
+    margin-top: 8px;
+    border-radius: 2px;
+    overflow: hidden;
+    background: rgba(234, 234, 234, 0.18);
+  }
+  .vsl-bonanza .vsl-bz-spot__fill {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border-radius: 2px;
+    background: var(--flag);
+    transform: scaleX(0);
+    transform-origin: left center;
+  }
+  .vsl-bonanza .vsl-bz-spot__tab.is-done .vsl-bz-spot__fill { transform: scaleX(1); opacity: 0.45; }
+  .vsl-bonanza .vsl-bz-spot__tab.is-active .vsl-bz-spot__fill { transform: scaleX(1); }
+  .vsl-bonanza.vsl-bz-motion .vsl-bz-spot.is-auto .vsl-bz-spot__tab.is-active .vsl-bz-spot__fill {
+    animation: vsl-bz-fill 5s linear both;
+  }
+  .vsl-bonanza.vsl-bz-motion .vsl-bz-spot.is-auto:hover .vsl-bz-spot__fill,
+  .vsl-bonanza.vsl-bz-motion .vsl-bz-spot.is-auto:focus-within .vsl-bz-spot__fill,
+  .vsl-bonanza.vsl-bz-motion .vsl-bz-spot.is-hold .vsl-bz-spot__fill { animation-play-state: paused; }
+
+  .vsl-bonanza .vsl-bz-spot__stage { display: grid; }
+  .vsl-bonanza .vsl-bz-spot__panel {
+    grid-area: 1 / 1;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    min-width: 0;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateX(26px);
+  }
+  .vsl-bonanza .vsl-bz-spot__panel.is-active {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    transition: opacity 0.45s var(--bz-ease), transform 0.45s var(--bz-ease);
+  }
+  .vsl-bonanza .vsl-bz-spot__ghost,
+  .vsl-bonanza .vsl-bz-race__ghost,
+  .vsl-bonanza .vsl-bz-side__ghost {
+    position: absolute;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-style: italic;
+    line-height: 0.8;
+    letter-spacing: 0.02em;
+    color: transparent;
+    pointer-events: none;
+    -webkit-user-select: none;
+    user-select: none;
+  }
+  .vsl-bonanza .vsl-bz-spot__ghost {
+    top: 4px;
+    right: 0;
+    font-size: 9rem;
+    -webkit-text-stroke: 2px rgba(234, 234, 234, 0.14);
+  }
+  .vsl-bonanza .vsl-bz-spot__meta,
+  .vsl-bonanza .vsl-bz-race__slot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    font-family: var(--font-display);
+    font-size: 0.82rem;
+    font-weight: 700;
+    font-style: italic;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    line-height: 1.2;
+  }
+  .vsl-bonanza .vsl-bz-spot__meta { color: var(--mist); }
+  .vsl-bonanza .vsl-bz-spot__tag {
+    padding: 4px 10px;
+    border-radius: 999px;
+    letter-spacing: 0.1em;
+    background: rgba(234, 234, 234, 0.08);
+    border: 1px solid rgba(234, 234, 234, 0.22);
+    color: #fff;
+  }
+  .vsl-bonanza .vsl-bz-spot__tag--duel { background: var(--magenta); border-color: var(--magenta); }
+  .vsl-bonanza .vsl-bz-spot__time {
+    margin-top: 14px;
+    font-family: var(--font-display);
+    font-size: clamp(2.6rem, 1.6rem + 1.9vw, 3.4rem);
+    font-weight: 700;
+    font-style: italic;
+    line-height: 0.95;
+    color: var(--flag);
+    font-variant-numeric: tabular-nums;
+  }
+  .vsl-bonanza .vsl-bz-spot__name {
+    margin-top: 8px;
+    max-width: 14ch;
+    min-height: 2.1em;
+    font-family: var(--font-display);
+    font-size: clamp(1.8rem, 1.2rem + 1.1vw, 2.3rem);
+    font-weight: 700;
+    font-style: italic;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    line-height: 1.05;
+    color: #fff;
+  }
+  .vsl-bonanza .vsl-bz-spot__combo {
+    margin-top: 8px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    line-height: 1.3;
+    color: rgba(234, 234, 234, 0.9);
+  }
+  .vsl-bonanza .vsl-bz-spot__price {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    margin-top: 14px;
+    font-size: 1rem;
+    color: var(--mist);
+  }
+  .vsl-bonanza .vsl-bz-spot__price strong {
+    font-family: var(--font-display);
+    font-size: 2.4rem;
+    font-weight: 700;
+    font-style: italic;
+    line-height: 1;
+    color: #fff;
+  }
+  .vsl-bonanza .vsl-bz-spot__foot {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 18px;
+    padding-top: 14px;
+    border-top: 1px solid rgba(234, 234, 234, 0.14);
+  }
+  .vsl-bonanza .vsl-bz-spot__foot li {
+    padding: 6px 10px;
+    border-radius: 8px;
+    background: rgba(234, 234, 234, 0.04);
+    border: 1px solid rgba(234, 234, 234, 0.14);
+    font-family: var(--font-display);
+    font-size: 0.8rem;
+    font-weight: 700;
+    font-style: italic;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--mist);
+  }
+  .vsl-bonanza .vsl-bz-spot__foot b { color: #fff; font-weight: 700; }
+
+  .vsl-bonanza .vsl-bz-hero__finish {
+    position: relative;
+    z-index: 4;
+    flex-shrink: 0;
+    width: 100%;
+    height: var(--bz-finish-h);
+    background-color: var(--navy);
+    background-image: var(--bz-finish);
+    background-repeat: repeat-x;
+    background-position: center bottom;
+    background-size: auto 100%;
+    border-bottom: 1px solid #000;
+  }
+
+  /* ── Ticker (decoration; the same facts are in the cards below) ──────── */
+  .vsl-bonanza .vsl-bz-ticker {
+    overflow: hidden;
+    background: linear-gradient(135deg, #D22026, #EE265F);
+    color: #fff;
+  }
+  .vsl-bonanza .vsl-bz-ticker__track {
+    display: flex;
+    justify-content: center;
+    width: max-content;
+    min-width: 100%;
+  }
+  .vsl-bonanza .vsl-bz-ticker__track.is-rolling {
+    justify-content: flex-start;
+    min-width: 0;
+    animation: vsl-bz-ticker var(--bz-ticker-time, 40s) linear infinite;
+  }
+  .vsl-bonanza .vsl-bz-ticker:hover .vsl-bz-ticker__track.is-rolling { animation-play-state: paused; }
+  .vsl-bonanza .vsl-bz-ticker__set {
+    display: flex;
+    flex: 0 0 auto;
+    align-items: center;
+  }
+  .vsl-bonanza .vsl-bz-ticker__set li {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    padding: 12px 0;
+    font-family: var(--font-display);
+    font-size: 1.15rem;
+    font-weight: 700;
+    font-style: italic;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    line-height: 1.2;
+    white-space: nowrap;
+  }
+  .vsl-bonanza .vsl-bz-ticker__set li::after {
+    content: '///';
+    margin: 0 26px 0 14px;
+    letter-spacing: 0.02em;
+    color: rgba(16, 24, 43, 0.55);
+  }
+  .vsl-bonanza .vsl-bz-ticker__set span {
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    color: rgba(255, 255, 255, 0.86);
+  }
+
+  /* ── Shared light / dark sections ────────────────────────────────────── */
+  .vsl-bonanza .vsl-bz-lineup,
+  .vsl-bonanza .vsl-bz-enter {
+    background: #F4F5F9;
+    padding: clamp(56px, 8vh, 96px) 0;
+    color: var(--navy);
+    overflow-x: clip;
+  }
+  .vsl-bonanza .vsl-bz-lineup .vsl-bz-section-title,
+  .vsl-bonanza .vsl-bz-enter .vsl-bz-section-title { color: var(--navy); }
+  .vsl-bonanza .vsl-bz-lineup .vsl-bz-section-sub,
+  .vsl-bonanza .vsl-bz-enter .vsl-bz-section-sub { color: var(--muted); }
+
+  .vsl-bonanza .vsl-bz-day {
+    padding: clamp(56px, 8vh, 96px) 0;
+    color: var(--circuit-white);
+    background: linear-gradient(160deg, var(--deep-indigo) 0%, var(--blue) 100%);
+  }
+  .vsl-bonanza .vsl-bz-day .vsl-bz-section-title em { color: var(--flag); }
+
+  /* ── Race cards, set out like a starting grid ────────────────────────── */
+  .vsl-bonanza .vsl-bz-races {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 24px;
+    padding-bottom: 66px;
+  }
+  .vsl-bonanza .vsl-bz-race {
+    grid-column: span 3;
+    position: relative;
+    top: calc(var(--bz-i, 0) * 22px);
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    min-height: 100%;
+    padding: 24px 22px 20px;
+    border-radius: 16px;
+    overflow: hidden;
+    background: #fff;
+    border: 1px solid rgba(16, 24, 43, 0.12);
+    box-shadow: 0 16px 40px -28px rgba(16, 24, 43, 0.45);
+    transition: transform 0.28s var(--bz-ease), box-shadow 0.28s var(--bz-ease), border-color 0.28s ease;
+  }
+  .vsl-bonanza .vsl-bz-race:nth-child(2) { --bz-i: 1; }
+  .vsl-bonanza .vsl-bz-race:nth-child(3) { --bz-i: 2; }
+  .vsl-bonanza .vsl-bz-race:nth-child(4) { --bz-i: 3; }
+  /* Painted grid-slot bracket along the top edge. */
+  .vsl-bonanza .vsl-bz-race::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 6px;
+    background: var(--blue);
+    transform-origin: left center;
+    transition: background-color 0.28s ease;
+  }
+  .vsl-bonanza .vsl-bz-race__ghost {
+    right: 16px;
+    bottom: 18px;
+    font-size: 5rem;
+    -webkit-text-stroke: 2px rgba(16, 24, 43, 0.13);
+    transition: -webkit-text-stroke-color 0.28s ease, transform 0.28s var(--bz-ease);
+  }
+  .vsl-bonanza .vsl-bz-race__slot { position: relative; color: var(--slate-violet); }
+  .vsl-bonanza .vsl-bz-race__tag {
+    padding: 4px 10px;
+    border-radius: 999px;
+    letter-spacing: 0.1em;
+    background: rgba(41, 56, 147, 0.1);
+    border: 1px solid rgba(41, 56, 147, 0.22);
+    color: var(--blue);
+  }
+  .vsl-bonanza .vsl-bz-race__time {
+    position: relative;
+    margin-top: 16px;
+    font-family: var(--font-display);
+    font-size: clamp(1.9rem, 1.5rem + 0.9vw, 2.3rem);
+    font-weight: 700;
+    font-style: italic;
+    line-height: 1;
+    letter-spacing: 0.01em;
+    color: var(--magenta);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  .vsl-bonanza .vsl-bz-race h3,
+  .vsl-bonanza .vsl-bz-stop h3,
+  .vsl-bonanza .vsl-bz-side h3 {
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    font-weight: 700;
+    font-style: italic;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    line-height: 1.05;
+    color: var(--navy);
+  }
+  .vsl-bonanza .vsl-bz-race h3 { position: relative; margin-top: 10px; }
+  .vsl-bonanza .vsl-bz-race__who {
+    margin-top: 6px;
+    margin-bottom: 18px;
+    font-size: 1rem;
+    line-height: 1.4;
+    color: var(--muted);
+  }
+  .vsl-bonanza .vsl-bz-race__facts {
+    width: 100%;
+    margin-top: auto;
+  }
+  .vsl-bonanza .vsl-bz-race__facts > div {
+    display: grid;
+    grid-template-columns: 60px minmax(0, 1fr);
+    align-items: baseline;
+    gap: 10px;
+    padding: 9px 0;
+    border-top: 1px solid rgba(16, 24, 43, 0.08);
+  }
+  .vsl-bonanza .vsl-bz-race__facts dt {
+    font-family: var(--font-display);
+    font-size: 0.8rem;
+    font-weight: 700;
+    font-style: italic;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--slate-violet);
+  }
+  .vsl-bonanza .vsl-bz-race__facts dd {
+    font-size: 1.05rem;
+    font-weight: 600;
+    line-height: 1.3;
+    color: var(--navy);
+  }
+  .vsl-bonanza .vsl-bz-race__cost {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    width: 100%;
+    padding-top: 14px;
+    border-top: 1px solid rgba(16, 24, 43, 0.08);
+  }
+  .vsl-bonanza .vsl-bz-race__price {
+    font-family: var(--font-display);
+    font-size: 2.6rem;
+    font-weight: 700;
+    font-style: italic;
+    line-height: 1;
+    letter-spacing: 0.01em;
+    color: var(--navy);
+  }
+  .vsl-bonanza .vsl-bz-race__per {
+    font-size: 1rem;
+    line-height: 1.3;
+    color: var(--muted);
+  }
+  /* The intercity finale is the dark card. */
+  .vsl-bonanza .vsl-bz-race--finale {
+    background: var(--navy);
+    border-color: var(--navy);
+    box-shadow: 0 18px 40px rgba(16, 24, 43, 0.18);
+  }
+  .vsl-bonanza .vsl-bz-race--finale::before { background: var(--magenta); }
+  .vsl-bonanza .vsl-bz-race--finale .vsl-bz-race__ghost { -webkit-text-stroke-color: rgba(234, 234, 234, 0.2); }
+  .vsl-bonanza .vsl-bz-race--finale .vsl-bz-race__slot, .vsl-bonanza .vsl-bz-race--finale .vsl-bz-race__who, .vsl-bonanza .vsl-bz-race--finale .vsl-bz-race__facts dt, .vsl-bonanza .vsl-bz-race--finale .vsl-bz-race__per { color: var(--mist); }
+  .vsl-bonanza .vsl-bz-race--finale .vsl-bz-race__tag {
+    background: var(--magenta);
+    border-color: var(--magenta);
+    color: #fff;
+  }
+  .vsl-bonanza .vsl-bz-race--finale .vsl-bz-race__time { color: var(--flag); }
+  .vsl-bonanza .vsl-bz-race--finale h3, .vsl-bonanza .vsl-bz-race--finale .vsl-bz-race__facts dd, .vsl-bonanza .vsl-bz-race--finale .vsl-bz-race__price { color: #fff; }
+  .vsl-bonanza .vsl-bz-race--finale .vsl-bz-race__facts > div, .vsl-bonanza .vsl-bz-race--finale .vsl-bz-race__cost { border-top-color: rgba(234, 234, 234, 0.16); }
+
+  @media (hover: hover) {
+    .vsl-bonanza .vsl-bz-race:hover {
+      transform: translateY(-8px);
+      border-color: rgba(238, 38, 95, 0.55);
+      box-shadow: 0 28px 50px -26px rgba(16, 24, 43, 0.55);
+    }
+    .vsl-bonanza .vsl-bz-race:hover::before { background: var(--magenta); }
+    .vsl-bonanza .vsl-bz-race:hover .vsl-bz-race__ghost {
+      -webkit-text-stroke-color: rgba(238, 38, 95, 0.6);
+      transform: translateX(-4px);
+    }
+    .vsl-bonanza .vsl-bz-side:hover { transform: translateY(-6px); }
+    .vsl-bonanza .vsl-bz-side:hover .vsl-bz-side__ghost { transform: translateX(-10px); }
+  }
+
+  /* ── Running order: one line from check-in to the finale ─────────────── */
+  .vsl-bonanza .vsl-bz-track {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 0 20px;
+    padding-top: 40px;
+  }
+  .vsl-bonanza .vsl-bz-track::before,
+  .vsl-bonanza .vsl-bz-track::after {
+    content: '';
+    position: absolute;
+    top: 8px;
+    left: 0;
+    right: 0;
+    height: 4px;
+    border-radius: 2px;
+  }
+  .vsl-bonanza .vsl-bz-track::before { background: rgba(234, 234, 234, 0.2); }
+  .vsl-bonanza .vsl-bz-track::after {
+    background: var(--flag);
+    box-shadow: 0 0 14px rgba(var(--flag-rgb), 0.55);
+    transform-origin: left top;
+    transition: transform 2.6s linear;
+  }
+  .vsl-bonanza .vsl-bz-stop {
+    position: relative;
+    min-width: 0;
+    transition: opacity 0.5s var(--bz-ease), transform 0.5s var(--bz-ease);
+    transition-delay: calc(var(--bz-i, 0) * 0.43s);
+  }
+  .vsl-bonanza .vsl-bz-stop:nth-child(2) { --bz-i: 1; }
+  .vsl-bonanza .vsl-bz-stop:nth-child(3) { --bz-i: 2; }
+  .vsl-bonanza .vsl-bz-stop:nth-child(4) { --bz-i: 3; }
+  .vsl-bonanza .vsl-bz-stop:nth-child(5) { --bz-i: 4; }
+  .vsl-bonanza .vsl-bz-stop:nth-child(6) { --bz-i: 5; }
+  .vsl-bonanza .vsl-bz-stop::before {
+    content: '';
+    position: absolute;
+    z-index: 1;
+    top: -40px;
+    left: 0;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: var(--flag);
+    box-shadow: 0 0 0 5px rgba(16, 24, 43, 0.5), 0 0 16px rgba(var(--flag-rgb), 0.7);
+    transition: background-color 0.3s ease, box-shadow 0.3s ease, transform 0.3s var(--bz-ease);
+    transition-delay: inherit;
+  }
+  .vsl-bonanza .vsl-bz-stop__time {
+    font-family: var(--font-display);
+    font-size: clamp(1.7rem, 1.2rem + 1vw, 2.2rem);
+    font-weight: 700;
+    font-style: italic;
+    line-height: 1;
+    letter-spacing: 0.02em;
+    color: var(--flag);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  .vsl-bonanza .vsl-bz-stop__kicker {
+    display: inline-block;
+    margin-top: 12px;
+    padding: 3px 9px;
+    border-radius: 6px;
+    font-family: var(--font-display);
+    font-size: 0.78rem;
+    font-weight: 700;
+    font-style: italic;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    line-height: 1.2;
+    color: #fff;
+    background: rgba(234, 234, 234, 0.1);
+    border: 1px solid rgba(234, 234, 234, 0.22);
+  }
+  .vsl-bonanza .vsl-bz-stop__kicker--must {
+    background: rgba(238, 38, 95, 0.22);
+    border-color: rgba(238, 38, 95, 0.6);
+  }
+  .vsl-bonanza .vsl-bz-stop h3 { margin-top: 8px; font-size: 1.3rem; color: #fff; }
+  .vsl-bonanza .vsl-bz-stop__note {
+    margin-top: 6px;
+    font-size: 1rem;
+    line-height: 1.4;
+    color: rgba(234, 234, 234, 0.86);
+  }
+  /* Before the line reaches a stop, the stop is dim. */
+  .vsl-bonanza.vsl-bz-motion .vsl-bz-track:not(.is-in)::after { transform: scaleX(0); transition: none; }
+  .vsl-bonanza.vsl-bz-motion .vsl-bz-track:not(.is-in) .vsl-bz-stop {
+    opacity: 0.25;
+    transform: translateY(10px);
+    transition: none;
+  }
+  .vsl-bonanza.vsl-bz-motion .vsl-bz-track:not(.is-in) .vsl-bz-stop::before {
+    background: var(--deep-indigo);
+    box-shadow: 0 0 0 2px rgba(234, 234, 234, 0.35);
+    transform: scale(0.7);
+    transition: none;
+  }
+
+  /* ── Houston vs Dallas ───────────────────────────────────────────────── */
+  .vsl-bonanza .vsl-bz-duel {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 32px;
+    max-width: 1120px;
+    margin-inline: auto;
+  }
+  .vsl-bonanza .vsl-bz-side {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    min-height: 100%;
+    padding: 34px 32px 32px;
+    border-radius: 20px;
+    overflow: hidden;
+    color: #fff;
+    box-shadow: 0 22px 46px -24px rgba(16, 24, 43, 0.6);
+    outline: 0 solid transparent;
+    transition: transform 0.28s var(--bz-ease), outline-color 0.2s ease;
+  }
+  .vsl-bonanza .vsl-bz-side--hou {
+    background-color: var(--red);
+    background-image: linear-gradient(rgba(16, 24, 43, 0.07), rgba(16, 24, 43, 0.07)), linear-gradient(135deg, #D22026, #EE265F);
+  }
+  .vsl-bonanza .vsl-bz-side--dal {
+    background-color: var(--deep-indigo);
+    background-image: linear-gradient(rgba(234, 234, 234, 0.07), rgba(234, 234, 234, 0.07)), linear-gradient(135deg, #191B4D, #293893);
+  }
+  .vsl-bonanza .vsl-bz-side.is-current { outline: 4px solid var(--navy); outline-offset: 3px; }
+  .vsl-bonanza .vsl-bz-side__ghost {
+    right: -10px;
+    bottom: -6px;
+    font-size: clamp(7rem, 3rem + 11vw, 12rem);
+    -webkit-text-stroke: 2px rgba(255, 255, 255, 0.22);
+    transition: transform 0.4s var(--bz-ease);
+  }
+  .vsl-bonanza .vsl-bz-side__you {
+    position: absolute;
+    z-index: 1;
+    top: 20px;
+    right: 20px;
+    padding: 5px 11px;
+    border-radius: 6px;
+    font-family: var(--font-display);
+    font-size: 0.82rem;
+    font-weight: 700;
+    font-style: italic;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    line-height: 1.2;
+    background: var(--navy);
+    color: #fff;
+  }
+  .vsl-bonanza .vsl-bz-side__kicker {
+    position: relative;
+    font-family: var(--font-display);
+    font-size: 0.95rem;
+    font-weight: 700;
+    font-style: italic;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.86);
+  }
+  .vsl-bonanza .vsl-bz-side h3 {
+    position: relative;
+    margin-top: 6px;
+    font-size: clamp(2.2rem, 1.4rem + 2.4vw, 3.4rem);
+    line-height: 0.95;
+    color: #fff;
+  }
+  .vsl-bonanza .vsl-bz-side__addr {
+    position: relative;
+    margin-top: 12px;
+    font-size: 1.05rem;
+    line-height: 1.5;
+    color: rgba(255, 255, 255, 0.92);
+  }
+  .vsl-bonanza .vsl-bz-side .vsl-bz-btn { position: relative; margin-top: 24px; }
+  .vsl-bonanza .vsl-bz-duel__vs {
+    position: absolute;
+    z-index: 2;
+    top: 50%;
+    left: 50%;
+    display: grid;
+    place-items: center;
+    width: 64px;
+    height: 64px;
+    margin: -32px 0 0 -32px;
+    border-radius: 50%;
+    background: var(--navy);
+    border: 4px solid #F4F5F9;
+    font-family: var(--font-display);
+    font-size: 1.45rem;
+    font-weight: 700;
+    font-style: italic;
+    letter-spacing: 0.04em;
+    line-height: 1;
+    color: var(--flag);
+    pointer-events: none;
+  }
+
+  /* ── Reveals (only with .vsl-bz-motion; without it nothing is hidden) ── */
+  .vsl-bonanza.vsl-bz-motion [data-bz-reveal="rise"]:not(.is-in),
+  .vsl-bonanza.vsl-bz-motion [data-bz-reveal="left"]:not(.is-in),
+  .vsl-bonanza.vsl-bz-motion [data-bz-reveal="right"]:not(.is-in),
+  .vsl-bonanza.vsl-bz-motion [data-bz-reveal="pop"]:not(.is-in) { opacity: 0; }
+  .vsl-bonanza.vsl-bz-motion [data-bz-reveal="rise"].is-in {
+    animation: vsl-bz-rise 0.7s var(--bz-ease) backwards;
+    animation-delay: calc(var(--bz-i, 0) * 110ms);
+  }
+  .vsl-bonanza.vsl-bz-motion [data-bz-reveal="left"].is-in { animation: vsl-bz-from-left 0.7s var(--bz-ease) backwards; }
+  .vsl-bonanza.vsl-bz-motion [data-bz-reveal="right"].is-in { animation: vsl-bz-from-right 0.7s var(--bz-ease) backwards; }
+  .vsl-bonanza.vsl-bz-motion [data-bz-reveal="pop"].is-in { animation: vsl-bz-vs 0.75s var(--bz-ease) 0.45s backwards; }
+  .vsl-bonanza.vsl-bz-motion .vsl-bz-race.is-in::before {
+    animation: vsl-bz-fill 0.6s var(--bz-ease) backwards;
+    animation-delay: calc(var(--bz-i, 0) * 110ms + 250ms);
+  }
+
+  @keyframes vsl-bz-drift {
+    from { transform: scale(1); }
+    to { transform: scale(1.09); }
+  }
+  @keyframes vsl-bz-kick {
+    0% { transform: translateX(-22px) skewX(-9deg); opacity: 0.35; }
+    60% { transform: translateX(5px) skewX(1.5deg); opacity: 1; }
+    100% { transform: none; opacity: 1; }
+  }
+  @keyframes vsl-bz-pop {
+    0% { transform: scale(0.9); }
+    55% { transform: scale(1.06); }
+    100% { transform: none; }
+  }
+  @keyframes vsl-bz-fill {
+    from { transform: scaleX(0); }
+    to { transform: scaleX(1); }
+  }
+  @keyframes vsl-bz-pulse {
+    0% { box-shadow: 0 0 0 0 rgba(var(--flag-rgb), 0.6); }
+    100% { box-shadow: 0 0 0 10px rgba(var(--flag-rgb), 0); }
+  }
+  @keyframes vsl-bz-ticker {
+    from { transform: translateX(0); }
+    to { transform: translateX(var(--bz-ticker-shift, -50%)); }
+  }
+  @keyframes vsl-bz-rise {
+    from { opacity: 0; transform: translateY(34px); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes vsl-bz-from-left {
+    from { opacity: 0; transform: translateX(-70px); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes vsl-bz-from-right {
+    from { opacity: 0; transform: translateX(70px); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes vsl-bz-vs {
+    0% { opacity: 0; transform: scale(0.3) rotate(-18deg); }
+    55% { opacity: 1; transform: scale(1.18) rotate(6deg); }
+    75% { transform: scale(0.95) rotate(-3deg); }
+    100% { opacity: 1; transform: none; }
+  }
+
+  /* The site reveal script shifts sections until an observer fires. On mobile
+     that observer can miss, so the page loads sitting off to the left. */
+  .vsl-bonanza [hidden] { display: none !important; }
+  .vsl-bonanza [class*="vsl-reveal"],
+  .vsl-bonanza [class*="vsl-reveal"] [data-vsl-stagger] {
+    opacity: 1 !important;
+    transform: none !important;
+    visibility: visible !important;
+    transition: none !important;
+    animation: none !important;
+  }
+
+  @media (max-width: 1180px) {
+    .vsl-bonanza .vsl-bz-races { padding-bottom: 0; }
+    .vsl-bonanza .vsl-bz-race { grid-column: span 6; top: 0; }
+  }
+  @media (max-width: 1024px) {
+    .vsl-bonanza .vsl-bz-hero__inner { grid-template-columns: minmax(0, 1fr); }
+    .vsl-bonanza .vsl-bz-spot { display: none; }
+    .vsl-bonanza .vsl-bz-hero__copy { align-items: center; text-align: center; }
+    .vsl-bonanza .vsl-bz-hero__sub { margin-inline: auto; }
+    .vsl-bonanza .vsl-bz-hero__actions { justify-content: center; }
+  }
+  @media (max-width: 900px) {
+    /* The running order turns into a vertical line down the left. */
+    .vsl-bonanza .vsl-bz-track {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 26px;
+      max-width: 520px;
+      margin-inline: auto;
+      padding-top: 0;
+      padding-left: 44px;
+    }
+    .vsl-bonanza .vsl-bz-track::before,
+    .vsl-bonanza .vsl-bz-track::after {
+      top: 6px;
+      bottom: 6px;
+      left: 8px;
+      right: auto;
+      width: 4px;
+      height: auto;
+    }
+    .vsl-bonanza.vsl-bz-motion .vsl-bz-track:not(.is-in)::after { transform: scaleY(0); }
+    .vsl-bonanza .vsl-bz-stop::before { top: 4px; left: -44px; }
+    .vsl-bonanza .vsl-bz-stop__kicker { margin-top: 8px; }
+  }
+  @media (max-width: 760px) {
+    .vsl-bonanza .vsl-bz-duel { grid-template-columns: minmax(0, 1fr); max-width: 560px; gap: 40px; }
+    .vsl-bonanza .vsl-bz-side { padding: 28px 24px 26px; }
+    .vsl-bonanza.vsl-bz-motion [data-bz-reveal="left"].is-in,
+    .vsl-bonanza.vsl-bz-motion [data-bz-reveal="right"].is-in { animation-name: vsl-bz-rise; }
+    .vsl-bonanza .vsl-bz-duel__vs { width: 56px; height: 56px; margin: -28px 0 0 -28px; font-size: 1.25rem; }
+  }
+  @media (max-width: 640px) {
+    .vsl-bonanza .vsl-bz-hero { min-height: 0; }
+    .vsl-bonanza .vsl-bz-hero__inner { padding-top: 64px; }
+    .vsl-bonanza .vsl-bz-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); width: 100%; }
+    .vsl-bonanza .vsl-bz-hero__actions { width: 100%; }
+    .vsl-bonanza .vsl-bz-hero__actions .vsl-bz-btn,
+    .vsl-bonanza .vsl-bz-side .vsl-bz-btn { width: 100%; }
+    .vsl-bonanza .vsl-bz-race { grid-column: span 12; }
+    .vsl-bonanza .vsl-bz-races { max-width: 560px; margin-inline: auto; }
+    .vsl-bonanza .vsl-bz-race__who { margin-bottom: 14px; }
+    .vsl-bonanza .vsl-bz-ticker__set li { font-size: 1rem; padding: 10px 0; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .vsl-bonanza *,
+    .vsl-bonanza *::before,
+    .vsl-bonanza *::after {
+      transition: none !important;
+      animation: none !important;
+    }
+  }
+</style>
+
+<!-- CONFIRM: fill register.houston / register.dallas with each lounge's sign-up link once it exists. -->
+<div class="vsl-bonanza" data-vsl-config='{"register":{"houston":"","dallas":""}}'>
+  <main id="primary-content">
+
+    <!-- ═══════ HERO ═══════ -->
+    <section class="vsl-bz-hero" id="bz-hero" aria-labelledby="bz-hero-title">
+      <div class="vsl-bz-hero__bg" aria-hidden="true"></div>
+      <div class="vsl-bz-hero__inner">
+        <div class="vsl-bz-hero__copy">
+          <button type="button" class="vsl-bz-lights" data-bz-lights aria-label="Run the start lights again">
+            <span class="vsl-bz-lights__pod"></span>
+            <span class="vsl-bz-lights__pod"></span>
+            <span class="vsl-bz-lights__pod"></span>
+            <span class="vsl-bz-lights__pod"></span>
+            <span class="vsl-bz-lights__pod"></span>
+          </button>
+          <!-- CONFIRM: date. The PDF says Dec 27 twice; its intro mentions Dec 30. -->
+          <span class="vsl-bz-hero__eyebrow">Houston &amp; Dallas &middot; Sun Dec 27, 2026</span>
+          <h1 class="vsl-bz-hero__title" id="bz-hero-title">
+            <span class="vsl-bz-hero__pre">2026 End of Year</span>
+            <span class="vsl-bz-hero__name">Racing Bonanza</span>
+          </h1>
+          <p class="vsl-bz-hero__sub">Four races in one afternoon: women&rsquo;s, student, open class and an intercity finale.</p>
+          <ul class="vsl-bz-stats" aria-label="Event details">
+            <li><span>Date</span><strong>Sun, Dec 27</strong></li>
+            <li><span>Time</span><strong>12&ndash;5 PM</strong></li>
+            <li><span>Races</span><strong>4</strong></li>
+            <li><span>Entry</span><strong>From $15</strong></li>
+          </ul>
+          <div class="vsl-bz-hero__actions">
+            <a class="vsl-bz-btn" href="#bz-enter" data-bz-scroll>Reserve a spot</a>
+            <a class="vsl-bz-btn vsl-bz-btn--ghost" href="#bz-races" data-bz-scroll>See the races</a>
+          </div>
+        </div>
+
+        <!-- Race spotlight. The same four races are listed in full in the section below. -->
+        <div class="vsl-bz-spot" data-bz-spot>
+          <div class="vsl-bz-spot__head">
+            <span class="vsl-bz-spot__label">On the card</span>
+            <button type="button" class="vsl-bz-spot__toggle" data-bz-spot-toggle hidden>Pause</button>
+          </div>
+          <div class="vsl-bz-spot__tabs" role="tablist" aria-label="Races">
+            <button type="button" class="vsl-bz-spot__tab is-active" role="tab" id="bz-spot-t1" aria-controls="bz-spot-p1" aria-selected="true">Race 1<span class="vsl-bz-spot__bar"><span class="vsl-bz-spot__fill"></span></span></button>
+            <button type="button" class="vsl-bz-spot__tab" role="tab" id="bz-spot-t2" aria-controls="bz-spot-p2" aria-selected="false" tabindex="-1">Race 2<span class="vsl-bz-spot__bar"><span class="vsl-bz-spot__fill"></span></span></button>
+            <button type="button" class="vsl-bz-spot__tab" role="tab" id="bz-spot-t3" aria-controls="bz-spot-p3" aria-selected="false" tabindex="-1">Race 3<span class="vsl-bz-spot__bar"><span class="vsl-bz-spot__fill"></span></span></button>
+            <button type="button" class="vsl-bz-spot__tab" role="tab" id="bz-spot-t4" aria-controls="bz-spot-p4" aria-selected="false" tabindex="-1">Race 4<span class="vsl-bz-spot__bar"><span class="vsl-bz-spot__fill"></span></span></button>
+          </div>
+          <div class="vsl-bz-spot__stage">
+            <div class="vsl-bz-spot__panel is-active" role="tabpanel" id="bz-spot-p1" aria-labelledby="bz-spot-t1">
+              <span class="vsl-bz-spot__ghost" aria-hidden="true">01</span>
+              <p class="vsl-bz-spot__meta"><span class="vsl-bz-spot__tag">Women only</span></p>
+              <p class="vsl-bz-spot__time">1:00 PM</p>
+              <p class="vsl-bz-spot__name">Women&rsquo;s Race of Champions</p>
+              <p class="vsl-bz-spot__combo">Mygale F4 at Monza</p>
+              <p class="vsl-bz-spot__price"><strong>$15</strong> per driver</p>
+            </div>
+            <div class="vsl-bz-spot__panel" role="tabpanel" id="bz-spot-p2" aria-labelledby="bz-spot-t2">
+              <span class="vsl-bz-spot__ghost" aria-hidden="true">02</span>
+              <p class="vsl-bz-spot__meta"><span class="vsl-bz-spot__tag">Students only</span></p>
+              <p class="vsl-bz-spot__time">2:00 PM</p>
+              <p class="vsl-bz-spot__name">Student Race of Champions</p>
+              <p class="vsl-bz-spot__combo">TCR at Road Atlanta Club</p>
+              <p class="vsl-bz-spot__price"><strong>$25</strong> per driver</p>
+            </div>
+            <div class="vsl-bz-spot__panel" role="tabpanel" id="bz-spot-p3" aria-labelledby="bz-spot-t3">
+              <span class="vsl-bz-spot__ghost" aria-hidden="true">03</span>
+              <p class="vsl-bz-spot__meta"><span class="vsl-bz-spot__tag">Open to everyone</span></p>
+              <p class="vsl-bz-spot__time">3:00 PM</p>
+              <p class="vsl-bz-spot__name">Open Class</p>
+              <p class="vsl-bz-spot__combo">GT3 class at Donington Park National</p>
+              <p class="vsl-bz-spot__price"><strong>$35</strong> per driver</p>
+            </div>
+            <div class="vsl-bz-spot__panel" role="tabpanel" id="bz-spot-p4" aria-labelledby="bz-spot-t4">
+              <span class="vsl-bz-spot__ghost" aria-hidden="true">04</span>
+              <p class="vsl-bz-spot__meta"><span class="vsl-bz-spot__tag vsl-bz-spot__tag--duel">Houston vs Dallas</span></p>
+              <p class="vsl-bz-spot__time">4:00 PM</p>
+              <p class="vsl-bz-spot__name">Intercity Finale</p>
+              <p class="vsl-bz-spot__combo">IndyCar at Watkins Glen</p>
+              <p class="vsl-bz-spot__price"><strong>$35</strong> per driver</p>
+            </div>
+          </div>
+          <ul class="vsl-bz-spot__foot">
+            <li><b>12:00 PM</b> Check-in</li>
+            <li><b>12:30 PM</b> Drivers briefing</li>
+          </ul>
+        </div>
+      </div>
+      <div class="vsl-bz-hero__finish" role="presentation" aria-hidden="true"></div>
+    </section>
+
+    <!-- Ticker: decoration only. The script repeats the list to fill the width and rolls it. -->
+    <div class="vsl-bz-ticker" aria-hidden="true">
+      <div class="vsl-bz-ticker__track" data-bz-ticker>
+        <ul class="vsl-bz-ticker__set">
+          <li>Women&rsquo;s Race of Champions <span>Mygale F4 at Monza</span></li>
+          <li>Student Race of Champions <span>TCR at Road Atlanta Club</span></li>
+          <li>Open Class <span>GT3 class at Donington Park National</span></li>
+          <li>Intercity Finale <span>IndyCar at Watkins Glen</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- ═══════ THE RACES ═══════ -->
+    <section class="vsl-bz-lineup" id="bz-races" aria-labelledby="bz-races-title">
+      <div class="vsl-bz-grid">
+        <div data-bz-reveal="rise">
+          <h2 class="vsl-bz-section-title" id="bz-races-title">Four races, <em>one afternoon</em></h2>
+          <p class="vsl-bz-section-sub">Races 1 to 3 run separately in Houston and Dallas. Race 4 puts both cities in the same race.</p>
+        </div>
+        <div class="vsl-bz-races">
+
+          <article class="vsl-bz-race" data-bz-reveal="rise">
+            <span class="vsl-bz-race__ghost" aria-hidden="true">01</span>
+            <p class="vsl-bz-race__slot"><span>Race 1</span></p>
+            <p class="vsl-bz-race__time">1:00&ndash;1:45 PM</p>
+            <h3>Women&rsquo;s Race of Champions</h3>
+            <p class="vsl-bz-race__who">Women only.</p>
+            <dl class="vsl-bz-race__facts">
+              <div><dt>Car</dt><dd>Mygale F4</dd></div>
+              <div><dt>Track</dt><dd>Monza</dd></div>
+              <div><dt>Spots</dt><dd>20 in each city</dd></div>
+            </dl>
+            <div class="vsl-bz-race__cost">
+              <p class="vsl-bz-race__price">$15</p>
+              <p class="vsl-bz-race__per">per driver</p>
+            </div>
+          </article>
+
+          <article class="vsl-bz-race" data-bz-reveal="rise">
+            <span class="vsl-bz-race__ghost" aria-hidden="true">02</span>
+            <p class="vsl-bz-race__slot"><span>Race 2</span></p>
+            <p class="vsl-bz-race__time">2:00&ndash;2:45 PM</p>
+            <h3>Student Race of Champions</h3>
+            <p class="vsl-bz-race__who">Middle school, high school and college students only.</p>
+            <dl class="vsl-bz-race__facts">
+              <div><dt>Car</dt><dd>TCR</dd></div>
+              <div><dt>Track</dt><dd>Road Atlanta Club</dd></div>
+              <div><dt>Spots</dt><dd>30 in each city</dd></div>
+            </dl>
+            <div class="vsl-bz-race__cost">
+              <p class="vsl-bz-race__price">$25</p>
+              <p class="vsl-bz-race__per">per driver</p>
+            </div>
+          </article>
+
+          <article class="vsl-bz-race" data-bz-reveal="rise">
+            <span class="vsl-bz-race__ghost" aria-hidden="true">03</span>
+            <p class="vsl-bz-race__slot"><span>Race 3</span></p>
+            <p class="vsl-bz-race__time">3:00&ndash;3:45 PM</p>
+            <h3>Open Class</h3>
+            <p class="vsl-bz-race__who">Open to everyone.</p>
+            <dl class="vsl-bz-race__facts">
+              <div><dt>Car</dt><dd>GT3 class</dd></div>
+              <div><dt>Track</dt><dd>Donington Park National</dd></div>
+              <div><dt>Spots</dt><dd>35 in each city</dd></div>
+            </dl>
+            <div class="vsl-bz-race__cost">
+              <p class="vsl-bz-race__price">$35</p>
+              <p class="vsl-bz-race__per">per driver</p>
+            </div>
+          </article>
+
+          <article class="vsl-bz-race vsl-bz-race--finale" data-bz-reveal="rise">
+            <span class="vsl-bz-race__ghost" aria-hidden="true">04</span>
+            <p class="vsl-bz-race__slot"><span>Race 4</span><span class="vsl-bz-race__tag">Houston vs Dallas</span></p>
+            <p class="vsl-bz-race__time">4:00&ndash;4:45 PM</p>
+            <h3>Intercity Finale</h3>
+            <p class="vsl-bz-race__who">Optional fourth race.</p>
+            <dl class="vsl-bz-race__facts">
+              <div><dt>Car</dt><dd>IndyCar</dd></div>
+              <div><dt>Track</dt><dd>Watkins Glen</dd></div>
+              <div><dt>Spots</dt><dd>20 in each city</dd></div>
+            </dl>
+            <div class="vsl-bz-race__cost">
+              <p class="vsl-bz-race__price">$35</p>
+              <p class="vsl-bz-race__per">per driver</p>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════ RUNNING ORDER ═══════ -->
+    <section class="vsl-bz-day" id="bz-day" aria-labelledby="bz-day-title">
+      <div class="vsl-bz-grid">
+        <div data-bz-reveal="rise">
+          <h2 class="vsl-bz-section-title" id="bz-day-title">The <em>running order</em></h2>
+          <p class="vsl-bz-section-sub">Sunday, December 27, 2026 at both lounges, 12:00 PM to 5:00 PM. Each race runs 45 minutes.</p>
+        </div>
+        <ol class="vsl-bz-track" data-bz-reveal="track">
+          <li class="vsl-bz-stop">
+            <p class="vsl-bz-stop__time">12:00 PM</p>
+            <h3>Check-in</h3>
+            <p class="vsl-bz-stop__note">Check-in for the first race starts at your lounge.</p>
+          </li>
+          <li class="vsl-bz-stop">
+            <p class="vsl-bz-stop__time">12:30 PM</p>
+            <span class="vsl-bz-stop__kicker vsl-bz-stop__kicker--must">Mandatory</span>
+            <h3>Drivers briefing</h3>
+          </li>
+          <li class="vsl-bz-stop">
+            <p class="vsl-bz-stop__time">1:00 PM</p>
+            <span class="vsl-bz-stop__kicker">Race 1</span>
+            <h3>Women&rsquo;s Race of Champions</h3>
+          </li>
+          <li class="vsl-bz-stop">
+            <p class="vsl-bz-stop__time">2:00 PM</p>
+            <span class="vsl-bz-stop__kicker">Race 2</span>
+            <h3>Student Race of Champions</h3>
+          </li>
+          <li class="vsl-bz-stop">
+            <p class="vsl-bz-stop__time">3:00 PM</p>
+            <span class="vsl-bz-stop__kicker">Race 3</span>
+            <h3>Open Class</h3>
+          </li>
+          <li class="vsl-bz-stop">
+            <p class="vsl-bz-stop__time">4:00 PM</p>
+            <span class="vsl-bz-stop__kicker">Race 4</span>
+            <h3>Intercity Finale</h3>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ═══════ RESERVE / HOUSTON VS DALLAS ═══════ -->
+    <section class="vsl-bz-enter" id="bz-enter" aria-labelledby="bz-enter-title">
+      <div class="vsl-bz-grid">
+        <div data-bz-reveal="rise">
+          <h2 class="vsl-bz-section-title" id="bz-enter-title">Reserve <em>your spot</em></h2>
+          <p class="vsl-bz-section-sub">Spots are limited and each race is its own entry. Reserve with the lounge you will race at.</p>
+        </div>
+        <div class="vsl-bz-duel">
+          <div class="vsl-bz-side vsl-bz-side--hou" data-bz-lounge="houston" data-bz-reveal="left">
+            <span class="vsl-bz-side__ghost" aria-hidden="true">HOU</span>
+            <span class="vsl-bz-side__you" data-bz-you hidden>Your lounge</span>
+            <span class="vsl-bz-side__kicker">Velocity Houston</span>
+            <h3>Sawyer Yards</h3>
+            <p class="vsl-bz-side__addr">2110 Edwards St, Houston, TX 77007</p>
+            <a class="vsl-bz-btn vsl-bz-btn--light" href="tel:+18326274981" data-bz-register="houston">Call 832-627-4981</a>
+          </div>
+          <div class="vsl-bz-duel__vs" aria-hidden="true" data-bz-reveal="pop">VS</div>
+          <div class="vsl-bz-side vsl-bz-side--dal" data-bz-lounge="dallas" data-bz-reveal="right">
+            <span class="vsl-bz-side__ghost" aria-hidden="true">DAL</span>
+            <span class="vsl-bz-side__you" data-bz-you hidden>Your lounge</span>
+            <span class="vsl-bz-side__kicker">Velocity Dallas</span>
+            <h3>The Hill</h3>
+            <p class="vsl-bz-side__addr">9830 N Central Expy #400, Dallas, TX 75231</p>
+            <a class="vsl-bz-btn vsl-bz-btn--light" href="tel:+19722095215" data-bz-register="dallas">Call 972-209-5215</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  var CITY = { houston: 'Houston', dallas: 'Dallas' };
+
+  /* Navbar city only. readLocation() writes storage when ?loc= is present,
+     so this page never calls it. */
+  function navbarLocation() {
+    try {
+      if (window.VSL_LOCATION && typeof window.VSL_LOCATION.readStoredLocation === 'function') {
+        var stored = window.VSL_LOCATION.readStoredLocation();
+        if (stored === 'dallas' || stored === 'houston') return stored;
+      }
+    } catch (e0) {}
+    try {
+      var ls = window.localStorage.getItem('vslPreferredLocation');
+      if (ls === 'dallas' || ls === 'houston') return ls;
+    } catch (e1) {}
+    return '';
+  }
+
+  function init() {
+    var root = document.querySelector('.vsl-bonanza');
+    if (!root || root._vslBonanzaInit) return;
+    root._vslBonanzaInit = true;
+
+    var config = {};
+    try { config = JSON.parse(root.getAttribute('data-vsl-config') || '{}') || {}; } catch (e) { config = {}; }
+    var register = config.register || {};
+
+    /* A lounge with a sign-up link gets a "Reserve in <city>" button.
+       Without one the button stays a call to the front desk. */
+    ['houston', 'dallas'].forEach(function (slug) {
+      var url = typeof register[slug] === 'string' ? register[slug].trim() : '';
+      if (!/^https:\/\//i.test(url)) return;
+      root.querySelectorAll('[data-bz-register="' + slug + '"]').forEach(function (a) {
+        a.setAttribute('href', url);
+        a.textContent = 'Reserve in ' + CITY[slug];
+      });
+    });
+
+    /* Tag the lounge panel that matches the navbar's city. Read only. */
+    function paint(loc) {
+      var nav = (loc === 'dallas' || loc === 'houston') ? loc : navbarLocation();
+      root.querySelectorAll('[data-bz-lounge]').forEach(function (side) {
+        var on = !!nav && side.getAttribute('data-bz-lounge') === nav;
+        side.classList.toggle('is-current', on);
+        var tag = side.querySelector('[data-bz-you]');
+        if (tag) tag.hidden = !on;
+      });
+    }
+
+    paint();
+    window.addEventListener('_vslLocationChanged', function (e) {
+      paint(e && e.detail && (e.detail.location || e.detail));
+    });
+    setTimeout(paint, 400);
+
+    var reduce = false;
+    try { reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (err0) {}
+    var motion = !reduce;
+    if (motion) root.classList.add('vsl-bz-motion');
+
+    /* Smooth-scroll the in-page buttons (offset for the fixed navbar). */
+    root.querySelectorAll('[data-bz-scroll]').forEach(function (a) {
+      a.addEventListener('click', function (e) {
+        var href = a.getAttribute('href') || '';
+        if (href.charAt(0) !== '#') return;
+        var target = root.querySelector(href);
+        if (!target) return;
+        e.preventDefault();
+        var top = target.getBoundingClientRect().top + window.pageYOffset - 84;
+        try { window.scrollTo({ top: top, behavior: reduce ? 'auto' : 'smooth' }); } catch (err) { window.scrollTo(0, top); }
+      });
+    });
+
+    /* Start lights: five reds, out, green, and the title launches. */
+    var hero = root.querySelector('.vsl-bz-hero');
+    var lights = root.querySelector('[data-bz-lights]');
+    var lightTimers = [];
+    function runLights() {
+      if (!lights || !hero) return;
+      var pods = lights.querySelectorAll('.vsl-bz-lights__pod');
+      lightTimers.forEach(clearTimeout);
+      lightTimers = [];
+      lights.classList.remove('is-go');
+      hero.classList.remove('is-launched');
+      pods.forEach(function (p) { p.classList.remove('is-red'); });
+      if (!motion) { lights.classList.add('is-go'); return; }
+      pods.forEach(function (p, i) {
+        lightTimers.push(setTimeout(function () { p.classList.add('is-red'); }, 300 + i * 300));
+      });
+      var out = 300 + pods.length * 300 + 500;
+      lightTimers.push(setTimeout(function () {
+        pods.forEach(function (p) { p.classList.remove('is-red'); });
+      }, out));
+      lightTimers.push(setTimeout(function () {
+        lights.classList.add('is-go');
+        hero.classList.add('is-launched');
+      }, out + 160));
+    }
+    if (lights) lights.addEventListener('click', runLights);
+    runLights();
+
+    /* Ticker: repeat the list until it is wider than the screen, then roll
+       it by exactly one list so the loop has no seam. */
+    var track = root.querySelector('[data-bz-ticker]');
+    function buildTicker() {
+      if (!track || !motion) return;
+      var first = track.children[0];
+      if (!first) return;
+      while (track.children.length > 1) track.removeChild(track.lastChild);
+      var w = first.getBoundingClientRect().width;
+      if (!w) return;
+      var copies = Math.ceil(window.innerWidth / w) + 1;
+      for (var c = 0; c < copies; c++) track.appendChild(first.cloneNode(true));
+      track.style.setProperty('--bz-ticker-shift', (-w) + 'px');
+      track.style.setProperty('--bz-ticker-time', Math.max(18, Math.round(w / 55)) + 's');
+      track.classList.add('is-rolling');
+    }
+    buildTicker();
+    if (document.fonts && document.fonts.ready) {
+      try { document.fonts.ready.then(buildTicker); } catch (err1) {}
+    }
+
+    /* Race spotlight: tabs that step on by themselves. The bar's own
+       animation is the timer, so hover, focus and "hold" pause it in CSS. */
+    var spot = root.querySelector('[data-bz-spot]');
+    if (spot) {
+      var tabs = Array.prototype.slice.call(spot.querySelectorAll('.vsl-bz-spot__tab'));
+      var panels = tabs.map(function (t) { return spot.querySelector('#' + t.getAttribute('aria-controls')); });
+      var toggle = spot.querySelector('[data-bz-spot-toggle]');
+      var current = 0;
+
+      var show = function (i, focus) {
+        current = (i + tabs.length) % tabs.length;
+        tabs.forEach(function (t, k) {
+          var on = k === current;
+          t.classList.remove('is-active');
+          t.classList.toggle('is-done', k < current);
+          t.setAttribute('aria-selected', on ? 'true' : 'false');
+          t.tabIndex = on ? 0 : -1;
+          if (panels[k]) panels[k].classList.toggle('is-active', on);
+        });
+        void spot.offsetWidth; /* restart the bar animation */
+        tabs[current].classList.add('is-active');
+        if (focus) tabs[current].focus();
+      };
+      var setAuto = function (on) {
+        spot.classList.toggle('is-auto', on);
+        if (toggle) toggle.textContent = on ? 'Pause' : 'Play';
+      };
+
+      tabs.forEach(function (t, k) {
+        t.addEventListener('click', function () { setAuto(false); show(k); });
+        t.addEventListener('keydown', function (e) {
+          var step = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+          if (!step) return;
+          e.preventDefault();
+          setAuto(false);
+          show(current + step, true);
+        });
+        var fill = t.querySelector('.vsl-bz-spot__fill');
+        if (fill) fill.addEventListener('animationend', function () {
+          if (k === current && spot.classList.contains('is-auto')) show(current + 1);
+        });
+      });
+      if (toggle) {
+        toggle.hidden = !motion;
+        toggle.addEventListener('click', function () {
+          var on = !spot.classList.contains('is-auto');
+          setAuto(on);
+          if (on) show(current);
+        });
+      }
+      setAuto(motion);
+      show(0);
+    }
+
+    /* Reveals. A scroll check instead of an observer: it cannot miss, and
+       anything already on screen at load shows straight away. */
+    var pending = Array.prototype.slice.call(root.querySelectorAll('[data-bz-reveal]'));
+    var ticking = false;
+    function check() {
+      ticking = false;
+      if (!document.body.contains(root)) {
+        window.removeEventListener('scroll', onScroll);
+        window.removeEventListener('resize', onScroll);
+        return;
+      }
+      var vh = window.innerHeight || document.documentElement.clientHeight;
+      pending = pending.filter(function (el) {
+        var r = el.getBoundingClientRect();
+        if (r.top < vh * 0.88 && r.bottom > 0) { el.classList.add('is-in'); return false; }
+        /* Scrolled past without stopping (anchor jump): show it anyway. */
+        if (r.bottom <= 0) { el.classList.add('is-in'); return false; }
+        return true;
+      });
+      if (spot && hero) spot.classList.toggle('is-hold', hero.getBoundingClientRect().bottom < 120);
+    }
+    function onScroll() {
+      if (ticking) return;
+      ticking = true;
+      if (window.requestAnimationFrame) window.requestAnimationFrame(check);
+      else setTimeout(check, 16);
+    }
+    if (motion) {
+      window.addEventListener('scroll', onScroll, { passive: true });
+      window.addEventListener('resize', onScroll);
+      check();
+      setTimeout(check, 600);
+    } else {
+      pending.forEach(function (el) { el.classList.add('is-in'); });
+    }
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+})();
+</script>

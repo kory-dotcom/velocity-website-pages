@@ -18,6 +18,7 @@
     spookeasy: { title: "Spookeasy Halloween Party (tickets)", modulePath: "../Halloween/velocity-spookeasy-elementor.html" },
     blackfriday: { title: "Black Friday 2026", modulePath: "../Black Friday/velocity-blackfriday-elementor.html" },
     nye: { title: "New Year's Eve Party + NYE 26 Grand Prix", modulePath: "../New Years Eve/velocity-nye-elementor.html" },
+    "2026-racing-bonanza": { title: "2026 End of Year Racing Bonanza", modulePath: "../Racing Bonanza/velocity-racing-bonanza-elementor.html" },
     "parties-events": { title: "Group Events", modulePath: "../Parties & Events/velocity-parties-events-elementor.html" },
     "party-packs": { title: "Party Packs", modulePath: "../Party Packs/velocity-party-packs-elementor.html" },
     "semi-private": { title: "Semi-Private", modulePath: "../Semi-Private/velocity-semi-private-elementor.html" },
@@ -71,6 +72,8 @@
     "/blackfriday": "index.html?p=blackfriday",
     "/nye/": "index.html?p=nye",
     "/nye": "index.html?p=nye",
+    "/2026-racing-bonanza/": "index.html?p=2026-racing-bonanza",
+    "/2026-racing-bonanza": "index.html?p=2026-racing-bonanza",
     "/food-and-drink/": "index.html?p=food-drink",
     "/food-and-drink": "index.html?p=food-drink",
     "/ignition/": "index.html?p=ignition",
@@ -1084,11 +1087,12 @@
     spookeasy: 1,
     blackfriday: 1,
     nye: 1,
+    "2026-racing-bonanza": 1,
     blog: 1
   };
 
   /* One URL serves both lounges; arriving here must not overwrite the visitor's saved city. */
-  var SHARED_LOCATION_PAGE_KEYS = { "gift-cards": 1, "holiday-parties": 1, lemans: 1, halloween: 1, membership: 1, blackfriday: 1, nye: 1 };
+  var SHARED_LOCATION_PAGE_KEYS = { "gift-cards": 1, "holiday-parties": 1, lemans: 1, halloween: 1, membership: 1, blackfriday: 1, nye: 1, "2026-racing-bonanza": 1 };
 
   var REPLICA_SLUG_PAGE_KEYS = {
     home: { houston: "home", dallas: "dallas-home" },
@@ -1111,6 +1115,7 @@
     halloween: { houston: "halloween", dallas: "halloween" },
     spookeasy: { houston: "spookeasy", dallas: "spookeasy" },
     nye: { houston: "nye", dallas: "nye" },
+    "2026-racing-bonanza": { houston: "2026-racing-bonanza", dallas: "2026-racing-bonanza" },
     ignition: { houston: "ignition", dallas: "dallas-contact" },
     "summer-special": { houston: "summer-special", dallas: "dallas-home" },
     "fathers-day": { houston: "fathers-day", dallas: "dallas-home" }
@@ -1143,6 +1148,7 @@
     halloween: "halloween",
     spookeasy: "spookeasy",
     nye: "nye",
+    "2026-racing-bonanza": "2026-racing-bonanza",
     "parties-events": "group-events",
     "party-packs": "party-packs",
     "semi-private": "semi-private",
@@ -1735,6 +1741,7 @@
       '<li><a href="index.html?p=halloween">Fast &amp; Frightening Halloween Party</a></li>' +
       '<li><a href="index.html?p=spookeasy">Spookeasy Halloween Party (tickets)</a></li>' +
       '<li><a href="index.html?p=nye">New Year&rsquo;s Eve Party + NYE 26 Grand Prix</a></li>' +
+      '<li><a href="index.html?p=2026-racing-bonanza">2026 End of Year Racing Bonanza</a></li>' +
       '<li><a href="index.html?p=halloween-banner">Halloween home popup (preview)</a></li>' +
       '<li><a href="index.html?p=fathers-day">Father\'s Day Bundles</a></li>' +
       '<li><a href="index.html?p=summer-special">Student Summer Special</a></li>' +
