@@ -1,6 +1,8 @@
 <!--
 Velocity Sim Racing Lounge — New Year's Eve Party + NYE 26 Grand Prix (Houston)
-  Elementor Custom HTML module  ·  v1.3.1  ·  build 20261207b
+  Elementor Custom HTML module  ·  v1.3.2  ·  build 20261208a
+  v1.3.2: with the order step open in one card, the other two keep their
+  height; only the open card grows.
   v1.3.1: opening the order step in one card no longer spreads out the lists in
   the other two.
   v1.3.0: the page sells tickets and tables itself, and its text, prices and
@@ -928,6 +930,8 @@ Velocity Sim Racing Lounge — New Year's Eve Party + NYE 26 Grand Prix (Houston
 
   /* ── Order step: opens inside a ticket card when its button is pressed ── */
   .vsl-nye-tier.is-ordering > .vsl-nye-btn { display: none; }
+  /* While a step is open only that card grows. The others keep the height they had (the script sets it on each card). */
+  .vsl-nye-tiers.is-ordering { align-items: start; }
   .vsl-nye .vsl-nye-order {
     display: grid;
     gap: 12px;
@@ -1981,12 +1985,30 @@ Velocity Sim Racing Lounge — New Year's Eve Party + NYE 26 Grand Prix (Houston
           money(item.priceCents) + ', plus tax.';
       }
     };
+    /* The cards share a row and normally stretch to the tallest one. While an
+       order step is open they stop stretching, so the other cards stay as
+       they were and only the open one grows. */
+    var tiersBox = root.querySelector('.vsl-nye-tiers');
+    var tierCards = all('.vsl-nye-tier');
+    var tiersWidth = 0;
+    var tiersShareRow = function () {
+      return !!tiersBox && tierCards.length > 1 && tierCards[0].offsetTop === tierCards[1].offsetTop;
+    };
+    var releaseTiers = function () {
+      if (tiersBox) tiersBox.classList.remove('is-ordering');
+      tierCards.forEach(function (card) { card.style.minHeight = ''; });
+    };
+    var holdTiers = function (heights) {
+      tierCards.forEach(function (card, i) { card.style.minHeight = heights[i] + 'px'; });
+      tiersBox.classList.add('is-ordering');
+    };
     var closeOrder = function (focusBack) {
       if (!order) return;
       var was = order;
       order = null;
       if (was.form.parentNode) was.form.parentNode.removeChild(was.form);
       was.card.classList.remove('is-ordering');
+      releaseTiers();
       if (focusBack && was.button) { try { was.button.focus(); } catch (e) {} }
     };
     var openOrder = function (option) {
@@ -2095,12 +2117,29 @@ Velocity Sim Racing Lounge — New Year's Eve Party + NYE 26 Grand Prix (Houston
         });
       });
 
+      /* Each card's height before the step opens. On a phone the cards are stacked, so there is nothing to hold. */
+      var held = tiersShareRow() ? tierCards.map(function (c) { return c.offsetHeight; }) : null;
       order = mine;
       card.classList.add('is-ordering');
       card.appendChild(form);
+      if (held) holdTiers(held);
+      tiersWidth = tiersBox ? tiersBox.offsetWidth : 0;
       refreshOrder();
       try { name.focus(); } catch (e) {}
     };
+    /* The window changed width with a step open: the held heights are stale.
+       The other cards take their own height again, matched to each other.
+       A change in height only (a phone keyboard) is left alone. */
+    window.addEventListener('resize', function () {
+      if (!order || !tiersBox || tiersBox.offsetWidth === tiersWidth) return;
+      tiersWidth = tiersBox.offsetWidth;
+      releaseTiers();
+      if (!tiersShareRow()) return;
+      tiersBox.classList.add('is-ordering');
+      var tallest = 0;
+      tierCards.forEach(function (c) { if (c !== order.card) tallest = Math.max(tallest, c.offsetHeight); });
+      holdTiers(tierCards.map(function () { return tallest; }));
+    });
 
     buyButtons.forEach(function (btn) {
       var option = btn.getAttribute('data-nye-buy');
