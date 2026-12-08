@@ -2,7 +2,8 @@
 Velocity Sim Racing Lounge — New Year's Eve Party + NYE 26 Grand Prix (Houston)
   Elementor Custom HTML module  ·  v1.3.2  ·  build 20261208a
   v1.3.2: with the order step open in one card, the other two keep their
-  height; only the open card grows.
+  height; only the open card grows. The step unrolls open and rolls shut
+  (it just appears when the visitor asked for reduced motion).
   v1.3.1: opening the order step in one card no longer spreads out the lists in
   the other two.
   v1.3.0: the page sells tickets and tables itself, and its text, prices and
@@ -2002,14 +2003,53 @@ Velocity Sim Racing Lounge — New Year's Eve Party + NYE 26 Grand Prix (Houston
       tierCards.forEach(function (card, i) { card.style.minHeight = heights[i] + 'px'; });
       tiersBox.classList.add('is-ordering');
     };
-    var closeOrder = function (focusBack) {
+    /* The step unrolls from the space the card's button took, and rolls back
+       up to it, so nothing above it in the card moves. With reduced motion
+       it just appears. Returns a way to end the roll at once, or null. */
+    var rollOrder = function (o, opening, done, from) {
+      var form = o.form;
+      var full = from || form.offsetHeight; /* `from`: closed while still opening, so roll up from there */
+      var marginTop = 0;
+      try { marginTop = parseFloat(window.getComputedStyle(form).marginTop) || 0; } catch (e) {}
+      var small = Math.max(0, (o.buttonSpace || 0) - marginTop);
+      if (!motion || typeof form.animate !== 'function' || !(full > small)) { done(); return null; }
+      var frames = [{ height: small + 'px', opacity: 0 }, { height: full + 'px', opacity: 1 }];
+      if (!opening) frames.reverse();
+      form.style.overflow = 'clip';
+      var ended = false;
+      var end = function () {
+        if (ended) return;
+        ended = true;
+        form.style.overflow = '';
+        done();
+      };
+      var anim = form.animate(frames, { duration: opening ? 300 : 220, easing: 'cubic-bezier(0.22, 0.61, 0.36, 1)' });
+      anim.onfinish = end;
+      return { stop: function () { try { anim.cancel(); } catch (e) {} end(); } };
+    };
+    var closing = null; /* a step that is still rolling up */
+    var closeOrder = function (focusBack, roll) {
+      if (closing) closing.stop();
       if (!order) return;
       var was = order;
       order = null;
-      if (was.form.parentNode) was.form.parentNode.removeChild(was.form);
-      was.card.classList.remove('is-ordering');
-      releaseTiers();
-      if (focusBack && was.button) { try { was.button.focus(); } catch (e) {} }
+      var midOpen = 0;
+      if (was.rolling) {
+        midOpen = was.form.getBoundingClientRect().height;
+        was.rolling.stop();
+      }
+      var finish = function () {
+        closing = null;
+        if (was.form.parentNode) was.form.parentNode.removeChild(was.form);
+        was.card.classList.remove('is-ordering');
+        releaseTiers();
+        if (focusBack && was.button) { try { was.button.focus(); } catch (e) {} }
+      };
+      if (!roll) { finish(); return; }
+      was.form.style.pointerEvents = 'none';
+      closing = { stop: finish };
+      var rolling = rollOrder(was, false, finish, midOpen);
+      if (rolling) closing = rolling;
     };
     var openOrder = function (option) {
       if (!live || !API || state.sale !== 'open' || state.soldOut[option]) return;
@@ -2073,13 +2113,13 @@ Velocity Sim Racing Lounge — New Year's Eve Party + NYE 26 Grand Prix (Houston
         submit.textContent = busy ? 'Opening checkout\u2026' : 'Continue to payment';
       };
 
-      back.addEventListener('click', function () { closeOrder(true); });
+      back.addEventListener('click', function () { closeOrder(true, true); });
       form.addEventListener('keydown', function (e) {
-        if (e.key === 'Escape' || e.key === 'Esc') { e.preventDefault(); closeOrder(true); }
+        if (e.key === 'Escape' || e.key === 'Esc') { e.preventDefault(); closeOrder(true, true); }
       });
       form.addEventListener('submit', function (e) {
         e.preventDefault();
-        if (mine.busy) return;
+        if (mine.busy || order !== mine) return; /* already sending, or rolling up */
         var buyer = tidy(name.value);
         if (buyer.length < 2) {
           showError('Enter the first and last name for the door list.');
@@ -2119,12 +2159,19 @@ Velocity Sim Racing Lounge — New Year's Eve Party + NYE 26 Grand Prix (Houston
 
       /* Each card's height before the step opens. On a phone the cards are stacked, so there is nothing to hold. */
       var held = tiersShareRow() ? tierCards.map(function (c) { return c.offsetHeight; }) : null;
+      /* The room the card's button takes, margin included: where the step starts from. */
+      mine.buttonSpace = 0;
+      if (mine.button) {
+        mine.buttonSpace = mine.button.offsetHeight;
+        try { mine.buttonSpace += parseFloat(window.getComputedStyle(mine.button).marginTop) || 0; } catch (e2) {}
+      }
       order = mine;
       card.classList.add('is-ordering');
       card.appendChild(form);
       if (held) holdTiers(held);
       tiersWidth = tiersBox ? tiersBox.offsetWidth : 0;
       refreshOrder();
+      mine.rolling = rollOrder(mine, true, function () { mine.rolling = null; });
       try { name.focus(); } catch (e) {}
     };
     /* The window changed width with a step open: the held heights are stale.
