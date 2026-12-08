@@ -1,6 +1,8 @@
 <!--
 Velocity Sim Racing Lounge — New Year's Eve Party + NYE 26 Grand Prix (Houston)
-  Elementor Custom HTML module  ·  v1.3.2  ·  build 20261208a
+  Elementor Custom HTML module  ·  v1.3.3  ·  build 20261208b
+  v1.3.3: the order step's "held for N minutes" line takes its number from the
+  settings (`holdMinutes`), so it matches how long the backend really holds.
   v1.3.2: with the order step open in one card, the other two keep their
   height; only the open card grows. The step unrolls open and rolls shut
   (it just appears when the visitor asked for reduced motion).
@@ -2096,8 +2098,11 @@ Velocity Sim Racing Lounge — New Year's Eve Party + NYE 26 Grand Prix (Houston
       var submit = make('button', 'vsl-nye-btn', 'Continue to payment');
       submit.type = 'submit';
       form.appendChild(submit);
+      /* How long the hold lasts comes with the settings; 30 is what it was before they said. */
+      var holdMinutes = parseInt(live && live.holdMinutes, 10);
+      if (!(holdMinutes >= 1)) holdMinutes = 30;
       form.appendChild(make('p', 'vsl-nye-order__hint',
-        'You pay by card on Stripe\u2019s secure checkout. ' + (ga ? 'Your tickets are' : 'Your table is') + ' held for 30 minutes while you pay.'));
+        'You pay by card on Stripe\u2019s secure checkout. ' + (ga ? 'Your tickets are' : 'Your table is') + ' held for ' + holdMinutes + ' minutes while you pay.'));
       var back = make('button', 'vsl-nye-order__back', 'Not now');
       back.type = 'button';
       form.appendChild(back);
