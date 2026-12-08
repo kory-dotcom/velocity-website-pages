@@ -1,6 +1,6 @@
 <!--
 Velocity Sim Racing Lounge — 2026 End of Year Racing Bonanza (Houston & Dallas)
-  Elementor Custom HTML module  ·  v2.2.1  ·  build 20261208c
+  Elementor Custom HTML module  ·  v2.3.0  ·  build 20261208d
 
   Built from the pre-race 3-Hour Le Mans Endurance module (page shell, buttons,
   section titles). Everything else is this page's own: the start lights, the
@@ -38,6 +38,16 @@ Velocity Sim Racing Lounge — 2026 End of Year Racing Bonanza (Houston & Dallas
   The frame itself never scrolls (scrolling="no"): the form's page is always
   about 16px taller than its frame (its own body margins), which showed as a
   small scrollbar inside the card.
+
+  Getting to the form. Section order is hero, race cards, sign-up form,
+  running order, lounges, so the form comes straight after the races. Three
+  things lead to it: the hero button, a "Reserve a spot" button on every race
+  card, and the sign-up bar (.vsl-bz-dock), a fixed bar that shows once the
+  hero buttons have scrolled away. The bar hides while the form section is on
+  screen, so it never covers the form or its Submit button, and again once
+  the site footer fills most of the screen. The form frame is lazy, then the script
+  starts it shortly after the page has loaded so it is ready on arrival.
+
   The lounge panel that matches the navbar's saved city gets a "Your lounge" tag
   (readStoredLocation / localStorage vslPreferredLocation). This page never
   writes the navbar's city.
@@ -753,16 +763,22 @@ Velocity Sim Racing Lounge — 2026 End of Year Racing Bonanza (Houston & Dallas
 
   /* ── Shared light / dark sections ────────────────────────────────────── */
   .vsl-bonanza .vsl-bz-lineup,
-  .vsl-bonanza .vsl-bz-enter {
+  .vsl-bonanza .vsl-bz-enter,
+  .vsl-bonanza .vsl-bz-where {
     background: #F4F5F9;
     padding: clamp(56px, 8vh, 96px) 0;
     color: var(--navy);
     overflow-x: clip;
   }
+  /* The form follows the race cards on the same surface, so it reads as the
+     next step and not as a new section further down. */
+  .vsl-bonanza .vsl-bz-enter { padding-top: 0; }
   .vsl-bonanza .vsl-bz-lineup .vsl-bz-section-title,
-  .vsl-bonanza .vsl-bz-enter .vsl-bz-section-title { color: var(--navy); }
+  .vsl-bonanza .vsl-bz-enter .vsl-bz-section-title,
+  .vsl-bonanza .vsl-bz-where .vsl-bz-section-title { color: var(--navy); }
   .vsl-bonanza .vsl-bz-lineup .vsl-bz-section-sub,
-  .vsl-bonanza .vsl-bz-enter .vsl-bz-section-sub { color: var(--muted); }
+  .vsl-bonanza .vsl-bz-enter .vsl-bz-section-sub,
+  .vsl-bonanza .vsl-bz-where .vsl-bz-section-sub { color: var(--muted); }
 
   .vsl-bonanza .vsl-bz-day {
     padding: clamp(56px, 8vh, 96px) 0;
@@ -811,7 +827,8 @@ Velocity Sim Racing Lounge — 2026 End of Year Racing Bonanza (Houston & Dallas
   }
   .vsl-bonanza .vsl-bz-race__ghost {
     right: 16px;
-    bottom: 18px;
+    /* Sits beside the price, above the card's button. */
+    bottom: 80px;
     font-size: 5rem;
     -webkit-text-stroke: 2px rgba(16, 24, 43, 0.13);
     transition: -webkit-text-stroke-color 0.28s ease, transform 0.28s var(--bz-ease);
@@ -907,6 +924,34 @@ Velocity Sim Racing Lounge — 2026 End of Year Racing Bonanza (Houston & Dallas
     line-height: 1.3;
     color: var(--muted);
   }
+  /* Each card's button jumps to the sign-up form. Navy on the light cards so
+     magenta stays the accent; the finale card keeps the magenta button. */
+  .vsl-bonanza .vsl-bz-btn--card {
+    position: relative;
+    width: 100%;
+    min-height: 46px;
+    margin-top: 16px;
+    padding: 10px 16px;
+    background-color: var(--navy);
+    border-color: var(--navy);
+    box-shadow: none;
+  }
+  .vsl-bonanza .vsl-bz-btn--card:hover {
+    background-color: var(--magenta);
+    border-color: var(--magenta);
+    box-shadow: 0 8px 22px rgba(238, 38, 95, 0.3);
+  }
+  .vsl-bonanza .vsl-bz-btn--card:focus-visible { outline-color: var(--magenta); }
+  .vsl-bonanza .vsl-bz-race--finale .vsl-bz-btn--card {
+    background-color: var(--magenta);
+    border-color: var(--magenta);
+  }
+  .vsl-bonanza .vsl-bz-race--finale .vsl-bz-btn--card:hover {
+    background-color: #d41e52;
+    border-color: #d41e52;
+  }
+  .vsl-bonanza .vsl-bz-race--finale .vsl-bz-btn--card:focus-visible { outline-color: var(--yellow); }
+
   /* The intercity finale is the dark card. */
   .vsl-bonanza .vsl-bz-race--finale {
     background: var(--navy);
@@ -1078,17 +1123,57 @@ Velocity Sim Racing Lounge — 2026 End of Year Racing Bonanza (Houston & Dallas
     text-underline-offset: 2px;
   }
   .vsl-bonanza .vsl-bz-form__alt a:focus-visible { outline: 3px solid var(--magenta); outline-offset: 3px; border-radius: 2px; }
-  .vsl-bonanza .vsl-bz-duel__title {
-    margin: clamp(44px, 7vh, 72px) auto 22px;
+
+  /* ── Sign-up bar: follows the page until the form is on screen ───────── */
+  .vsl-bonanza .vsl-bz-dock {
+    position: fixed;
+    left: 50%;
+    bottom: calc(20px + env(safe-area-inset-bottom, 0px));
+    z-index: 9000;
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    padding: 8px 8px 8px 24px;
+    border-radius: 14px;
+    background: var(--navy);
+    border: 1px solid rgba(234, 234, 234, 0.18);
+    box-shadow: 0 18px 44px -14px rgba(16, 24, 43, 0.75);
+    opacity: 0;
+    visibility: hidden;
+    transform: translate(-50%, 140%);
+    transition: transform 0.35s var(--bz-ease), opacity 0.25s ease, visibility 0s linear 0.35s;
+  }
+  .vsl-bonanza .vsl-bz-dock.is-on {
+    opacity: 1;
+    visibility: visible;
+    transform: translate(-50%, 0);
+    transition-delay: 0s;
+  }
+  .vsl-bonanza .vsl-bz-dock__text {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    white-space: nowrap;
+    line-height: 1.2;
+  }
+  .vsl-bonanza .vsl-bz-dock__text strong {
     font-family: var(--font-display);
-    font-size: clamp(1.5rem, 1.1rem + 1.4vw, 2.1rem);
+    font-size: 1.2rem;
     font-weight: 700;
     font-style: italic;
+    letter-spacing: 0.06em;
     text-transform: uppercase;
-    letter-spacing: 0.04em;
-    line-height: 1.1;
-    text-align: center;
-    color: var(--navy);
+    color: #fff;
+  }
+  .vsl-bonanza .vsl-bz-dock__text span {
+    font-size: 1rem;
+    font-weight: 500;
+    color: var(--mist);
+  }
+  .vsl-bonanza .vsl-bz-dock__btn {
+    min-height: 44px;
+    padding: 8px 24px;
+    white-space: nowrap;
   }
 
   /* ── Houston vs Dallas ───────────────────────────────────────────────── */
@@ -1317,6 +1402,20 @@ Velocity Sim Racing Lounge — 2026 End of Year Racing Bonanza (Houston & Dallas
     .vsl-bonanza .vsl-bz-hero__actions .vsl-bz-btn { width: 100%; }
     /* Real height is about 3160px on a 430px phone and 3330px on a 390px one. */
     .vsl-bonanza .vsl-bz-form__frame { height: 3150px; }
+    /* On a phone the sign-up bar is a full-width strip along the bottom. */
+    .vsl-bonanza .vsl-bz-dock {
+      left: 0;
+      right: 0;
+      bottom: 0;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 10px 16px calc(10px + env(safe-area-inset-bottom, 0px));
+      border-radius: 0;
+      border-width: 1px 0 0;
+      transform: translateY(110%);
+    }
+    .vsl-bonanza .vsl-bz-dock.is-on { transform: translateY(0); }
+    .vsl-bonanza .vsl-bz-dock__text { flex-direction: column; align-items: flex-start; gap: 0; }
     .vsl-bonanza .vsl-bz-race { grid-column: span 12; }
     .vsl-bonanza .vsl-bz-races { max-width: 560px; margin-inline: auto; }
     .vsl-bonanza .vsl-bz-race__who { margin-bottom: 14px; }
@@ -1457,6 +1556,7 @@ Velocity Sim Racing Lounge — 2026 End of Year Racing Bonanza (Houston & Dallas
               <p class="vsl-bz-race__price">$15</p>
               <p class="vsl-bz-race__per">per driver</p>
             </div>
+            <a class="vsl-bz-btn vsl-bz-btn--card" href="#bz-enter" data-bz-scroll aria-label="Reserve a spot in the Vixens Grand Prix">Reserve a spot</a>
           </article>
 
           <article class="vsl-bz-race" data-bz-reveal="rise">
@@ -1474,6 +1574,7 @@ Velocity Sim Racing Lounge — 2026 End of Year Racing Bonanza (Houston & Dallas
               <p class="vsl-bz-race__price">$25</p>
               <p class="vsl-bz-race__per">per driver</p>
             </div>
+            <a class="vsl-bz-btn vsl-bz-btn--card" href="#bz-enter" data-bz-scroll aria-label="Reserve a spot in the Students Race of Champions">Reserve a spot</a>
           </article>
 
           <article class="vsl-bz-race" data-bz-reveal="rise">
@@ -1491,6 +1592,7 @@ Velocity Sim Racing Lounge — 2026 End of Year Racing Bonanza (Houston & Dallas
               <p class="vsl-bz-race__price">$35</p>
               <p class="vsl-bz-race__per">per driver</p>
             </div>
+            <a class="vsl-bz-btn vsl-bz-btn--card" href="#bz-enter" data-bz-scroll aria-label="Reserve a spot in the Race of Champions">Reserve a spot</a>
           </article>
 
           <article class="vsl-bz-race vsl-bz-race--finale" data-bz-reveal="rise">
@@ -1508,9 +1610,24 @@ Velocity Sim Racing Lounge — 2026 End of Year Racing Bonanza (Houston & Dallas
               <p class="vsl-bz-race__price">$35</p>
               <p class="vsl-bz-race__per">per driver</p>
             </div>
+            <a class="vsl-bz-btn vsl-bz-btn--card" href="#bz-enter" data-bz-scroll aria-label="Reserve a spot in the Intercity Finale">Reserve a spot</a>
           </article>
 
         </div>
+      </div>
+    </section>
+
+    <!-- ═══════ RESERVE: SIGN-UP FORM, DIRECTLY UNDER THE RACE CARDS ═══════ -->
+    <section class="vsl-bz-enter" id="bz-enter" aria-labelledby="bz-enter-title">
+      <div class="vsl-bz-grid">
+        <div data-bz-reveal="rise">
+          <h2 class="vsl-bz-section-title" id="bz-enter-title">Reserve <em>your spot</em></h2>
+          <p class="vsl-bz-section-sub">Spots are limited and each race is its own entry. Sign up and pay in the form below.</p>
+        </div>
+        <div class="vsl-bz-form" data-bz-reveal="rise">
+          <iframe class="vsl-bz-form__frame" data-bz-signup title="Racing Bonanza sign-up form" src="https://pci.jotform.com/form/263376192569167" loading="lazy" scrolling="no" allow="payment; fullscreen"></iframe>
+        </div>
+        <p class="vsl-bz-form__alt">Form not loading? <a href="https://pci.jotform.com/form/263376192569167" target="_blank" rel="noopener noreferrer" data-bz-signup>Open the sign-up form in a new tab</a>.</p>
       </div>
     </section>
 
@@ -1556,18 +1673,13 @@ Velocity Sim Racing Lounge — 2026 End of Year Racing Bonanza (Houston & Dallas
       </div>
     </section>
 
-    <!-- ═══════ RESERVE: SIGN-UP FORM, THEN THE TWO LOUNGES ═══════ -->
-    <section class="vsl-bz-enter" id="bz-enter" aria-labelledby="bz-enter-title">
+    <!-- ═══════ THE TWO LOUNGES ═══════ -->
+    <section class="vsl-bz-where" id="bz-where" aria-labelledby="bz-where-title">
       <div class="vsl-bz-grid">
         <div data-bz-reveal="rise">
-          <h2 class="vsl-bz-section-title" id="bz-enter-title">Reserve <em>your spot</em></h2>
-          <p class="vsl-bz-section-sub">Spots are limited and each race is its own entry. Sign up and pay in the form below.</p>
+          <h2 class="vsl-bz-section-title" id="bz-where-title">Where <em>you race</em></h2>
+          <p class="vsl-bz-section-sub">All four races run at both lounges.</p>
         </div>
-        <div class="vsl-bz-form" data-bz-reveal="rise">
-          <iframe class="vsl-bz-form__frame" data-bz-signup title="Racing Bonanza sign-up form" src="https://pci.jotform.com/form/263376192569167" loading="lazy" scrolling="no" allow="payment; fullscreen"></iframe>
-        </div>
-        <p class="vsl-bz-form__alt">Form not loading? <a href="https://pci.jotform.com/form/263376192569167" target="_blank" rel="noopener noreferrer" data-bz-signup>Open the sign-up form in a new tab</a>.</p>
-        <h3 class="vsl-bz-duel__title" data-bz-reveal="rise">Where you race</h3>
         <div class="vsl-bz-duel">
           <div class="vsl-bz-side vsl-bz-side--hou" data-bz-lounge="houston" data-bz-reveal="left">
             <span class="vsl-bz-side__ghost" aria-hidden="true">HOU</span>
@@ -1589,6 +1701,14 @@ Velocity Sim Racing Lounge — 2026 End of Year Racing Bonanza (Houston & Dallas
     </section>
 
   </main>
+
+  <!-- Sign-up bar. The script shows it once the hero buttons have scrolled
+       away and hides it while the form is on screen. Without JavaScript it
+       stays hidden; the hero and race card buttons still reach the form. -->
+  <aside class="vsl-bz-dock" data-bz-dock aria-label="Sign up" hidden>
+    <p class="vsl-bz-dock__text"><strong>Sun, Dec 27</strong><span>Entry from $15</span></p>
+    <a class="vsl-bz-btn vsl-bz-dock__btn" href="#bz-enter" data-bz-scroll>Reserve a spot</a>
+  </aside>
 </div>
 
 <script>
@@ -1658,6 +1778,17 @@ Velocity Sim Racing Lounge — 2026 End of Year Racing Bonanza (Houston & Dallas
         }
       };
       window.addEventListener('message', onFormMessage);
+
+      /* The frame is lazy so it does not slow the first paint. Once the page
+         has loaded, start it anyway, so the form is ready when a button
+         jumps to it. */
+      var wakeForm = function () {
+        setTimeout(function () {
+          if (document.body.contains(frame)) frame.setAttribute('loading', 'eager');
+        }, 1200);
+      };
+      if (document.readyState === 'complete') wakeForm();
+      else window.addEventListener('load', wakeForm, { once: true });
     }
 
     /* Tag the lounge panel that matches the navbar's city. Read only. */
@@ -1798,6 +1929,26 @@ Velocity Sim Racing Lounge — 2026 End of Year Racing Bonanza (Houston & Dallas
       show(0);
     }
 
+    /* Sign-up bar: on once the hero buttons are gone, off while the form
+       section is on screen (it must never cover the form or its Submit
+       button) and off once the site footer has taken over the screen. */
+    var dock = root.querySelector('[data-bz-dock]');
+    var heroActions = root.querySelector('.vsl-bz-hero__actions');
+    var enter = root.querySelector('#bz-enter');
+    if (dock && (!heroActions || !enter)) dock = null;
+    if (dock) dock.hidden = false;
+    function placeDock(vh) {
+      if (!dock) return;
+      var past = heroActions.getBoundingClientRect().bottom < 72;
+      var e = enter.getBoundingClientRect();
+      /* Off as soon as the section's heading starts to show at the bottom,
+         where the bar sits; back on when the section's end is well up. */
+      var atForm = e.top < vh - 24 && e.bottom > vh * 0.35;
+      /* Off once the site footer fills more than half the screen. */
+      var inPage = root.getBoundingClientRect().bottom > vh * 0.5;
+      dock.classList.toggle('is-on', past && !atForm && inPage);
+    }
+
     /* Reveals. A scroll check instead of an observer: it cannot miss, and
        anything already on screen at load shows straight away. */
     var pending = Array.prototype.slice.call(root.querySelectorAll('[data-bz-reveal]'));
@@ -1818,6 +1969,7 @@ Velocity Sim Racing Lounge — 2026 End of Year Racing Bonanza (Houston & Dallas
         return true;
       });
       if (spot && hero) spot.classList.toggle('is-hold', hero.getBoundingClientRect().bottom < 120);
+      placeDock(vh);
     }
     function onScroll() {
       if (ticking) return;
@@ -1825,14 +1977,15 @@ Velocity Sim Racing Lounge — 2026 End of Year Racing Bonanza (Houston & Dallas
       if (window.requestAnimationFrame) window.requestAnimationFrame(check);
       else setTimeout(check, 16);
     }
-    if (motion) {
-      window.addEventListener('scroll', onScroll, { passive: true });
-      window.addEventListener('resize', onScroll);
-      check();
-      setTimeout(check, 600);
-    } else {
+    if (!motion) {
       pending.forEach(function (el) { el.classList.add('is-in'); });
+      pending = [];
     }
+    /* The scroll check runs with or without motion: the sign-up bar needs it. */
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+    check();
+    setTimeout(check, 600);
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
