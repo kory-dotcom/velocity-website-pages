@@ -74,6 +74,7 @@ Use these **blob** links when you need a stable URL (spaces and `&` are encoded)
 | 15b | Halloween home popup (Houston + Dallas home, $25 walk-in tournament, 50% off in costume) | [Halloween/halloween-promo-banner.html](https://github.com/kory-dotcom/velocity-website-pages/blob/main/Halloween/halloween-promo-banner.html)                                     |
 | 16  | Million Lap Monday (`/millionlaps/`, both lounges) | [Million Laps/velocity-million-laps-elementor.html](https://github.com/kory-dotcom/velocity-website-pages/blob/main/Million%20Laps/velocity-million-laps-elementor.html)                                               |
 | 17  | 3-Hour Le Mans Endurance (`/lemans/`, both lounges) | [Le Mans Endurance/velocity-le-mans-elementor.html](https://github.com/kory-dotcom/velocity-website-pages/blob/main/Le%20Mans%20Endurance/velocity-le-mans-elementor.html)                                            |
+| 18  | 2026 End of Year Racing Bonanza (`/2026-racing-bonanza/`, both lounges) | [Racing Bonanza/velocity-racing-bonanza-elementor.html](https://github.com/kory-dotcom/velocity-website-pages/blob/main/Racing%20Bonanza/velocity-racing-bonanza-elementor.html)                                   |
 | 12  | *(optional)* Preview navbar | [preview-navbar.html](https://github.com/kory-dotcom/velocity-website-pages/blob/main/preview-navbar.html)                                                                                                                           |
 
 ### Dallas local SEO pages (`/dallas/{slug}/`)
