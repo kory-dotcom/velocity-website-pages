@@ -1,11 +1,12 @@
 <!--
 Velocity Sim Racing Lounge — 2026 End of Year Racing Bonanza (Houston & Dallas)
-  Elementor Custom HTML module  ·  v2.0.0  ·  build 20261205c
+  Elementor Custom HTML module  ·  v2.2.1  ·  build 20261208c
 
   Built from the pre-race 3-Hour Le Mans Endurance module (page shell, buttons,
   section titles). Everything else is this page's own: the start lights, the
   race spotlight, the ticker, the starting-grid cards, the running-order track
-  and the Houston vs Dallas panels. Source: "EOY Proposal" PDF.
+  and the Houston vs Dallas panels. Source: "EOY Proposal" PDF, plus the
+  Jotform sign-up form (263376192569167).
 
   ── SEO Handoff ──
   Meta title:    2026 End of Year Racing Bonanza | Velocity Sim Racing Lounge
@@ -15,20 +16,29 @@ Velocity Sim Racing Lounge — 2026 End of Year Racing Bonanza (Houston & Dallas
   Robots:        noindex after December 27, 2026 (one-day event)
 
   Schema (page level, SEO plugin):
-  SportsEvent "2026 End of Year Racing Bonanza", startDate 2026-12-27T12:00-06:00,
-  endDate 2026-12-27T17:00-06:00, eventAttendanceMode Offline, two Places:
+  SportsEvent "2026 End of Year Racing Bonanza", startDate 2026-12-27T11:00-06:00,
+  endDate 2026-12-27T16:00-06:00, eventAttendanceMode Offline, two Places:
     Velocity Houston, 2110 Edwards St, Houston, TX 77007
     Velocity Dallas, 9830 N Central Expy #400, Dallas, TX 75231
   Four Offer nodes (priceCurrency USD):
-    Women's Race of Champions, 15
-    Student Race of Champions, 25
-    Open Class, 35
+    Vixens Grand Prix, 15
+    Students Race of Champions, 25
+    Race of Champions, 35
     Intercity Finale, 35
 
   ── How it works ──
+  The schedule (11 AM to 4 PM, races at 12, 1, 2 and 3 PM), the race format
+  and the race names follow the Jotform sign-up form. Cars, tracks, spots and
+  prices are from the proposal PDF and agree with the form.
+
   One page for both lounges. The schedule, cars, tracks, spots and prices are
-  the same in Houston and Dallas, so there is no lounge toggle. The lounge
-  panel that matches the navbar's saved city gets a "Your lounge" tag
+  the same in Houston and Dallas, so there is no lounge toggle. Drivers sign
+  up and pay in one Jotform for both cities, embedded in the "Reserve your
+  spot" section; the script sizes the frame from the height the form reports.
+  The frame itself never scrolls (scrolling="no"): the form's page is always
+  about 16px taller than its frame (its own body margins), which showed as a
+  small scrollbar inside the card.
+  The lounge panel that matches the navbar's saved city gets a "Your lounge" tag
   (readStoredLocation / localStorage vslPreferredLocation). This page never
   writes the navbar's city.
 
@@ -44,16 +54,14 @@ Velocity Sim Racing Lounge — 2026 End of Year Racing Bonanza (Houston & Dallas
   page is fully visible and still.
 
   ── Config (data-vsl-config on .vsl-bonanza) ──
-  register.houston / register.dallas
-      Sign-up link for that lounge (https only). Empty = the lounge button
-      calls the front desk. When a link is set the button reads
-      "Reserve in Houston" / "Reserve in Dallas" and opens that link.
+  signup
+      The Jotform sign-up form (https, jotform.com only). The script puts it
+      in the embedded frame and in the "open in a new tab" link. The same URL
+      is in the markup, so the form also loads without JavaScript.
 
   ── CONFIRM before launch (search "CONFIRM") ──
-  · Date. The PDF says Dec 27, 2026 twice, but its intro paragraph talks about
-    Dec 30 vs Dec 31. This page uses Sunday, Dec 27.
-  · Sign-up. The PDF does not say how drivers reserve a spot. Until
-    register.* is filled in, the buttons call each lounge.
+  · Lounge. The sign-up form does not ask which lounge the driver will race
+    at, so an entry does not say Houston or Dallas.
 -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -233,22 +241,6 @@ Velocity Sim Racing Lounge — 2026 End of Year Racing Bonanza (Houston & Dallas
     box-shadow: none;
   }
 
-  /* White button for the red and blue lounge panels. */
-  .elementor-widget-html .vsl-bonanza a.vsl-bz-btn.vsl-bz-btn--light {
-    color: #10182B !important;
-    -webkit-text-fill-color: #10182B !important;
-  }
-  .vsl-bonanza .vsl-bz-btn--light {
-    background-color: #fff;
-    border-color: #fff;
-    color: var(--navy);
-    box-shadow: 0 6px 20px rgba(16, 24, 43, 0.28);
-  }
-  .vsl-bonanza .vsl-bz-btn--light:hover {
-    background-color: var(--circuit-white);
-    border-color: var(--circuit-white);
-    box-shadow: 0 10px 28px rgba(16, 24, 43, 0.36);
-  }
 
   /* ── Hero ────────────────────────────────────────────────────────────── */
   .vsl-bonanza .vsl-bz-hero {
@@ -1050,6 +1042,55 @@ Velocity Sim Racing Lounge — 2026 End of Year Racing Bonanza (Houston & Dallas
     transition: none;
   }
 
+  /* ── Sign-up form (Jotform in a frame; the script sets its height) ───── */
+  .vsl-bonanza .vsl-bz-form {
+    max-width: 800px;
+    margin-inline: auto;
+    border-radius: 16px;
+    overflow: hidden;
+    background: #fff;
+    border: 1px solid rgba(16, 24, 43, 0.12);
+    box-shadow: 0 16px 40px -28px rgba(16, 24, 43, 0.45);
+  }
+  .vsl-bonanza .vsl-bz-form__frame {
+    display: block;
+    width: 100%;
+    min-width: 100%;
+    /* The form's real height at this width, so nothing moves when it reports
+       in. Keep it at or just under the real height: the form never reports
+       less than the frame it is given. */
+    height: 2323px;
+    border: 0;
+    background: #fff;
+  }
+  .vsl-bonanza .vsl-bz-form__alt {
+    margin: 14px auto 0;
+    text-align: center;
+    font-size: 1rem;
+    line-height: 1.45;
+    color: var(--muted);
+  }
+  .vsl-bonanza .vsl-bz-form__alt a,
+  .elementor-widget-html .vsl-bonanza .vsl-bz-form__alt a {
+    color: var(--blue) !important;
+    font-weight: 600;
+    text-decoration: underline !important;
+    text-underline-offset: 2px;
+  }
+  .vsl-bonanza .vsl-bz-form__alt a:focus-visible { outline: 3px solid var(--magenta); outline-offset: 3px; border-radius: 2px; }
+  .vsl-bonanza .vsl-bz-duel__title {
+    margin: clamp(44px, 7vh, 72px) auto 22px;
+    font-family: var(--font-display);
+    font-size: clamp(1.5rem, 1.1rem + 1.4vw, 2.1rem);
+    font-weight: 700;
+    font-style: italic;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    line-height: 1.1;
+    text-align: center;
+    color: var(--navy);
+  }
+
   /* ── Houston vs Dallas ───────────────────────────────────────────────── */
   .vsl-bonanza .vsl-bz-duel {
     position: relative;
@@ -1085,7 +1126,7 @@ Velocity Sim Racing Lounge — 2026 End of Year Racing Bonanza (Houston & Dallas
   .vsl-bonanza .vsl-bz-side__ghost {
     right: -10px;
     bottom: -6px;
-    font-size: clamp(7rem, 3rem + 11vw, 12rem);
+    font-size: clamp(6rem, 3rem + 8vw, 9.5rem);
     -webkit-text-stroke: 2px rgba(255, 255, 255, 0.22);
     transition: transform 0.4s var(--bz-ease);
   }
@@ -1130,7 +1171,6 @@ Velocity Sim Racing Lounge — 2026 End of Year Racing Bonanza (Houston & Dallas
     line-height: 1.5;
     color: rgba(255, 255, 255, 0.92);
   }
-  .vsl-bonanza .vsl-bz-side .vsl-bz-btn { position: relative; margin-top: 24px; }
   .vsl-bonanza .vsl-bz-duel__vs {
     position: absolute;
     z-index: 2;
@@ -1274,8 +1314,9 @@ Velocity Sim Racing Lounge — 2026 End of Year Racing Bonanza (Houston & Dallas
     .vsl-bonanza .vsl-bz-hero__inner { padding-top: 64px; }
     .vsl-bonanza .vsl-bz-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); width: 100%; }
     .vsl-bonanza .vsl-bz-hero__actions { width: 100%; }
-    .vsl-bonanza .vsl-bz-hero__actions .vsl-bz-btn,
-    .vsl-bonanza .vsl-bz-side .vsl-bz-btn { width: 100%; }
+    .vsl-bonanza .vsl-bz-hero__actions .vsl-bz-btn { width: 100%; }
+    /* Real height is about 3160px on a 430px phone and 3330px on a 390px one. */
+    .vsl-bonanza .vsl-bz-form__frame { height: 3150px; }
     .vsl-bonanza .vsl-bz-race { grid-column: span 12; }
     .vsl-bonanza .vsl-bz-races { max-width: 560px; margin-inline: auto; }
     .vsl-bonanza .vsl-bz-race__who { margin-bottom: 14px; }
@@ -1291,8 +1332,8 @@ Velocity Sim Racing Lounge — 2026 End of Year Racing Bonanza (Houston & Dallas
   }
 </style>
 
-<!-- CONFIRM: fill register.houston / register.dallas with each lounge's sign-up link once it exists. -->
-<div class="vsl-bonanza" data-vsl-config='{"register":{"houston":"","dallas":""}}'>
+<!-- CONFIRM: the sign-up form does not ask which lounge the driver will race at. -->
+<div class="vsl-bonanza" data-vsl-config='{"signup":"https://pci.jotform.com/form/263376192569167"}'>
   <main id="primary-content">
 
     <!-- ═══════ HERO ═══════ -->
@@ -1307,7 +1348,6 @@ Velocity Sim Racing Lounge — 2026 End of Year Racing Bonanza (Houston & Dallas
             <span class="vsl-bz-lights__pod"></span>
             <span class="vsl-bz-lights__pod"></span>
           </button>
-          <!-- CONFIRM: date. The PDF says Dec 27 twice; its intro mentions Dec 30. -->
           <span class="vsl-bz-hero__eyebrow">Houston &amp; Dallas &middot; Sun Dec 27, 2026</span>
           <h1 class="vsl-bz-hero__title" id="bz-hero-title">
             <span class="vsl-bz-hero__pre">2026 End of Year</span>
@@ -1316,7 +1356,7 @@ Velocity Sim Racing Lounge — 2026 End of Year Racing Bonanza (Houston & Dallas
           <p class="vsl-bz-hero__sub">Four races in one afternoon: women&rsquo;s, student, open class and an intercity finale.</p>
           <ul class="vsl-bz-stats" aria-label="Event details">
             <li><span>Date</span><strong>Sun, Dec 27</strong></li>
-            <li><span>Time</span><strong>12&ndash;5 PM</strong></li>
+            <li><span>Time</span><strong>11 AM&ndash;4 PM</strong></li>
             <li><span>Races</span><strong>4</strong></li>
             <li><span>Entry</span><strong>From $15</strong></li>
           </ul>
@@ -1342,39 +1382,39 @@ Velocity Sim Racing Lounge — 2026 End of Year Racing Bonanza (Houston & Dallas
             <div class="vsl-bz-spot__panel is-active" role="tabpanel" id="bz-spot-p1" aria-labelledby="bz-spot-t1">
               <span class="vsl-bz-spot__ghost" aria-hidden="true">01</span>
               <p class="vsl-bz-spot__meta"><span class="vsl-bz-spot__tag">Women only</span></p>
-              <p class="vsl-bz-spot__time">1:00 PM</p>
-              <p class="vsl-bz-spot__name">Women&rsquo;s Race of Champions</p>
+              <p class="vsl-bz-spot__time">12:00 PM</p>
+              <p class="vsl-bz-spot__name">Vixens Grand Prix</p>
               <p class="vsl-bz-spot__combo">Mygale F4 at Monza</p>
               <p class="vsl-bz-spot__price"><strong>$15</strong> per driver</p>
             </div>
             <div class="vsl-bz-spot__panel" role="tabpanel" id="bz-spot-p2" aria-labelledby="bz-spot-t2">
               <span class="vsl-bz-spot__ghost" aria-hidden="true">02</span>
               <p class="vsl-bz-spot__meta"><span class="vsl-bz-spot__tag">Students only</span></p>
-              <p class="vsl-bz-spot__time">2:00 PM</p>
-              <p class="vsl-bz-spot__name">Student Race of Champions</p>
+              <p class="vsl-bz-spot__time">1:00 PM</p>
+              <p class="vsl-bz-spot__name">Students Race of Champions</p>
               <p class="vsl-bz-spot__combo">TCR at Road Atlanta Club</p>
               <p class="vsl-bz-spot__price"><strong>$25</strong> per driver</p>
             </div>
             <div class="vsl-bz-spot__panel" role="tabpanel" id="bz-spot-p3" aria-labelledby="bz-spot-t3">
               <span class="vsl-bz-spot__ghost" aria-hidden="true">03</span>
               <p class="vsl-bz-spot__meta"><span class="vsl-bz-spot__tag">Open to everyone</span></p>
-              <p class="vsl-bz-spot__time">3:00 PM</p>
-              <p class="vsl-bz-spot__name">Open Class</p>
+              <p class="vsl-bz-spot__time">2:00 PM</p>
+              <p class="vsl-bz-spot__name">Race of Champions</p>
               <p class="vsl-bz-spot__combo">GT3 class at Donington Park National</p>
               <p class="vsl-bz-spot__price"><strong>$35</strong> per driver</p>
             </div>
             <div class="vsl-bz-spot__panel" role="tabpanel" id="bz-spot-p4" aria-labelledby="bz-spot-t4">
               <span class="vsl-bz-spot__ghost" aria-hidden="true">04</span>
               <p class="vsl-bz-spot__meta"><span class="vsl-bz-spot__tag vsl-bz-spot__tag--duel">Houston vs Dallas</span></p>
-              <p class="vsl-bz-spot__time">4:00 PM</p>
+              <p class="vsl-bz-spot__time">3:00 PM</p>
               <p class="vsl-bz-spot__name">Intercity Finale</p>
               <p class="vsl-bz-spot__combo">IndyCar at Watkins Glen</p>
               <p class="vsl-bz-spot__price"><strong>$35</strong> per driver</p>
             </div>
           </div>
           <ul class="vsl-bz-spot__foot">
-            <li><b>12:00 PM</b> Check-in</li>
-            <li><b>12:30 PM</b> Drivers briefing</li>
+            <li><b>11:00 AM</b> Check-in</li>
+            <li><b>11:30 AM</b> Drivers briefing</li>
           </ul>
         </div>
       </div>
@@ -1385,9 +1425,9 @@ Velocity Sim Racing Lounge — 2026 End of Year Racing Bonanza (Houston & Dallas
     <div class="vsl-bz-ticker" aria-hidden="true">
       <div class="vsl-bz-ticker__track" data-bz-ticker>
         <ul class="vsl-bz-ticker__set">
-          <li>Women&rsquo;s Race of Champions <span>Mygale F4 at Monza</span></li>
-          <li>Student Race of Champions <span>TCR at Road Atlanta Club</span></li>
-          <li>Open Class <span>GT3 class at Donington Park National</span></li>
+          <li>Vixens Grand Prix <span>Mygale F4 at Monza</span></li>
+          <li>Students Race of Champions <span>TCR at Road Atlanta Club</span></li>
+          <li>Race of Champions <span>GT3 class at Donington Park National</span></li>
           <li>Intercity Finale <span>IndyCar at Watkins Glen</span></li>
         </ul>
       </div>
@@ -1405,8 +1445,8 @@ Velocity Sim Racing Lounge — 2026 End of Year Racing Bonanza (Houston & Dallas
           <article class="vsl-bz-race" data-bz-reveal="rise">
             <span class="vsl-bz-race__ghost" aria-hidden="true">01</span>
             <p class="vsl-bz-race__slot"><span>Race 1</span></p>
-            <p class="vsl-bz-race__time">1:00&ndash;1:45 PM</p>
-            <h3>Women&rsquo;s Race of Champions</h3>
+            <p class="vsl-bz-race__time">12:00 PM</p>
+            <h3>Vixens Grand Prix</h3>
             <p class="vsl-bz-race__who">Women only.</p>
             <dl class="vsl-bz-race__facts">
               <div><dt>Car</dt><dd>Mygale F4</dd></div>
@@ -1422,8 +1462,8 @@ Velocity Sim Racing Lounge — 2026 End of Year Racing Bonanza (Houston & Dallas
           <article class="vsl-bz-race" data-bz-reveal="rise">
             <span class="vsl-bz-race__ghost" aria-hidden="true">02</span>
             <p class="vsl-bz-race__slot"><span>Race 2</span></p>
-            <p class="vsl-bz-race__time">2:00&ndash;2:45 PM</p>
-            <h3>Student Race of Champions</h3>
+            <p class="vsl-bz-race__time">1:00 PM</p>
+            <h3>Students Race of Champions</h3>
             <p class="vsl-bz-race__who">Middle school, high school and college students only.</p>
             <dl class="vsl-bz-race__facts">
               <div><dt>Car</dt><dd>TCR</dd></div>
@@ -1439,9 +1479,9 @@ Velocity Sim Racing Lounge — 2026 End of Year Racing Bonanza (Houston & Dallas
           <article class="vsl-bz-race" data-bz-reveal="rise">
             <span class="vsl-bz-race__ghost" aria-hidden="true">03</span>
             <p class="vsl-bz-race__slot"><span>Race 3</span></p>
-            <p class="vsl-bz-race__time">3:00&ndash;3:45 PM</p>
-            <h3>Open Class</h3>
-            <p class="vsl-bz-race__who">Open to everyone.</p>
+            <p class="vsl-bz-race__time">2:00 PM</p>
+            <h3>Race of Champions</h3>
+            <p class="vsl-bz-race__who">Open class, open to everyone.</p>
             <dl class="vsl-bz-race__facts">
               <div><dt>Car</dt><dd>GT3 class</dd></div>
               <div><dt>Track</dt><dd>Donington Park National</dd></div>
@@ -1456,9 +1496,9 @@ Velocity Sim Racing Lounge — 2026 End of Year Racing Bonanza (Houston & Dallas
           <article class="vsl-bz-race vsl-bz-race--finale" data-bz-reveal="rise">
             <span class="vsl-bz-race__ghost" aria-hidden="true">04</span>
             <p class="vsl-bz-race__slot"><span>Race 4</span><span class="vsl-bz-race__tag">Houston vs Dallas</span></p>
-            <p class="vsl-bz-race__time">4:00&ndash;4:45 PM</p>
+            <p class="vsl-bz-race__time">3:00 PM</p>
             <h3>Intercity Finale</h3>
-            <p class="vsl-bz-race__who">Optional fourth race.</p>
+            <p class="vsl-bz-race__who">Open to all drivers.</p>
             <dl class="vsl-bz-race__facts">
               <div><dt>Car</dt><dd>IndyCar</dd></div>
               <div><dt>Track</dt><dd>Watkins Glen</dd></div>
@@ -1479,36 +1519,36 @@ Velocity Sim Racing Lounge — 2026 End of Year Racing Bonanza (Houston & Dallas
       <div class="vsl-bz-grid">
         <div data-bz-reveal="rise">
           <h2 class="vsl-bz-section-title" id="bz-day-title">The <em>running order</em></h2>
-          <p class="vsl-bz-section-sub">Sunday, December 27, 2026 at both lounges, 12:00 PM to 5:00 PM. Each race runs 45 minutes.</p>
+          <p class="vsl-bz-section-sub">Sunday, December 27 at both lounges, 11 AM to 4 PM. Each race is a 20 minute qualifier, then a 20 minute race.</p>
         </div>
         <ol class="vsl-bz-track" data-bz-reveal="track">
           <li class="vsl-bz-stop">
-            <p class="vsl-bz-stop__time">12:00 PM</p>
+            <p class="vsl-bz-stop__time">11:00 AM</p>
             <h3>Check-in</h3>
             <p class="vsl-bz-stop__note">Check-in for the first race starts at your lounge.</p>
           </li>
           <li class="vsl-bz-stop">
-            <p class="vsl-bz-stop__time">12:30 PM</p>
+            <p class="vsl-bz-stop__time">11:30 AM</p>
             <span class="vsl-bz-stop__kicker vsl-bz-stop__kicker--must">Mandatory</span>
             <h3>Drivers briefing</h3>
           </li>
           <li class="vsl-bz-stop">
-            <p class="vsl-bz-stop__time">1:00 PM</p>
+            <p class="vsl-bz-stop__time">12:00 PM</p>
             <span class="vsl-bz-stop__kicker">Race 1</span>
-            <h3>Women&rsquo;s Race of Champions</h3>
+            <h3>Vixens Grand Prix</h3>
+          </li>
+          <li class="vsl-bz-stop">
+            <p class="vsl-bz-stop__time">1:00 PM</p>
+            <span class="vsl-bz-stop__kicker">Race 2</span>
+            <h3>Students Race of Champions</h3>
           </li>
           <li class="vsl-bz-stop">
             <p class="vsl-bz-stop__time">2:00 PM</p>
-            <span class="vsl-bz-stop__kicker">Race 2</span>
-            <h3>Student Race of Champions</h3>
+            <span class="vsl-bz-stop__kicker">Race 3</span>
+            <h3>Race of Champions</h3>
           </li>
           <li class="vsl-bz-stop">
             <p class="vsl-bz-stop__time">3:00 PM</p>
-            <span class="vsl-bz-stop__kicker">Race 3</span>
-            <h3>Open Class</h3>
-          </li>
-          <li class="vsl-bz-stop">
-            <p class="vsl-bz-stop__time">4:00 PM</p>
             <span class="vsl-bz-stop__kicker">Race 4</span>
             <h3>Intercity Finale</h3>
           </li>
@@ -1516,13 +1556,18 @@ Velocity Sim Racing Lounge — 2026 End of Year Racing Bonanza (Houston & Dallas
       </div>
     </section>
 
-    <!-- ═══════ RESERVE / HOUSTON VS DALLAS ═══════ -->
+    <!-- ═══════ RESERVE: SIGN-UP FORM, THEN THE TWO LOUNGES ═══════ -->
     <section class="vsl-bz-enter" id="bz-enter" aria-labelledby="bz-enter-title">
       <div class="vsl-bz-grid">
         <div data-bz-reveal="rise">
           <h2 class="vsl-bz-section-title" id="bz-enter-title">Reserve <em>your spot</em></h2>
-          <p class="vsl-bz-section-sub">Spots are limited and each race is its own entry. Reserve with the lounge you will race at.</p>
+          <p class="vsl-bz-section-sub">Spots are limited and each race is its own entry. Sign up and pay in the form below.</p>
         </div>
+        <div class="vsl-bz-form" data-bz-reveal="rise">
+          <iframe class="vsl-bz-form__frame" data-bz-signup title="Racing Bonanza sign-up form" src="https://pci.jotform.com/form/263376192569167" loading="lazy" scrolling="no" allow="payment; fullscreen"></iframe>
+        </div>
+        <p class="vsl-bz-form__alt">Form not loading? <a href="https://pci.jotform.com/form/263376192569167" target="_blank" rel="noopener noreferrer" data-bz-signup>Open the sign-up form in a new tab</a>.</p>
+        <h3 class="vsl-bz-duel__title" data-bz-reveal="rise">Where you race</h3>
         <div class="vsl-bz-duel">
           <div class="vsl-bz-side vsl-bz-side--hou" data-bz-lounge="houston" data-bz-reveal="left">
             <span class="vsl-bz-side__ghost" aria-hidden="true">HOU</span>
@@ -1530,7 +1575,6 @@ Velocity Sim Racing Lounge — 2026 End of Year Racing Bonanza (Houston & Dallas
             <span class="vsl-bz-side__kicker">Velocity Houston</span>
             <h3>Sawyer Yards</h3>
             <p class="vsl-bz-side__addr">2110 Edwards St, Houston, TX 77007</p>
-            <a class="vsl-bz-btn vsl-bz-btn--light" href="tel:+18326274981" data-bz-register="houston">Call 832-627-4981</a>
           </div>
           <div class="vsl-bz-duel__vs" aria-hidden="true" data-bz-reveal="pop">VS</div>
           <div class="vsl-bz-side vsl-bz-side--dal" data-bz-lounge="dallas" data-bz-reveal="right">
@@ -1539,7 +1583,6 @@ Velocity Sim Racing Lounge — 2026 End of Year Racing Bonanza (Houston & Dallas
             <span class="vsl-bz-side__kicker">Velocity Dallas</span>
             <h3>The Hill</h3>
             <p class="vsl-bz-side__addr">9830 N Central Expy #400, Dallas, TX 75231</p>
-            <a class="vsl-bz-btn vsl-bz-btn--light" href="tel:+19722095215" data-bz-register="dallas">Call 972-209-5215</a>
           </div>
         </div>
       </div>
@@ -1551,8 +1594,6 @@ Velocity Sim Racing Lounge — 2026 End of Year Racing Bonanza (Houston & Dallas
 <script>
 (function () {
   'use strict';
-
-  var CITY = { houston: 'Houston', dallas: 'Dallas' };
 
   /* Navbar city only. readLocation() writes storage when ?loc= is present,
      so this page never calls it. */
@@ -1577,18 +1618,47 @@ Velocity Sim Racing Lounge — 2026 End of Year Racing Bonanza (Houston & Dallas
 
     var config = {};
     try { config = JSON.parse(root.getAttribute('data-vsl-config') || '{}') || {}; } catch (e) { config = {}; }
-    var register = config.register || {};
 
-    /* A lounge with a sign-up link gets a "Reserve in <city>" button.
-       Without one the button stays a call to the front desk. */
-    ['houston', 'dallas'].forEach(function (slug) {
-      var url = typeof register[slug] === 'string' ? register[slug].trim() : '';
-      if (!/^https:\/\//i.test(url)) return;
-      root.querySelectorAll('[data-bz-register="' + slug + '"]').forEach(function (a) {
-        a.setAttribute('href', url);
-        a.textContent = 'Reserve in ' + CITY[slug];
+    /* Sign-up form. config.signup (a jotform.com https link) goes into the
+       frame and the "open in a new tab" link; the markup holds the same URL. */
+    var frame = root.querySelector('iframe[data-bz-signup]');
+    var signup = typeof config.signup === 'string' ? config.signup.trim() : '';
+    if (/^https:\/\/([a-z0-9-]+\.)?jotform\.com\/\S+$/i.test(signup)) {
+      root.querySelectorAll('[data-bz-signup]').forEach(function (el) {
+        var attr = el.tagName === 'IFRAME' ? 'src' : 'href';
+        if (el.getAttribute(attr) !== signup) el.setAttribute(attr, signup);
       });
-    });
+    }
+
+    /* The form tells its parent how tall it is ("setHeight:<px>:<form id>").
+       Only messages from jotform.com for this form are used. */
+    if (frame) {
+      var formId = ((frame.getAttribute('src') || '').match(/\/(\d{6,})(?:[/?#]|$)/) || [])[1] || '';
+      var touched = false;
+      window.addEventListener('blur', function () {
+        if (document.activeElement === frame) touched = true;
+      });
+      var onFormMessage = function (e) {
+        if (!document.body.contains(root)) { window.removeEventListener('message', onFormMessage); return; }
+        if (typeof e.data !== 'string' || !/^https:\/\/([a-z0-9-]+\.)?jotform\.com$/i.test(e.origin || '')) return;
+        var args = e.data.split(':');
+        if (args.length > 2 && formId && args[args.length - 1] !== formId) return;
+        if (args[0] === 'setHeight') {
+          var h = parseInt(args[1], 10);
+          /* Use the reported height as is. The form reports its content or the
+             frame's height, whichever is larger, so padding it here would
+             only make the next report bigger. */
+          if (h >= 200 && h <= 8000) frame.style.height = h + 'px';
+        } else if (args[0] === 'scrollIntoView' && touched) {
+          /* A new step or the thank-you screen: bring its top back into view. */
+          var top = frame.getBoundingClientRect().top;
+          if (top < 84 || top > (window.innerHeight || 0) * 0.6) {
+            try { window.scrollTo({ top: top + window.pageYOffset - 100, behavior: 'auto' }); } catch (err2) {}
+          }
+        }
+      };
+      window.addEventListener('message', onFormMessage);
+    }
 
     /* Tag the lounge panel that matches the navbar's city. Read only. */
     function paint(loc) {
