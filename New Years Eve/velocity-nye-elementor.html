@@ -1,6 +1,7 @@
 <!--
 Velocity Sim Racing Lounge — New Year's Eve Party + NYE 26 Grand Prix (Houston and Dallas)
-  Elementor Custom HTML module  ·  v1.4.0  ·  build 20261208d
+  Elementor Custom HTML module  ·  v1.4.1  ·  build 20261213a
+  v1.4.1: the two-seater high-top comes with one drink ticket per guest.
   v1.4.0: one page for both lounges. Each lounge hosts its own party, so the
   page has a lounge switch (hero and above the cards), says which lounge is
   being booked above the cards and inside the order step, and asks the members
@@ -125,9 +126,10 @@ Velocity Sim Racing Lounge — New Year's Eve Party + NYE 26 Grand Prix (Houston
   · Sales are switched on per lounge. Nothing can be bought at a lounge until
     "Sales on the website" is set to On sale on that lounge's Page screen in
     the panel. Dallas starts at "On sale soon".
-  · Two-seater high-top (Dallas): the page says it seats 2 to 3, covers entry
-    for the guests at it, and is reserved for the night. It lists no bubbly or
-    food, because none was specified. Say so if it should include any.
+  · Two-seater high-top (Dallas): seats 2 to 3, covers entry for the guests at
+    it, is reserved for the night, and comes with one drink ticket per guest
+    (confirmed Dec 13). What a drink ticket is good for is not spelled out on
+    the page.
   · The $100 after-deadline fee is added to every kind of table, the $50
     two-seater included. Each lounge can change or switch off its fee in the panel.
   · Tables include entry for the guests seated at them (the brief prices tables
@@ -1708,7 +1710,6 @@ Velocity Sim Racing Lounge — New Year's Eve Party + NYE 26 Grand Prix (Houston
           </article>
 
           <!-- Two-seater high-top: only at a lounge that has them (Dallas). Hidden until the script shows it. -->
-          <!-- CONFIRM: entry for the guests seated and the reserved table are all it lists; no bubbly or food was specified. -->
           <article class="vsl-nye-tier vsl-nye-tier--duo" data-nye-option="duo" data-nye-reveal="rise" hidden>
             <span class="vsl-nye-tier__ribbon" data-nye-left>Only 10 tables</span>
             <h3 class="vsl-nye-tier__name">Two-seater</h3>
@@ -1718,7 +1719,7 @@ Velocity Sim Racing Lounge — New Year's Eve Party + NYE 26 Grand Prix (Houston
             <ul class="vsl-nye-tier__list">
               <li><strong>Entry for up to 3</strong> with everything in GA</li>
               <li><strong>Your own reserved high-top</strong> for the night</li>
-              <li><strong>Seats 2</strong>, with room for a third</li>
+              <li><strong>1 drink ticket</strong> per guest</li>
             </ul>
             <a class="vsl-nye-btn is-waiting" role="link" aria-disabled="true" data-nye-buy="duo" data-nye-label="Reserve a two-seater">On sale soon</a>
           </article>
@@ -1924,7 +1925,7 @@ Velocity Sim Racing Lounge — New Year's Eve Party + NYE 26 Grand Prix (Houston
           </div>
           <div class="vsl-nye-faq__item" data-nye-reveal="rise">
             <dt>How do tables work?</dt>
-            <dd>Tables are by reservation only. <span data-nye-has="duo" hidden>A two-seater high-top seats 2 to 3 for <span data-nye-price="duo">$50</span>. </span><span data-nye-has="square">A square table seats 4 for <span data-nye-price="square">$125</span>. </span><span data-nye-has="high">A <span data-nye-l="highShort">high-top</span> seats 6 to 8 for <span data-nye-price="high">$225</span>. </span>Tables for 4 or more come with bubbly and Triple Crown Platters. Prices are plus tax. <span data-nye-f="tableCount">There are 6 square tables and 4 high-tops.</span></dd>
+            <dd>Tables are by reservation only. <span data-nye-has="duo" hidden>A two-seater high-top seats 2 to 3 for <span data-nye-price="duo">$50</span>. </span><span data-nye-has="square">A square table seats 4 for <span data-nye-price="square">$125</span>. </span><span data-nye-has="high">A <span data-nye-l="highShort">high-top</span> seats 6 to 8 for <span data-nye-price="high">$225</span>. </span><span data-nye-has="duo" hidden>A two-seater comes with one drink ticket per guest. </span>Tables for 4 or more come with bubbly and Triple Crown Platters. Prices are plus tax. <span data-nye-f="tableCount">There are 6 square tables and 4 high-tops.</span></dd>
           </div>
           <div class="vsl-nye-faq__item" data-nye-reveal="rise">
             <dt>When do I need to book a table?</dt>
