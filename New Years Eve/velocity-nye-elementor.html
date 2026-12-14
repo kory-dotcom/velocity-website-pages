@@ -1,6 +1,13 @@
 <!--
 Velocity Sim Racing Lounge — New Year's Eve Party + NYE 26 Grand Prix (Houston and Dallas)
-  Elementor Custom HTML module  ·  v1.4.2  ·  build 20261213b
+  Elementor Custom HTML module  ·  v1.4.3  ·  build 20261214a
+  v1.4.3: the wording of this page lives here only. The Control Panel no longer
+  sets the hero text, the schedule, the guest-cap lines or the closing line,
+  and the page no longer takes them from the settings (the guest-cap lines are
+  gone). The panel still sets whether a lounge is selling, the prices, how many
+  tables there are, and the table deadline and late fee; the table notice and
+  the deadline answer are worded here from those two.
+  The lounge switch is magenta, to match the GA card.
   v1.4.2: changing lounge is one smooth move. The "You're booking" bar and the
   card row keep the same width at both lounges (the switch no longer shifts
   under the pointer), the cards dip out and come back in together, and the row
@@ -73,28 +80,29 @@ Velocity Sim Racing Lounge — New Year's Eve Party + NYE 26 Grand Prix (Houston
 
   ── Selling, and what staff can change without a paste ──
   On load, and when the lounge is switched, the script asks the members app for
-  that lounge's page settings (GET {api}/page?loc=<lounge>). Staff edit them in
-  the Control Panel: Program Management → Events → New Year's Eve Party (one per
-  lounge) → Page. The answer sets:
-  · whether sales are Coming soon, On sale or Closed (the card buttons)
+  that lounge's selling settings (GET {api}/page?loc=<lounge>). Staff set them
+  in the Control Panel: Program Management → Events → New Year's Eve Party (one
+  screen per lounge). The answer sets:
+  · whether selling is on, or off with "On sale soon" or "Sales closed" on the
+    card buttons
   · the prices, everywhere they appear, and the per-guest table lines
   · which kinds of table the lounge has (a kind with none is left out)
   · what is left: "Sold out", "6 available" or "N of 6 available" on a table
-    card, "N available" on GA once it is under the low-stock number set in the panel
-  · the hero text, the schedule (race night schedule + the first four rows on
-    the poster), the guest-cap lines (off unless staff switch them on), the
-    table notice, the table deadline answer in Good to know, and the line under
-    the closing headline
-  Markup hooks: data-nye-f (a text field), data-nye-price (a price),
-  data-nye-cap (shown only while the guest cap is stated), data-nye-left (ribbon).
+    card, "N available" on GA once few are left
+  · the table deadline and late fee: the notice under the cards and the
+    deadline answer in Good to know are worded by the script from those two
+  Nothing else comes from the settings. The hero text, the schedule and every
+  other line are this file's markup; to change the wording, change it here.
+  Markup hooks: data-nye-f (a line the script words: tableCount, tableNotice,
+  deadline), data-nye-price (a price), data-nye-left (ribbon).
   When sales are on, a card button opens an order step inside its card: the
   lounge, a name for the door list, a ticket count for GA, then "Continue to
   payment". That posts to {api}/checkout with the lounge, which holds the
   tickets or the next open table of that kind at that lounge and answers with a
   Stripe Checkout URL on that lounge's account; the browser goes there. After
   paying, the buyer lands on the members app's order page and gets a
-  confirmation email. Orders, tables and refunds are on the panel's Bookings
-  screen for that lounge.
+  confirmation email. Orders, tables and refunds are on the same panel screen
+  for that lounge, under Bookings.
   If a lounge's settings cannot be loaded, the page shows what it was built with
   for that lounge (the script's LOUNGES table and the markup) and the buttons
   read "On sale soon", so keep that copy and those prices sensible. An answer
@@ -129,9 +137,9 @@ Velocity Sim Racing Lounge — New Year's Eve Party + NYE 26 Grand Prix (Houston
   midnight   ISO time the countdown runs to.
 
   ── CONFIRM before launch (search "CONFIRM") ──
-  · Sales are switched on per lounge. Nothing can be bought at a lounge until
-    "Sales on the website" is set to On sale on that lounge's Page screen in
-    the panel. Dallas starts at "On sale soon".
+  · Selling is turned on per lounge. Nothing can be bought at a lounge until
+    "Turn selling on" is pressed on that lounge's screen in the panel. Dallas
+    starts off, reading "On sale soon".
   · Two-seater high-top (Dallas): seats 2 to 3, covers entry for the guests at
     it, is reserved for the night, and comes with one drink ticket per guest
     (confirmed Dec 13). What a drink ticket is good for is not spelled out on
@@ -978,20 +986,21 @@ Velocity Sim Racing Lounge — New Year's Eve Party + NYE 26 Grand Prix (Houston
 
   /* ── Lounge switch ──
      Lifted from Black Friday/velocity-blackfriday-elementor.html (.vsl-bf-lounge).
-     It changes this page only. Hidden until the script has set the lounge. */
+     It changes this page only. Hidden until the script has set the lounge.
+     Magenta, like the GA card: a magenta ring with the lounge on show filled in. */
   .vsl-nye-lounge { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
   .vsl-nye:not([data-nye-loc]) .vsl-nye-lounge { display: none; }
   .vsl-nye-lounge__label { font-family: var(--font-display); font-size: 0.8rem; font-weight: 700; font-style: italic; letter-spacing: 0.16em; text-transform: uppercase; color: var(--circuit-white); }
-  .vsl-nye-lounge__seg { display: inline-flex; padding: 3px; border-radius: 999px; background: rgba(234, 234, 234, 0.07); border: 1px solid rgba(234, 234, 234, 0.3); }
+  .vsl-nye-lounge__seg { display: inline-flex; padding: 3px; border-radius: 999px; background: rgba(16, 24, 43, 0.55); border: 2px solid var(--magenta); box-shadow: 0 0 18px rgba(238, 38, 95, 0.35); }
   .vsl-nye button.vsl-nye-lounge__opt {
     -webkit-appearance: none; appearance: none; min-height: 40px; padding: 7px 20px 5px; margin: 0;
     border: 0 !important; border-radius: 999px !important; box-shadow: none !important; background: transparent !important; background-image: none !important;
     font-family: var(--font-display); font-size: 0.95rem; font-weight: 700; font-style: italic; letter-spacing: 0.1em; text-transform: uppercase; line-height: 1;
-    color: var(--circuit-white) !important; -webkit-text-fill-color: var(--circuit-white) !important;
+    color: #fff !important; -webkit-text-fill-color: #fff !important;
     cursor: pointer; transition: background-color 0.18s ease, color 0.18s ease;
   }
-  .vsl-nye button.vsl-nye-lounge__opt:hover { background: rgba(234, 234, 234, 0.12) !important; }
-  .vsl-nye button.vsl-nye-lounge__opt[aria-pressed="true"] { background: var(--champagne) !important; color: var(--navy) !important; -webkit-text-fill-color: var(--navy) !important; }
+  .vsl-nye button.vsl-nye-lounge__opt:hover { background: rgba(238, 38, 95, 0.28) !important; }
+  .vsl-nye button.vsl-nye-lounge__opt[aria-pressed="true"] { background: var(--magenta) !important; box-shadow: 0 0 16px rgba(238, 38, 95, 0.6) !important; }
   .vsl-nye button.vsl-nye-lounge__opt:focus-visible { outline: 3px solid var(--circuit-white); outline-offset: 2px; }
   .vsl-nye-hero .vsl-nye-lounge { margin: 0 0 20px; }
 
@@ -1595,14 +1604,14 @@ Velocity Sim Racing Lounge — New Year's Eve Party + NYE 26 Grand Prix (Houston
       </div>
       <div class="vsl-nye-hero__inner">
         <div class="vsl-nye-hero__copy">
-          <span class="vsl-nye-hero__eyebrow" data-nye-f="eyebrow">Thu Dec 31 &middot; 8pm&ndash;1am &middot; <span data-nye-l="city">Houston</span></span>
+          <span class="vsl-nye-hero__eyebrow">Thu Dec 31 &middot; 8pm&ndash;1am &middot; <span data-nye-l="city">Houston</span></span>
           <h1 class="vsl-nye-hero__title" id="nye-hero-title">
-            <span class="vsl-nye-hero__title-line" data-nye-f="titleLine1">New Year&rsquo;s</span>
-            <span class="vsl-nye-hero__title-line vsl-nye-hero__title-line--glow" data-nye-f="titleLine2">Eve Party</span>
-            <span class="vsl-nye-hero__title-line vsl-nye-hero__title-line--small" data-nye-f="titleLine3">&amp; NYE 26 Grand Prix</span>
+            <span class="vsl-nye-hero__title-line">New Year&rsquo;s</span>
+            <span class="vsl-nye-hero__title-line vsl-nye-hero__title-line--glow">Eve Party</span>
+            <span class="vsl-nye-hero__title-line vsl-nye-hero__title-line--small">&amp; NYE 26 Grand Prix</span>
           </h1>
           <p class="vsl-nye-hero__sub">
-            <span data-nye-f="lead">Ring in 2027 at <span data-nye-l="name">Velocity Houston</span>.</span> <strong data-nye-f="leadBold">One $25 ticket covers all of it.</strong>
+            Ring in 2027 at <span data-nye-l="name">Velocity Houston</span>. <strong>One <span data-nye-price="ga">$25</span> ticket covers all of it.</strong>
           </p>
           <!-- Lounge switch: this page only (see "How it works"). Hidden until the script has set the lounge. -->
           <div class="vsl-nye-lounge">
@@ -1706,8 +1715,7 @@ Velocity Sim Racing Lounge — New Year's Eve Party + NYE 26 Grand Prix (Houston
             <h3 class="vsl-nye-tier__name">GA ticket</h3>
             <p class="vsl-nye-tier__price"><span data-nye-price="ga">$25</span> <small>per guest</small></p>
             <!-- CONFIRM: "standing room" is how the brief's "everything else would be SOR" was read. -->
-            <!-- The guest-cap line stays hidden unless staff switch it on for the lounge and write it in the panel. -->
-            <p class="vsl-nye-tier__then">Standing room.<span data-nye-cap hidden> <strong data-nye-f="guestCapLine">Limited capacity.</strong></span></p>
+            <p class="vsl-nye-tier__then">Standing room.</p>
             <hr class="vsl-nye-tier__rule">
             <ul class="vsl-nye-tier__list">
               <li><strong>Unlimited sim racing</strong> in 10 to 15 minute rounds, all night</li>
@@ -1945,8 +1953,8 @@ Velocity Sim Racing Lounge — New Year's Eve Party + NYE 26 Grand Prix (Houston
             <dd>Qualifying runs from 8 to 10pm and is open to every guest. The race is at 10pm, the podium ceremony is at 11pm, and the winner takes home a 1-year Velocity membership.</dd>
           </div>
           <div class="vsl-nye-faq__item" data-nye-reveal="rise">
-            <dt>Where is it<span data-nye-cap hidden>, and how many people</span>?</dt>
-            <dd>You&rsquo;re looking at <strong data-nye-l="name">Velocity Houston</strong>, <span data-nye-l="address">2110 Edwards St in Sawyer Yards, Houston, TX 77007</span>. <span data-nye-l="otherName">Velocity Dallas</span> hosts its own party the same night, and a ticket or table is good at the lounge you book only. <span data-nye-cap hidden>The party is limited to <span data-nye-f="guestCap">a set number of</span> guests. </span>Questions? Call <a href="tel:+18326274981" data-nye-tel>832-627-4981</a>.</dd>
+            <dt>Where is it?</dt>
+            <dd>You&rsquo;re looking at <strong data-nye-l="name">Velocity Houston</strong>, <span data-nye-l="address">2110 Edwards St in Sawyer Yards, Houston, TX 77007</span>. <span data-nye-l="otherName">Velocity Dallas</span> hosts its own party the same night, and a ticket or table is good at the lounge you book only. Questions? Call <a href="tel:+18326274981" data-nye-tel>832-627-4981</a>.</dd>
           </div>
         </dl>
       </div>
@@ -1965,7 +1973,7 @@ Velocity Sim Racing Lounge — New Year's Eve Party + NYE 26 Grand Prix (Houston
       <div class="vsl-nye-grid">
         <div data-nye-reveal="rise">
           <h2 class="vsl-nye-section-title" id="nye-cta-title">Start <span class="vsl-nye-roll"><span class="vsl-nye-roll__in" data-nye-from="2026">2027</span></span> <span class="vsl-nye-accent">at full speed</span></h2>
-          <p class="vsl-nye-section-sub" data-nye-f="closingLine">Thursday, December 31, 8pm to 1am at <span data-nye-l="name">Velocity Houston</span>. Tables are limited, so reserve yours early.</p>
+          <p class="vsl-nye-section-sub">Thursday, December 31, 8pm to 1am at <span data-nye-l="name">Velocity Houston</span>. Tables are limited, so reserve yours early.</p>
         </div>
         <div class="vsl-nye-cta__actions" data-nye-reveal="rise">
           <a class="vsl-nye-btn" href="#nye-tickets" data-nye-scroll data-nye-sale><span>Get tickets &middot; <span data-nye-price="ga">$25</span></span></a>
@@ -2042,13 +2050,14 @@ Velocity Sim Racing Lounge — New Year's Eve Party + NYE 26 Grand Prix (Houston
       });
     });
 
-    /* ── Sales and page settings ──
-       Each lounge hosts its own party. What the page says and sells for the
-       lounge on show comes from the settings API (Control Panel: that lounge's
-       New Year's Eve Party, Page screen). Until it answers, and whenever it
-       cannot be reached, the page shows what it was built with for that lounge
-       and the buttons read "On sale soon". Every value from the API is written
-       as text, never as HTML. */
+    /* ── Selling settings ──
+       Each lounge hosts its own party. Whether the lounge on show is selling,
+       its prices, how many tables it has and its table deadline come from the
+       settings API (Control Panel: that lounge's New Year's Eve Party screen).
+       The wording does not: it is this file's markup. Until the API answers,
+       and whenever it cannot be reached, the page shows what it was built with
+       for that lounge and the buttons read "On sale soon". Every value from
+       the API is written as text, never as HTML. */
     var LOUNGES = {
       houston: {
         name: 'Velocity Houston', otherName: 'Velocity Dallas', city: 'Houston',
@@ -2519,72 +2528,10 @@ Velocity Sim Racing Lounge — New Year's Eve Party + NYE 26 Grand Prix (Houston
       refreshOrder();
     };
 
-    /* The schedule from the settings. Left alone while it matches the race
-       night schedule as built; once it differs, that list is rewritten row by
-       row and the first four rows go on the hero poster (time, title, and the
-       first sentence of the detail). */
-    var applySchedule = function (list) {
-      var timeline = root.querySelector('.vsl-nye-timeline');
-      if (!timeline || !Array.isArray(list)) return;
-      var rowsIn = list.map(function (r) {
-        return { time: tidy(r && r.time), title: tidy(r && r.title), detail: tidy(r && r.detail) };
-      }).filter(function (r) { return r.time && r.title; }).slice(0, 8);
-      if (!rowsIn.length) return;
-      var nodes = Array.prototype.slice.call(timeline.querySelectorAll('.vsl-nye-node'));
-      var part = function (li, sel) { var el = li.querySelector(sel); return el && !el.hidden ? tidy(el.textContent) : ''; };
-      var same = nodes.length === rowsIn.length && nodes.every(function (li, i) {
-        return part(li, '.vsl-nye-node__time') === rowsIn[i].time &&
-          part(li, '.vsl-nye-node__body strong') === rowsIn[i].title &&
-          part(li, '.vsl-nye-node__body span') === rowsIn[i].detail;
-      });
-      if (same) return;
-
-      rowsIn.forEach(function (r, i) {
-        var li = nodes[i];
-        if (!li) {
-          li = make('li', 'vsl-nye-node');
-          li.appendChild(make('span', 'vsl-nye-node__time'));
-          var body = make('div', 'vsl-nye-node__body');
-          body.appendChild(make('strong'));
-          body.appendChild(make('span'));
-          li.appendChild(body);
-          timeline.appendChild(li);
-        }
-        setText(li.querySelector('.vsl-nye-node__time'), r.time);
-        setText(li.querySelector('.vsl-nye-node__body strong'), r.title);
-        var detail = li.querySelector('.vsl-nye-node__body span');
-        detail.hidden = !r.detail;
-        setText(detail, r.detail);
-        li.classList.toggle('vsl-nye-node--midnight', /^(12\s*am|midnight)$/i.test(r.time));
-      });
-      nodes.slice(rowsIn.length).forEach(function (li) { timeline.removeChild(li); });
-
-      all('.vsl-nye-poster__rows li').forEach(function (li, i) {
-        var r = rowsIn[i];
-        li.hidden = !r;
-        if (!r) return;
-        var cut = /^(.+?[.!?])(\s|$)/.exec(r.detail);
-        var brief = (cut ? cut[1] : r.detail).replace(/\.$/, '');
-        setText(li.querySelector('b'), r.time);
-        setText(li.querySelector('strong'), r.title);
-        var line = li.querySelector('span');
-        line.hidden = !brief;
-        setText(line, brief);
-      });
-    };
-
     /* ── The page as built, kept so a change of lounge starts from it ──
-       Every settings field (its own markup, never anything from the API), the
-       schedule and the poster rows. */
+       The few lines the script words from the settings (the table count and
+       the table deadline), as their own markup. */
     var builtFields = all('[data-nye-f]').map(function (el) { return { el: el, html: el.innerHTML, hidden: el.hidden }; });
-    var builtSchedule = all('.vsl-nye-timeline .vsl-nye-node').map(function (li) {
-      var part = function (sel) { var el = li.querySelector(sel); return el ? tidy(el.textContent) : ''; };
-      return { time: part('.vsl-nye-node__time'), title: part('.vsl-nye-node__body strong'), detail: part('.vsl-nye-node__body span') };
-    });
-    var builtPoster = all('.vsl-nye-poster__rows li').map(function (li) {
-      var part = function (sel) { var el = li.querySelector(sel); return el ? tidy(el.textContent) : ''; };
-      return { li: li, time: part('b'), title: part('strong'), line: part('span') };
-    });
     var ticketsBox = root.querySelector('.vsl-nye-tickets');
 
     /* The lounge's own words: its name, city, address, phone, and what it calls its big tables. */
@@ -2663,21 +2610,7 @@ Velocity Sim Racing Lounge — New Year's Eve Party + NYE 26 Grand Prix (Houston
         if (b.el.innerHTML !== b.html) b.el.innerHTML = b.html;
         b.el.hidden = b.hidden;
       });
-      all('[data-nye-cap]').forEach(function (el) { el.hidden = true; });
-      all('[data-nye-f="tableNotice"]').forEach(function (el) {
-        var box = el.closest('.vsl-nye-notice');
-        if (box) box.removeAttribute('data-nye-empty');
-      });
       fillLounge();
-      applySchedule(builtSchedule);
-      builtPoster.forEach(function (b) {
-        b.li.hidden = false;
-        var line = b.li.querySelector('span');
-        setText(b.li.querySelector('b'), b.time);
-        setText(b.li.querySelector('strong'), b.title);
-        line.hidden = false;
-        setText(line, b.line);
-      });
       var tables = lounge().tables;
       var items = { ga: { priceCents: PRICES.ga, remaining: null, soldOut: false } };
       TABLES.forEach(function (k) {
@@ -2703,43 +2636,30 @@ Velocity Sim Racing Lounge — New Year's Eve Party + NYE 26 Grand Prix (Houston
       if (!items.duo) items.duo = { priceCents: PRICES.duo, total: 0, remaining: 0, soldOut: true };
       live = data;
       try {
-        var hero = data.hero || {};
-        setField('eyebrow', hero.eyebrow, true);
-        setField('titleLine1', hero.titleLine1, true);
-        setField('titleLine2', hero.titleLine2, true);
-        setField('titleLine3', hero.titleLine3);
-        setField('lead', hero.lead, true);
-        setField('leadBold', hero.leadBold);
-
         paintItems(items);
 
-        var msg = data.messaging || {};
-        all('[data-nye-cap]').forEach(function (el) { el.hidden = !msg.showGuestCap; });
-        setField('guestCapLine', msg.guestCapLine);
-        if (data.guestCap != null) setField('guestCap', String(data.guestCap), true);
-        setField('closingLine', msg.closingLine);
-
-        var notice = tidy(msg.tableNotice);
-        all('[data-nye-f="tableNotice"]').forEach(function (el) {
-          var box = el.closest('.vsl-nye-notice');
-          if (box) {
-            if (notice) box.removeAttribute('data-nye-empty');
-            else box.setAttribute('data-nye-empty', '');
-          }
-          if (!notice || tidy(el.textContent) === notice) return;
-          var cut = /^(.+?[.!?])\s+(.+)$/.exec(notice);
-          el.textContent = '';
-          el.appendChild(make('strong', '', cut ? cut[1] : notice));
-          if (cut) el.appendChild(document.createTextNode(' ' + cut[2]));
-        });
-
+        /* The table deadline, in the notice under the cards and in Good to
+           know: worded here, from the day and the fee in the settings. */
         var day = dayLabel(data.tableDeadline);
         var fee = Number(data.tableLateFeeCents) || 0;
-        if (!day || fee <= 0) setField('deadline', 'As soon as you can. Tables are limited', true);
-        else if (data.tableLate) setField('deadline', 'The regular price ended ' + day + '. Table prices now include the ' + money(fee) + ' late fee', true);
-        else setField('deadline', 'By ' + day + '. Any table reserved after that is ' + money(fee) + ' more', true);
-
-        applySchedule(data.schedule);
+        var bold = 'Tables are by reservation only.';
+        var rest = '';
+        if (!day || fee <= 0) {
+          setField('deadline', 'As soon as you can. Tables are limited', true);
+        } else if (data.tableLate) {
+          rest = 'The regular price ended ' + day + '. Table prices now include the ' + money(fee) + ' late fee.';
+          setField('deadline', 'The regular price ended ' + day + '. Table prices now include the ' + money(fee) + ' late fee', true);
+        } else {
+          bold += ' Book by ' + day + '.';
+          rest = 'Any table reserved after that is ' + money(fee) + ' more.';
+          setField('deadline', 'By ' + day + '. Any table reserved after that is ' + money(fee) + ' more', true);
+        }
+        all('[data-nye-f="tableNotice"]').forEach(function (el) {
+          if (tidy(el.textContent) === tidy(bold + ' ' + rest)) return;
+          el.textContent = '';
+          el.appendChild(make('strong', '', bold));
+          if (rest) el.appendChild(document.createTextNode(' ' + rest));
+        });
       } catch (e) { /* a field that will not apply must not stop the sale state */ }
 
       state.sale = over || data.sale === 'over' ? 'over'
@@ -2979,11 +2899,7 @@ Velocity Sim Racing Lounge — New Year's Eve Party + NYE 26 Grand Prix (Houston
     var rows = poster ? Array.prototype.slice.call(poster.querySelectorAll('.vsl-nye-poster__rows li')) : [];
     var now = -1;
     var stepTo = function (i) {
-      /* Rows the schedule settings left unused are hidden: step past them. */
-      for (var tries = 0; tries < rows.length; tries++) {
-        now = (i + tries + rows.length) % rows.length;
-        if (!rows[now].hidden) break;
-      }
+      now = (i + rows.length) % rows.length;
       rows.forEach(function (li, k) { li.classList.toggle('is-now', k === now); });
     };
     if (rows.length > 1 && !over) {
