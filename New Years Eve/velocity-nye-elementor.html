@@ -1,6 +1,11 @@
 <!--
 Velocity Sim Racing Lounge — New Year's Eve Party + NYE 26 Grand Prix (Houston and Dallas)
-  Elementor Custom HTML module  ·  v1.4.5  ·  build 20261214c
+  Elementor Custom HTML module  ·  v1.4.6  ·  build 20261214d
+  v1.4.6: the order step says which lounge it is for much more loudly, so
+  nobody books the other lounge's party by mistake: the lounge line is a solid
+  navy bar with the lounge's name in large white type (it was a pale champagne
+  box with small navy type). It is one line where the card has room, two
+  (label over name) in a narrow card, as before.
   v1.4.5: hors d'oeuvres are off the page everywhere (hero, GA card, the night,
   Good to know). In their place every ticket comes with a New Year's toast, a
   glass of champagne to ring in the new year. Dress code added for both
@@ -1084,14 +1089,15 @@ Velocity Sim Racing Lounge — New Year's Eve Party + NYE 26 Grand Prix (Houston
   /* The checklist, in one line. */
   .vsl-nye .vsl-nye-order__has { font-size: 0.88rem; font-weight: 400; line-height: 1.45; color: var(--slate-violet); }
   .vsl-nye .vsl-nye-order__has strong { font-weight: 600; color: var(--navy); }
-  /* The lounge this order is for: what the step leads with. */
+  /* The lounge this order is for: what the step leads with, and the loudest thing in it.
+     Each lounge hosts its own party, so a solid navy bar with the lounge in large white type. */
   .vsl-nye .vsl-nye-order__lounge {
-    display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 8px; padding: 7px 12px 6px;
-    border-radius: 8px; border: 1px solid rgba(140, 106, 18, 0.45); background: rgba(var(--champagne-rgb), 0.3);
-    color: var(--navy);
+    display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 8px; padding: 8px 12px 6px;
+    border-radius: 8px; border: 1px solid var(--navy); border-left: 5px solid var(--champagne-deep); background: var(--navy);
+    color: #fff;
   }
-  .vsl-nye .vsl-nye-order__lounge strong { font-family: var(--font-display); font-size: 1.1rem; font-weight: 700; font-style: italic; letter-spacing: 0.06em; text-transform: uppercase; line-height: 1.25; color: var(--navy); }
-  .vsl-nye .vsl-nye-order__for { font-family: var(--font-display); font-size: 0.74rem; font-weight: 700; font-style: italic; letter-spacing: 0.14em; text-transform: uppercase; line-height: 1.3; color: var(--muted); }
+  .vsl-nye .vsl-nye-order__lounge strong { font-family: var(--font-display); font-size: 1.4rem; font-weight: 700; font-style: italic; letter-spacing: 0.05em; text-transform: uppercase; line-height: 1.15; color: #fff; }
+  .vsl-nye .vsl-nye-order__for { font-family: var(--font-display); font-size: 0.74rem; font-weight: 700; font-style: italic; letter-spacing: 0.14em; text-transform: uppercase; line-height: 1.3; color: var(--champagne); }
   .vsl-nye .vsl-nye-order__field { display: grid; gap: 5px; margin: 0; font-size: 0.92rem; font-weight: 600; color: var(--navy); }
   /* A short field (the ticket count): its label and its control on one line. */
   .vsl-nye .vsl-nye-order__field--row { grid-template-columns: minmax(0, 1fr) minmax(0, auto); align-items: center; gap: 10px; }
