@@ -7,6 +7,7 @@ Velocity Sim Racing Lounge — New Year's Eve Party + NYE 26 Grand Prix (Houston
   box with small navy type). It is one line where the card has room, two
   (label over name) in a narrow card, as before. The dress code now reads
   "Dress code: encouraged Black Tie" (notice under the cards, Good to know).
+  The order step asks for a "Name for check-in" (it said "door list").
   v1.4.5: hors d'oeuvres are off the page everywhere (hero, GA card, the night,
   Good to know). In their place every ticket comes with a New Year's toast, a
   glass of champagne to ring in the new year. Dress code added for both
@@ -122,7 +123,7 @@ Velocity Sim Racing Lounge — New Year's Eve Party + NYE 26 Grand Prix (Houston
   deadline), data-nye-price (a price), data-nye-left (ribbon).
   When sales are on, a card button turns its card to an order step, in place
   of the checklist and the button: what a table comes with in one line, the
-  lounge, a name for the door list, a ticket count for GA, then "Continue to
+  lounge, a name for check-in, a ticket count for GA, then "Continue to
   payment". That posts to {api}/checkout with the lounge, which holds the
   tickets or the next open table of that kind at that lounge and answers with a
   Stripe Checkout URL on that lounge's account; the browser goes there. After
@@ -2450,7 +2451,7 @@ Velocity Sim Racing Lounge — New Year's Eve Party + NYE 26 Grand Prix (Houston
       back.setAttribute('aria-label', 'Back to what the ' + (ga ? 'ticket' : 'table') + ' comes with');
 
       var nameField = make('label', 'vsl-nye-order__field vsl-nye-order__field--in');
-      nameField.appendChild(make('span', '', ga ? 'Name for the door list' : 'Name to hold the table under'));
+      nameField.appendChild(make('span', '', ga ? 'Name for check-in' : 'Name to hold the table under'));
       var name = make('input');
       name.type = 'text';
       name.name = 'name';
@@ -2515,7 +2516,7 @@ Velocity Sim Racing Lounge — New Year's Eve Party + NYE 26 Grand Prix (Houston
         if (mine.busy || order !== mine) return; /* already sending, or closed */
         var buyer = tidy(name.value);
         if (buyer.length < 2) {
-          showError('Enter the first and last name for the door list.');
+          showError('Enter the first and last name for check-in.');
           name.focus();
           return;
         }
