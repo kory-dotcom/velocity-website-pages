@@ -4,10 +4,17 @@
      (/ = Velocity Houston, /dallas/ = Velocity Dallas; data-nyp-only swaps the line).
      All copy comes from New Years Eve/velocity-nye-elementor.html. If the party changes there,
      change it here. The $25 ticket price is typed here; the page reads its prices from the
-     Control Panel, so if the ticket price changes there, change the chip in this file too.
-     Table prices are left off on purpose (they differ by lounge and are set in the Control Panel).
+     Control Panel, so if the ticket price changes there, change the ticket tile in this file too.
 
-     Buttons: "Get tickets" goes to /nye/, "Or reserve a table for your group" to /nye/#nye-tables.
+     Two tiles, each one link. The group table is the featured tile (champagne, "Coming as a
+     group?" flag, the magenta button) and goes to /nye/#nye-tables; the ticket tile goes to /nye/.
+     The table tile says what both lounges' group tables share: square tables seat 4, high-tops
+     seat 6 to 8, and both come with entry, bubbly and Triple Crown Platters. Dallas's two-seater
+     is left out (it is not a group table and has no bubbly or platters). Table prices are left
+     off on purpose: they are set in the Control Panel and go up by the late fee after the
+     deadline. "Book by Fri, Dec 25" is that deadline, typed here; the script drops it once
+     Dec 25 is over. If the deadline moves in the Control Panel, change it here (text and
+     data-nyp-until).
      On the Dallas home page both links carry ?loc=dallas, so the page opens on the Dallas party
      for a visitor who landed on /dallas/ without a saved city. The Houston links carry nothing:
      /nye/ opens on the navbar's saved city, which on the Houston home page is Houston.
@@ -19,7 +26,8 @@
      Built from Halloween/halloween-promo-banner.html (same card + pill behaviour), with the
      keyboard handling from Black Friday/blackfriday-promo-banner.html.
      Paste once: the snippet plugin (or the navbar HTML widget), in place of the Black Friday popup.
-     v1.0.0 · 20261214a -->
+     v1.1.0 · 20261214b: group tables are the featured offer (two tiles replace the single
+     button and text link). v1.0.0 · 20261214a: first version. -->
 <style>
 	@import url('https://fonts.googleapis.com/css2?family=Khand:wght@400;500;600;700&display=swap');
 
@@ -100,12 +108,12 @@
 	#nye-promo-minimized:hover { transform: scale(1.08); }
 	#nye-promo-minimized:focus-visible,
 	.nyp-control-btn:focus-visible,
-	.nyp-card-btn:focus-visible,
-	.nyp-card-link:focus-visible {
+	.nyp-offer:focus-visible {
 		outline: 3px solid var(--nyp-champagne);
 		outline-offset: 3px;
 	}
-	.nyp-card-link:focus-visible { outline-color: var(--nyp-blue); }
+	/* The tiles sit on the white body, where a champagne ring would not show. */
+	.nyp-offer:focus-visible { outline-color: var(--nyp-blue); }
 	/* The close control sits in the card's clipped corner, so its ring is drawn inside it. */
 	.nyp-control-btn:focus-visible { outline-offset: -5px; border-radius: 10px; }
 
@@ -297,22 +305,6 @@
 	.nyp-count-done[hidden],
 	.nyp-count-cells[hidden] { display: none; }
 
-	.nyp-valid {
-		display: inline-block;
-		margin: 2px 0 4px;
-		padding: 7px 16px 8px;
-		border-radius: 8px;
-		background: var(--nyp-navy);
-		color: #fff;
-		font-size: 20px;
-		font-weight: 700;
-		font-style: italic;
-		letter-spacing: 0.06em;
-		text-transform: uppercase;
-		line-height: 1;
-	}
-	.nyp-valid b { color: var(--nyp-champagne); font-weight: 700; }
-
 	.nyp-facts {
 		display: flex;
 		flex-wrap: wrap;
@@ -337,46 +329,125 @@
 	}
 	.nyp-header-sub [hidden] { display: none !important; }
 
-	.nyp-card-cta-row {
+	/* ── Two ways in. The group table is the featured one: champagne tile, flag on its top
+	   edge and the magenta button. The ticket sits beside it as the quieter choice. ── */
+	.nyp-offers {
 		display: flex;
-		flex-direction: column;
 		align-items: stretch;
 		gap: 10px;
 		width: 100%;
-		max-width: 22rem;
-		margin-top: 2px;
+		margin-top: 16px;
 	}
-	.nyp-card-btn {
+	.nyp-offer {
 		position: relative;
-		overflow: hidden;
-		background: linear-gradient(135deg, #F23E72 0%, var(--nyp-magenta) 100%);
-		color: white;
-		text-decoration: none;
-		font-family: 'Khand', system-ui, sans-serif;
+		flex: 1 1 0;
+		min-width: 0;
 		display: flex;
 		flex-direction: column;
 		align-items: center;
-		justify-content: center;
-		width: 100%;
-		border-radius: 14px;
-		padding: 12px 22px;
+		padding: 16px 12px 12px;
+		border-radius: 16px;
+		font-family: 'Khand', system-ui, sans-serif;
+		text-align: center;
 		text-transform: uppercase;
-		letter-spacing: 0.04em;
-		transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
-		box-shadow:
-			0 6px 14px rgba(238, 38, 95, 0.22),
-			inset 0 1px 0 rgba(255, 255, 255, 0.28);
-		border: none;
+		text-decoration: none;
+		color: var(--nyp-navy);
 		cursor: pointer;
 		touch-action: manipulation;
 		-webkit-tap-highlight-color: transparent;
-		text-align: center;
-		-webkit-appearance: none;
-		appearance: none;
+		transition: transform 0.25s ease, box-shadow 0.25s ease;
 	}
-	.nyp-btn-title { font-size: 23px; font-weight: 700; font-style: italic; line-height: 1.1; }
-	.nyp-btn-meta { font-size: 12px; font-weight: 500; font-style: normal; letter-spacing: 0.08em; opacity: 0.9; margin-top: 2px; }
-	.nyp-card-btn::after {
+	.nyp-offer--ga {
+		background: #F4F5FA;
+		border: 1px solid rgba(41, 56, 147, 0.2);
+	}
+	.nyp-offer--table {
+		flex-grow: 1.3;
+		background: linear-gradient(160deg, #FFF6DC 0%, var(--nyp-champagne) 62%, var(--nyp-champagne-deep) 100%);
+		border: 2px solid var(--nyp-champagne-deep);
+		box-shadow:
+			0 12px 26px rgba(217, 177, 92, 0.42),
+			0 0 0 4px rgba(241, 208, 138, 0.3);
+	}
+	.nyp-offer:hover { transform: translateY(-2px); color: var(--nyp-navy); }
+	.nyp-offer--ga:hover { box-shadow: 0 10px 20px rgba(16, 24, 43, 0.14); }
+	.nyp-offer--table:hover {
+		box-shadow:
+			0 16px 30px rgba(217, 177, 92, 0.52),
+			0 0 0 4px rgba(241, 208, 138, 0.42);
+	}
+	.nyp-offer-flag {
+		position: absolute;
+		top: 0;
+		left: 50%;
+		transform: translate(-50%, -58%);
+		padding: 4px 13px 3px;
+		border-radius: 999px;
+		background: var(--nyp-navy);
+		color: var(--nyp-champagne);
+		font-size: 12px;
+		font-weight: 700;
+		font-style: italic;
+		letter-spacing: 0.12em;
+		line-height: 1.2;
+		white-space: nowrap;
+		box-shadow: 0 5px 12px rgba(16, 24, 43, 0.3);
+	}
+	.nyp-offer-kicker {
+		font-size: 12px;
+		font-weight: 700;
+		font-style: italic;
+		letter-spacing: 0.14em;
+		line-height: 1.2;
+		color: var(--nyp-slate);
+	}
+	.nyp-offer--table .nyp-offer-kicker { color: #6B4E12; }
+	.nyp-offer-big {
+		margin-top: 2px;
+		font-size: 36px;
+		font-weight: 700;
+		font-style: italic;
+		letter-spacing: 0.01em;
+		line-height: 1;
+		white-space: nowrap;
+	}
+	.nyp-offer-note {
+		margin: 5px 0 10px;
+		font-size: 13px;
+		font-weight: 600;
+		letter-spacing: 0.05em;
+		line-height: 1.25;
+		color: var(--nyp-slate);
+	}
+	.nyp-offer--table .nyp-offer-note { color: #3B2C0C; }
+	.nyp-offer-btn {
+		position: relative;
+		overflow: hidden;
+		display: block;
+		width: 100%;
+		margin-top: auto;
+		padding: 9px 8px 8px;
+		border-radius: 11px;
+		font-size: 20px;
+		font-weight: 700;
+		font-style: italic;
+		letter-spacing: 0.04em;
+		line-height: 1.1;
+		white-space: nowrap;
+		color: #fff;
+		background: var(--nyp-navy);
+		box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16);
+		transition: background 0.25s ease;
+	}
+	.nyp-offer--ga:hover .nyp-offer-btn { background: var(--nyp-blue); }
+	.nyp-offer--table .nyp-offer-btn {
+		background: linear-gradient(135deg, #F23E72 0%, var(--nyp-magenta) 100%);
+		box-shadow:
+			0 6px 14px rgba(238, 38, 95, 0.3),
+			inset 0 1px 0 rgba(255, 255, 255, 0.28);
+	}
+	.nyp-offer--table:hover .nyp-offer-btn { background: linear-gradient(135deg, #FF4F80 0%, #d41e53 100%); }
+	.nyp-offer--table .nyp-offer-btn::after {
 		content: "";
 		position: absolute;
 		top: 0;
@@ -388,31 +459,19 @@
 		transition: left 0.6s ease;
 		pointer-events: none;
 	}
-	.nyp-card-btn:hover {
-		transform: translateY(-1px);
-		background: linear-gradient(135deg, #FF4F80 0%, #d41e53 100%);
-		box-shadow:
-			0 8px 16px rgba(238, 38, 95, 0.28),
-			inset 0 1px 0 rgba(255, 255, 255, 0.28);
-		color: white;
-	}
-	.nyp-card-btn:hover::after { left: 130%; }
-	.nyp-card-link {
-		display: block;
-		font-family: 'Khand', system-ui, sans-serif;
-		font-size: 15px;
-		font-weight: 700;
+	.nyp-offer--table:hover .nyp-offer-btn::after { left: 130%; }
+	.nyp-deadline {
+		margin: 10px 0 0;
+		font-size: 14px;
+		font-weight: 600;
 		font-style: italic;
-		letter-spacing: 0.06em;
+		letter-spacing: 0.08em;
+		line-height: 1.25;
 		text-transform: uppercase;
-		text-align: center;
-		color: var(--nyp-navy);
-		text-decoration: underline;
-		text-decoration-color: var(--nyp-champagne-deep);
-		text-decoration-thickness: 2px;
-		text-underline-offset: 3px;
+		color: var(--nyp-slate);
 	}
-	.nyp-card-link:hover { color: var(--nyp-magenta); text-decoration-color: var(--nyp-magenta); }
+	.nyp-deadline b { color: var(--nyp-navy); font-weight: 700; }
+	.nyp-deadline [hidden] { display: none !important; }
 
 	.nyp-controls { position: absolute; top: 14px; right: 18px; z-index: 10; }
 	.nyp-control-btn {
@@ -450,11 +509,15 @@
 		.nyp-count-cell { min-width: 52px; }
 		.nyp-count-cell b { font-size: 28px; }
 		.nyp-count-done { font-size: 25px; }
-		.nyp-valid { font-size: 17px; padding: 6px 12px 7px; }
 		.nyp-facts li { font-size: 11px; padding: 3px 9px; }
-		.nyp-btn-title { font-size: 20px; }
-		.nyp-btn-meta { font-size: 11px; }
-		.nyp-card-btn { padding: 11px 18px; border-radius: 12px; }
+		.nyp-offers { gap: 8px; margin-top: 14px; }
+		.nyp-offer { padding: 14px 8px 9px; border-radius: 14px; }
+		.nyp-offer-flag { font-size: 11px; padding: 4px 10px 3px; letter-spacing: 0.1em; }
+		.nyp-offer-kicker { font-size: 11px; letter-spacing: 0.12em; }
+		.nyp-offer-big { font-size: 30px; }
+		.nyp-offer-note { font-size: 12px; margin: 4px 0 8px; }
+		.nyp-offer-btn { font-size: 17px; padding: 8px 4px 7px; border-radius: 10px; }
+		.nyp-deadline { font-size: 12.5px; margin-top: 8px; }
 		.nyp-controls { top: 10px; right: 12px; }
 		.nyp-control-btn { font-size: 24px; }
 		#nye-promo-minimized { padding: 10px 18px 10px 14px; font-size: 15px; }
@@ -462,15 +525,57 @@
 	}
 	@media (max-width: 400px) {
 		.nyp-headline { font-size: 28px; }
-		.nyp-valid { font-size: 15px; }
 		.nyp-count-cell { min-width: 46px; }
 		.nyp-count-cell b { font-size: 25px; }
-		.nyp-card-link { font-size: 14px; }
+	}
+	/* Very narrow phones: the two tiles stack, table first. */
+	@media (max-width: 340px) {
+		.nyp-offers { flex-direction: column; gap: 16px; }
+		.nyp-offer--table { order: -1; }
+	}
+	/* Laptop-height windows: a tighter card, so both tiles and the deadline line show without scrolling. */
+	@media (min-width: 769px) and (max-height: 900px) {
+		.nyp-card-header { padding: 20px 24px 18px; }
+		.nyp-flutes { width: 60px; height: 56px; margin-bottom: 2px; }
+		.nyp-eyebrow { margin-bottom: 10px; }
+		.nyp-headline { font-size: 36px; }
+		.nyp-header-sub { margin-top: 10px; }
+		.nyp-card-body { padding: 16px 30px 18px; }
+		.nyp-offer { padding: 15px 12px 11px; }
+		.nyp-offer-big { font-size: 32px; }
+		.nyp-offer-note { margin: 4px 0 8px; }
+	}
+	@media (min-width: 769px) and (max-height: 800px) {
+		.nyp-flutes { display: none; }
+	}
+	/* Small laptops (about 680px of window height): tighter again, nothing dropped. */
+	@media (min-width: 769px) and (max-height: 760px) {
+		.nyp-card-header { padding: 14px 24px 12px; }
+		.nyp-eyebrow { margin-bottom: 8px; padding: 5px 18px; font-size: 12px; }
+		.nyp-headline { font-size: 32px; }
+		.nyp-header-sub { margin-top: 8px; font-size: 14px; }
+		.nyp-card-body { padding: 10px 30px 12px; gap: 4px; }
+		.nyp-count { padding: 7px 12px 9px; margin: 0 0 2px; }
+		.nyp-facts { margin: 2px 0 4px; }
+		.nyp-offer-note { margin: 3px 0 7px; }
+		.nyp-count-cells { margin-top: 5px; }
+		.nyp-count-cell b { font-size: 28px; }
+		.nyp-offers { margin-top: 14px; }
+		.nyp-offer { padding: 13px 12px 10px; }
+		.nyp-offer-big { font-size: 30px; }
+		.nyp-deadline { margin-top: 8px; font-size: 13px; }
 	}
 	/* Short phones: let the card scroll, and drop the glasses so more fits above the fold */
 	@media (max-height: 700px) {
 		#nye-promo-card { overflow-y: auto; }
 		.nyp-flutes { display: none; }
+		.nyp-card-header { padding-top: 14px; padding-bottom: 12px; }
+		.nyp-count { padding-top: 6px; padding-bottom: 8px; }
+		.nyp-card-body { padding-bottom: 12px; }
+		/* The two tiles move up above the "included" pills, so when the card has to scroll
+		   it is the pills that sit below the fold, not the buttons. */
+		.nyp-facts { order: 2; margin: 10px 0 0; }
+		.nyp-offers { margin-top: 16px; }
 	}
 
 	@keyframes nyp-card-entry {
@@ -488,7 +593,9 @@
 	}
 	@media (prefers-reduced-motion: reduce) {
 		#nye-promo-card, .nyp-flutes, .nyp-spark, #nye-promo-minimized { animation: none !important; }
-		.nyp-card-btn::after { display: none; }
+		.nyp-offer { transition: none; }
+		.nyp-offer:hover { transform: none; }
+		.nyp-offer--table .nyp-offer-btn::after { display: none; }
 	}
 </style>
 
@@ -528,7 +635,7 @@
 		<svg class="nyp-spark nyp-spark--white" style="left:19%;top:44%;width:11px;height:11px;animation-delay:-1.4s" aria-hidden="true" focusable="false"><use href="#nyp-sym-spark"/></svg>
 		<svg class="nyp-spark" style="right:17%;top:14%;width:13px;height:13px;animation-delay:-2.2s" aria-hidden="true" focusable="false"><use href="#nyp-sym-spark"/></svg>
 		<svg class="nyp-spark nyp-spark--white" style="right:8%;top:40%;width:16px;height:16px;animation-delay:-0.7s" aria-hidden="true" focusable="false"><use href="#nyp-sym-spark"/></svg>
-		<svg class="nyp-spark" style="right:24%;bottom:12%;width:10px;height:10px;animation-delay:-2.9s" aria-hidden="true" focusable="false"><use href="#nyp-sym-spark"/></svg>
+		<svg class="nyp-spark" style="right:11%;bottom:9%;width:10px;height:10px;animation-delay:-2.9s" aria-hidden="true" focusable="false"><use href="#nyp-sym-spark"/></svg>
 		<svg class="nyp-flutes" viewBox="0 0 96 88" aria-hidden="true" focusable="false">
 			<use href="#nyp-sym-flute" x="-14" y="-34" width="28" height="70" transform="translate(32 52) rotate(14)"/>
 			<use href="#nyp-sym-flute" x="-14" y="-34" width="28" height="70" transform="translate(64 52) rotate(-14)"/>
@@ -552,8 +659,7 @@
 			</div>
 			<p class="nyp-count-done" data-nyp-done hidden>Happy New Year</p>
 		</div>
-		<p class="nyp-valid">One <b>$25</b> ticket covers it all</p>
-		<ul class="nyp-facts" aria-label="What's included">
+		<ul class="nyp-facts" aria-label="Included for every guest">
 			<li>Unlimited sim racing</li>
 			<li>NYE 26 Grand Prix</li>
 			<li>Live DJ &amp; MC</li>
@@ -561,14 +667,25 @@
 			<li>Caricatures</li>
 		</ul>
 
-		<div class="nyp-card-cta-row">
-			<!-- The script adds ?loc=dallas to both links on the Dallas home page. -->
-			<a class="nyp-card-btn" data-nyp-link href="https://velocitysimlounge.com/nye/">
-				<span class="nyp-btn-title">Get tickets</span>
-				<span class="nyp-btn-meta">$25 per guest &bull; Thu Dec 31</span>
+		<!-- Two ways in, each tile one link. The group table is the featured tile.
+		     The script adds ?loc=dallas to both links on the Dallas home page. -->
+		<div class="nyp-offers">
+			<a class="nyp-offer nyp-offer--ga" data-nyp-link href="https://velocitysimlounge.com/nye/">
+				<span class="nyp-offer-kicker">GA ticket</span>
+				<span class="nyp-offer-big">$25</span>
+				<span class="nyp-offer-note">Per guest<br>Standing room</span>
+				<span class="nyp-offer-btn">Get tickets</span>
 			</a>
-			<a class="nyp-card-link" data-nyp-link href="https://velocitysimlounge.com/nye/#nye-tables">Or reserve a table for your group</a>
+			<a class="nyp-offer nyp-offer--table" data-nyp-link href="https://velocitysimlounge.com/nye/#nye-tables">
+				<span class="nyp-offer-flag">Coming as a group?</span>
+				<span class="nyp-offer-kicker">Your own table</span>
+				<span class="nyp-offer-big">Seats 4 to 8</span>
+				<span class="nyp-offer-note">Entry, bubbly &amp; platters included</span>
+				<span class="nyp-offer-btn">Reserve a table</span>
+			</a>
 		</div>
+		<!-- The deadline half drops off once Dec 25 is over in Texas (data-nyp-until). -->
+		<p class="nyp-deadline">Tables are limited<span data-nyp-until="2026-12-26T00:00:00-06:00"> &bull; <b>Book by Fri, Dec 25</b></span></p>
 	</div>
 </div>
 
@@ -730,6 +847,15 @@
 		});
 	}
 	nypApplyLounge();
+
+	/* "Book by Fri, Dec 25" is the table deadline. Once that day is over the line drops it. */
+	(function() {
+		if (!card) return;
+		card.querySelectorAll('[data-nyp-until]').forEach(function(el) {
+			var until = new Date(el.getAttribute('data-nyp-until')).getTime();
+			if (isFinite(until) && Date.now() >= until) el.hidden = true;
+		});
+	})();
 
 	function nypIsMobileChrome() {
 		try { return window.matchMedia('(max-width: 1024px)').matches; } catch (e) { return false; }

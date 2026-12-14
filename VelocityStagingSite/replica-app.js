@@ -1846,7 +1846,9 @@
     var token = ++pageLoadToken;
     pageKey = nextKey;
     notifyReplicaNavigate(nextKey);
-    var nextUrl = "index.html?p=" + pageKey + (window.location.hash || "");
+    /* A clicked link's own #anchor (options.hash) goes on the URL and is scrolled to once the
+       page is in, as the live site does on a real navigation. */
+    var nextUrl = "index.html?p=" + pageKey + (options.hash || window.location.hash || "");
 
     if (options.replace) history.replaceState({ p: pageKey }, "", nextUrl);
     else history.pushState({ p: pageKey }, "", nextUrl);
@@ -1858,7 +1860,23 @@
       if (options.scrollTop !== false) window.scrollTo(0, 0);
       ensureVisibleReveals();
       loadPromoBanner();
+      if (options.hash) scrollToReplicaAnchor(options.hash, token);
     });
+  }
+
+  /* Jump to a link's #anchor on the page just loaded. Runs again shortly after, because
+     images and live data can move the target once they arrive. */
+  function scrollToReplicaAnchor(hash, token) {
+    var id = "";
+    try { id = decodeURIComponent(String(hash).replace(/^#/, "")); } catch (e) { return; }
+    if (!id) return;
+    function jump() {
+      if (token !== pageLoadToken) return;
+      var el = document.getElementById(id);
+      if (el) el.scrollIntoView({ block: "start" });
+    }
+    jump();
+    window.setTimeout(jump, 700);
   }
 
   function notifyReplicaNavigate(nextKey) {
@@ -2023,7 +2041,8 @@
     if (!key) return;
 
     evt.preventDefault();
-    navigateToPageKey(key);
+    var hashAt = mapped.indexOf("#");
+    navigateToPageKey(key, hashAt !== -1 && hashAt < mapped.length - 1 ? { hash: mapped.slice(hashAt) } : undefined);
   });
 
   window.addEventListener("popstate", function (evt) {
