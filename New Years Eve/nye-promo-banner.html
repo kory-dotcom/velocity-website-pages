@@ -1,0 +1,915 @@
+<!-- New Year's Eve Party 2026 — home-page popup. Shows on the Houston and Dallas home pages.
+     Advertises the New Year's Eve page at /nye/ (one URL for both lounges). Each lounge hosts its
+     own party on Thu Dec 31, 8pm–1am, and the card names the lounge of the home page it is on
+     (/ = Velocity Houston, /dallas/ = Velocity Dallas; data-nyp-only swaps the line).
+     All copy comes from New Years Eve/velocity-nye-elementor.html. If the party changes there,
+     change it here. The $25 ticket price is typed here; the page reads its prices from the
+     Control Panel, so if the ticket price changes there, change the chip in this file too.
+     Table prices are left off on purpose (they differ by lounge and are set in the Control Panel).
+
+     Buttons: "Get tickets" goes to /nye/, "Or reserve a table for your group" to /nye/#nye-tables.
+     On the Dallas home page both links carry ?loc=dallas, so the page opens on the Dallas party
+     for a visitor who landed on /dallas/ without a saved city. The Houston links carry nothing:
+     /nye/ opens on the navbar's saved city, which on the Houston home page is Houston.
+     Nothing here writes vslPreferredLocation or notifies the navbar (shared-location-pages rule).
+
+     The countdown runs to midnight in Texas (2027-01-01T00:00 -06:00) and then reads
+     "Happy New Year" until the card retires.
+     Hidden on /nye/ and from 1am on Friday, January 1, 2027 (Chicago), when the party ends.
+     Built from Halloween/halloween-promo-banner.html (same card + pill behaviour), with the
+     keyboard handling from Black Friday/blackfriday-promo-banner.html.
+     Paste once: the snippet plugin (or the navbar HTML widget), in place of the Black Friday popup.
+     v1.0.0 · 20261214a -->
+<style>
+	@import url('https://fonts.googleapis.com/css2?family=Khand:wght@400;500;600;700&display=swap');
+
+	:root {
+		--nyp-navy: #10182B;
+		--nyp-indigo: #191B4D;
+		--nyp-magenta: #EE265F;
+		--nyp-blue: #293893;
+		--nyp-mist: #B2AEBF;
+		--nyp-slate: #5F5782;
+		/* Seasonal accent, the same champagne the New Year's Eve page uses (not a brand palette colour). */
+		--nyp-champagne: #F1D08A;
+		--nyp-champagne-deep: #D9B15C;
+		/* Above page content, BELOW the Velocity navbar (--z-navbar: 9999) and its
+		   mobile menu overlay (--z-overlay: 10000). */
+		--nyp-banner-z: 9000;
+	}
+
+	#nye-promo-card,
+	#nye-promo-card *,
+	#nye-promo-minimized,
+	#nye-promo-minimized * { box-sizing: border-box; }
+
+	#nye-promo-card {
+		display: none;
+		position: fixed;
+		top: calc(var(--nyp-nav-h, 96px) + 16px);
+		left: 50%;
+		transform: translateX(-50%);
+		width: 90%;
+		max-width: 540px;
+		z-index: var(--nyp-banner-z);
+		background: white;
+		border-radius: 24px;
+		overflow-x: hidden;
+		overflow-y: auto;
+		box-shadow:
+			0 30px 70px rgba(16, 24, 43, 0.55),
+			0 10px 24px rgba(16, 24, 43, 0.3),
+			0 0 0 1px rgba(255, 255, 255, 0.08);
+		text-align: center;
+		font-family: 'Khand', system-ui, sans-serif;
+		animation: nyp-card-entry 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+	}
+
+	#nye-promo-minimized {
+		display: none;
+		position: fixed;
+		bottom: calc(30px + var(--nyp-dock-h, 0px));
+		right: calc(30px + env(safe-area-inset-right, 0px));
+		z-index: var(--nyp-banner-z);
+		background: linear-gradient(135deg, var(--nyp-champagne) 0%, var(--nyp-champagne-deep) 100%);
+		color: var(--nyp-navy);
+		padding: 11px 24px 11px 16px;
+		border-radius: 50px;
+		cursor: pointer;
+		touch-action: manipulation;
+		-webkit-tap-highlight-color: transparent;
+		font-family: 'Khand', system-ui, sans-serif;
+		text-transform: uppercase;
+		font-weight: 700;
+		font-style: italic;
+		font-size: 17px;
+		letter-spacing: 0.5px;
+		box-shadow: 0 10px 20px rgba(16, 24, 43, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.5);
+		transition: transform 0.2s;
+		animation: nyp-bounce-in 0.5s;
+		align-items: center;
+		gap: 9px;
+	}
+	#nye-promo-minimized.nyp-mini--on { display: flex; }
+	#nye-promo-minimized svg {
+		width: 20px;
+		height: 20px;
+		flex-shrink: 0;
+		fill: var(--nyp-navy);
+	}
+	#nye-promo-minimized:hover { transform: scale(1.08); }
+	#nye-promo-minimized:focus-visible,
+	.nyp-control-btn:focus-visible,
+	.nyp-card-btn:focus-visible,
+	.nyp-card-link:focus-visible {
+		outline: 3px solid var(--nyp-champagne);
+		outline-offset: 3px;
+	}
+	.nyp-card-link:focus-visible { outline-color: var(--nyp-blue); }
+	/* The close control sits in the card's clipped corner, so its ring is drawn inside it. */
+	.nyp-control-btn:focus-visible { outline-offset: -5px; border-radius: 10px; }
+
+	/* ── Card header: midnight sky — champagne glow, sparks, speed lines ── */
+	.nyp-card-header {
+		background:
+			radial-gradient(110% 80% at 50% -10%, rgba(241, 208, 138, 0.34) 0%, rgba(241, 208, 138, 0) 55%),
+			radial-gradient(120% 90% at 50% 110%, rgba(238, 38, 95, 0.36) 0%, rgba(238, 38, 95, 0) 58%),
+			radial-gradient(90% 80% at 90% 40%, rgba(41, 56, 147, 0.55) 0%, rgba(41, 56, 147, 0) 60%),
+			linear-gradient(162deg, var(--nyp-indigo) 0%, var(--nyp-navy) 100%);
+		padding: 28px 24px 24px;
+		position: relative;
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		justify-content: center;
+		overflow: hidden;
+	}
+	.nyp-card-header::before {
+		content: "";
+		position: absolute;
+		inset: 0;
+		background-image: repeating-linear-gradient(
+			115deg,
+			rgba(255, 255, 255, 0.05) 0px,
+			rgba(255, 255, 255, 0.05) 2px,
+			transparent 2px,
+			transparent 16px
+		);
+		pointer-events: none;
+	}
+	.nyp-spark {
+		position: absolute;
+		width: 18px;
+		height: 18px;
+		fill: var(--nyp-champagne);
+		opacity: 0.9;
+		pointer-events: none;
+		animation: nyp-twinkle 3.6s ease-in-out infinite;
+	}
+	.nyp-spark--white { fill: #fff; }
+	.nyp-flutes {
+		width: 78px;
+		height: 72px;
+		margin-bottom: 6px;
+		position: relative;
+		z-index: 1;
+		filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.45)) drop-shadow(0 0 18px rgba(241, 208, 138, 0.4));
+		animation: nyp-float 3.4s ease-in-out infinite;
+	}
+	.nyp-eyebrow {
+		display: inline-block;
+		padding: 6px 20px;
+		font-size: 13px;
+		font-weight: 700;
+		font-style: italic;
+		letter-spacing: 0.14em;
+		text-transform: uppercase;
+		color: var(--nyp-navy);
+		background: linear-gradient(135deg, var(--nyp-champagne-deep) 0%, var(--nyp-champagne) 100%);
+		border-radius: 5px;
+		margin-bottom: 12px;
+		position: relative;
+		z-index: 1;
+		box-shadow: 0 6px 16px rgba(0, 0, 0, 0.3);
+	}
+	.nyp-headline {
+		font-size: 40px;
+		line-height: 0.98;
+		text-transform: uppercase;
+		font-weight: 700;
+		font-style: italic;
+		color: white;
+		letter-spacing: 0.02em;
+		margin: 0;
+		position: relative;
+		z-index: 1;
+	}
+	.nyp-headline small {
+		display: block;
+		font-size: 0.42em;
+		letter-spacing: 0.16em;
+		font-weight: 600;
+		color: rgba(234, 234, 234, 0.92);
+		margin-bottom: 4px;
+	}
+	.nyp-headline span {
+		color: var(--nyp-champagne);
+		text-shadow: 0 2px 22px rgba(241, 208, 138, 0.5);
+	}
+	.nyp-header-sub {
+		margin: 12px 0 0;
+		position: relative;
+		z-index: 1;
+		font-size: 15px;
+		font-weight: 600;
+		font-style: italic;
+		letter-spacing: 0.1em;
+		text-transform: uppercase;
+		color: rgba(234, 234, 234, 0.88);
+	}
+	.nyp-header-sub b { color: #fff; font-weight: 700; }
+
+	/* Checkered finish-line strip between header and body */
+	.nyp-finish-line {
+		height: 12px;
+		background-image:
+			linear-gradient(45deg, var(--nyp-navy) 25%, transparent 25%, transparent 75%, var(--nyp-navy) 75%),
+			linear-gradient(45deg, var(--nyp-navy) 25%, transparent 25%, transparent 75%, var(--nyp-navy) 75%);
+		background-size: 12px 12px;
+		background-position: 0 0, 6px 6px;
+		background-color: #fff;
+	}
+
+	.nyp-card-body {
+		padding: 20px 30px 26px;
+		background: white;
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		gap: 6px;
+		border-radius: 0 0 24px 24px;
+	}
+
+	/* Countdown to midnight — the hero of the body (the page's poster has the same clock) */
+	.nyp-count {
+		display: inline-flex;
+		flex-direction: column;
+		align-items: center;
+		padding: 10px 14px 12px;
+		border-radius: 14px;
+		background: linear-gradient(160deg, #23266a 0%, var(--nyp-navy) 100%);
+		box-shadow:
+			0 10px 26px rgba(16, 24, 43, 0.3),
+			inset 0 0 0 1px rgba(241, 208, 138, 0.5);
+		margin: 2px 0 4px;
+		color: #fff;
+	}
+	.nyp-count-label {
+		font-size: 13px;
+		font-weight: 700;
+		font-style: italic;
+		letter-spacing: 0.18em;
+		text-transform: uppercase;
+		color: var(--nyp-champagne);
+		line-height: 1.1;
+	}
+	.nyp-count-cells {
+		display: flex;
+		gap: 6px;
+		margin-top: 7px;
+	}
+	.nyp-count-cell {
+		min-width: 58px;
+		padding: 6px 6px 5px;
+		border-radius: 9px;
+		background: rgba(255, 255, 255, 0.07);
+		border: 1px solid rgba(241, 208, 138, 0.28);
+	}
+	.nyp-count-cell b {
+		display: block;
+		font-size: 34px;
+		line-height: 1;
+		font-weight: 700;
+		font-style: italic;
+		color: var(--nyp-champagne);
+		font-variant-numeric: tabular-nums;
+	}
+	.nyp-count-cell small {
+		display: block;
+		margin-top: 2px;
+		font-size: 11px;
+		font-weight: 600;
+		letter-spacing: 0.14em;
+		text-transform: uppercase;
+		color: rgba(234, 234, 234, 0.82);
+		line-height: 1.1;
+	}
+	.nyp-count-done {
+		margin: 6px 0 0;
+		font-size: 30px;
+		line-height: 1;
+		font-weight: 700;
+		font-style: italic;
+		letter-spacing: 0.04em;
+		text-transform: uppercase;
+		color: var(--nyp-champagne);
+	}
+	.nyp-count-done[hidden],
+	.nyp-count-cells[hidden] { display: none; }
+
+	.nyp-valid {
+		display: inline-block;
+		margin: 2px 0 4px;
+		padding: 7px 16px 8px;
+		border-radius: 8px;
+		background: var(--nyp-navy);
+		color: #fff;
+		font-size: 20px;
+		font-weight: 700;
+		font-style: italic;
+		letter-spacing: 0.06em;
+		text-transform: uppercase;
+		line-height: 1;
+	}
+	.nyp-valid b { color: var(--nyp-champagne); font-weight: 700; }
+
+	.nyp-facts {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: center;
+		gap: 6px 8px;
+		margin: 4px 0 6px;
+		padding: 0;
+		list-style: none;
+	}
+	.nyp-facts li {
+		font-size: 12px;
+		font-weight: 700;
+		font-style: italic;
+		letter-spacing: 0.08em;
+		text-transform: uppercase;
+		color: var(--nyp-blue);
+		background: rgba(41, 56, 147, 0.08);
+		border: 1px solid rgba(41, 56, 147, 0.16);
+		border-radius: 999px;
+		padding: 4px 11px;
+		line-height: 1.2;
+	}
+	.nyp-header-sub [hidden] { display: none !important; }
+
+	.nyp-card-cta-row {
+		display: flex;
+		flex-direction: column;
+		align-items: stretch;
+		gap: 10px;
+		width: 100%;
+		max-width: 22rem;
+		margin-top: 2px;
+	}
+	.nyp-card-btn {
+		position: relative;
+		overflow: hidden;
+		background: linear-gradient(135deg, #F23E72 0%, var(--nyp-magenta) 100%);
+		color: white;
+		text-decoration: none;
+		font-family: 'Khand', system-ui, sans-serif;
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		justify-content: center;
+		width: 100%;
+		border-radius: 14px;
+		padding: 12px 22px;
+		text-transform: uppercase;
+		letter-spacing: 0.04em;
+		transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+		box-shadow:
+			0 6px 14px rgba(238, 38, 95, 0.22),
+			inset 0 1px 0 rgba(255, 255, 255, 0.28);
+		border: none;
+		cursor: pointer;
+		touch-action: manipulation;
+		-webkit-tap-highlight-color: transparent;
+		text-align: center;
+		-webkit-appearance: none;
+		appearance: none;
+	}
+	.nyp-btn-title { font-size: 23px; font-weight: 700; font-style: italic; line-height: 1.1; }
+	.nyp-btn-meta { font-size: 12px; font-weight: 500; font-style: normal; letter-spacing: 0.08em; opacity: 0.9; margin-top: 2px; }
+	.nyp-card-btn::after {
+		content: "";
+		position: absolute;
+		top: 0;
+		left: -120%;
+		width: 60%;
+		height: 100%;
+		background: linear-gradient(120deg, transparent 0%, rgba(255, 255, 255, 0.35) 50%, transparent 100%);
+		transform: skewX(-20deg);
+		transition: left 0.6s ease;
+		pointer-events: none;
+	}
+	.nyp-card-btn:hover {
+		transform: translateY(-1px);
+		background: linear-gradient(135deg, #FF4F80 0%, #d41e53 100%);
+		box-shadow:
+			0 8px 16px rgba(238, 38, 95, 0.28),
+			inset 0 1px 0 rgba(255, 255, 255, 0.28);
+		color: white;
+	}
+	.nyp-card-btn:hover::after { left: 130%; }
+	.nyp-card-link {
+		display: block;
+		font-family: 'Khand', system-ui, sans-serif;
+		font-size: 15px;
+		font-weight: 700;
+		font-style: italic;
+		letter-spacing: 0.06em;
+		text-transform: uppercase;
+		text-align: center;
+		color: var(--nyp-navy);
+		text-decoration: underline;
+		text-decoration-color: var(--nyp-champagne-deep);
+		text-decoration-thickness: 2px;
+		text-underline-offset: 3px;
+	}
+	.nyp-card-link:hover { color: var(--nyp-magenta); text-decoration-color: var(--nyp-magenta); }
+
+	.nyp-controls { position: absolute; top: 14px; right: 18px; z-index: 10; }
+	.nyp-control-btn {
+		cursor: pointer;
+		font-size: 22px;
+		padding: 11px;
+		margin: -11px;
+		color: rgba(255,255,255,0.7);
+		touch-action: manipulation;
+		-webkit-tap-highlight-color: transparent;
+		transition: all 0.2s;
+		font-family: Arial, sans-serif;
+		line-height: 1;
+	}
+	.nyp-control-btn:hover { color: white; transform: rotate(90deg); }
+
+	/* Phones: the navbar has no bottom dock (build 20261020+), so the pill hugs the bottom
+	   corner. --nyp-dock-h is only set by JS if a fixed .vsl-navbar__mcta dock is measured. */
+	@media (max-width: 1024px) {
+		#nye-promo-minimized {
+			bottom: calc(12px + env(safe-area-inset-bottom, 0px) + var(--nyp-dock-h, 0px));
+			right: calc(16px + env(safe-area-inset-right, 0px));
+		}
+	}
+	@media (max-width: 768px) {
+		#nye-promo-card { max-width: 380px; border-radius: 20px; }
+		.nyp-card-header { padding: 18px 20px 16px; }
+		.nyp-card-body { padding: 14px 18px 16px; border-radius: 0 0 20px 20px; gap: 4px; }
+		.nyp-flutes { width: 56px; height: 52px; margin-bottom: 2px; }
+		.nyp-eyebrow { padding: 5px 16px; font-size: 11px; margin-bottom: 10px; }
+		.nyp-headline { font-size: 31px; }
+		.nyp-header-sub { font-size: 12.5px; letter-spacing: 0.08em; }
+		.nyp-count { padding: 8px 10px 10px; }
+		.nyp-count-label { font-size: 12px; }
+		.nyp-count-cell { min-width: 52px; }
+		.nyp-count-cell b { font-size: 28px; }
+		.nyp-count-done { font-size: 25px; }
+		.nyp-valid { font-size: 17px; padding: 6px 12px 7px; }
+		.nyp-facts li { font-size: 11px; padding: 3px 9px; }
+		.nyp-btn-title { font-size: 20px; }
+		.nyp-btn-meta { font-size: 11px; }
+		.nyp-card-btn { padding: 11px 18px; border-radius: 12px; }
+		.nyp-controls { top: 10px; right: 12px; }
+		.nyp-control-btn { font-size: 24px; }
+		#nye-promo-minimized { padding: 10px 18px 10px 14px; font-size: 15px; }
+		#nye-promo-minimized svg { width: 18px; height: 18px; }
+	}
+	@media (max-width: 400px) {
+		.nyp-headline { font-size: 28px; }
+		.nyp-valid { font-size: 15px; }
+		.nyp-count-cell { min-width: 46px; }
+		.nyp-count-cell b { font-size: 25px; }
+		.nyp-card-link { font-size: 14px; }
+	}
+	/* Short phones: let the card scroll, and drop the glasses so more fits above the fold */
+	@media (max-height: 700px) {
+		#nye-promo-card { overflow-y: auto; }
+		.nyp-flutes { display: none; }
+	}
+
+	@keyframes nyp-card-entry {
+		from { opacity: 0; transform: translateX(-50%) scale(0.97); }
+		to { opacity: 1; transform: translateX(-50%) scale(1); }
+	}
+	@keyframes nyp-bounce-in { 0% { transform: scale(0); } 100% { transform: scale(1); } }
+	@keyframes nyp-float {
+		0%, 100% { transform: translateY(0) rotate(0deg); }
+		50% { transform: translateY(-4px) rotate(-2deg); }
+	}
+	@keyframes nyp-twinkle {
+		0%, 100% { opacity: 0.25; transform: scale(0.7) rotate(0deg); }
+		50% { opacity: 1; transform: scale(1) rotate(18deg); }
+	}
+	@media (prefers-reduced-motion: reduce) {
+		#nye-promo-card, .nyp-flutes, .nyp-spark, #nye-promo-minimized { animation: none !important; }
+		.nyp-card-btn::after { display: none; }
+	}
+</style>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+	<defs>
+		<linearGradient id="nyp-fl-wine" x1="0" y1="0" x2="0" y2="1">
+			<stop offset="0" stop-color="#FFF1C9"/>
+			<stop offset="0.5" stop-color="#F1D08A"/>
+			<stop offset="1" stop-color="#D9B15C"/>
+		</linearGradient>
+		<!-- Four-point spark (same art as the New Year's Eve page) -->
+		<symbol id="nyp-sym-spark" viewBox="0 0 24 24">
+			<path d="M12 0c.9 6.2 4.9 10.2 12 12-7.1 1.8-11.1 5.8-12 12-.9-6.2-4.9-10.2-12-12 7.1-1.8 11.1-5.8 12-12z"/>
+		</symbol>
+		<!-- One champagne flute, drawn around its own stem so it can be tilted -->
+		<symbol id="nyp-sym-flute" viewBox="-14 -34 28 70" overflow="visible">
+			<path d="M-9-30h18c0 22-4 32-9 36-5-4-9-14-9-36z" fill="#fff" fill-opacity="0.14" stroke="#FFF1C9" stroke-width="1.6" stroke-linejoin="round"/>
+			<path d="M-8.2-17h16.4c-.9 11-3.9 18.3-8.2 21.8-4.3-3.5-7.3-10.8-8.2-21.8z" fill="url(#nyp-fl-wine)"/>
+			<g fill="#fff" fill-opacity="0.85">
+				<circle cx="-2.5" cy="-9" r="1.1"/>
+				<circle cx="2.2" cy="-13" r="0.9"/>
+				<circle cx="0.3" cy="-3.5" r="0.8"/>
+			</g>
+			<path d="M0 6v22" stroke="#FFF1C9" stroke-width="2" stroke-linecap="round"/>
+			<path d="M-9 30c3-2.2 15-2.2 18 0" fill="none" stroke="#FFF1C9" stroke-width="2" stroke-linecap="round"/>
+		</symbol>
+	</defs>
+</svg>
+
+<div id="nye-promo-card" role="dialog" aria-label="New Year's Eve Party at Velocity">
+	<div class="nyp-controls">
+		<div class="nyp-control-btn" data-nyp-close title="Close" role="button" tabindex="0" aria-label="Close">&#10005;</div>
+	</div>
+
+	<div class="nyp-card-header">
+		<svg class="nyp-spark" style="left:9%;top:16%" aria-hidden="true" focusable="false"><use href="#nyp-sym-spark"/></svg>
+		<svg class="nyp-spark nyp-spark--white" style="left:19%;top:44%;width:11px;height:11px;animation-delay:-1.4s" aria-hidden="true" focusable="false"><use href="#nyp-sym-spark"/></svg>
+		<svg class="nyp-spark" style="right:17%;top:14%;width:13px;height:13px;animation-delay:-2.2s" aria-hidden="true" focusable="false"><use href="#nyp-sym-spark"/></svg>
+		<svg class="nyp-spark nyp-spark--white" style="right:8%;top:40%;width:16px;height:16px;animation-delay:-0.7s" aria-hidden="true" focusable="false"><use href="#nyp-sym-spark"/></svg>
+		<svg class="nyp-spark" style="right:24%;bottom:12%;width:10px;height:10px;animation-delay:-2.9s" aria-hidden="true" focusable="false"><use href="#nyp-sym-spark"/></svg>
+		<svg class="nyp-flutes" viewBox="0 0 96 88" aria-hidden="true" focusable="false">
+			<use href="#nyp-sym-flute" x="-14" y="-34" width="28" height="70" transform="translate(32 52) rotate(14)"/>
+			<use href="#nyp-sym-flute" x="-14" y="-34" width="28" height="70" transform="translate(64 52) rotate(-14)"/>
+			<use href="#nyp-sym-spark" x="42" y="5" width="12" height="12" fill="#FFF1C9"/>
+		</svg>
+		<div class="nyp-eyebrow">Thursday &bull; December 31</div>
+		<h2 class="nyp-headline"><small>Ring in 2027 at Velocity</small>New Year&rsquo;s<br><span>Eve Party</span></h2>
+		<p class="nyp-header-sub"><b data-nyp-only="houston" hidden>Velocity Houston</b><b data-nyp-only="dallas" hidden>Velocity Dallas</b><b data-nyp-only="none">Houston &amp; Dallas</b> &bull; 8pm &ndash; 1am</p>
+	</div>
+
+	<div class="nyp-finish-line"></div>
+
+	<div class="nyp-card-body">
+		<div class="nyp-count" role="group" aria-label="Countdown to midnight on New Year's Eve">
+			<span class="nyp-count-label">Countdown to 2027</span>
+			<div class="nyp-count-cells" data-nyp-cells aria-hidden="true">
+				<span class="nyp-count-cell"><b data-nyp-d>--</b><small>Days</small></span>
+				<span class="nyp-count-cell"><b data-nyp-h>--</b><small>Hrs</small></span>
+				<span class="nyp-count-cell"><b data-nyp-m>--</b><small>Min</small></span>
+				<span class="nyp-count-cell"><b data-nyp-s>--</b><small>Sec</small></span>
+			</div>
+			<p class="nyp-count-done" data-nyp-done hidden>Happy New Year</p>
+		</div>
+		<p class="nyp-valid">One <b>$25</b> ticket covers it all</p>
+		<ul class="nyp-facts" aria-label="What's included">
+			<li>Unlimited sim racing</li>
+			<li>NYE 26 Grand Prix</li>
+			<li>Live DJ &amp; MC</li>
+			<li>Champagne toast</li>
+			<li>Caricatures</li>
+		</ul>
+
+		<div class="nyp-card-cta-row">
+			<!-- The script adds ?loc=dallas to both links on the Dallas home page. -->
+			<a class="nyp-card-btn" data-nyp-link href="https://velocitysimlounge.com/nye/">
+				<span class="nyp-btn-title">Get tickets</span>
+				<span class="nyp-btn-meta">$25 per guest &bull; Thu Dec 31</span>
+			</a>
+			<a class="nyp-card-link" data-nyp-link href="https://velocitysimlounge.com/nye/#nye-tables">Or reserve a table for your group</a>
+		</div>
+	</div>
+</div>
+
+<div id="nye-promo-minimized" role="button" tabindex="0" aria-label="Open New Year's Eve Party details">
+	<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#nyp-sym-spark"/></svg>
+	New Year&rsquo;s Eve Party
+</div>
+
+<script>
+(function() {
+	/* Navbar + snippet plugin may both paste this module. First copy wins. */
+	var NYP_IDS = ['nye-promo-card', 'nye-promo-minimized'];
+	if (window.__vslNyePromoBooted && document.querySelector('#nye-promo-card[data-nyp-live="1"]')) {
+		try {
+			NYP_IDS.forEach(function(id) {
+				var nodes = document.querySelectorAll('#' + id);
+				for (var i = 0; i < nodes.length; i++) {
+					if (nodes[i].getAttribute('data-nyp-live') !== '1' && nodes[i].parentNode) {
+						nodes[i].parentNode.removeChild(nodes[i]);
+					}
+				}
+			});
+		} catch (e0) {}
+		return;
+	}
+	/* A previous boot's card is gone (staging swapped the page). Drop leftovers. */
+	if (window.__vslNyePromoBooted) {
+		try {
+			NYP_IDS.forEach(function(id) {
+				var nodes = document.querySelectorAll('#' + id);
+				for (var i = nodes.length - 1; i >= 0; i--) {
+					if (nodes[i].getAttribute('data-nyp-live') === '1' && nodes[i].parentNode) {
+						nodes[i].parentNode.removeChild(nodes[i]);
+					}
+				}
+			});
+		} catch (eStale) {}
+	}
+	window.__vslNyePromoBooted = true;
+	if (window.__vslNyePromoTick) {
+		try { window.clearInterval(window.__vslNyePromoTick); } catch (eTick) {}
+		window.__vslNyePromoTick = null;
+	}
+
+	function nypRead(key) { try { return localStorage.getItem(key); } catch (e) { return null; } }
+	function nypWrite(key, val) { try { localStorage.setItem(key, val); } catch (e) {} }
+	function nypRemove(key) { try { localStorage.removeItem(key); } catch (e) {} }
+
+	function nypPickOwn(id) {
+		var nodes = document.querySelectorAll('#' + id);
+		var el = nodes.length ? nodes[nodes.length - 1] : null;
+		if (el) el.setAttribute('data-nyp-live', '1');
+		return el;
+	}
+	var card = nypPickOwn('nye-promo-card');
+	var mini = nypPickOwn('nye-promo-minimized');
+
+	function nypRemoveAll() {
+		try {
+			if (card && card.parentNode) card.parentNode.removeChild(card);
+			if (mini && mini.parentNode) mini.parentNode.removeChild(mini);
+		} catch (e) {}
+	}
+
+	/* Midnight in Texas, and 1am when the party ends and the card retires. */
+	var MIDNIGHT = new Date('2027-01-01T00:00:00-06:00').getTime();
+	var endDate = new Date('2027-01-01T01:00:00-06:00');
+	if (Date.now() >= endDate.getTime()) {
+		nypRemove('nyeCardMin');
+		nypRemove('nyePromoVersion');
+		nypRemoveAll();
+		return;
+	}
+
+	/* Bump the version to show the card once more to visitors who closed an earlier one. */
+	var version = 'vsl-nye-2026-12-31-a';
+	if (nypRead('nyePromoVersion') !== version) {
+		nypRemove('nyeCardMin');
+		nypWrite('nyePromoVersion', version);
+	}
+
+	function nypPathInfo() {
+		var qs = new URLSearchParams(window.location.search);
+		var pageKey = (qs.get('p') || '').toLowerCase();
+		var path = window.location.pathname.toLowerCase().replace(/\/index\.php$/, '').replace(/\/+$/, '');
+		return { pageKey: pageKey, path: path };
+	}
+
+	function nypIsNyePage() {
+		try {
+			var u = nypPathInfo();
+			if (u.pageKey === 'nye') return true;
+			return u.path === '/nye';
+		} catch (e) { return false; }
+	}
+
+	/* Houston and Dallas home pages only (plus the staging preview key).
+	   The staging site's home is /VelocityStagingSite/ with no ?p= — replica
+	   still treats that as the Houston home, so the popup has to as well. */
+	function nypIsAllowedPage() {
+		if (nypIsNyePage()) return false;
+		try {
+			var u = nypPathInfo();
+			if (u.pageKey) return u.pageKey === 'home' || u.pageKey === 'dallas-home' || u.pageKey === 'nye-banner';
+			if (u.path === '' || u.path === '/dallas' || u.path === '/velocitystagingsite' || u.path === '/velocitystagingsite/index.html') return true;
+			var bc = document.body && document.body.className || '';
+			if (/\bhome\b/.test(bc)) return true;
+		} catch (e) {}
+		return false;
+	}
+
+	if (!nypIsAllowedPage()) {
+		nypRemoveAll();
+		return;
+	}
+
+	/* Elementor often nests HTML inside columns with transform or overflow. That
+	   traps position:fixed and can hide or clip the popup — move nodes to body. */
+	function nypAttachToBody() {
+		try {
+			[card, mini].forEach(function(el) {
+				if (el && el.parentNode && el.parentNode !== document.body) document.body.appendChild(el);
+			});
+		} catch (err) {}
+	}
+	nypAttachToBody();
+
+	/* The lounge is the home page's own: / = Houston, /dallas/ = Dallas. Read only: nothing
+	   here writes vslPreferredLocation or notifies the navbar. '' = not a home page (the
+	   staging preview key), which shows the "Houston & Dallas" line. */
+	function nypPageLounge() {
+		try {
+			var u = nypPathInfo();
+			if (u.pageKey === 'dallas-home' || u.path === '/dallas') return 'dallas';
+			if (u.pageKey === 'home' || u.path === '') return 'houston';
+			if (!u.pageKey && (u.path === '/velocitystagingsite' || u.path === '/velocitystagingsite/index.html')) return 'houston';
+		} catch (e0) {}
+		return '';
+	}
+	function nypApplyLounge() {
+		var loc = nypPageLounge();
+		[card, mini].forEach(function(scope) {
+			if (!scope) return;
+			scope.querySelectorAll('[data-nyp-only]').forEach(function(el) {
+				var want = el.getAttribute('data-nyp-only');
+				el.hidden = loc ? want !== loc : want !== 'none';
+			});
+		});
+		/* Dallas home: carry the lounge, so /nye/ opens on the Dallas party for a visitor
+		   who has no saved city yet. Houston needs nothing: /nye/ opens on the saved city. */
+		if (!card) return;
+		card.querySelectorAll('[data-nyp-link]').forEach(function(a) {
+			try {
+				var u = new URL(a.getAttribute('href'), window.location.href);
+				if (loc === 'dallas') u.searchParams.set('loc', 'dallas');
+				else u.searchParams.delete('loc');
+				a.setAttribute('href', u.toString());
+			} catch (eUrl) {}
+		});
+	}
+	nypApplyLounge();
+
+	function nypIsMobileChrome() {
+		try { return window.matchMedia('(max-width: 1024px)').matches; } catch (e) { return false; }
+	}
+	function nypReadCssPx(el, name) {
+		if (!el) return 0;
+		try {
+			var raw = window.getComputedStyle(el).getPropertyValue(name).trim();
+			var n = parseFloat(raw);
+			return isFinite(n) && n > 0 ? n : 0;
+		} catch (e) { return 0; }
+	}
+	function nypHeaderBottomPx() {
+		var bottom = 0;
+		var stripe = document.querySelector('.vsl-navbar__stripe');
+		var bar = document.querySelector('.vsl-navbar__bar');
+		if (stripe) { var rs = stripe.getBoundingClientRect(); if (rs.height > 0) bottom = Math.max(bottom, rs.bottom); }
+		if (bar) { var rb = bar.getBoundingClientRect(); if (rb.height > 0) bottom = Math.max(bottom, rb.bottom); }
+		return Math.max(0, Math.round(bottom));
+	}
+
+	/* Keep the close button below the navbar; centre the card between the
+	   header and the bottom dock; cap its height so short phones can scroll it. */
+	function nypPlaceCard(dockH) {
+		if (!card || card.style.display === 'none') return;
+		var navH = nypHeaderBottomPx();
+		if (!navH) navH = 96;
+		var gap = 16;
+		var viewH = window.innerHeight;
+		try {
+			if (window.visualViewport && window.visualViewport.height) viewH = Math.round(window.visualViewport.height);
+		} catch (e) {}
+		var availTop = navH + gap;
+		var availBottom = viewH - (dockH || 0) - gap;
+		card.style.setProperty('--nyp-nav-h', navH + 'px');
+		card.style.maxHeight = Math.max(240, availBottom - availTop) + 'px';
+		var cardH = card.offsetHeight;
+		var top = availTop + Math.max(0, (availBottom - availTop - cardH) / 2);
+		if (top < availTop) top = availTop;
+		card.style.top = Math.round(top) + 'px';
+		card.style.bottom = 'auto';
+		card.style.left = '50%';
+		card.style.transform = 'translateX(-50%)';
+	}
+
+	function nypSyncNavOffsets() {
+		try {
+			var dockH = 0;
+			var dock = document.querySelector('.vsl-navbar__mcta');
+			if (dock) {
+				var rd = dock.getBoundingClientRect();
+				var st = window.getComputedStyle(dock);
+				if (st.display !== 'none' && st.visibility !== 'hidden' && rd.height > 0 && st.position === 'fixed') dockH = rd.height;
+			}
+			if (dockH <= 0 && nypIsMobileChrome()) {
+				/* Navbar publishes 0px now that the mobile dock is gone — no legacy 80px fallback,
+				   which used to float the minimized pill into the middle of the lower screen. */
+				dockH = nypReadCssPx(document.documentElement, '--vsl-mobile-dock-height') ||
+					nypReadCssPx(document.documentElement, '--vsl-mobile-dock-h') ||
+					nypReadCssPx(document.body, '--vsl-mobile-dock-h') ||
+					0;
+			}
+			var px = Math.round(dockH) + 'px';
+			if (mini) mini.style.setProperty('--nyp-dock-h', px);
+			if (card) card.style.setProperty('--nyp-dock-h', px);
+			nypPlaceCard(dockH);
+		} catch (e) {}
+	}
+	var nypNavRaf = null;
+	function nypQueueNavSync() {
+		if (nypNavRaf) return;
+		nypNavRaf = window.requestAnimationFrame(function() { nypNavRaf = null; nypSyncNavOffsets(); });
+	}
+	nypSyncNavOffsets();
+	window.addEventListener('resize', nypQueueNavSync);
+	window.addEventListener('orientationchange', nypQueueNavSync);
+	try { if (window.visualViewport) window.visualViewport.addEventListener('resize', nypQueueNavSync); } catch (eVp) {}
+	setTimeout(nypSyncNavOffsets, 300);
+	setTimeout(nypSyncNavOffsets, 1200);
+	try {
+		if (typeof MutationObserver !== 'undefined') {
+			var nypDockWatch = new MutationObserver(nypQueueNavSync);
+			nypDockWatch.observe(document.documentElement, { childList: true, subtree: true });
+			setTimeout(function() { try { nypDockWatch.disconnect(); } catch (e2) {} }, 4000);
+		}
+	} catch (e3) {}
+
+	/* Countdown to midnight in Texas. The target is an absolute moment, so it reads the
+	   same wherever the visitor's clock is set. From midnight it says "Happy New Year". */
+	(function() {
+		if (!card) return;
+		var cells = card.querySelector('[data-nyp-cells]');
+		var done = card.querySelector('[data-nyp-done]');
+		var elD = card.querySelector('[data-nyp-d]');
+		var elH = card.querySelector('[data-nyp-h]');
+		var elM = card.querySelector('[data-nyp-m]');
+		var elS = card.querySelector('[data-nyp-s]');
+		var group = card.querySelector('.nyp-count');
+		if (!cells || !done || !elD || !elH || !elM || !elS) return;
+		function two(n) { return (n < 10 ? '0' : '') + n; }
+		var lastLabelMin = -1;
+		function tick() {
+			if (!card.parentNode) {
+				try { window.clearInterval(window.__vslNyePromoTick); } catch (e) {}
+				window.__vslNyePromoTick = null;
+				return;
+			}
+			var now = Date.now();
+			if (now >= endDate.getTime()) {
+				try { window.clearInterval(window.__vslNyePromoTick); } catch (e) {}
+				window.__vslNyePromoTick = null;
+				nypRemoveAll();
+				return;
+			}
+			var left = Math.floor((MIDNIGHT - now) / 1000);
+			if (left <= 0) {
+				cells.hidden = true;
+				done.hidden = false;
+				if (group) group.setAttribute('aria-label', 'Happy New Year');
+				return;
+			}
+			var d = Math.floor(left / 86400);
+			var h = Math.floor((left % 86400) / 3600);
+			var m = Math.floor((left % 3600) / 60);
+			var s = left % 60;
+			elD.textContent = two(d);
+			elH.textContent = two(h);
+			elM.textContent = two(m);
+			elS.textContent = two(s);
+			/* Screen readers get the time left in words, refreshed once a minute, not every second. */
+			if (group && m !== lastLabelMin) {
+				lastLabelMin = m;
+				group.setAttribute('aria-label', 'Countdown to midnight on New Year\u2019s Eve: ' +
+					d + (d === 1 ? ' day, ' : ' days, ') + h + (h === 1 ? ' hour, ' : ' hours, ') + m + (m === 1 ? ' minute' : ' minutes'));
+			}
+		}
+		tick();
+		window.__vslNyePromoTick = window.setInterval(tick, 1000);
+	})();
+
+	var btnMin = card && card.querySelector('[data-nyp-close]');
+
+	function showCard() {
+		if (card) card.style.display = 'block';
+		if (mini) mini.classList.remove('nyp-mini--on');
+		nypWrite('nyeCardMin', 'false');
+		nypSyncNavOffsets();
+	}
+	function hideCard() {
+		if (card) card.style.display = 'none';
+		if (mini) mini.classList.add('nyp-mini--on');
+		nypWrite('nyeCardMin', 'true');
+		nypSyncNavOffsets();
+	}
+
+	nypRead('nyeCardMin') === 'true' ? hideCard() : showCard();
+
+	/* Close and the pill are divs (theme button styles stay out of it), so Enter and Space
+	   are wired by hand and focus follows the control that takes over. */
+	function nypBind(el, action, focusNext) {
+		if (!el) return;
+		el.addEventListener('click', function() { action(); });
+		el.addEventListener('keydown', function(e) {
+			if (e.key !== 'Enter' && e.key !== ' ' && e.key !== 'Spacebar') return;
+			e.preventDefault();
+			action();
+			var next = focusNext();
+			if (next) { try { next.focus(); } catch (eF) {} }
+		});
+	}
+	nypBind(btnMin, hideCard, function() { return mini; });
+	nypBind(mini, showCard, function() { return btnMin; });
+
+	/* Escape minimizes the card. */
+	document.addEventListener('keydown', function(e) {
+		if (e.key !== 'Escape') return;
+		if (!card || card.style.display === 'none' || !card.parentNode) return;
+		var hadFocus = card.contains(document.activeElement);
+		hideCard();
+		if (hadFocus && mini) { try { mini.focus(); } catch (eF) {} }
+	});
+})();
+</script>
