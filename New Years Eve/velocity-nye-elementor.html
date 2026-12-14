@@ -1,6 +1,18 @@
 <!--
 Velocity Sim Racing Lounge — New Year's Eve Party + NYE 26 Grand Prix (Houston and Dallas)
-  Elementor Custom HTML module  ·  v1.4.3  ·  build 20261214a
+  Elementor Custom HTML module  ·  v1.4.4  ·  build 20261214b
+  v1.4.4: the order step no longer makes its card much taller. It takes the
+  place of the card's checklist and button instead of opening under them: the
+  card keeps its name, price and seats, the checklist becomes one "Included"
+  line at the top of the step, and the card turns from one to the other with a
+  cross-fade while it eases to its new height. "Back" (the card's top corner)
+  or Escape turns it back. The step itself is shorter: the lounge on one line,
+  the name field with its label inside the box, the ticket count on one line,
+  and the price with the hold time in one line above the button. With three
+  cards across the open card stays the height it was; with four it grows by
+  about 30px. Escape in the step no longer scrolls the page to the top (the
+  navbar was acting on the same key).
+  The Dallas two-seater is named "Two-seater table".
   v1.4.3: the wording of this page lives here only. The Control Panel no longer
   sets the hero text, the schedule, the guest-cap lines or the closing line,
   and the page no longer takes them from the settings (the guest-cap lines are
@@ -95,7 +107,8 @@ Velocity Sim Racing Lounge — New Year's Eve Party + NYE 26 Grand Prix (Houston
   other line are this file's markup; to change the wording, change it here.
   Markup hooks: data-nye-f (a line the script words: tableCount, tableNotice,
   deadline), data-nye-price (a price), data-nye-left (ribbon).
-  When sales are on, a card button opens an order step inside its card: the
+  When sales are on, a card button turns its card to an order step, in place
+  of the checklist and the button: what a table comes with in one line, the
   lounge, a name for the door list, a ticket count for GA, then "Continue to
   payment". That posts to {api}/checkout with the lounge, which holds the
   tickets or the next open table of that kind at that lounge and answers with a
@@ -1037,30 +1050,48 @@ Velocity Sim Racing Lounge — New Year's Eve Party + NYE 26 Grand Prix (Houston
   .vsl-nye-notice--plain { border-color: rgba(234,234,234,0.2); background: rgba(234,234,234,0.04); }
   .vsl-nye-notice a { color: var(--champagne) !important; -webkit-text-fill-color: var(--champagne) !important; text-decoration: underline !important; }
 
-  /* ── Order step: opens inside a ticket card when its button is pressed ── */
+  /* ── Order step: takes the place of a ticket card's checklist and button when the button is pressed ──
+     The card keeps its name, price and seats, and the step's first line says
+     what it comes with, so the card stays about the height it was. */
+  .vsl-nye-tier.is-ordering > .vsl-nye-tier__list,
   .vsl-nye-tier.is-ordering > .vsl-nye-btn { display: none; }
-  /* While a step is open only that card grows. The others keep the height they had (the script sets it on each card). */
+  /* While a step is open the other cards keep the height they had (the script sets it on each card). */
   .vsl-nye-tiers.is-ordering { align-items: start; }
   .vsl-nye .vsl-nye-order {
+    flex: 1;
     display: grid;
-    gap: 12px;
-    margin: 20px 0 0;
-    padding: 18px 0 0;
-    border-top: 1px solid rgba(16, 24, 43, 0.14);
+    gap: 8px;
+    align-content: start;
+    margin: 0;
+    padding: 0;
   }
-  .vsl-nye .vsl-nye-order__title {
-    font-family: var(--font-display); font-size: 1.25rem; font-weight: 700; font-style: italic;
-    text-transform: uppercase; letter-spacing: 0.06em; line-height: 1.1;
-    color: var(--navy) !important; -webkit-text-fill-color: var(--navy) !important;
-  }
-  /* The lounge this order is for, first thing in the step. */
+  /* The checklist, in one line. */
+  .vsl-nye .vsl-nye-order__has { font-size: 0.88rem; font-weight: 400; line-height: 1.45; color: var(--slate-violet); }
+  .vsl-nye .vsl-nye-order__has strong { font-weight: 600; color: var(--navy); }
+  /* The lounge this order is for: what the step leads with. */
   .vsl-nye .vsl-nye-order__lounge {
-    display: grid; gap: 1px; padding: 9px 12px;
+    display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 8px; padding: 7px 12px 6px;
     border-radius: 8px; border: 1px solid rgba(140, 106, 18, 0.45); background: rgba(var(--champagne-rgb), 0.3);
-    font-size: 0.88rem; font-weight: 400; line-height: 1.35; color: var(--navy);
+    color: var(--navy);
   }
-  .vsl-nye .vsl-nye-order__lounge strong { font-family: var(--font-display); font-size: 1.1rem; font-weight: 700; font-style: italic; letter-spacing: 0.06em; text-transform: uppercase; line-height: 1.15; color: var(--navy); }
+  .vsl-nye .vsl-nye-order__lounge strong { font-family: var(--font-display); font-size: 1.1rem; font-weight: 700; font-style: italic; letter-spacing: 0.06em; text-transform: uppercase; line-height: 1.25; color: var(--navy); }
+  .vsl-nye .vsl-nye-order__for { font-family: var(--font-display); font-size: 0.74rem; font-weight: 700; font-style: italic; letter-spacing: 0.14em; text-transform: uppercase; line-height: 1.3; color: var(--muted); }
   .vsl-nye .vsl-nye-order__field { display: grid; gap: 5px; margin: 0; font-size: 0.92rem; font-weight: 600; color: var(--navy); }
+  /* A short field (the ticket count): its label and its control on one line. */
+  .vsl-nye .vsl-nye-order__field--row { grid-template-columns: minmax(0, 1fr) minmax(0, auto); align-items: center; gap: 10px; }
+  .vsl-nye .vsl-nye-order .vsl-nye-order__field--row select { width: auto; min-width: 124px; min-height: 44px; padding-block: 8px; }
+  /* The name field: its label sits inside the box, above what is typed, so it stays on show without its own line. */
+  .vsl-nye .vsl-nye-order__field--in { position: relative; display: block; }
+  .vsl-nye .vsl-nye-order__field--in > span {
+    position: absolute; left: 13px; right: 13px; top: 7px;
+    font-size: 0.74rem; font-weight: 600; line-height: 1.2; letter-spacing: 0.02em; color: var(--muted);
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis; pointer-events: none;
+  }
+  .vsl-nye .vsl-nye-order .vsl-nye-order__field--in input { min-height: 52px; padding: 23px 12px 5px; }
+  .vsl-nye .vsl-nye-order__field input::placeholder { color: var(--muted); -webkit-text-fill-color: var(--muted); font-weight: 400; opacity: 1; }
+  /* A still copy of what a card showed, fading out over what replaced it (decoration; the script removes it). */
+  .vsl-nye .vsl-nye-tier__ghost { position: absolute; display: flex; flex-direction: column; margin: 0; pointer-events: none; }
+  .vsl-nye .vsl-nye-tier__ghost, .vsl-nye .vsl-nye-tier__ghost * { animation: none !important; }
   .vsl-nye .vsl-nye-order__field :is(input, select) {
     width: 100%;
     min-height: 48px;
@@ -1078,8 +1109,9 @@ Velocity Sim Racing Lounge — New Year's Eve Party + NYE 26 Grand Prix (Houston
     box-shadow: none;
   }
   .vsl-nye .vsl-nye-order__field :is(input, select):focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; border-color: var(--blue); }
-  .vsl-nye .vsl-nye-order__hint { font-size: 0.86rem; font-weight: 400; line-height: 1.4; color: var(--muted); }
-  .vsl-nye .vsl-nye-order__total { font-size: 1.02rem; font-weight: 600; line-height: 1.4; color: var(--navy); }
+  /* What it costs, then how long it is held, in one line above the button. */
+  .vsl-nye .vsl-nye-order__total { font-size: 0.88rem; font-weight: 400; line-height: 1.4; color: var(--muted); }
+  .vsl-nye .vsl-nye-order__total strong { font-size: 0.98rem; font-weight: 600; color: var(--navy); }
   .vsl-nye .vsl-nye-order__error {
     padding: 10px 12px;
     border-radius: 8px;
@@ -1093,10 +1125,14 @@ Velocity Sim Racing Lounge — New Year's Eve Party + NYE 26 Grand Prix (Houston
   .vsl-nye button.vsl-nye-btn { font-family: var(--font-display); font-size: 1rem; font-weight: 700; font-style: italic; line-height: 1.5; }
   .vsl-nye .vsl-nye-order .vsl-nye-btn { margin-top: 2px; }
   .vsl-nye .vsl-nye-order .vsl-nye-btn[disabled] { opacity: 0.6; cursor: progress; box-shadow: none; }
+  /* "Back" sits in the card's top corner, level with the tag, so it takes no height. */
   .vsl-nye .vsl-nye-order__back {
-    justify-self: center;
+    position: absolute;
+    top: 19px;
+    right: 12px;
     min-height: 44px;
-    padding: 8px 14px;
+    margin: 0;
+    padding: 8px 10px;
     border: 0;
     border-radius: 8px;
     background: none;
@@ -1729,7 +1765,7 @@ Velocity Sim Racing Lounge — New Year's Eve Party + NYE 26 Grand Prix (Houston
           <!-- Two-seater high-top: only at a lounge that has them (Dallas). Hidden until the script shows it. -->
           <article class="vsl-nye-tier vsl-nye-tier--duo" data-nye-option="duo" data-nye-reveal="rise" hidden>
             <span class="vsl-nye-tier__ribbon" data-nye-left>10 available</span>
-            <h3 class="vsl-nye-tier__name">Two-seater</h3>
+            <h3 class="vsl-nye-tier__name">Two-seater table</h3>
             <p class="vsl-nye-tier__price"><span data-nye-price="duo">$50</span> <small>seats 2 to 3</small></p>
             <p class="vsl-nye-tier__then"><strong>A high-top for two or three</strong>, plus tax.</p>
             <hr class="vsl-nye-tier__rule">
@@ -1738,7 +1774,7 @@ Velocity Sim Racing Lounge — New Year's Eve Party + NYE 26 Grand Prix (Houston
               <li><strong>Your own reserved high-top</strong> for the night</li>
               <li><strong>1 drink ticket</strong> per guest</li>
             </ul>
-            <a class="vsl-nye-btn is-waiting" role="link" aria-disabled="true" data-nye-buy="duo" data-nye-label="Reserve a two-seater">On sale soon</a>
+            <a class="vsl-nye-btn is-waiting" role="link" aria-disabled="true" data-nye-buy="duo" data-nye-label="Reserve a two-seater table">On sale soon</a>
           </article>
 
           <article class="vsl-nye-tier vsl-nye-tier--square" id="nye-tables" data-nye-option="square" data-nye-reveal="rise">
@@ -1942,7 +1978,7 @@ Velocity Sim Racing Lounge — New Year's Eve Party + NYE 26 Grand Prix (Houston
           </div>
           <div class="vsl-nye-faq__item" data-nye-reveal="rise">
             <dt>How do tables work?</dt>
-            <dd>Tables are by reservation only. <span data-nye-has="duo" hidden>A two-seater high-top seats 2 to 3 for <span data-nye-price="duo">$50</span>. </span><span data-nye-has="square">A square table seats 4 for <span data-nye-price="square">$125</span>. </span><span data-nye-has="high">A <span data-nye-l="highShort">high-top</span> seats 6 to 8 for <span data-nye-price="high">$225</span>. </span><span data-nye-has="duo" hidden>A two-seater comes with one drink ticket per guest. </span>Tables for 4 or more come with bubbly and Triple Crown Platters. Prices are plus tax. <span data-nye-f="tableCount">There are 6 square tables and 4 high-tops.</span></dd>
+            <dd>Tables are by reservation only. <span data-nye-has="duo" hidden>A two-seater high-top seats 2 to 3 for <span data-nye-price="duo">$50</span>. </span><span data-nye-has="square">A square table seats 4 for <span data-nye-price="square">$125</span>. </span><span data-nye-has="high">A <span data-nye-l="highShort">high-top</span> seats 6 to 8 for <span data-nye-price="high">$225</span>. </span><span data-nye-has="duo" hidden>A two-seater table comes with one drink ticket per guest. </span>Tables for 4 or more come with bubbly and Triple Crown Platters. Prices are plus tax. <span data-nye-f="tableCount">There are 6 square tables and 4 high-tops.</span></dd>
           </div>
           <div class="vsl-nye-faq__item" data-nye-reveal="rise">
             <dt>When do I need to book a table?</dt>
@@ -2145,7 +2181,7 @@ Velocity Sim Racing Lounge — New Year's Eve Party + NYE 26 Grand Prix (Houston
     };
     /* What a table is called in a sentence: "Square table for 4". */
     var tableFor = function (option) {
-      return option === 'duo' ? 'Two-seater high-top for up to 3'
+      return option === 'duo' ? 'Two-seater table for up to 3'
         : option === 'square' ? 'Square table for 4'
         : lounge().high + ' for up to 8';
     };
@@ -2175,17 +2211,14 @@ Velocity Sim Racing Lounge — New Year's Eve Party + NYE 26 Grand Prix (Houston
           }
         }
         order.qty.value = String(want);
-        var each = money(item.priceCents);
-        order.total.textContent = want === 1
-          ? '1 ticket: ' + each + ', plus tax.'
-          : want + ' tickets: ' + money(item.priceCents * want) + ', plus tax (' + each + ' each).';
+        order.total.textContent = (want === 1 ? '1 ticket: ' : want + ' tickets: ') + money(item.priceCents * want) + ' plus tax.';
       } else {
-        order.total.textContent = tableFor(order.option) + ': ' + money(item.priceCents) + ', plus tax.';
+        order.total.textContent = money(item.priceCents) + ' plus tax.';
       }
     };
     /* The cards share a row and normally stretch to the tallest one. While an
        order step is open they stop stretching, so the other cards stay as
-       they were and only the open one grows. */
+       they were if the open one ends up a little taller. */
     var tiersBox = root.querySelector('.vsl-nye-tiers');
     var tierCards = all('.vsl-nye-tier');
     var tiersWidth = 0;
@@ -2215,7 +2248,7 @@ Velocity Sim Racing Lounge — New Year's Eve Party + NYE 26 Grand Prix (Houston
       tiersBox.classList.add('is-ordering');
     };
     var ROLL_EASE = 'cubic-bezier(0.22, 0.61, 0.36, 1)';
-    var SWAP_MS = 300; /* one step rolling shut while another unrolls: the same time for both */
+    var TURN_MS = 320; /* a card turning from its details to its order step, or back */
     var rollRow = function (from, to, ms) {
       stopRowRoll();
       if (!tiersBox || typeof tiersBox.animate !== 'function') return;
@@ -2223,59 +2256,112 @@ Velocity Sim Racing Lounge — New Year's Eve Party + NYE 26 Grand Prix (Houston
       roll.onfinish = function () { if (rowRoll === roll) rowRoll = null; };
       rowRoll = roll;
     };
-    /* The step unrolls from the space the card's button took, and rolls back
-       up to it, so nothing above it in the card moves. With reduced motion
-       it just appears. Returns a way to end the roll at once, or null. */
-    var rollOrder = function (o, opening, done, from, ms) {
-      var form = o.form;
-      var full = from || form.offsetHeight; /* `from`: closed while still opening, so roll up from there */
-      var marginTop = 0;
-      try { marginTop = parseFloat(window.getComputedStyle(form).marginTop) || 0; } catch (e) {}
-      var small = Math.max(0, (o.buttonSpace || 0) - marginTop);
-      if (!motion || typeof form.animate !== 'function' || !(full > small)) { done(); return null; }
-      var frames = [{ height: small + 'px', opacity: 0 }, { height: full + 'px', opacity: 1 }];
-      if (!opening) frames.reverse();
-      form.style.overflow = 'clip';
+    /* What the order step takes the place of in a card: its checklist and its button. */
+    var detailsOf = function (card) {
+      return Array.prototype.filter.call(card.children, function (el) {
+        return el.classList.contains('vsl-nye-tier__list') || el.hasAttribute('data-nye-buy');
+      });
+    };
+    /* The checklist in one line, so the card still says what it comes with while the step is open. */
+    var includedLine = function (card) {
+      var parts = [];
+      Array.prototype.forEach.call(card.querySelectorAll('.vsl-nye-tier__list li'), function (li) {
+        var text = tidy((li.querySelector('strong') || li).textContent).replace(/[:,.]$/, '');
+        if (text) parts.push(text);
+      });
+      return parts.join(' \u00b7 ');
+    };
+    /* A still copy of `parts` (neighbours in `card`), laid over where they
+       stand, so they can fade out while what replaces them comes in. It is
+       decoration: hidden from assistive tech, and nothing in it can be used. */
+    var ghostOf = function (card, parts) {
+      if (!parts.length) return null;
+      var first = parts[0];
+      var last = parts[parts.length - 1];
+      var ghost = make('div', 'vsl-nye-tier__ghost');
+      ghost.setAttribute('aria-hidden', 'true');
+      ghost.setAttribute('inert', '');
+      ghost.style.top = first.offsetTop + 'px';
+      ghost.style.left = first.offsetLeft + 'px';
+      ghost.style.width = first.offsetWidth + 'px';
+      ghost.style.height = (last.offsetTop + last.offsetHeight - first.offsetTop) + 'px';
+      parts.forEach(function (el) {
+        var copy = el.cloneNode(true);
+        var typed = el.querySelectorAll('input, select');
+        Array.prototype.forEach.call(copy.querySelectorAll('input, select'), function (field, i) {
+          if (typed[i]) field.value = typed[i].value; /* a copy does not carry what was typed */
+        });
+        [copy].concat(Array.prototype.slice.call(copy.querySelectorAll('*'))).forEach(function (node) {
+          Array.prototype.slice.call(node.attributes).forEach(function (attr) {
+            if (/^(id|name|href|role|data-nye-.*)$/.test(attr.name)) node.removeAttribute(attr.name);
+          });
+          if (/^(a|button|input|select)$/i.test(node.tagName)) node.setAttribute('tabindex', '-1');
+        });
+        ghost.appendChild(copy);
+      });
+      return ghost;
+    };
+    /* A card turns from one face to the other where it stands: what it showed
+       fades, what it shows now rises in, and the card eases to its new height.
+       `from` is its height before the change, `ghost` a copy of what it
+       showed, `incoming` what took its place. With reduced motion the change
+       is simply made. Returns a way to end the turn at once, or null. */
+    var turnCard = function (card, from, ghost, incoming, done) {
+      if (!motion || typeof card.animate !== 'function' || !incoming.length) { done(); return null; }
+      var to = card.offsetHeight;
+      var anims = [];
+      if (ghost) {
+        card.appendChild(ghost);
+        anims.push(ghost.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 150, easing: 'ease-out', fill: 'forwards' }));
+      }
+      if (Math.abs(to - from) > 1) {
+        anims.push(card.animate([{ height: from + 'px' }, { height: to + 'px' }], { duration: TURN_MS, easing: ROLL_EASE }));
+      }
       var ended = false;
       var end = function () {
         if (ended) return;
         ended = true;
-        form.style.overflow = '';
+        anims.forEach(function (anim) { try { anim.cancel(); } catch (e) {} });
+        if (ghost && ghost.parentNode) ghost.parentNode.removeChild(ghost);
         done();
       };
-      var anim = form.animate(frames, { duration: ms || (opening ? 300 : 220), easing: ROLL_EASE });
-      anim.onfinish = end;
-      return { stop: function () { try { anim.cancel(); } catch (e) {} end(); } };
+      incoming.forEach(function (el, i) {
+        var rise = el.animate(
+          [{ opacity: 0, transform: 'translateY(10px)' }, { opacity: 1, transform: 'none' }],
+          { duration: TURN_MS - 90, delay: 90, easing: ROLL_EASE, fill: 'backwards' });
+        if (i === 0) rise.onfinish = end; /* the last thing to finish */
+        anims.push(rise);
+      });
+      return { stop: end };
     };
-    var closing = null; /* a step that is still rolling up */
-    /* `swap`: another card's step is about to open, so the other cards stay
-       held and this one rolls shut in step with it. */
-    var closeOrder = function (focusBack, roll, swap) {
-      /* Closed in the middle of a swap: the row rolls down from where it is. */
-      var rowNow = !swap && roll && rowRoll && heldHeights ? tiersBox.offsetHeight : 0;
+    var closing = null; /* a card still turning back to its details */
+    /* `turn`: the card turns back to its details; without it they are simply
+       there. `swap`: another card's step is about to open, so the cards stay
+       held and this one turns back in step with it. */
+    var closeOrder = function (focusBack, turn, swap) {
+      /* Closed in the middle of a swap: the row eases down from where it is. */
+      var rowNow = !swap && turn && rowRoll && heldHeights ? tiersBox.offsetHeight : 0;
       if (closing) closing.stop();
       if (!swap) stopRowRoll();
       if (!order) return;
       var was = order;
       order = null;
-      var midOpen = 0;
-      if (was.rolling) {
-        midOpen = was.form.getBoundingClientRect().height;
-        was.rolling.stop();
-      }
+      var card = was.card;
+      var from = card.getBoundingClientRect().height; /* closed while still opening: back from the height it reached */
+      if (was.turning) was.turning.stop();
+      var ghost = turn && motion ? ghostOf(card, [was.form]) : null;
+      [was.form, was.back].forEach(function (el) { if (el && el.parentNode) el.parentNode.removeChild(el); });
+      card.classList.remove('is-ordering');
+      if (focusBack && was.button) { try { was.button.focus(); } catch (e) {} }
       var finish = function () {
         closing = null;
-        if (was.form.parentNode) was.form.parentNode.removeChild(was.form);
-        was.card.classList.remove('is-ordering');
         if (!swap) releaseTiers();
-        if (focusBack && was.button) { try { was.button.focus(); } catch (e) {} }
       };
-      if (!roll) { finish(); return; }
-      was.form.style.pointerEvents = 'none';
+      if (!turn) { finish(); return; }
       closing = { stop: finish };
-      var rolling = rollOrder(was, false, finish, midOpen, swap ? SWAP_MS : 0);
-      if (rolling) closing = rolling;
-      if (rolling && rowNow && heldHeights) rollRow(rowNow, Math.max.apply(null, heldHeights), 220);
+      var turning = turnCard(card, from, ghost, detailsOf(card), finish);
+      if (turning) closing = turning;
+      if (turning && rowNow && heldHeights) rollRow(rowNow, Math.max.apply(null, heldHeights), TURN_MS);
     };
     var openOrder = function (option) {
       if (!live || !API || state.sale !== 'open' || state.soldOut[option]) return;
@@ -2284,9 +2370,9 @@ Velocity Sim Racing Lounge — New Year's Eve Party + NYE 26 Grand Prix (Houston
       if (!card) { closeOrder(false); return; }
       var ga = option === 'ga';
 
-      /* Another card's step is open. It rolls shut while this one unrolls,
-         and the row eases from the one height to the other, so the page
-         never drops back to the closed cards in between. */
+      /* Another card's step is open. That card turns back to its details
+         while this one turns to its step, and the row eases from the one
+         height to the other, so the page never jumps in between. */
       var swap = null;
       if (order) {
         var leaving = order;
@@ -2301,7 +2387,7 @@ Velocity Sim Racing Lounge — New Year's Eve Party + NYE 26 Grand Prix (Houston
             try { window.scrollBy({ top: moved, left: 0, behavior: 'instant' }); } catch (e0) { window.scrollBy(0, moved); }
           }
         } else {
-          swap = { form: leaving.form, rowFrom: heldHeights && tiersBox ? tiersBox.offsetHeight : 0 };
+          swap = { rowFrom: heldHeights && tiersBox ? tiersBox.offsetHeight : 0 };
           closeOrder(false, true, true);
         }
       } else {
@@ -2313,27 +2399,39 @@ Velocity Sim Racing Lounge — New Year's Eve Party + NYE 26 Grand Prix (Houston
       var at = lounge(); /* the lounge this step is for; switching lounges closes the step */
       var atLoc = loc;
       form.setAttribute('aria-label', (ga ? 'Order GA tickets' : 'Reserve a ' + tableFor(option).toLowerCase()) + ' at ' + at.name);
-      form.appendChild(make('p', 'vsl-nye-order__title', ga ? 'Your tickets' : 'Your table'));
+      /* The step stands where a table's checklist was, so its first line is that checklist in short. */
+      var included = ga ? '' : includedLine(card);
+      if (included) {
+        var has = make('p', 'vsl-nye-order__has');
+        has.appendChild(make('strong', '', 'Included:'));
+        has.appendChild(document.createTextNode(' ' + included));
+        form.appendChild(has);
+      }
       var where = make('p', 'vsl-nye-order__lounge');
+      where.appendChild(make('span', 'vsl-nye-order__for', ga ? 'Your tickets for' : 'Your table at'));
       where.appendChild(make('strong', '', at.name));
-      where.appendChild(make('span', '', (ga ? 'These tickets are' : 'This table is') + ' for the party at ' + at.street + '.'));
       form.appendChild(where);
+      /* "Back" goes in the card's top corner, after the step in the tab order. */
+      var back = make('button', 'vsl-nye-order__back', 'Back');
+      back.type = 'button';
+      back.setAttribute('aria-label', 'Back to what the ' + (ga ? 'ticket' : 'table') + ' comes with');
 
-      var nameField = make('label', 'vsl-nye-order__field', 'First and last name');
+      var nameField = make('label', 'vsl-nye-order__field vsl-nye-order__field--in');
+      nameField.appendChild(make('span', '', ga ? 'Name for the door list' : 'Name to hold the table under'));
       var name = make('input');
       name.type = 'text';
       name.name = 'name';
       name.autocomplete = 'name';
       name.maxLength = 80;
       name.required = true;
+      name.placeholder = 'First and last name';
       name.setAttribute('autocapitalize', 'words');
       nameField.appendChild(name);
-      nameField.appendChild(make('span', 'vsl-nye-order__hint', ga ? 'The name we check at the door.' : 'The name the table is held under.'));
       form.appendChild(nameField);
 
       var qty = null;
       if (ga) {
-        var qtyField = make('label', 'vsl-nye-order__field', 'How many tickets');
+        var qtyField = make('label', 'vsl-nye-order__field vsl-nye-order__field--row', 'How many');
         qty = make('select');
         qty.name = 'quantity';
         qty.addEventListener('change', function () { refreshOrder(); });
@@ -2341,9 +2439,15 @@ Velocity Sim Racing Lounge — New Year's Eve Party + NYE 26 Grand Prix (Houston
         form.appendChild(qtyField);
       }
 
-      var total = make('p', 'vsl-nye-order__total');
+      /* How long the hold lasts comes with the settings; 30 is what it was before they said. */
+      var holdMinutes = parseInt(live && live.holdMinutes, 10);
+      if (!(holdMinutes >= 1)) holdMinutes = 30;
+      var cost = make('p', 'vsl-nye-order__total');
+      var total = make('strong');
       total.setAttribute('aria-live', 'polite');
-      form.appendChild(total);
+      cost.appendChild(total);
+      cost.appendChild(document.createTextNode(' Held for ' + holdMinutes + ' minutes while you pay.'));
+      form.appendChild(cost);
       var error = make('p', 'vsl-nye-order__error');
       error.setAttribute('role', 'alert');
       error.hidden = true;
@@ -2351,18 +2455,10 @@ Velocity Sim Racing Lounge — New Year's Eve Party + NYE 26 Grand Prix (Houston
       var submit = make('button', 'vsl-nye-btn', 'Continue to payment');
       submit.type = 'submit';
       form.appendChild(submit);
-      /* How long the hold lasts comes with the settings; 30 is what it was before they said. */
-      var holdMinutes = parseInt(live && live.holdMinutes, 10);
-      if (!(holdMinutes >= 1)) holdMinutes = 30;
-      form.appendChild(make('p', 'vsl-nye-order__hint',
-        'You pay by card on Stripe\u2019s secure checkout. ' + (ga ? 'Your tickets are' : 'Your table is') + ' held for ' + holdMinutes + ' minutes while you pay.'));
-      var back = make('button', 'vsl-nye-order__back', 'Not now');
-      back.type = 'button';
-      form.appendChild(back);
 
       var mine = {
         option: option, card: card, button: card.querySelector('[data-nye-buy]'),
-        form: form, name: name, qty: qty, total: total, busy: false
+        form: form, back: back, name: name, qty: qty, total: total, busy: false
       };
       var showError = function (msg) { error.textContent = msg || ''; error.hidden = !msg; };
       mine.setBusy = function (busy) {
@@ -2372,12 +2468,18 @@ Velocity Sim Racing Lounge — New Year's Eve Party + NYE 26 Grand Prix (Houston
       };
 
       back.addEventListener('click', function () { closeOrder(true, true); });
-      form.addEventListener('keydown', function (e) {
-        if (e.key === 'Escape' || e.key === 'Esc') { e.preventDefault(); closeOrder(true, true); }
+      [form, back].forEach(function (el) {
+        el.addEventListener('keydown', function (e) {
+          if (e.key === 'Escape' || e.key === 'Esc') {
+            e.preventDefault();
+            e.stopPropagation(); /* the step took the key: the navbar's own Escape handling would scroll the page */
+            closeOrder(true, true);
+          }
+        });
       });
       form.addEventListener('submit', function (e) {
         e.preventDefault();
-        if (mine.busy || order !== mine) return; /* already sending, or rolling up */
+        if (mine.busy || order !== mine) return; /* already sending, or closed */
         var buyer = tidy(name.value);
         if (buyer.length < 2) {
           showError('Enter the first and last name for the door list.');
@@ -2418,27 +2520,22 @@ Velocity Sim Racing Lounge — New Year's Eve Party + NYE 26 Grand Prix (Houston
 
       /* Each card's height before the step opens. On a phone the cards are stacked, so there is nothing to hold. */
       var held = !swap && tiersShareRow() ? tierCards.map(function (c) { return c.offsetHeight; }) : null; /* a swap keeps the heights already held */
-      /* The room the card's button takes, margin included: where the step starts from. */
-      mine.buttonSpace = 0;
-      if (mine.button) {
-        mine.buttonSpace = mine.button.offsetHeight;
-        try { mine.buttonSpace += parseFloat(window.getComputedStyle(mine.button).marginTop) || 0; } catch (e2) {}
-      }
+      var heightWas = card.offsetHeight;
+      var ghost = motion ? ghostOf(card, detailsOf(card)) : null;
       order = mine;
-      card.classList.add('is-ordering');
+      /* is-settled: the checklist does not tick in again when the card turns back to it. */
+      card.classList.add('is-ordering', 'is-settled');
       card.appendChild(form);
+      card.appendChild(back);
       if (held) holdTiers(held);
       tiersWidth = tiersBox ? tiersBox.offsetWidth : 0;
       refreshOrder();
-      if (swap && swap.rowFrom && closing) {
-        /* The row's height once the other step is gone. */
-        stopRowRoll();
-        swap.form.style.display = 'none';
-        var rowTo = tiersBox.offsetHeight;
-        swap.form.style.display = '';
-        rollRow(swap.rowFrom, rowTo, SWAP_MS);
+      var heightNow = card.offsetHeight;
+      mine.turning = turnCard(card, heightWas, ghost, [form, back], function () { mine.turning = null; });
+      if (swap && swap.rowFrom && closing && heldHeights) {
+        /* The row's height once the other card is back to its details. */
+        rollRow(swap.rowFrom, Math.max(heightNow, Math.max.apply(null, heldHeights)), TURN_MS);
       }
-      mine.rolling = rollOrder(mine, true, function () { mine.rolling = null; }, 0, swap ? SWAP_MS : 0);
       try { name.focus(); } catch (e) {}
     };
     /* The window changed width with a step open: the held heights are stale.
@@ -2595,8 +2692,8 @@ Velocity Sim Racing Lounge — New Year's Eve Party + NYE 26 Grand Prix (Houston
 
       var kinds = offered.map(function (k) {
         var n = Number(items[k].total);
-        var one = k === 'duo' ? 'two-seater' : k === 'square' ? 'square table' : lounge().highShort;
-        var many = k === 'duo' ? 'two-seaters' : k === 'square' ? 'square tables' : lounge().highMany;
+        var one = k === 'duo' ? 'two-seater table' : k === 'square' ? 'square table' : lounge().highShort;
+        var many = k === 'duo' ? 'two-seater tables' : k === 'square' ? 'square tables' : lounge().highMany;
         return n + ' ' + (n === 1 ? one : many);
       });
       var list = kinds.length > 2 ? kinds.slice(0, -1).join(', ') + ' and ' + kinds[kinds.length - 1] : kinds.join(' and ');
