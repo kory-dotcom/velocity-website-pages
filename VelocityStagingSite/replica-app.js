@@ -28,6 +28,7 @@
     "roc-banner": { title: "Race of Champions Banner (home popup preview)", modulePath: "../Race of Champions/race-of-champions-promo-banner.html" },
     "league-banner": { title: "Dallas League Banner (home popup preview)", modulePath: "../Dallas/Leagues/league-promo-banner.html" },
     "halloween-banner": { title: "Halloween Banner (home popup preview)", modulePath: "../Halloween/halloween-promo-banner.html" },
+    "nye-banner": { title: "New Year's Eve Banner (home popup preview)", modulePath: "../New Years Eve/nye-promo-banner.html" },
     "promotions": { title: "Promotions", modulePath: "../Promotions/velocity-promotions-elementor.html" },
     "buyout": { title: "Full Venue Buyout", modulePath: "../Buyout/velocity-buyout-elementor.html" },
     "dallas-home": { title: "Dallas Home", modulePath: "../Dallas/Home/velocity-home-elementor.html" },
@@ -1743,6 +1744,7 @@
       '<li><a href="index.html?p=nye">New Year&rsquo;s Eve Party + NYE 26 Grand Prix</a></li>' +
       '<li><a href="index.html?p=2026-racing-bonanza">2026 End of Year Racing Bonanza</a></li>' +
       '<li><a href="index.html?p=halloween-banner">Halloween home popup (preview)</a></li>' +
+      '<li><a href="index.html?p=nye-banner">New Year&rsquo;s Eve home popup (preview)</a></li>' +
       '<li><a href="index.html?p=fathers-day">Father\'s Day Bundles</a></li>' +
       '<li><a href="index.html?p=summer-special">Student Summer Special</a></li>' +
       '<li><a href="index.html?p=promotions">Promotions</a></li>' +
@@ -1844,7 +1846,9 @@
     var token = ++pageLoadToken;
     pageKey = nextKey;
     notifyReplicaNavigate(nextKey);
-    var nextUrl = "index.html?p=" + pageKey + (window.location.hash || "");
+    /* A clicked link's own #anchor (options.hash) goes on the URL and is scrolled to once the
+       page is in, as the live site does on a real navigation. */
+    var nextUrl = "index.html?p=" + pageKey + (options.hash || window.location.hash || "");
 
     if (options.replace) history.replaceState({ p: pageKey }, "", nextUrl);
     else history.pushState({ p: pageKey }, "", nextUrl);
@@ -1856,7 +1860,23 @@
       if (options.scrollTop !== false) window.scrollTo(0, 0);
       ensureVisibleReveals();
       loadPromoBanner();
+      if (options.hash) scrollToReplicaAnchor(options.hash, token);
     });
+  }
+
+  /* Jump to a link's #anchor on the page just loaded. Runs again shortly after, because
+     images and live data can move the target once they arrive. */
+  function scrollToReplicaAnchor(hash, token) {
+    var id = "";
+    try { id = decodeURIComponent(String(hash).replace(/^#/, "")); } catch (e) { return; }
+    if (!id) return;
+    function jump() {
+      if (token !== pageLoadToken) return;
+      var el = document.getElementById(id);
+      if (el) el.scrollIntoView({ block: "start" });
+    }
+    jump();
+    window.setTimeout(jump, 700);
   }
 
   function notifyReplicaNavigate(nextKey) {
@@ -1887,8 +1907,9 @@
 
   function loadPromoBanner() {
     /* The Dallas league banner is retired (league cancelled Oct 2026) and only
-       loads on its own preview key. The Halloween popup owns the Houston and
-       Dallas home pages until Oct 31 (its script hides it after). ROC stays on
+       loads on its own preview key. The New Year's Eve popup owns the Houston and
+       Dallas home pages until 1am on Jan 1 (its script hides it after). The
+       Halloween popup ended Oct 31 and only loads on its own preview key. ROC stays on
        Book Now (its own script hides it after Sept 19). Nodes are moved to
        <body>, so drop any previous copy before injecting the page's banner. */
     var promoRoot = document.getElementById("replica-promo-root");
@@ -1896,7 +1917,8 @@
       "roc-promo-card", "roc-promo-minimized", "roc-promo-strip", "roc-promo-strip-spacer",
       "sb-promo-card", "sb-promo-minimized", "sb-promo-strip", "sb-promo-strip-spacer",
       "dlg-promo-card", "dlg-promo-minimized", "dlg-promo-strip", "dlg-promo-strip-spacer",
-      "hw-promo-card", "hw-promo-minimized"
+      "hw-promo-card", "hw-promo-minimized",
+      "nye-promo-card", "nye-promo-minimized"
     ].forEach(function (id) {
       var nodes = document.querySelectorAll("#" + id);
       for (var i = nodes.length - 1; i >= 0; i--) {
@@ -1915,7 +1937,19 @@
           if (window.console && console.warn) console.warn("[Staging] League banner load failed:", err.message);
         });
     }
-    if (pageKey === "home" || pageKey === "dallas-home" || pageKey === "halloween-banner") {
+    if (pageKey === "home" || pageKey === "dallas-home" || pageKey === "nye-banner") {
+      return fetchReplicaText("../New Years Eve/nye-promo-banner.html", "New Year's Eve banner")
+        .then(function (html) {
+          promoRoot.innerHTML = html;
+          /* Point the buttons at the staging New Year's Eve page before the script moves the card to <body>. */
+          applyLocalLinks(promoRoot);
+          executeInlineScripts(promoRoot);
+        })
+        .catch(function (err) {
+          if (window.console && console.warn) console.warn("[Staging] New Year's Eve banner load failed:", err.message);
+        });
+    }
+    if (pageKey === "halloween-banner") {
       return fetchReplicaText("../Halloween/halloween-promo-banner.html", "Halloween banner")
         .then(function (html) {
           promoRoot.innerHTML = html;
@@ -2007,7 +2041,8 @@
     if (!key) return;
 
     evt.preventDefault();
-    navigateToPageKey(key);
+    var hashAt = mapped.indexOf("#");
+    navigateToPageKey(key, hashAt !== -1 && hashAt < mapped.length - 1 ? { hash: mapped.slice(hashAt) } : undefined);
   });
 
   window.addEventListener("popstate", function (evt) {

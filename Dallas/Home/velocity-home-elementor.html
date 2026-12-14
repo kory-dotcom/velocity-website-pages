@@ -1716,6 +1716,38 @@
             <svg viewBox="0 0 24 24" focusable="false" aria-hidden="true"><path d="M8.59 16.59L13.17 12 8.59 7.41 10 6l6 6-6 6z"/></svg>
           </button>
           <ul class="vsl-home-upcoming__track" data-vsl-upcoming-track>
+            <!-- New Year's Eve Party: Thu Dec 31, 8pm–1am. Each lounge hosts its own party, so there is one
+                 card per lounge. Facts come from /nye/; change them together. The Dallas card carries
+                 ?loc=dallas so the page opens on the Dallas party for a visitor with no saved city; the
+                 Houston card needs nothing (/nye/ opens on the navbar's saved city). Table prices are
+                 left off: they differ by lounge and are set in the Control Panel.
+                 Both drop off the row at 1am on Jan 1, when the party ends (data-vsl-hide-after). -->
+            <li class="vsl-home-upcoming__item" data-vsl-city="houston" data-vsl-hide-after="2027-01-01T01:00:00-06:00">
+              <a class="vsl-home-upcoming__card" href="https://velocitysimlounge.com/nye/">
+                <img src="https://velocitysimlounge.com/wp-content/uploads/2026/04/Untitled_design-17-1024x683.webp" alt="" loading="lazy" decoding="async">
+                <span class="vsl-home-upcoming__tag vsl-home-upcoming__tag--yellow">Dec 31</span>
+                <div class="vsl-home-upcoming__body">
+                  <span class="vsl-home-upcoming__when">Thursday, Dec 31 &middot; 8 PM&ndash;1 AM</span>
+                  <h3 class="vsl-home-upcoming__name">New Year&rsquo;s Eve Party</h3>
+                  <p class="vsl-home-upcoming__desc">Ring in 2027 at Velocity Houston. $25 tickets, or reserve a table for your group with bubbly and platters.</p>
+                  <span class="vsl-home-upcoming__cta">Tickets &amp; tables <svg viewBox="0 0 24 24" focusable="false" aria-hidden="true"><path d="M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z"/></svg></span>
+                </div>
+              </a>
+            </li>
+
+            <li class="vsl-home-upcoming__item" data-vsl-city="dallas" data-vsl-hide-after="2027-01-01T01:00:00-06:00">
+              <a class="vsl-home-upcoming__card" href="https://velocitysimlounge.com/nye/?loc=dallas">
+                <img src="https://velocitysimlounge.com/wp-content/uploads/2026/04/Untitled_design-17-1024x683.webp" alt="" loading="lazy" decoding="async">
+                <span class="vsl-home-upcoming__tag vsl-home-upcoming__tag--yellow">Dec 31</span>
+                <div class="vsl-home-upcoming__body">
+                  <span class="vsl-home-upcoming__when">Thursday, Dec 31 &middot; 8 PM&ndash;1 AM</span>
+                  <h3 class="vsl-home-upcoming__name">New Year&rsquo;s Eve Party</h3>
+                  <p class="vsl-home-upcoming__desc">Ring in 2027 at Velocity Dallas. $25 tickets, or reserve a table for your group with bubbly and platters.</p>
+                  <span class="vsl-home-upcoming__cta">Tickets &amp; tables <svg viewBox="0 0 24 24" focusable="false" aria-hidden="true"><path d="M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z"/></svg></span>
+                </div>
+              </a>
+            </li>
+
             <!-- Halloween: Sat Oct 31, 7–10 PM, both lounges. Houston also gets the 21+ Spookeasy.
                  Drops off the row at midnight after the party (data-vsl-hide-after). -->
             <li class="vsl-home-upcoming__item" data-vsl-city="houston" data-vsl-hide-after="2026-11-01T00:00:00-05:00">
