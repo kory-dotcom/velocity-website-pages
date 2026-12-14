@@ -1,6 +1,13 @@
 <!--
-Velocity Sim Racing Lounge — New Year's Eve Party + NYE 26 Grand Prix (Houston)
-  Elementor Custom HTML module  ·  v1.3.4  ·  build 20261208c
+Velocity Sim Racing Lounge — New Year's Eve Party + NYE 26 Grand Prix (Houston and Dallas)
+  Elementor Custom HTML module  ·  v1.4.0  ·  build 20261208d
+  v1.4.0: one page for both lounges. Each lounge hosts its own party, so the
+  page has a lounge switch (hero and above the cards), says which lounge is
+  being booked above the cards and inside the order step, and asks the members
+  app for that lounge's settings, prices and tables. Dallas adds a two-seater
+  high-top and calls its big tables high bar tables. New prices at both
+  lounges (two-seater $50, square $125, high-top $225), no charcuterie on the
+  tables, and the page no longer states a guest count.
   v1.3.4: picking another card while an order step is open no longer drops the
   page back to the closed cards first. The open step rolls shut while the new
   one unrolls, and the row eases from one height to the other.
@@ -28,43 +35,64 @@ Velocity Sim Racing Lounge — New Year's Eve Party + NYE 26 Grand Prix (Houston
   New here: champagne accent, sparks motif, live countdown to midnight in the hero poster.
 
   ── SEO Handoff ──
-  Meta title:    New Year's Eve Party 2026 | Velocity Sim Racing Lounge Houston
-  Meta desc:     Ring in 2027 at Velocity Houston. Thu Dec 31, 8pm–1am: unlimited sim racing, bites, live DJ, caricatures and the NYE 26 Grand Prix. Tickets $25, 300 guests.
+  Meta title:    New Year's Eve Party 2026 | Velocity Houston & Dallas
+  Meta desc:     Ring in 2027 at Velocity Houston or Dallas. Thu Dec 31, 8pm–1am: unlimited sim racing, bites, live DJ and the NYE 26 Grand Prix. Tickets $25, tables from $50.
   Canonical:     https://velocitysimlounge.com/nye/
   OG image:      https://velocitysimlounge.com/wp-content/uploads/2026/04/Untitled_design-17-2048x1365.webp
   Robots:        noindex after January 1, 2027 (one-night event)
-  Schema:        Event (startDate 2026-12-31T20:00-06:00, endDate 2027-01-01T01:00-06:00, location: Velocity Houston,
-                 offers: $25 GA, $150 and $250 tables). Add at page level via Rank Math once the ticket URL exists.
+  Schema:        Two Events, one per lounge (startDate 2026-12-31T20:00-06:00, endDate 2027-01-01T01:00-06:00;
+                 Velocity Houston: $25 GA, $125 and $225 tables; Velocity Dallas: $25 GA, $50, $125 and $225 tables).
+                 Add at page level via Rank Math.
 
   ── How it works ──
-  Houston-only page (the brief names no lounge; see CONFIRM). There is no lounge
-  toggle and the navbar's saved city is ignored. The hero poster counts down to
-  midnight Houston time and switches to "Happy New Year" when it arrives; under it
-  is the night's schedule (the full version is in the Grand Prix band).
+  One URL for both lounges (.cursor/rules/shared-location-pages.mdc). Each lounge
+  hosts its own party on the same night, with its own tables, its own Stripe
+  account and its own settings in the Control Panel.
+  · The page opens on the navbar's saved city (read only). ?loc=houston|dallas
+    previews a lounge; the back link from Stripe and the emails use it.
+  · The lounge switch (hero, and the "You're booking" bar above the cards)
+    changes this page only. It never writes the navbar's city. After a pick
+    here the navbar no longer moves the page; until then it does.
+  · Which lounge is being booked is stated above the cards, on every card's
+    order step, and in the name of the item on Stripe.
+  · The script puts the lounge on the wrapper (data-nye-loc) and fills in the
+    lounge's name, address and phone (data-nye-l, data-nye-tel). A card or a
+    sentence about a kind of table the lounge does not have is hidden
+    (data-nye-option / data-nye-has): Houston has no two-seaters.
+  The markup below is Houston's, which is what shows without JavaScript.
+  The hero poster counts down to midnight Central time and switches to "Happy
+  New Year" when it arrives; under it is the night's schedule (the full version
+  is in the Grand Prix band).
 
   ── Selling, and what staff can change without a paste ──
-  On load the script asks the members app for the page settings (GET {api}/page).
-  Staff edit them in the Control Panel: Program Management → Events → New Year's
-  Eve Party → Page. The answer sets:
-  · whether sales are Coming soon, On sale or Closed (the three card buttons)
-  · the three prices, everywhere they appear, and the per-guest table lines
+  On load, and when the lounge is switched, the script asks the members app for
+  that lounge's page settings (GET {api}/page?loc=<lounge>). Staff edit them in
+  the Control Panel: Program Management → Events → New Year's Eve Party (one per
+  lounge) → Page. The answer sets:
+  · whether sales are Coming soon, On sale or Closed (the card buttons)
+  · the prices, everywhere they appear, and the per-guest table lines
+  · which kinds of table the lounge has (a kind with none is left out)
   · what is left: "Sold out", "N of 6 left" on a table card, "Only N left" on GA
     once it is under the low-stock number set in the panel
   · the hero text, the schedule (race night schedule + the first four rows on
-    the poster), the guest-cap lines, the table notice, the table deadline
-    answer in Good to know, and the line under the closing headline
+    the poster), the guest-cap lines (off unless staff switch them on), the
+    table notice, the table deadline answer in Good to know, and the line under
+    the closing headline
   Markup hooks: data-nye-f (a text field), data-nye-price (a price),
   data-nye-cap (shown only while the guest cap is stated), data-nye-left (ribbon).
-  When sales are on, a card button opens an order step inside its card: a name
-  for the door list, a ticket count for GA, then "Continue to payment". That posts
-  to {api}/checkout, which holds the tickets or the next open table of that kind
-  and answers with a Stripe Checkout URL (Houston account); the browser goes
-  there. After paying, the buyer lands on the members app's order page and gets
-  a confirmation email. Orders, tables and refunds are on the panel's Bookings
-  screen.
-  If the settings cannot be loaded, the page stays exactly as written below and
-  the buttons read "On sale soon": the markup is the fallback, so keep its copy
-  and prices sensible. Everything from the API is written as text, never HTML.
+  When sales are on, a card button opens an order step inside its card: the
+  lounge, a name for the door list, a ticket count for GA, then "Continue to
+  payment". That posts to {api}/checkout with the lounge, which holds the
+  tickets or the next open table of that kind at that lounge and answers with a
+  Stripe Checkout URL on that lounge's account; the browser goes there. After
+  paying, the buyer lands on the members app's order page and gets a
+  confirmation email. Orders, tables and refunds are on the panel's Bookings
+  screen for that lounge.
+  If a lounge's settings cannot be loaded, the page shows what it was built with
+  for that lounge (the script's LOUNGES table and the markup) and the buttons
+  read "On sale soon", so keep that copy and those prices sensible. An answer
+  for the wrong lounge is ignored. Everything from the API is written as text,
+  never HTML.
 
   ── Motion (all of it is decoration; every fact is in the markup without it) ──
   · Hero: the headline, the six highlights and the buttons come up in turn, the
@@ -82,22 +110,26 @@ Velocity Sim Racing Lounge — New Year's Eve Party + NYE 26 Grand Prix (Houston
 
   ── Config (data-vsl-config on .vsl-nye) ──
   api        https:// base of the settings and checkout API on the members app
-             ({api}/page and {api}/checkout). Empty = the page never calls out.
+             ({api}/page?loc= and {api}/checkout). Empty = the page never calls out.
   ticketUrl  Fallback only, used when the API has not answered: an https:// URL
              the GA button opens in a new tab (and the table buttons, when
              tableUrl is empty). Normally empty.
   tableUrl   Fallback only: a separate https:// URL for table reservations.
-  soldOut    Fallback only: any of "ga", "square", "high" read "Sold out" until
-             the API answers. The panel's sold-out switches are the real control.
+  soldOut    Fallback only: any of "ga", "duo", "square", "high" read "Sold out"
+             until the API answers. The panel's sold-out switches are the real control.
   saleEnds   Last calendar day tickets are sold (Chicago time). The day after,
              the buttons read "Party has ended" and the in-page CTAs hide.
   midnight   ISO time the countdown runs to.
 
   ── CONFIRM before launch (search "CONFIRM") ──
-  · Sales start switched off. Nothing can be bought until the members app and
-    Control Panel changes are deployed and "Sales on the website" is set to
-    On sale in the panel.
-  · Lounge: built as Velocity Houston. If the party is in Dallas or both, say so.
+  · Sales are switched on per lounge. Nothing can be bought at a lounge until
+    "Sales on the website" is set to On sale on that lounge's Page screen in
+    the panel. Dallas starts at "On sale soon".
+  · Two-seater high-top (Dallas): the page says it seats 2 to 3, covers entry
+    for the guests at it, and is reserved for the night. It lists no bubbly or
+    food, because none was specified. Say so if it should include any.
+  · The $100 after-deadline fee is added to every kind of table, the $50
+    two-seater included. Each lounge can change or switch off its fee in the panel.
   · Tables include entry for the guests seated at them (the brief prices tables
     per guest, so this is how it was read).
   · "SOR" in the brief was read as standing room for GA.
@@ -876,7 +908,7 @@ Velocity Sim Racing Lounge — New Year's Eve Party + NYE 26 Grand Prix (Houston
     font-family: var(--font-display); font-size: clamp(2.4rem, 1.9rem + 1.8vw, 3.3rem); font-weight: 700; font-style: italic; line-height: 1;
     color: var(--magenta) !important; -webkit-text-fill-color: var(--magenta) !important;
   }
-  .vsl-nye-tier--square .vsl-nye-tier__price { color: var(--navy) !important; -webkit-text-fill-color: var(--navy) !important; }
+  :is(.vsl-nye-tier--square, .vsl-nye-tier--duo) .vsl-nye-tier__price { color: var(--navy) !important; -webkit-text-fill-color: var(--navy) !important; }
   .vsl-nye-tier--high .vsl-nye-tier__price { color: var(--champagne-ink) !important; -webkit-text-fill-color: var(--champagne-ink) !important; }
   .vsl-nye-tier__price small { font-size: 0.38em; font-weight: 600; color: var(--slate-violet) !important; -webkit-text-fill-color: var(--slate-violet) !important; letter-spacing: 0.04em; }
   .vsl-nye-tier__then { margin-top: 6px; font-size: 0.95rem; color: var(--slate-violet); }
@@ -913,6 +945,61 @@ Velocity Sim Racing Lounge — New Year's Eve Party + NYE 26 Grand Prix (Houston
     background: linear-gradient(180deg, var(--navy) 0%, var(--deep-indigo) 100%);
   }
   .vsl-nye-tiers { max-width: 1160px; margin-inline: auto; }
+  /* How many cards the lounge shows (the script counts them; 3 without it).
+     Four cards: four across on a wide screen, two by two below that, then the
+     single column every count shares on a phone. */
+  .vsl-nye-tier--duo::before { background: linear-gradient(90deg, var(--blue) 0%, var(--mist) 100%); }
+  .vsl-nye-tier--duo .vsl-nye-btn { background: var(--navy); border-color: var(--navy); }
+  @media (min-width: 1241px) {
+    .vsl-nye-tickets[data-nye-cards="4"] :is(.vsl-nye-tiers, .vsl-nye-booking, .vsl-nye-notice) { max-width: none; }
+    .vsl-nye-tickets[data-nye-cards="4"] .vsl-nye-tiers { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(14px, 1.4vw, 22px); }
+    .vsl-nye-tickets[data-nye-cards="4"] .vsl-nye-tier { padding-inline: 20px; }
+    .vsl-nye-tickets[data-nye-cards="4"] .vsl-nye-tier__name { font-size: 1.45rem; }
+    .vsl-nye-tickets[data-nye-cards="4"] .vsl-nye-tier__price { flex-wrap: wrap; font-size: clamp(2.3rem, 1.3rem + 1.5vw, 2.9rem); }
+    /* A narrower card: the longest label ("Reserve a high bar table") stays on one line. */
+    .vsl-nye-tickets[data-nye-cards="4"] .vsl-nye-tier .vsl-nye-btn { padding-inline: 10px; font-size: 0.94rem; letter-spacing: 0.06em; text-align: center; }
+  }
+  @media (min-width: 901px) and (max-width: 1240px) {
+    .vsl-nye-tickets[data-nye-cards="4"] :is(.vsl-nye-tiers, .vsl-nye-booking, .vsl-nye-notice) { max-width: 820px; }
+    .vsl-nye-tickets[data-nye-cards="4"] .vsl-nye-tiers { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (min-width: 901px) {
+    .vsl-nye-tickets[data-nye-cards="2"] :is(.vsl-nye-tiers, .vsl-nye-booking, .vsl-nye-notice) { max-width: 780px; }
+    .vsl-nye-tickets[data-nye-cards="2"] .vsl-nye-tiers { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .vsl-nye-tickets[data-nye-cards="1"] .vsl-nye-tiers { grid-template-columns: minmax(0, 1fr); max-width: 480px; }
+  }
+
+  /* ── Lounge switch ──
+     Lifted from Black Friday/velocity-blackfriday-elementor.html (.vsl-bf-lounge).
+     It changes this page only. Hidden until the script has set the lounge. */
+  .vsl-nye-lounge { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+  .vsl-nye:not([data-nye-loc]) .vsl-nye-lounge { display: none; }
+  .vsl-nye-lounge__label { font-family: var(--font-display); font-size: 0.8rem; font-weight: 700; font-style: italic; letter-spacing: 0.16em; text-transform: uppercase; color: var(--circuit-white); }
+  .vsl-nye-lounge__seg { display: inline-flex; padding: 3px; border-radius: 999px; background: rgba(234, 234, 234, 0.07); border: 1px solid rgba(234, 234, 234, 0.3); }
+  .vsl-nye button.vsl-nye-lounge__opt {
+    -webkit-appearance: none; appearance: none; min-height: 40px; padding: 7px 20px 5px; margin: 0;
+    border: 0 !important; border-radius: 999px !important; box-shadow: none !important; background: transparent !important; background-image: none !important;
+    font-family: var(--font-display); font-size: 0.95rem; font-weight: 700; font-style: italic; letter-spacing: 0.1em; text-transform: uppercase; line-height: 1;
+    color: var(--circuit-white) !important; -webkit-text-fill-color: var(--circuit-white) !important;
+    cursor: pointer; transition: background-color 0.18s ease, color 0.18s ease;
+  }
+  .vsl-nye button.vsl-nye-lounge__opt:hover { background: rgba(234, 234, 234, 0.12) !important; }
+  .vsl-nye button.vsl-nye-lounge__opt[aria-pressed="true"] { background: var(--champagne) !important; color: var(--navy) !important; -webkit-text-fill-color: var(--navy) !important; }
+  .vsl-nye button.vsl-nye-lounge__opt:focus-visible { outline: 3px solid var(--circuit-white); outline-offset: 2px; }
+  .vsl-nye-hero .vsl-nye-lounge { margin: 0 0 20px; }
+
+  /* ── "You're booking" bar: which lounge the cards below are for ── */
+  .vsl-nye-booking {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px;
+    max-width: 1160px; margin: 0 auto clamp(18px, 2.4vw, 26px); padding: 14px 18px;
+    border-radius: 12px; border: 1px solid rgba(var(--champagne-rgb), 0.6); background: rgba(var(--champagne-rgb), 0.1);
+  }
+  .vsl-nye-booking__at { display: flex; align-items: center; gap: 14px; min-width: 0; }
+  .vsl-nye-booking__at svg { flex: 0 0 30px; width: 30px; height: 30px; fill: none; stroke: var(--champagne); stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+  .vsl-nye-booking__text { display: grid; gap: 2px; min-width: 0; }
+  .vsl-nye-booking__label { font-family: var(--font-display); font-size: 0.8rem; font-weight: 700; font-style: italic; letter-spacing: 0.16em; text-transform: uppercase; line-height: 1.2; color: rgba(234, 234, 234, 0.85); }
+  .vsl-nye-booking__name { font-family: var(--font-display); font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem); font-weight: 700; font-style: italic; letter-spacing: 0.05em; text-transform: uppercase; line-height: 1.05; color: var(--champagne); }
+  .vsl-nye-booking__addr { font-size: 0.94rem; line-height: 1.35; color: rgba(234, 234, 234, 0.85); }
   .vsl-nye-tier.is-soldout { opacity: 0.6; }
   .vsl-nye-btn.is-waiting { opacity: 0.55; cursor: default; pointer-events: none; box-shadow: none; }
   .vsl-nye-notice {
@@ -950,6 +1037,13 @@ Velocity Sim Racing Lounge — New Year's Eve Party + NYE 26 Grand Prix (Houston
     text-transform: uppercase; letter-spacing: 0.06em; line-height: 1.1;
     color: var(--navy) !important; -webkit-text-fill-color: var(--navy) !important;
   }
+  /* The lounge this order is for, first thing in the step. */
+  .vsl-nye .vsl-nye-order__lounge {
+    display: grid; gap: 1px; padding: 9px 12px;
+    border-radius: 8px; border: 1px solid rgba(140, 106, 18, 0.45); background: rgba(var(--champagne-rgb), 0.3);
+    font-size: 0.88rem; font-weight: 400; line-height: 1.35; color: var(--navy);
+  }
+  .vsl-nye .vsl-nye-order__lounge strong { font-family: var(--font-display); font-size: 1.1rem; font-weight: 700; font-style: italic; letter-spacing: 0.06em; text-transform: uppercase; line-height: 1.15; color: var(--navy); }
   .vsl-nye .vsl-nye-order__field { display: grid; gap: 5px; margin: 0; font-size: 0.92rem; font-weight: 600; color: var(--navy); }
   .vsl-nye .vsl-nye-order__field :is(input, select) {
     width: 100%;
@@ -1229,6 +1323,7 @@ Velocity Sim Racing Lounge — New Year's Eve Party + NYE 26 Grand Prix (Houston
     animation: vsl-nye-pop 0.5s var(--nye-ease) backwards;
     animation-delay: calc(380ms + var(--nye-n, 0) * 55ms);
   }
+  .vsl-nye.vsl-nye-motion .vsl-nye-hero .vsl-nye-lounge { animation: vsl-nye-rise 0.6s var(--nye-ease) 420ms backwards; }
   .vsl-nye.vsl-nye-motion .vsl-nye-hero__actions { animation: vsl-nye-rise 0.6s var(--nye-ease) 620ms backwards; }
   .vsl-nye.vsl-nye-motion .vsl-nye-poster { animation: vsl-nye-drop 0.9s var(--nye-ease) 280ms backwards; }
 
@@ -1489,15 +1584,23 @@ Velocity Sim Racing Lounge — New Year's Eve Party + NYE 26 Grand Prix (Houston
       </div>
       <div class="vsl-nye-hero__inner">
         <div class="vsl-nye-hero__copy">
-          <span class="vsl-nye-hero__eyebrow" data-nye-f="eyebrow">Thu Dec 31 &middot; 8pm&ndash;1am &middot; Houston</span>
+          <span class="vsl-nye-hero__eyebrow" data-nye-f="eyebrow">Thu Dec 31 &middot; 8pm&ndash;1am &middot; <span data-nye-l="city">Houston</span></span>
           <h1 class="vsl-nye-hero__title" id="nye-hero-title">
             <span class="vsl-nye-hero__title-line" data-nye-f="titleLine1">New Year&rsquo;s</span>
             <span class="vsl-nye-hero__title-line vsl-nye-hero__title-line--glow" data-nye-f="titleLine2">Eve Party</span>
             <span class="vsl-nye-hero__title-line vsl-nye-hero__title-line--small" data-nye-f="titleLine3">&amp; NYE 26 Grand Prix</span>
           </h1>
           <p class="vsl-nye-hero__sub">
-            <span data-nye-f="lead">Ring in 2027 at Velocity Houston.</span> <strong data-nye-f="leadBold">One $25 ticket covers all of it.</strong>
+            <span data-nye-f="lead">Ring in 2027 at <span data-nye-l="name">Velocity Houston</span>.</span> <strong data-nye-f="leadBold">One $25 ticket covers all of it.</strong>
           </p>
+          <!-- Lounge switch: this page only (see "How it works"). Hidden until the script has set the lounge. -->
+          <div class="vsl-nye-lounge">
+            <span class="vsl-nye-lounge__label" id="nye-lounge-hero">Your lounge</span>
+            <div class="vsl-nye-lounge__seg" role="group" aria-labelledby="nye-lounge-hero">
+              <button type="button" class="vsl-nye-lounge__opt" data-nye-pick="houston" aria-pressed="true">Houston</button>
+              <button type="button" class="vsl-nye-lounge__opt" data-nye-pick="dallas" aria-pressed="false">Dallas</button>
+            </div>
+          </div>
           <ul class="vsl-nye-perks" aria-label="What&rsquo;s on">
             <li>
               <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4v3M12 17v3M4 12h3M17 12h3"/><circle cx="12" cy="12" r="2.5"/></svg>
@@ -1527,7 +1630,7 @@ Velocity Sim Racing Lounge — New Year's Eve Party + NYE 26 Grand Prix (Houston
           <div class="vsl-nye-hero__actions">
             <!-- The button is a flex row: one outer span keeps label and price a single item. -->
             <a class="vsl-nye-btn" href="#nye-tickets" data-nye-scroll data-nye-sale><span>Get tickets &middot; <span data-nye-price="ga">$25</span></span></a>
-            <a class="vsl-nye-btn vsl-nye-btn--ghost" href="#nye-tables" data-nye-scroll data-nye-sale><span>Tables from <span data-nye-price="from">$150</span></span></a>
+            <a class="vsl-nye-btn vsl-nye-btn--ghost" href="#nye-tables" data-nye-scroll data-nye-sale data-nye-tables><span>Tables from <span data-nye-price="from">$125</span></span></a>
           </div>
         </div>
         <div class="vsl-nye-hero__visual" aria-hidden="true">
@@ -1564,7 +1667,26 @@ Velocity Sim Racing Lounge — New Year's Eve Party + NYE 26 Grand Prix (Houston
         <!-- The site's own reveal script pins h2 and p that sit directly in a section, so the wrapper is what moves. -->
         <div data-nye-reveal="rise">
           <h2 class="vsl-nye-section-title" id="nye-tickets-title">Pick your <span class="vsl-nye-accent">way in</span></h2>
-          <p class="vsl-nye-section-sub">Come solo on a <span data-nye-price="ga">$25</span> ticket, or bring the group and reserve a table with bubbly and food.</p>
+          <p class="vsl-nye-section-sub">Come solo on a <span data-nye-price="ga">$25</span> ticket, or bring the group and reserve a table for the night.</p>
+        </div>
+
+        <!-- Which lounge the cards below are for. Each lounge hosts its own party, so a ticket is good at one lounge only. -->
+        <div class="vsl-nye-booking" data-nye-reveal="rise">
+          <div class="vsl-nye-booking__at" aria-live="polite">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-10.4a6.5 6.5 0 0 1 13 0C18.5 15.4 12 21 12 21z"/><circle cx="12" cy="10.5" r="2.4"/></svg>
+            <div class="vsl-nye-booking__text">
+              <span class="vsl-nye-booking__label">You&rsquo;re booking</span>
+              <strong class="vsl-nye-booking__name" data-nye-l="name">Velocity Houston</strong>
+              <span class="vsl-nye-booking__addr" data-nye-l="street">2110 Edwards St, Houston</span>
+            </div>
+          </div>
+          <div class="vsl-nye-lounge">
+            <span class="vsl-nye-lounge__label" id="nye-lounge-tickets">Switch lounge</span>
+            <div class="vsl-nye-lounge__seg" role="group" aria-labelledby="nye-lounge-tickets">
+              <button type="button" class="vsl-nye-lounge__opt" data-nye-pick="houston" aria-pressed="true">Houston</button>
+              <button type="button" class="vsl-nye-lounge__opt" data-nye-pick="dallas" aria-pressed="false">Dallas</button>
+            </div>
+          </div>
         </div>
 
         <div class="vsl-nye-tiers">
@@ -1573,7 +1695,8 @@ Velocity Sim Racing Lounge — New Year's Eve Party + NYE 26 Grand Prix (Houston
             <h3 class="vsl-nye-tier__name">GA ticket</h3>
             <p class="vsl-nye-tier__price"><span data-nye-price="ga">$25</span> <small>per guest</small></p>
             <!-- CONFIRM: "standing room" is how the brief's "everything else would be SOR" was read. -->
-            <p class="vsl-nye-tier__then">Standing room.<span data-nye-cap> <strong data-nye-f="guestCapLine">300 guests max.</strong></span></p>
+            <!-- The guest-cap line stays hidden unless staff switch it on for the lounge and write it in the panel. -->
+            <p class="vsl-nye-tier__then">Standing room.<span data-nye-cap hidden> <strong data-nye-f="guestCapLine">Limited capacity.</strong></span></p>
             <hr class="vsl-nye-tier__rule">
             <ul class="vsl-nye-tier__list">
               <li><strong>Unlimited sim racing</strong> in 10 to 15 minute rounds, all night</li>
@@ -1584,34 +1707,49 @@ Velocity Sim Racing Lounge — New Year's Eve Party + NYE 26 Grand Prix (Houston
             <a class="vsl-nye-btn is-waiting" role="link" aria-disabled="true" data-nye-buy="ga" data-nye-label="Get GA tickets">On sale soon</a>
           </article>
 
+          <!-- Two-seater high-top: only at a lounge that has them (Dallas). Hidden until the script shows it. -->
+          <!-- CONFIRM: entry for the guests seated and the reserved table are all it lists; no bubbly or food was specified. -->
+          <article class="vsl-nye-tier vsl-nye-tier--duo" data-nye-option="duo" data-nye-reveal="rise" hidden>
+            <span class="vsl-nye-tier__ribbon" data-nye-left>Only 10 tables</span>
+            <h3 class="vsl-nye-tier__name">Two-seater</h3>
+            <p class="vsl-nye-tier__price"><span data-nye-price="duo">$50</span> <small>seats 2 to 3</small></p>
+            <p class="vsl-nye-tier__then"><strong>A high-top for two or three</strong>, plus tax.</p>
+            <hr class="vsl-nye-tier__rule">
+            <ul class="vsl-nye-tier__list">
+              <li><strong>Entry for up to 3</strong> with everything in GA</li>
+              <li><strong>Your own reserved high-top</strong> for the night</li>
+              <li><strong>Seats 2</strong>, with room for a third</li>
+            </ul>
+            <a class="vsl-nye-btn is-waiting" role="link" aria-disabled="true" data-nye-buy="duo" data-nye-label="Reserve a two-seater">On sale soon</a>
+          </article>
+
           <article class="vsl-nye-tier vsl-nye-tier--square" id="nye-tables" data-nye-option="square" data-nye-reveal="rise">
             <span class="vsl-nye-tier__ribbon" data-nye-left>Only 6 tables</span>
             <h3 class="vsl-nye-tier__name">Square table</h3>
-            <p class="vsl-nye-tier__price"><span data-nye-price="square">$150</span> <small>seats 4</small></p>
-            <p class="vsl-nye-tier__then"><strong><span data-nye-price="square-per">$37.50</span> per guest</strong>, plus tax.</p>
+            <p class="vsl-nye-tier__price"><span data-nye-price="square">$125</span> <small>seats 4</small></p>
+            <p class="vsl-nye-tier__then"><strong><span data-nye-price="square-per">$31.25</span> per guest</strong>, plus tax.</p>
             <hr class="vsl-nye-tier__rule">
             <ul class="vsl-nye-tier__list">
               <!-- CONFIRM: the brief prices tables per guest, so the table is read as covering entry for its seats. -->
               <li><strong>Entry for 4</strong> with everything in GA</li>
               <li><strong>Your own reserved table</strong> for the night</li>
               <li><strong>1 bottle of bubbly</strong></li>
-              <li><strong>1 charcuterie board</strong></li>
               <li><strong>1 Triple Crown Platter</strong>: cheesy sliders, chicken taquitos, chips &amp; queso</li>
             </ul>
             <a class="vsl-nye-btn is-waiting" role="link" aria-disabled="true" data-nye-buy="square" data-nye-label="Reserve a square table">On sale soon</a>
           </article>
 
+          <!-- Houston calls these high-top tables, Dallas high bar tables (data-nye-l="high" / "highShort"). -->
           <article class="vsl-nye-tier vsl-nye-tier--high" data-nye-option="high" data-nye-reveal="rise">
             <span class="vsl-nye-tier__ribbon" data-nye-left>Only 4 tables</span>
-            <h3 class="vsl-nye-tier__name">High-top table</h3>
-            <p class="vsl-nye-tier__price"><span data-nye-price="high">$250</span> <small>seats 6 to 8</small></p>
-            <p class="vsl-nye-tier__then"><strong><span data-nye-price="high-per">$31.25</span> per guest</strong> for a group of 8, plus tax.</p>
+            <h3 class="vsl-nye-tier__name" data-nye-l="high">High-top table</h3>
+            <p class="vsl-nye-tier__price"><span data-nye-price="high">$225</span> <small>seats 6 to 8</small></p>
+            <p class="vsl-nye-tier__then"><strong><span data-nye-price="high-per">$28.13</span> per guest</strong> for 8, plus tax.</p>
             <hr class="vsl-nye-tier__rule">
             <ul class="vsl-nye-tier__list">
               <li><strong>Entry for up to 8</strong> with everything in GA</li>
-              <li><strong>Your own reserved high-top</strong> for the night</li>
+              <li><strong>Your own reserved <span data-nye-l="highShort">high-top</span></strong> for the night</li>
               <li><strong>2 bottles of bubbly</strong></li>
-              <li><strong>2 charcuterie boards</strong></li>
               <li><strong>2 Triple Crown Platters</strong></li>
             </ul>
             <a class="vsl-nye-btn is-waiting" role="link" aria-disabled="true" data-nye-buy="high" data-nye-label="Reserve a high-top">On sale soon</a>
@@ -1630,7 +1768,7 @@ Velocity Sim Racing Lounge — New Year's Eve Party + NYE 26 Grand Prix (Houston
           </p>
           <p class="vsl-nye-notice vsl-nye-notice--plain" data-nye-when="closed" hidden>
             <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l2.5 2"/></svg>
-            <span><strong>Online sales are closed.</strong> Questions? Call Velocity Houston at <a href="tel:+18326274981">832-627-4981</a>.</span>
+            <span><strong>Online sales are closed.</strong> Questions? Call <span data-nye-l="name">Velocity Houston</span> at <a href="tel:+18326274981" data-nye-tel>832-627-4981</a>.</span>
           </p>
           <p class="vsl-nye-notice vsl-nye-notice--plain" data-nye-when="over" hidden>
             <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l2.5 2"/></svg>
@@ -1786,7 +1924,7 @@ Velocity Sim Racing Lounge — New Year's Eve Party + NYE 26 Grand Prix (Houston
           </div>
           <div class="vsl-nye-faq__item" data-nye-reveal="rise">
             <dt>How do tables work?</dt>
-            <dd>Tables are by reservation only. A square table seats 4 for <span data-nye-price="square">$150</span>. A high-top seats 6 to 8 for <span data-nye-price="high">$250</span>. Both come with bubbly, charcuterie, and Triple Crown Platters, plus tax. <span data-nye-f="tableCount">There are 6 square tables and 4 high-tops.</span></dd>
+            <dd>Tables are by reservation only. <span data-nye-has="duo" hidden>A two-seater high-top seats 2 to 3 for <span data-nye-price="duo">$50</span>. </span><span data-nye-has="square">A square table seats 4 for <span data-nye-price="square">$125</span>. </span><span data-nye-has="high">A <span data-nye-l="highShort">high-top</span> seats 6 to 8 for <span data-nye-price="high">$225</span>. </span>Tables for 4 or more come with bubbly and Triple Crown Platters. Prices are plus tax. <span data-nye-f="tableCount">There are 6 square tables and 4 high-tops.</span></dd>
           </div>
           <div class="vsl-nye-faq__item" data-nye-reveal="rise">
             <dt>When do I need to book a table?</dt>
@@ -1797,8 +1935,8 @@ Velocity Sim Racing Lounge — New Year's Eve Party + NYE 26 Grand Prix (Houston
             <dd>Qualifying runs from 8 to 10pm and is open to every guest. The race is at 10pm, the podium ceremony is at 11pm, and the winner takes home a 1-year Velocity membership.</dd>
           </div>
           <div class="vsl-nye-faq__item" data-nye-reveal="rise">
-            <dt>Where is it<span data-nye-cap>, and how many people</span>?</dt>
-            <dd>Velocity Houston, 2110 Edwards St in Sawyer Yards, Houston, TX 77007. <span data-nye-cap>The party is limited to <span data-nye-f="guestCap">300</span> guests. </span>Questions? Call <a href="tel:+18326274981">832-627-4981</a>.</dd>
+            <dt>Where is it<span data-nye-cap hidden>, and how many people</span>?</dt>
+            <dd>You&rsquo;re looking at <strong data-nye-l="name">Velocity Houston</strong>, <span data-nye-l="address">2110 Edwards St in Sawyer Yards, Houston, TX 77007</span>. <span data-nye-l="otherName">Velocity Dallas</span> hosts its own party the same night, and a ticket or table is good at the lounge you book only. <span data-nye-cap hidden>The party is limited to <span data-nye-f="guestCap">a set number of</span> guests. </span>Questions? Call <a href="tel:+18326274981" data-nye-tel>832-627-4981</a>.</dd>
           </div>
         </dl>
       </div>
@@ -1817,7 +1955,7 @@ Velocity Sim Racing Lounge — New Year's Eve Party + NYE 26 Grand Prix (Houston
       <div class="vsl-nye-grid">
         <div data-nye-reveal="rise">
           <h2 class="vsl-nye-section-title" id="nye-cta-title">Start <span class="vsl-nye-roll"><span class="vsl-nye-roll__in" data-nye-from="2026">2027</span></span> <span class="vsl-nye-accent">at full speed</span></h2>
-          <p class="vsl-nye-section-sub" data-nye-f="closingLine">Thursday, December 31, 8pm to 1am at Velocity Houston. 300 tickets and 10 tables, then it&rsquo;s sold out.</p>
+          <p class="vsl-nye-section-sub" data-nye-f="closingLine">Thursday, December 31, 8pm to 1am at <span data-nye-l="name">Velocity Houston</span>. Tables are limited, so reserve yours early.</p>
         </div>
         <div class="vsl-nye-cta__actions" data-nye-reveal="rise">
           <a class="vsl-nye-btn" href="#nye-tickets" data-nye-scroll data-nye-sale><span>Get tickets &middot; <span data-nye-price="ga">$25</span></span></a>
@@ -1880,6 +2018,11 @@ Velocity Sim Racing Lounge — New Year's Eve Party + NYE 26 Grand Prix (Houston
     root.querySelectorAll('[data-nye-scroll]').forEach(function (a) {
       a.addEventListener('click', function (e) {
         var target = root.querySelector(a.getAttribute('href'));
+        /* "Tables" goes to the first table card this lounge shows. */
+        if (a.hasAttribute('data-nye-tables')) {
+          target = root.querySelector('.vsl-nye-tier[data-nye-option]:not([data-nye-option="ga"]):not([hidden])') ||
+            root.querySelector('#nye-tickets');
+        }
         if (!target) return;
         e.preventDefault();
         var nav = document.querySelector('.vsl-navbar, header');
@@ -1890,17 +2033,41 @@ Velocity Sim Racing Lounge — New Year's Eve Party + NYE 26 Grand Prix (Houston
     });
 
     /* ── Sales and page settings ──
-       What the page says and sells comes from the settings API (Control Panel:
-       New Year's Eve, Page screen). Until it answers, and whenever it cannot be
-       reached, the page stays as it was built and the buttons read "On sale
-       soon". Every value from the API is written as text, never as HTML. */
-    var PHONE = '832-627-4981';
-    var ITEMS = ['ga', 'square', 'high'];
-    var live = null;   /* last good answer from the API */
+       Each lounge hosts its own party. What the page says and sells for the
+       lounge on show comes from the settings API (Control Panel: that lounge's
+       New Year's Eve Party, Page screen). Until it answers, and whenever it
+       cannot be reached, the page shows what it was built with for that lounge
+       and the buttons read "On sale soon". Every value from the API is written
+       as text, never as HTML. */
+    var LOUNGES = {
+      houston: {
+        name: 'Velocity Houston', otherName: 'Velocity Dallas', city: 'Houston',
+        street: '2110 Edwards St, Houston', address: '2110 Edwards St in Sawyer Yards, Houston, TX 77007',
+        phone: '832-627-4981', tel: '+18326274981',
+        high: 'High-top table', highShort: 'high-top', highMany: 'high-tops', highReserve: 'Reserve a high-top',
+        tables: { duo: 0, square: 6, high: 4 }
+      },
+      dallas: {
+        name: 'Velocity Dallas', otherName: 'Velocity Houston', city: 'Dallas',
+        street: '9830 N Central Expy #400, Dallas', address: '9830 N Central Expy #400 at The Hill, Dallas, TX 75231',
+        phone: '972-209-5215', tel: '+19722095215',
+        high: 'High bar table', highShort: 'high bar table', highMany: 'high bar tables', highReserve: 'Reserve a high bar table',
+        tables: { duo: 10, square: 10, high: 6 }
+      }
+    };
+    var PRICES = { ga: 2500, duo: 5000, square: 12500, high: 22500 }; /* cents, as built; the settings replace them */
+    var ITEMS = ['ga', 'duo', 'square', 'high'];
+    var TABLES = ['duo', 'square', 'high'];
+    var loc = 'houston'; /* the lounge on show */
+    var locked = false;  /* picked on this page: the navbar no longer moves it */
+    var cache = {};      /* last good answer from the API, per lounge */
+    var live = null;     /* the answer for the lounge on show, if there is one */
+    var shown = null;    /* the tickets and tables on show: live's, or the built ones */
     var lastLoad = 0;
     var order = null;  /* the open order step, if any */
     var state = { sale: over ? 'over' : 'soon', soldOut: {} };
     ITEMS.forEach(function (k) { state.soldOut[k] = SOLD_OUT.indexOf(k) !== -1; });
+    var lounge = function () { return LOUNGES[loc]; };
 
     var all = function (sel) { return Array.prototype.slice.call(root.querySelectorAll(sel)); };
     var tidy = function (v) { return String(v == null ? '' : v).replace(/\s+/g, ' ').trim(); };
@@ -1945,16 +2112,23 @@ Velocity Sim Racing Lounge — New Year's Eve Party + NYE 26 Grand Prix (Houston
 
     var ribbonText = function (option, el) {
       var built = el.getAttribute('data-nye-built') || '';
-      if (state.sale === 'over') return built;
+      var item = shown ? shown[option] : null;
+      var total = item ? Number(item.total) : NaN;
+      var whole = option !== 'ga' && total > 0 ? 'Only ' + total + (total === 1 ? ' table' : ' tables') : built;
+      if (state.sale === 'over') return whole;
       if (state.soldOut[option]) return 'Sold out';
-      var item = live ? live.items[option] : null;
       if (!item) return built;
       if (option === 'ga') return item.remaining != null && item.remaining > 0 ? 'Only ' + item.remaining + ' left' : built;
-      var total = Number(item.total);
       var left = Number(item.remaining);
       if (!(total > 0) || !(left >= 0)) return built;
       if (left < total) return left + ' of ' + total + ' left';
-      return 'Only ' + total + (total === 1 ? ' table' : ' tables');
+      return whole;
+    };
+    /* What a table is called in a sentence: "Square table for 4". */
+    var tableFor = function (option) {
+      return option === 'duo' ? 'Two-seater high-top for up to 3'
+        : option === 'square' ? 'Square table for 4'
+        : lounge().high + ' for up to 8';
     };
 
     /* The order step: a name (and a ticket count for GA), then Stripe. */
@@ -1987,8 +2161,7 @@ Velocity Sim Racing Lounge — New Year's Eve Party + NYE 26 Grand Prix (Houston
           ? '1 ticket: ' + each + ', plus tax.'
           : want + ' tickets: ' + money(item.priceCents * want) + ', plus tax (' + each + ' each).';
       } else {
-        order.total.textContent = (order.option === 'square' ? 'Square table for 4: ' : 'High-top table for up to 8: ') +
-          money(item.priceCents) + ', plus tax.';
+        order.total.textContent = tableFor(order.option) + ': ' + money(item.priceCents) + ', plus tax.';
       }
     };
     /* The cards share a row and normally stretch to the tallest one. While an
@@ -1997,8 +2170,11 @@ Velocity Sim Racing Lounge — New Year's Eve Party + NYE 26 Grand Prix (Houston
     var tiersBox = root.querySelector('.vsl-nye-tiers');
     var tierCards = all('.vsl-nye-tier');
     var tiersWidth = 0;
+    /* Side by side (three or four across, or two by two), not one column. A
+       card the lounge does not have is hidden and takes no part. */
     var tiersShareRow = function () {
-      return !!tiersBox && tierCards.length > 1 && tierCards[0].offsetTop === tierCards[1].offsetTop;
+      var on = tierCards.filter(function (c) { return !c.hidden; });
+      return !!tiersBox && on.length > 1 && on[0].offsetTop === on[1].offsetTop;
     };
     var heldHeights = null; /* the heights the cards are held at, while they are */
     var rowRoll = null; /* the row easing from one open card's height to the next's */
@@ -2095,9 +2271,10 @@ Velocity Sim Racing Lounge — New Year's Eve Party + NYE 26 Grand Prix (Houston
       var swap = null;
       if (order) {
         var leaving = order;
-        if (!tiersShareRow() && leaving.card.offsetTop < card.offsetTop) {
-          /* Stacked, with the open step above this card: it shuts at once and
-             the page is scrolled by what it gave up, so this card stays put. */
+        if (leaving.card.offsetTop < card.offsetTop) {
+          /* The open step is in a row above this card (one column, or two by
+             two): it shuts at once and the page is scrolled by what it gave
+             up, so this card stays put. */
           var topWas = card.getBoundingClientRect().top;
           closeOrder(false);
           var moved = card.getBoundingClientRect().top - topWas;
@@ -2114,8 +2291,14 @@ Velocity Sim Racing Lounge — New Year's Eve Party + NYE 26 Grand Prix (Houston
 
       var form = make('form', 'vsl-nye-order');
       form.noValidate = true; /* problems are reported in the page, in one place */
-      form.setAttribute('aria-label', ga ? 'Order GA tickets' : option === 'square' ? 'Reserve a square table' : 'Reserve a high-top table');
+      var at = lounge(); /* the lounge this step is for; switching lounges closes the step */
+      var atLoc = loc;
+      form.setAttribute('aria-label', (ga ? 'Order GA tickets' : 'Reserve a ' + tableFor(option).toLowerCase()) + ' at ' + at.name);
       form.appendChild(make('p', 'vsl-nye-order__title', ga ? 'Your tickets' : 'Your table'));
+      var where = make('p', 'vsl-nye-order__lounge');
+      where.appendChild(make('strong', '', at.name));
+      where.appendChild(make('span', '', (ga ? 'These tickets are' : 'This table is') + ' for the party at ' + at.street + '.'));
+      form.appendChild(where);
 
       var nameField = make('label', 'vsl-nye-order__field', 'First and last name');
       var name = make('input');
@@ -2194,22 +2377,23 @@ Velocity Sim Racing Lounge — New Year's Eve Party + NYE 26 Grand Prix (Houston
           credentials: 'omit',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
+            location: atLoc,
             item: option,
             quantity: qty ? parseInt(qty.value, 10) || 1 : 1,
             name: buyer,
-            cancelUrl: window.location.href.split('#')[0] + '#nye-tickets'
+            cancelUrl: backUrl(atLoc)
           })
         }).then(function (res) {
           return res.json().catch(function () { return {}; }).then(function (body) {
             var url = res.ok ? httpsUrl(body && body.url) : '';
             if (url) { window.location.assign(url); return; } /* stays busy while the browser leaves */
             fail((body && typeof body.error === 'string' && body.error) ||
-              'Checkout could not be opened. Try again, or call ' + PHONE + '.');
+              'Checkout could not be opened. Try again, or call ' + at.phone + '.');
             /* Sold out, or fewer left than asked for: show what is true now. */
             if (res.status === 409) loadLive();
           });
         }).catch(function () {
-          fail('Could not reach checkout. Check your connection and try again, or call ' + PHONE + '.');
+          fail('Could not reach checkout. Check your connection and try again, or call ' + at.phone + '.');
         });
       });
 
@@ -2379,9 +2563,129 @@ Velocity Sim Racing Lounge — New Year's Eve Party + NYE 26 Grand Prix (Houston
       });
     };
 
-    var applyLive = function (data) {
+    /* ── The page as built, kept so a change of lounge starts from it ──
+       Every settings field (its own markup, never anything from the API), the
+       schedule and the poster rows. */
+    var builtFields = all('[data-nye-f]').map(function (el) { return { el: el, html: el.innerHTML, hidden: el.hidden }; });
+    var builtSchedule = all('.vsl-nye-timeline .vsl-nye-node').map(function (li) {
+      var part = function (sel) { var el = li.querySelector(sel); return el ? tidy(el.textContent) : ''; };
+      return { time: part('.vsl-nye-node__time'), title: part('.vsl-nye-node__body strong'), detail: part('.vsl-nye-node__body span') };
+    });
+    var builtPoster = all('.vsl-nye-poster__rows li').map(function (li) {
+      var part = function (sel) { var el = li.querySelector(sel); return el ? tidy(el.textContent) : ''; };
+      return { li: li, time: part('b'), title: part('strong'), line: part('span') };
+    });
+    var ticketsBox = root.querySelector('.vsl-nye-tickets');
+
+    /* The lounge's own words: its name, city, address, phone, and what it calls its big tables. */
+    var fillLounge = function () {
+      var at = lounge();
+      all('[data-nye-l]').forEach(function (el) {
+        var text = at[el.getAttribute('data-nye-l')];
+        if (typeof text === 'string') setText(el, text);
+      });
+      all('[data-nye-tel]').forEach(function (a) {
+        a.setAttribute('href', 'tel:' + at.tel);
+        setText(a, at.phone);
+      });
+      buyButtons.forEach(function (btn) {
+        if (btn.getAttribute('data-nye-buy') === 'high') btn.setAttribute('data-nye-label', at.highReserve);
+      });
+    };
+
+    /* The tickets and tables on show: prices everywhere they appear, which
+       cards and sentences the lounge has, and how many tables there are.
+       `items` is the API's, or the built ones for the lounge. */
+    var paintItems = function (items) {
+      shown = items;
+      var has = {};
+      TABLES.forEach(function (k) { has[k] = Number(items[k] && items[k].total) > 0; });
+      var offered = TABLES.filter(function (k) { return has[k]; });
+
+      tierCards.forEach(function (card) {
+        var k = card.getAttribute('data-nye-option');
+        card.hidden = k !== 'ga' && !has[k];
+      });
+      all('[data-nye-has]').forEach(function (el) { el.hidden = !has[el.getAttribute('data-nye-has')]; });
+      all('[data-nye-tables]').forEach(function (el) {
+        if (offered.length) el.removeAttribute('data-nye-empty');
+        else el.setAttribute('data-nye-empty', '');
+      });
+      if (ticketsBox) ticketsBox.setAttribute('data-nye-cards', String(1 + offered.length));
+
+      /* "Tables from": the cheapest kind that can still be bought (any kind, once all are gone). */
+      var tablesLeft = offered.filter(function (k) { return !items[k].soldOut; });
+      if (!tablesLeft.length) tablesLeft = offered;
+      var cents = function (k) { return items[k] ? Number(items[k].priceCents) : NaN; };
+      var price = {
+        ga: cents('ga'),
+        duo: cents('duo'),
+        square: cents('square'),
+        high: cents('high'),
+        'square-per': cents('square') / 4,
+        'high-per': cents('high') / 8,
+        from: tablesLeft.length ? Math.min.apply(null, tablesLeft.map(cents)) : NaN
+      };
+      all('[data-nye-price]').forEach(function (el) {
+        var text = money(price[el.getAttribute('data-nye-price')]);
+        if (text) setText(el, text);
+      });
+
+      var kinds = offered.map(function (k) {
+        var n = Number(items[k].total);
+        var one = k === 'duo' ? 'two-seater' : k === 'square' ? 'square table' : lounge().highShort;
+        var many = k === 'duo' ? 'two-seaters' : k === 'square' ? 'square tables' : lounge().highMany;
+        return n + ' ' + (n === 1 ? one : many);
+      });
+      var list = kinds.length > 2 ? kinds.slice(0, -1).join(', ') + ' and ' + kinds[kinds.length - 1] : kinds.join(' and ');
+      setField('tableCount', kinds.length ? 'There ' + (Number(items[offered[0]].total) === 1 ? 'is ' : 'are ') + list + '.' : '');
+    };
+
+    /* The lounge on show, as the page was built for it: what is there until
+       its settings arrive, and when they cannot be reached. */
+    var paintBuilt = function () {
+      builtFields.forEach(function (b) {
+        if (b.el.innerHTML !== b.html) b.el.innerHTML = b.html;
+        b.el.hidden = b.hidden;
+      });
+      all('[data-nye-cap]').forEach(function (el) { el.hidden = true; });
+      all('[data-nye-f="tableNotice"]').forEach(function (el) {
+        var box = el.closest('.vsl-nye-notice');
+        if (box) box.removeAttribute('data-nye-empty');
+      });
+      fillLounge();
+      applySchedule(builtSchedule);
+      builtPoster.forEach(function (b) {
+        b.li.hidden = false;
+        var line = b.li.querySelector('span');
+        setText(b.li.querySelector('b'), b.time);
+        setText(b.li.querySelector('strong'), b.title);
+        line.hidden = false;
+        setText(line, b.line);
+      });
+      var tables = lounge().tables;
+      var items = { ga: { priceCents: PRICES.ga, remaining: null, soldOut: false } };
+      TABLES.forEach(function (k) {
+        items[k] = { priceCents: PRICES[k], total: tables[k], remaining: tables[k], soldOut: false };
+      });
+      paintItems(items);
+      state.sale = over ? 'over' : 'soon';
+      ITEMS.forEach(function (k) { state.soldOut[k] = SOLD_OUT.indexOf(k) !== -1; });
+      renderSale();
+    };
+
+    /* An answer is used only when it is for the lounge that was asked for.
+       (An answer that names no lounge is Houston's: the API before Dallas.) */
+    var answerFor = function (data, which) {
       var items = data && typeof data === 'object' ? data.items : null;
-      if (!items || !items.ga || !items.square || !items.high) return;
+      if (!items || !items.ga || !items.square || !items.high) return false;
+      return data.location === which || (data.location == null && which === 'houston');
+    };
+
+    var applyLive = function (data) {
+      if (!answerFor(data, loc)) return;
+      var items = data.items;
+      if (!items.duo) items.duo = { priceCents: PRICES.duo, total: 0, remaining: 0, soldOut: true };
       live = data;
       try {
         var hero = data.hero || {};
@@ -2392,21 +2696,7 @@ Velocity Sim Racing Lounge — New Year's Eve Party + NYE 26 Grand Prix (Houston
         setField('lead', hero.lead, true);
         setField('leadBold', hero.leadBold);
 
-        /* "Tables from": the cheaper kind that can still be bought (either, once both are gone). */
-        var tablesLeft = ['square', 'high'].filter(function (k) { return !items[k].soldOut; });
-        if (!tablesLeft.length) tablesLeft = ['square', 'high'];
-        var price = {
-          ga: items.ga.priceCents,
-          square: items.square.priceCents,
-          high: items.high.priceCents,
-          'square-per': Number(items.square.priceCents) / 4,
-          'high-per': Number(items.high.priceCents) / 8,
-          from: Math.min.apply(null, tablesLeft.map(function (k) { return Number(items[k].priceCents); }))
-        };
-        all('[data-nye-price]').forEach(function (el) {
-          var text = money(price[el.getAttribute('data-nye-price')]);
-          if (text) setText(el, text);
-        });
+        paintItems(items);
 
         var msg = data.messaging || {};
         all('[data-nye-cap]').forEach(function (el) { el.hidden = !msg.showGuestCap; });
@@ -2428,13 +2718,6 @@ Velocity Sim Racing Lounge — New Year's Eve Party + NYE 26 Grand Prix (Houston
           if (cut) el.appendChild(document.createTextNode(' ' + cut[2]));
         });
 
-        var sq = Number(items.square.total) || 0;
-        var hi = Number(items.high.total) || 0;
-        var kinds = [];
-        if (sq > 0) kinds.push(sq + (sq === 1 ? ' square table' : ' square tables'));
-        if (hi > 0) kinds.push(hi + (hi === 1 ? ' high-top' : ' high-tops'));
-        setField('tableCount', kinds.length ? 'There ' + ((sq || hi) === 1 ? 'is ' : 'are ') + kinds.join(' and ') + '.' : '');
-
         var day = dayLabel(data.tableDeadline);
         var fee = Number(data.tableLateFeeCents) || 0;
         if (!day || fee <= 0) setField('deadline', 'As soon as you can. Tables are limited', true);
@@ -2450,23 +2733,96 @@ Velocity Sim Racing Lounge — New Year's Eve Party + NYE 26 Grand Prix (Houston
       renderSale();
     };
 
-    function loadLive() {
+    /* Ask for a lounge's settings: the one on show, unless another is named
+       (the other lounge is fetched once up front, so switching is instant). */
+    function loadLive(which) {
       if (!API || typeof window.fetch !== 'function') return;
-      lastLoad = Date.now();
+      var want = which === 'houston' || which === 'dallas' ? which : loc;
+      if (want === loc) lastLoad = Date.now();
       var ctl = null;
       try { ctl = new AbortController(); } catch (e) {}
       var timeout = window.setTimeout(function () { if (ctl) ctl.abort(); }, 8000);
-      window.fetch(API + '/page', { credentials: 'omit', cache: 'no-store', signal: ctl ? ctl.signal : undefined })
+      window.fetch(API + '/page?loc=' + want, { credentials: 'omit', cache: 'no-store', signal: ctl ? ctl.signal : undefined })
         .then(function (res) {
           if (!res.ok) throw new Error('HTTP ' + res.status);
           return res.json();
         })
         .then(function (data) {
           window.clearTimeout(timeout);
-          if (document.documentElement.contains(root)) applyLive(data);
+          if (!document.documentElement.contains(root) || !answerFor(data, want)) return;
+          cache[want] = data;
+          if (want === loc) applyLive(data);
         })
         .catch(function () { window.clearTimeout(timeout); /* the page stays as it is */ });
     }
+
+    /* ── Which lounge ──
+       The page opens on ?loc= when the address names a lounge (the link back
+       from Stripe and the emails do), otherwise on the navbar's saved city.
+       Both are only read: this page never writes the navbar's city. */
+    var startLounge = function () {
+      try {
+        var q = String(new URLSearchParams(window.location.search).get('loc') || '').toLowerCase();
+        if (q === 'dallas' || q === 'houston') return q;
+      } catch (e0) {}
+      try {
+        if (window.VSL_LOCATION && typeof window.VSL_LOCATION.readStoredLocation === 'function') {
+          var s = window.VSL_LOCATION.readStoredLocation();
+          if (s === 'dallas' || s === 'houston') return s;
+        }
+      } catch (e1) {}
+      try {
+        var ls = window.localStorage.getItem('vslPreferredLocation');
+        if (ls === 'dallas' || ls === 'houston') return ls;
+      } catch (e2) {}
+      return 'houston';
+    };
+    /* Where Stripe's back link returns to: this page, on the lounge being booked. */
+    function backUrl(which) {
+      try {
+        var u = new URL(window.location.href);
+        u.searchParams.set('loc', which);
+        u.hash = 'nye-tickets';
+        return u.toString();
+      } catch (e) {
+        return window.location.href.split('#')[0] + '#nye-tickets';
+      }
+    }
+    var painted = false;
+    var showLounge = function (next) {
+      if (next !== 'dallas') next = 'houston';
+      var same = painted && next === loc;
+      loc = next;
+      root.setAttribute('data-nye-loc', loc);
+      all('[data-nye-pick]').forEach(function (b) {
+        b.setAttribute('aria-pressed', b.getAttribute('data-nye-pick') === loc ? 'true' : 'false');
+      });
+      if (same) return;
+      painted = true;
+      /* An open order step was for the other lounge. */
+      closeOrder(false);
+      live = null;
+      paintBuilt();
+      if (cache[loc]) applyLive(cache[loc]);
+      loadLive();
+    };
+    /* A pick on this page changes this page only, and from then on the navbar no longer moves it. */
+    all('[data-nye-pick]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        locked = true;
+        showLounge(b.getAttribute('data-nye-pick'));
+      });
+    });
+    function onNavbarLounge(e) {
+      if (!document.documentElement.contains(root)) {
+        window.removeEventListener('_vslLocationChanged', onNavbarLounge);
+        return;
+      }
+      if (locked) return;
+      var to = e && e.detail ? e.detail.location : '';
+      if (to === 'houston' || to === 'dallas') showLounge(to);
+    }
+    window.addEventListener('_vslLocationChanged', onNavbarLounge);
 
     /* Coming back to the tab (or back from Stripe): show what is true now. */
     function onShow(e) {
@@ -2483,10 +2839,13 @@ Velocity Sim Racing Lounge — New Year's Eve Party + NYE 26 Grand Prix (Houston
     window.addEventListener('pageshow', onShow);
     document.addEventListener('visibilitychange', onShow);
 
-    renderSale();
-    loadLive();
+    showLounge(startLounge());
+    /* The other lounge's settings, fetched once in the background. */
+    window.setTimeout(function () {
+      if (document.documentElement.contains(root)) loadLive(loc === 'houston' ? 'dallas' : 'houston');
+    }, 1200);
 
-    /* Countdown to midnight, Houston time. Stops itself when the page module is
+    /* Countdown to midnight, Central time (both lounges). Stops itself when the page module is
        swapped out (staging router) or when the new year arrives. */
     var count = root.querySelector('[data-nye-count]');
     var done = root.querySelector('[data-nye-count-done]');

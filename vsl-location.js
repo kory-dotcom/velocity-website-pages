@@ -31,6 +31,7 @@
     'holiday-parties': true,
     'millionlaps': true,
     'lemans': true,
+    'nye': true,
     ignition: true,
     'summer-special': true,
     'fathers-day': true,
@@ -61,6 +62,7 @@
     '/holiday-parties/': 'holiday-parties',
     '/millionlaps/': 'millionlaps',
     '/lemans/': 'lemans',
+    '/nye/': 'nye',
     '/dallas/': 'home',
     '/dallas/book-now/': 'book-now',
     '/dallas/contact/': 'contact',
@@ -165,7 +167,7 @@
       if (path === '/') return null;
       if (INTERNAL_PATH_SLUGS[path]) {
         /* Gift cards and holiday parties are one URL for both lounges. Don't force the pill to Houston. */
-        if (INTERNAL_PATH_SLUGS[path] === 'gift-cards' || INTERNAL_PATH_SLUGS[path] === 'holiday-parties' || INTERNAL_PATH_SLUGS[path] === 'millionlaps' || INTERNAL_PATH_SLUGS[path] === 'lemans') return null;
+        if (INTERNAL_PATH_SLUGS[path] === 'gift-cards' || INTERNAL_PATH_SLUGS[path] === 'holiday-parties' || INTERNAL_PATH_SLUGS[path] === 'millionlaps' || INTERNAL_PATH_SLUGS[path] === 'lemans' || INTERNAL_PATH_SLUGS[path] === 'nye') return null;
         return 'houston';
       }
     } catch (_) {}
@@ -187,7 +189,7 @@
       if (!global.__VSL_SITE_REPLICA__) return null;
       var p = new URLSearchParams(global.location.search).get('p') || 'home';
       if (p.indexOf('dallas-') === 0 || p === 'dallas-home') return 'dallas';
-      if (p === 'home' || p === 'gift-cards' || p === 'holiday-parties' || p === 'millionlaps' || p === 'lemans') return null;
+      if (p === 'home' || p === 'gift-cards' || p === 'holiday-parties' || p === 'millionlaps' || p === 'lemans' || p === 'nye') return null;
       return 'houston';
     } catch (_) {}
     return null;
@@ -220,7 +222,7 @@
         ? (new URLSearchParams(global.location.search).get('p') || 'home')
         : '';
       var sharedSlug = INTERNAL_PATH_SLUGS[path] || stagingPage;
-      if (sharedSlug === 'gift-cards' || sharedSlug === 'holiday-parties' || sharedSlug === 'millionlaps' || sharedSlug === 'lemans') {
+      if (sharedSlug === 'gift-cards' || sharedSlug === 'holiday-parties' || sharedSlug === 'millionlaps' || sharedSlug === 'lemans' || sharedSlug === 'nye') {
         var stored = readStoredLocation();
         if (stored) return stored;
       }
@@ -265,7 +267,7 @@
     loc = normalize(loc);
     slug = slug || getPageSlug();
     /* One URL for both lounges — switching the navbar stays on this page. */
-    if (slug === 'gift-cards' || slug === 'holiday-parties' || slug === 'millionlaps' || slug === 'lemans') {
+    if (slug === 'gift-cards' || slug === 'holiday-parties' || slug === 'millionlaps' || slug === 'lemans' || slug === 'nye') {
       return SITE_ORIGIN + '/' + slug + '/';
     }
     if (loc === 'dallas') {
@@ -323,7 +325,7 @@
   function locationFromPageKey(pageKey) {
     pageKey = String(pageKey || 'home');
     /* One page for both lounges — arriving there does not change the city. */
-    if (pageKey === 'gift-cards' || pageKey === 'holiday-parties' || pageKey === 'millionlaps' || pageKey === 'lemans') return null;
+    if (pageKey === 'gift-cards' || pageKey === 'holiday-parties' || pageKey === 'millionlaps' || pageKey === 'lemans' || pageKey === 'nye') return null;
     if (pageKey.indexOf('dallas-') === 0 || pageKey === 'dallas-home') return 'dallas';
     return 'houston';
   }
