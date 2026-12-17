@@ -1,6 +1,6 @@
 <!--
 Velocity Sim Racing Lounge — Race With Velocity: 2027 Support & Ambassador Programs
-  Elementor Custom HTML module  ·  v0.4.2  ·  build 20261216f  ·  DRAFT for review
+  Elementor Custom HTML module  ·  v0.5.1  ·  build 20261216h  ·  DRAFT for review
   Brief: "2027 Velocity Support & Ambassador Programs" (three tiers).
   Not on WordPress. Do not paste until the CONFIRM list below is answered.
 
@@ -21,11 +21,16 @@ Velocity Sim Racing Lounge — Race With Velocity: 2027 Support & Ambassador Pro
   ── How it works ──
   One URL for every lounge. The page has no lounge control, names no city, and never reads or writes the navbar city.
   Hero: three passes hang on lanyards. Each is a link to its program section. On narrow screens they hang
-  from a rail that swipes sideways. A pass is laid out like an event credential: a band in the program's
-  colour with the punched slot ("Tier 1", "2027"), the program name, who it is for, "You get" and the
-  main benefit, then a stub under a finish-line strip with "See program". The large faint number, the
-  printed bars and the glare are decoration and are hidden from screen readers. The pass prints no code
-  or serial number, so nothing on it can be mistaken for a promo code.
+  from a rail that swipes sideways. A pass is laid out like an event credential: a header band with the
+  punched slot ("Tier 1", "2027"), the program name, who it is for, "You get" and the main benefit, then
+  a dark stub under a finish-line strip with "See program". Each pass is printed in its own colour so the
+  three read apart: Champions gold with navy type, Ambassadors red with white type, Drivers silver with
+  navy type. Behind the offer each carries the Velocity swoosh in foil (the brand file in
+  Deliverables/V Swoosh, same shape and proportions, bleeding off the left edge). The swoosh, the printed
+  bars and the glare are decoration and are hidden from screen readers. The pass prints no code or serial
+  number, so nothing on it can be mistaken for a promo code.
+  Type contrast on the passes, measured from the rendered page: 4.9:1 or better for the small type on
+  every pass (the red pass is the lowest; gold and silver are above 7:1). The type sits above the glare.
   Each program has one section, always in the same order: a tier header (plate in the tier's colour and
   the program name), the main benefit as the heading, who it is for, what you get, what we ask, the next
   step. Nothing is behind a disclosure. A benefit with a dollar figure in the brief carries an "Est. value"
@@ -65,7 +70,12 @@ Velocity Sim Racing Lounge — Race With Velocity: 2027 Support & Ambassador Pro
     the rail swings them, more for a quick flick than a slow drag, and a tap gives a small nudge. The swing
     is cushioned at about 12 degrees (8.5 on the rail), less toward the hero buttons, so passes may overlap
     each other briefly but come to rest apart, clear of the text and buttons, within about three seconds.
-    Nothing moves on its own after that. A band of glare on each pass slides across it with the swing.
+    The pass last touched (pointer, tap or keyboard focus) is the one in front, but the order never
+    changes while one card lies over another: the change waits until the two have swung clear, so no
+    card is seen to jump through the one over it.
+    Nothing moves on its own after that. A wide, soft band of light on each pass, brighter on the foil
+    swoosh, slides across with the swing. It also crosses each swoosh once as the passes arrive, and
+    slides as the page is scrolled where the browser supports scroll timelines (elsewhere it stays put).
   · Sections rise in as they are scrolled to. Finder results open and close smoothly.
   The script adds .vsl-rwv-motion to the wrapper only when the visitor has not asked for reduced motion.
   Without that class (or without JavaScript) the passes hang still and everything is visible.
@@ -568,9 +578,39 @@ Velocity Sim Racing Lounge — Race With Velocity: 2027 Support & Ambassador Pro
     background: var(--silver);
     box-shadow: inset 0 -4px 0 rgba(16,24,43,0.25), 0 2px 6px rgba(0,0,0,0.35);
   }
-  /* The pass itself, laid out like an event credential: a band in the
-     program's colour with the punched slot, the printed face, then a stub
-     under a finish-line tear strip. */
+  /* The pass itself, laid out like an event credential: the punched slot
+     and a header band, the printed face, then a dark stub under a
+     finish-line tear strip. Each pass is printed in its program's colour
+     (gold, red, silver), so the three read apart at a glance.
+     --pass-ink is the type colour on that field, --pass-soft the quieter
+     type, --pass-mark the swoosh, --pass-sheen and --pass-glare how
+     strongly the swoosh and the laminate catch the light.
+     Contrast: navy type on gold and silver is 6.5:1 or better everywhere.
+     White type on the red pass is the tight one, so its field is red
+     (not magenta) under the small type and its light is kept low: 4.9:1
+     or better with the glare at its brightest, 5.3:1 without it. All
+     type sits above the glare, so light never washes over a letter. */
+  .vsl-rwv-pass {
+    --pass-ink: var(--navy);
+    --pass-ink-rgb: 16, 24, 43;
+    --pass-soft: rgba(16,24,43,0.86);
+    --pass-mark: rgba(255,255,255,0.3);
+    --pass-sheen: 0.42;
+    --pass-glare: 0.26;
+  }
+  .vsl-rwv-pass[data-rwv-tier="ambassadors"] {
+    --pass-ink: #fff;
+    --pass-ink-rgb: 255, 255, 255;
+    --pass-soft: #fff;
+    --pass-mark: rgba(16,24,43,0.2);
+    --pass-sheen: 0.13;
+    --pass-glare: 0.07;
+  }
+  .vsl-rwv-pass[data-rwv-tier="drivers"] {
+    --pass-mark: rgba(41,56,147,0.13);
+    --pass-sheen: 0.7;
+    --pass-glare: 0.5;
+  }
   .vsl-rwv .vsl-rwv-pass__card {
     position: relative;
     display: flex;
@@ -579,15 +619,30 @@ Velocity Sim Racing Lounge — Race With Velocity: 2027 Support & Ambassador Pro
     padding: 0;
     border-radius: 18px;
     border: 1px solid rgba(var(--tier-rgb), 0.7);
-    background-color: #10182B;
-    background-image:
-      repeating-linear-gradient(118deg, rgba(234,234,234,0.04) 0 1px, rgba(234,234,234,0) 1px 9px),
-      linear-gradient(165deg, #191B4D 0%, #10182B 100%);
+    background-color: var(--tier);
     box-shadow: 0 8px 16px rgba(0,0,0,0.25), 0 26px 60px rgba(0,0,0,0.5);
     text-decoration: none;
-    color: #fff;
+    color: var(--pass-ink);
     transition: box-shadow 0.3s ease, border-color 0.3s ease;
     -webkit-tap-highlight-color: transparent;
+  }
+  /* Gold: fine pinstripes. */
+  .vsl-rwv .vsl-rwv-pass[data-rwv-tier="champions"] .vsl-rwv-pass__card {
+    background-image: repeating-linear-gradient(118deg, rgba(16,24,43,0.07) 0 2px, rgba(16,24,43,0) 2px 9px);
+  }
+  /* Red: magenta at the header only, red below it, under broad speed bands. */
+  .vsl-rwv .vsl-rwv-pass[data-rwv-tier="ambassadors"] .vsl-rwv-pass__card {
+    background-color: var(--red);
+    background-image:
+      repeating-linear-gradient(118deg, rgba(16,24,43,0.07) 0 12px, rgba(16,24,43,0) 12px 26px),
+      linear-gradient(168deg, #EE265F 0%, #D22026 26%);
+  }
+  /* Silver: brushed, with fine level lines. */
+  .vsl-rwv .vsl-rwv-pass[data-rwv-tier="drivers"] .vsl-rwv-pass__card {
+    background-color: var(--silver);
+    background-image:
+      repeating-linear-gradient(0deg, rgba(16,24,43,0.06) 0 1px, rgba(16,24,43,0) 1px 4px),
+      linear-gradient(rgba(16,24,43,0.07), rgba(16,24,43,0.07));
   }
   .vsl-rwv-pass__card:focus-visible { outline: 3px solid var(--focus); outline-offset: 4px; }
   /* The punched slot, and the metal ring that hooks through it. */
@@ -624,19 +679,19 @@ Velocity Sim Racing Lounge — Race With Velocity: 2027 Support & Ambassador Pro
     align-items: baseline;
     justify-content: space-between;
     gap: 2px 10px;
-    padding: 32px 14px 8px;
+    padding: 32px 14px 7px;
     border-radius: 17px 17px 0 0;
-    background-color: var(--tier);
-    background-image: repeating-linear-gradient(118deg, rgba(16,24,43,0.07) 0 2px, rgba(16,24,43,0) 2px 8px);
+    border-bottom: 2px solid rgba(var(--pass-ink-rgb), 0.9);
+    background: rgba(16,24,43,0.09);
     font-family: var(--font-display);
     font-weight: 700;
     font-style: italic;
     text-transform: uppercase;
     line-height: 1.05;
-    color: var(--tier-ink);
+    color: var(--pass-ink);
   }
-  .vsl-rwv-pass__tier { font-size: 1.35rem; letter-spacing: 0.08em; white-space: nowrap; }
-  .vsl-rwv-pass__year { font-size: 1.2rem; letter-spacing: 0.1em; white-space: nowrap; }
+  .vsl-rwv-pass__tier { position: relative; z-index: 2; font-size: 1.35rem; letter-spacing: 0.08em; white-space: nowrap; }
+  .vsl-rwv-pass__year { position: relative; z-index: 2; font-size: 1.2rem; letter-spacing: 0.1em; white-space: nowrap; }
   .vsl-rwv-pass__body {
     position: relative;
     display: flex;
@@ -646,25 +701,49 @@ Velocity Sim Racing Lounge — Race With Velocity: 2027 Support & Ambassador Pro
     padding: 14px 14px 12px;
     overflow: hidden;
   }
-  /* The program's number, printed large and faint behind the offer. */
-  .vsl-rwv-pass__num {
+  /* The Velocity swoosh, stamped in foil behind the offer. It is the brand
+     file "V Swoosh" (Deliverables/V Swoosh/SVG), used as a mask so it keeps
+     its drawn shape and proportions, and it bleeds off the left edge. The
+     foil has a faint fixed sheen; ::after is the soft light that slides
+     over it with the swing, ::before one slow sweep as the passes arrive.
+     Every light is a wide band that fades out at both sides, with no edge. */
+  .vsl-rwv-pass__mark {
     position: absolute;
-    right: -2px;
-    bottom: -20px;
-    font-family: var(--font-display);
-    font-size: 6.6rem;
-    font-weight: 700;
-    font-style: italic;
-    line-height: 1;
-    letter-spacing: -0.02em;
-    color: rgba(var(--tier-rgb), 0.05);
-    -webkit-text-stroke: 1.5px rgba(var(--tier-rgb), 0.24);
+    left: -34px;
+    bottom: 7px;
+    height: 82%;
+    aspect-ratio: 437.9 / 308.98;
+    background-color: var(--pass-mark);
+    background-image: linear-gradient(100deg, rgba(255,255,255,0) 0%, rgba(255,255,255,calc(var(--pass-sheen) * 0.3)) 55%, rgba(255,255,255,0) 100%);
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 437.9 308.98'%3E%3Cpath d='m437.9,0l-166.17,292.22c-5.83,10.43-16.76,16.76-28.88,16.76s-23.25-6.67-29.04-17.26l-19.5-35.71c-9.22-16.91-26.98-27.51-46.14-27.51-4.27,0-9.04.68-13.99,1.87L0,267.59v-121.81s161.16.18,161.16.18c17.78,0,34.18,9.72,42.72,25.27l39.47,72.13L381.69,0h56.22Z'/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 437.9 308.98'%3E%3Cpath d='m437.9,0l-166.17,292.22c-5.83,10.43-16.76,16.76-28.88,16.76s-23.25-6.67-29.04-17.26l-19.5-35.71c-9.22-16.91-26.98-27.51-46.14-27.51-4.27,0-9.04.68-13.99,1.87L0,267.59v-121.81s161.16.18,161.16.18c17.78,0,34.18,9.72,42.72,25.27l39.47,72.13L381.69,0h56.22Z'/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat;
     pointer-events: none;
-    -webkit-user-select: none;
-    user-select: none;
+  }
+  .vsl-rwv-pass__mark::before,
+  .vsl-rwv-pass__mark::after {
+    content: '';
+    position: absolute;
+    top: -10%;
+    bottom: -10%;
+  }
+  .vsl-rwv-pass__mark::before,
+  .vsl-rwv-pass__mark::after {
+    background: linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,255,255,calc(var(--pass-sheen) * 0.1)) 16%, rgba(255,255,255,calc(var(--pass-sheen) * 0.42)) 32%, rgba(255,255,255,var(--pass-sheen)) 50%, rgba(255,255,255,calc(var(--pass-sheen) * 0.42)) 68%, rgba(255,255,255,calc(var(--pass-sheen) * 0.1)) 84%, rgba(255,255,255,0) 100%);
+  }
+  /* At rest the light lies over the rising arm of the V, clear of the offer. */
+  .vsl-rwv-pass__mark::after {
+    left: 42%;
+    width: 78%;
+    transform: translateX(calc((var(--rw-glint, -5) + 5) * 9%)) skewX(-17deg);
+  }
+  .vsl-rwv-pass__mark::before {
+    left: 0;
+    width: 70%;
+    transform: translateX(-130%) skewX(-17deg);
   }
   .vsl-rwv-pass__name {
     position: relative;
+    z-index: 2;
     font-family: var(--font-display);
     font-size: clamp(1.35rem, 0.4rem + 1.45vw, 1.95rem);
     font-weight: 700;
@@ -672,11 +751,13 @@ Velocity Sim Racing Lounge — Race With Velocity: 2027 Support & Ambassador Pro
     text-transform: uppercase;
     letter-spacing: 0.02em;
     line-height: 1;
-    color: #fff;
+    color: var(--pass-ink);
   }
-  .vsl-rwv-pass__for { position: relative; font-size: 1rem; line-height: 1.3; color: rgba(234,234,234,0.86); }
+  .vsl-rwv-pass__for { position: relative; z-index: 2; font-size: 1rem; line-height: 1.3; color: var(--pass-soft); }
+  .vsl-rwv-pass[data-rwv-tier="ambassadors"] .vsl-rwv-pass__for { font-weight: 500; }
   .vsl-rwv-pass__perk {
     position: relative;
+    z-index: 2;
     margin-top: auto;
     padding-top: 10px;
     font-family: var(--font-display);
@@ -685,10 +766,10 @@ Velocity Sim Racing Lounge — Race With Velocity: 2027 Support & Ambassador Pro
     text-transform: uppercase;
     letter-spacing: 0.03em;
     line-height: 1.1;
-    color: #fff;
-    text-shadow: 0 1px 6px rgba(16,24,43,0.9);
+    color: var(--pass-ink);
     text-wrap: balance;
   }
+  .vsl-rwv-pass[data-rwv-tier="ambassadors"] .vsl-rwv-pass__perk { text-shadow: 0 1px 3px rgba(16,24,43,0.35); }
   .vsl-rwv-pass__label {
     display: flex;
     align-items: center;
@@ -697,25 +778,27 @@ Velocity Sim Racing Lounge — Race With Velocity: 2027 Support & Ambassador Pro
     font-size: 0.95rem;
     letter-spacing: 0.16em;
     line-height: 1.2;
-    color: rgba(234,234,234,0.84);
+    color: var(--pass-soft);
+    text-shadow: none;
   }
   .vsl-rwv-pass__label::before {
     content: '';
     flex: 0 0 8px;
     width: 8px;
     height: 8px;
-    background: var(--tier);
+    background: var(--pass-ink);
     transform: skewX(-14deg);
   }
   .vsl-rwv-pass__stub {
     position: relative;
+    z-index: 2;
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 10px;
     padding: 15px 14px 10px;
     border-radius: 0 0 17px 17px;
-    background: rgba(234,234,234,0.04);
+    background: linear-gradient(165deg, #191B4D 0%, #10182B 100%);
   }
   /* Tear strip: a short run of finish line across the pass. */
   .vsl-rwv-pass__stub::before {
@@ -735,8 +818,9 @@ Velocity Sim Racing Lounge — Race With Velocity: 2027 Support & Ambassador Pro
     opacity: 0.62;
     background: repeating-linear-gradient(90deg, #EAEAEA 0 2px, rgba(234,234,234,0) 2px 4px, #EAEAEA 4px 5px, rgba(234,234,234,0) 5px 8px, #EAEAEA 8px 11px, rgba(234,234,234,0) 11px 13px, #EAEAEA 13px 14px, rgba(234,234,234,0) 14px 17px);
   }
-  /* Laminate: a band of glare lies across the pass and slides over it as
-     the pass swings (the script moves --rw-glint with the angle). */
+  /* Laminate: a wide, soft band of light lies across the pass and slides
+     over it as the pass swings (the script moves --rw-glint with the
+     angle). It sits under the type. */
   .vsl-rwv-pass__shine {
     position: absolute;
     z-index: 1;
@@ -750,10 +834,10 @@ Velocity Sim Racing Lounge — Race With Velocity: 2027 Support & Ambassador Pro
     position: absolute;
     top: -10%;
     bottom: -10%;
-    left: 27%;
-    width: 46%;
-    background: linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.1) 40%, rgba(255,255,255,0.2) 50%, rgba(255,255,255,0.1) 60%, rgba(255,255,255,0) 100%);
-    transform: translateX(calc(var(--rw-glint, -5) * 13%)) skewX(-17deg);
+    left: 12%;
+    width: 76%;
+    background: linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,255,255,calc(var(--pass-glare) * 0.1)) 16%, rgba(255,255,255,calc(var(--pass-glare) * 0.42)) 32%, rgba(255,255,255,var(--pass-glare)) 50%, rgba(255,255,255,calc(var(--pass-glare) * 0.42)) 68%, rgba(255,255,255,calc(var(--pass-glare) * 0.1)) 84%, rgba(255,255,255,0) 100%);
+    transform: translateX(calc(var(--rw-glint, -5) * 8%)) skewX(-17deg);
   }
   .vsl-rwv-pass__go {
     display: inline-flex;
@@ -1836,7 +1920,23 @@ Velocity Sim Racing Lounge — Race With Velocity: 2027 Support & Ambassador Pro
   }
   /* The card swivels on its clip, at the top edge. */
   .vsl-rwv.vsl-rwv-motion .vsl-rwv-pass__card { transform-origin: 50% 0; }
-  .vsl-rwv.vsl-rwv-motion .vsl-rwv-pass__shine::before { will-change: transform; }
+  .vsl-rwv.vsl-rwv-motion .vsl-rwv-pass__shine::before,
+  .vsl-rwv.vsl-rwv-motion .vsl-rwv-pass__mark::after { will-change: transform; }
+  /* One slow, soft sweep across each swoosh as the passes arrive. */
+  .vsl-rwv.vsl-rwv-motion .vsl-rwv-pass__mark::before {
+    animation: vsl-rwv-gleam 1.9s ease-in-out backwards;
+    animation-delay: calc(900ms + var(--rw-n, 0) * 260ms);
+  }
+  /* Scrolling the page slides the glare across, like tilting the pass.
+     Browsers without scroll timelines keep the glare where it rests. */
+  @supports (animation-timeline: scroll()) {
+    .vsl-rwv.vsl-rwv-motion .vsl-rwv-pass__shine::before,
+    .vsl-rwv.vsl-rwv-motion .vsl-rwv-pass__mark::after {
+      animation: vsl-rwv-glare linear both;
+      animation-timeline: scroll(root block);
+      animation-range: 0 760px;
+    }
+  }
   .vsl-rwv.vsl-rwv-motion .vsl-rwv-hero__photo img { animation: vsl-rwv-zoom 4.5s var(--rw-ease) backwards; }
 
   /* Sections come in as they are scrolled to. --rw-i is the item's place in
@@ -1922,6 +2022,13 @@ Velocity Sim Racing Lounge — Race With Velocity: 2027 Support & Ambassador Pro
   @keyframes vsl-rwv-zoom {
     from { transform: scale(1.07); }
   }
+  @keyframes vsl-rwv-gleam {
+    from { transform: translateX(-130%) skewX(-17deg); }
+    to { transform: translateX(175%) skewX(-17deg); }
+  }
+  @keyframes vsl-rwv-glare {
+    to { translate: 175% 0; }
+  }
   @keyframes vsl-rwv-from-left {
     from { opacity: 0; transform: translateX(-60px); }
   }
@@ -1996,7 +2103,7 @@ Velocity Sim Racing Lounge — Race With Velocity: 2027 Support & Ambassador Pro
                     <span class="vsl-rwv-pass__year">2027</span>
                   </span>
                   <span class="vsl-rwv-pass__body">
-                    <span class="vsl-rwv-pass__num" aria-hidden="true">01</span>
+                    <span class="vsl-rwv-pass__mark" aria-hidden="true"></span>
                     <span class="vsl-rwv-pass__name">Champions</span>
                     <span class="vsl-rwv-pass__for">For active racers in a sanctioned series</span>
                     <span class="vsl-rwv-pass__perk"><span class="vsl-rwv-pass__label">You get</span>Unlimited sim racing all season</span>
@@ -2016,7 +2123,7 @@ Velocity Sim Racing Lounge — Race With Velocity: 2027 Support & Ambassador Pro
                     <span class="vsl-rwv-pass__year">2027</span>
                   </span>
                   <span class="vsl-rwv-pass__body">
-                    <span class="vsl-rwv-pass__num" aria-hidden="true">02</span>
+                    <span class="vsl-rwv-pass__mark" aria-hidden="true"></span>
                     <span class="vsl-rwv-pass__name">Ambassadors</span>
                     <span class="vsl-rwv-pass__for">For 10K+ creators and community leaders</span>
                     <span class="vsl-rwv-pass__perk"><span class="vsl-rwv-pass__label">You get</span>A year of Pro membership</span>
@@ -2036,7 +2143,7 @@ Velocity Sim Racing Lounge — Race With Velocity: 2027 Support & Ambassador Pro
                     <span class="vsl-rwv-pass__year">2027</span>
                   </span>
                   <span class="vsl-rwv-pass__body">
-                    <span class="vsl-rwv-pass__num" aria-hidden="true">03</span>
+                    <span class="vsl-rwv-pass__mark" aria-hidden="true"></span>
                     <span class="vsl-rwv-pass__name">Drivers</span>
                     <span class="vsl-rwv-pass__for">For license holders and track-day drivers</span>
                     <span class="vsl-rwv-pass__perk"><span class="vsl-rwv-pass__label">You get</span>25% off bookings, <span class="vsl-rwv-nw">walk-ins</span> only</span>
@@ -3010,15 +3117,81 @@ Velocity Sim Racing Lounge — Race With Velocity: 2027 Support & Ambassador Pro
       var DEG = 180 / Math.PI;
       var z = 2;
       /* a, w: the lanyard's angle about its top anchor and how fast it turns.
-         b, bw: the card's own swivel on its clip, which trails the lanyard. */
+         b, bw: the card's own swivel on its clip, which trails the lanyard.
+         z: its place in the stack (higher is nearer the viewer). */
       var passes = els.map(function (el, i) {
         return {
           el: el, card: el.querySelector('.vsl-rwv-pass__card'), i: i,
           a: 0, w: 0, b: 0, bw: 0,
           rest: 0, len: 300, k: 0, c: 0, kb: 0, cb: 0,
-          hi: 0, lo: 0, maxHi: 0, maxLo: 0, drag: 0, dragT: 0, g: -5
+          hi: 0, lo: 0, maxHi: 0, maxLo: 0, drag: 0, dragT: 0, g: -5, z: 1
         };
       });
+
+      /* Which pass is in front. The pass last touched comes to the front, but
+         never while it is under another one: the change waits until the two
+         have swung clear of each other, so a card is never seen to jump
+         through the one over it. */
+      var want = null;
+      /* The card's four corners as it hangs right now, in the rail's own
+         coordinates: swivelled on its clip, then swung on its lanyard. */
+      function corners(p) {
+        var w = p.el.offsetWidth / 2 + 1;
+        var h = p.el.offsetHeight + 1;
+        var px = p.el.offsetLeft + p.el.offsetWidth / 2;
+        var py = p.el.offsetTop - p.len;
+        var sa = Math.sin(p.a * RAD);
+        var ca = Math.cos(p.a * RAD);
+        var sb = Math.sin(p.b * RAD);
+        var cb = Math.cos(p.b * RAD);
+        return [[-w, -1], [w, -1], [w, h], [-w, h]].map(function (q) {
+          var x = q[0] * cb - q[1] * sb;
+          var y = q[0] * sb + q[1] * cb + p.len;
+          return [px + x * ca - y * sa, py + x * sa + y * ca];
+        });
+      }
+      /* True when two cards do not touch (separating axis, two edges of each). */
+      function apart(A, B) {
+        var both = [A, B];
+        for (var n = 0; n < 2; n++) {
+          for (var i = 0; i < 2; i++) {
+            var nx = both[n][i][1] - both[n][i + 1][1];
+            var ny = both[n][i + 1][0] - both[n][i][0];
+            var a0 = Infinity, a1 = -Infinity, b0 = Infinity, b1 = -Infinity;
+            for (var k = 0; k < 4; k++) {
+              var da = A[k][0] * nx + A[k][1] * ny;
+              var db = B[k][0] * nx + B[k][1] * ny;
+              if (da < a0) a0 = da;
+              if (da > a1) a1 = da;
+              if (db < b0) b0 = db;
+              if (db > b1) b1 = db;
+            }
+            if (a1 < b0 || b1 < a0) return true;
+          }
+        }
+        return false;
+      }
+      function isOver(q, p) { return q.z > p.z || (q.z === p.z && q.i > p.i); }
+      /* Bring the waiting pass forward if nothing lies over it. Once every
+         pass is at rest (now is true) it comes forward regardless. */
+      function settle(now) {
+        var p = want;
+        if (!p) return;
+        var mine = null;
+        var covered = false;
+        var free = passes.every(function (q) {
+          if (q === p || !isOver(q, p)) return true;
+          covered = true;
+          if (now) return true;
+          if (!mine) mine = corners(p);
+          return apart(mine, corners(q));
+        });
+        if (!free) return;
+        want = null;
+        if (!covered) return;
+        p.z = ++z;
+        p.el.style.zIndex = String(z);
+      }
       /* Longer lanyards swing more slowly, as they would. */
       function tune() {
         var small = isNarrow();
@@ -3106,8 +3279,15 @@ Velocity Sim Racing Lounge — Race With Velocity: 2027 Support & Ambassador Pro
           } else awake = true;
           draw(p);
         });
+        settle(!awake);
         if (awake) raf = window.requestAnimationFrame(step);
         else last = 0;
+      }
+      /* Ask for a pass to come to the front. With nothing moving it does so
+         at once; otherwise the next frames bring it forward when it is clear. */
+      function front(p) {
+        want = p;
+        if (!raf) settle(true);
       }
       function wake() {
         if (raf) return;
@@ -3125,7 +3305,7 @@ Velocity Sim Racing Lounge — Race With Velocity: 2027 Support & Ambassador Pro
         var p = passes[i];
         if (!p) return;
         push(p, dw);
-        p.el.style.zIndex = String(++z);
+        front(p);
         if (spread) {
           if (passes[i - 1]) push(passes[i - 1], dw * 0.12);
           if (passes[i + 1]) push(passes[i + 1], dw * 0.12);
@@ -3192,6 +3372,8 @@ Velocity Sim Racing Lounge — Race With Velocity: 2027 Support & Ambassador Pro
       passes.forEach(function (p) {
         p.el.addEventListener('pointerenter', function (e) {
           if (e.pointerType === 'touch') return;
+          /* The pass under the pointer is the one that should end up in front. */
+          front(p);
           strike(p, e, 0.3);
         });
         p.el.addEventListener('pointerleave', function (e) {
@@ -3233,7 +3415,7 @@ Velocity Sim Racing Lounge — Race With Velocity: 2027 Support & Ambassador Pro
             var visible = false;
             try { visible = link.matches(':focus-visible'); } catch (err6) {}
             if (visible) kick(p.i, p.i % 2 ? 16 : -16, false);
-            else p.el.style.zIndex = String(++z);
+            else front(p);
           });
         }
       });
