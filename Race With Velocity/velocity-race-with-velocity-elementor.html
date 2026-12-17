@@ -1,0 +1,3329 @@
+<!--
+Velocity Sim Racing Lounge — Race With Velocity: 2027 Support & Ambassador Programs
+  Elementor Custom HTML module  ·  v0.4.2  ·  build 20261216f  ·  DRAFT for review
+  Brief: "2027 Velocity Support & Ambassador Programs" (three tiers).
+  Not on WordPress. Do not paste until the CONFIRM list below is answered.
+
+  ── Built from (made with the /newpage skill) ──
+  Page shell, hero frame, buttons, closing CTA, scroll motion ... Winter Promotions/velocity-winter-elementor.html
+  New here: three passes that hang and swing in the hero, sector bars, the
+  three photo-led program sections, the program finder and the program
+  comparison (both open as dialogs), the Champions application that opens in place.
+
+  ── SEO Handoff ──
+  Meta title:    Race With Velocity 2027 | Champions, Ambassadors & Drivers
+  Meta desc:     Velocity's 2027 programs: unlimited sim racing for active racers, a Pro membership for creators and community leaders, 25% off walk-ins for license holders.
+  Canonical:     https://velocitysimlounge.com/race-with-velocity-2027/
+  OG image:      https://velocitysimlounge.com/wp-content/uploads/2026/04/Velocity_610Launch_QUITNGUYEN_DSCF3105-1536x1024.webp
+  Robots:        noindex, nofollow until the programs are announced. Then index, follow.
+  Schema:        None in this widget.
+
+  ── How it works ──
+  One URL for every lounge. The page has no lounge control, names no city, and never reads or writes the navbar city.
+  Hero: three passes hang on lanyards. Each is a link to its program section. On narrow screens they hang
+  from a rail that swipes sideways. A pass is laid out like an event credential: a band in the program's
+  colour with the punched slot ("Tier 1", "2027"), the program name, who it is for, "You get" and the
+  main benefit, then a stub under a finish-line strip with "See program". The large faint number, the
+  printed bars and the glare are decoration and are hidden from screen readers. The pass prints no code
+  or serial number, so nothing on it can be mistaken for a promo code.
+  Each program has one section, always in the same order: a tier header (plate in the tier's colour and
+  the program name), the main benefit as the heading, who it is for, what you get, what we ask, the next
+  step. Nothing is behind a disclosure. A benefit with a dollar figure in the brief carries an "Est. value"
+  chip, and a line under the benefits says an estimate is not cash, credit or an allowance.
+  Where two things qualify (the two Ambassador routes, the Drivers license or registration) they are two
+  cards with "or" between them and a line saying one is enough.
+  The Ambassadors Pro membership links to the public membership page for what the Pro plan includes today.
+  The page does not list those entitlements itself (see CONFIRM).
+  Tier bar: three links (Champions, Ambassadors, Drivers) that stay under the navbar while the programs
+  are on screen. The tier being read is filled with its colour. It sits below --vsl-navbar-height, which
+  the navbar publishes. Without JavaScript it is three plain jump links.
+  Program finder (dialog): three checkboxes. Every ticked program shows with its own next step. The first
+  in tier order is tagged "Best match", the others "Also fits".
+  Compare the programs (dialog): a summary of four short rows per program (For, You get, We ask or You
+  need, Next step), side by side on wide screens and one card per program on phones. It is a summary on
+  purpose: each card links to "Full details", the program's section, which lists every benefit and condition.
+  Champions application: the Apply button opens the application form in place, inside the Champions
+  section. The form is the existing Jotform in a frame, so it submits to the same place with the same
+  fields and file upload. "Open in a new tab" stays beside it. The frame adds "?isIframeEmbed=1" to the
+  form address. That is Jotform's own flag for an embedded form: it is the same form, but it reports its
+  height again when its width changes, so the window stays the height of the form after a resize or a
+  turned phone. When the window gets wider the script also asks the form for its height again, because
+  the form never asks for less on its own. The form sits edge to edge in the window with no inset; the
+  dark margin around it belongs to the Jotform design and can only be changed in Jotform.
+  The frame does not scroll (scrolling="no", as in Jotform's own embed code). The form's page is always
+  taller than any frame it is given (its CSS fills the frame, min-height 100vh, and the page adds a margin
+  around that; measured from outside it comes to 16px), so a frame that may scroll always shows a scrollbar. The frame is 16px taller than the height the form
+  reports, so nothing is cut off and the margin under the form matches the one above it. If the form
+  never reports a height within 4 seconds of loading, it is loaded again in a frame that can scroll.
+  Without JavaScript: the dialogs and the in-place form are not offered. Every Apply button is a plain
+  link to the form, and all three program sections are on the page in full.
+
+  ── Motion (decoration only; every fact is in the markup without it) ──
+  · The passes are damped pendulums hung from the top of their lanyards, and each card also swivels a
+    little on its clip, trailing the lanyard. Moving the pointer onto or off a pass pushes it once, sized by
+    how fast the pointer was moving sideways; moving across it carries it along. On a touch screen swiping
+    the rail swings them, more for a quick flick than a slow drag, and a tap gives a small nudge. The swing
+    is cushioned at about 12 degrees (8.5 on the rail), less toward the hero buttons, so passes may overlap
+    each other briefly but come to rest apart, clear of the text and buttons, within about three seconds.
+    Nothing moves on its own after that. A band of glare on each pass slides across it with the swing.
+  · Sections rise in as they are scrolled to. Finder results open and close smoothly.
+  The script adds .vsl-rwv-motion to the wrapper only when the visitor has not asked for reduced motion.
+  Without that class (or without JavaScript) the passes hang still and everything is visible.
+
+  ── Config (data-vsl-config on .vsl-rwv) ──
+  links.champions     Application form (https). Empty: every Champions button reads "Applications open soon".
+  links.ambassadors   Application form (https). Empty: every Ambassadors button reads "Applications open soon".
+  links.drivers       Empty today: the page reads "Sign-up details coming soon" and shows no button.
+                      An https URL: a "Register as a Driver" button appears and the waiting notes are hidden.
+  status.<program>    "closed" disables that program's buttons ("Applications closed" / "Sign-up closed").
+  embed.champions     true: Apply opens the form in place. false: Apply opens the form in a new tab.
+  referral.champions  Empty today: the page says earning on bookings is not part of the offer yet and prints no rate.
+  referral.ambassadors  Same. A value written "N%" (a number and a percent sign) prints "Earning rate for 2027: N% of bookings, after fees and taxes."
+
+  ── CONFIRM before launch ──
+  · Page address. The brief shows /race-with-velocity-2027 as the text and /race-with-us as the link. Neither exists yet. This draft uses /race-with-velocity-2027/.
+  · Referral earnings. The rates in the brief are not final, so no rate is printed and earning is not offered. The page says "Earning revenue on bookings is not part of the offer yet. No rate or terms are set for 2027." Confirm the rates, which bookings count, and how earnings are paid.
+  · Estimated values. The brief writes "($10,000 value)" and so on. The page labels each "Est. value" and says it is Velocity's estimate, not cash, credit or a spending allowance. Confirm that reading, above all for Champions merchandise ($1,000): an estimate, or a limit on what can be taken?
+  · Champions unlimited racing. The page says "Race on Velocity's simulators all season long". Not in the brief: which simulators, which days and hours, how sessions are booked, which lounge, and whether the racer's team is included (the brief mentions "these racers and their teams" as a goal only, so the page does not promise it).
+  · Champions merchandise. "Select Velocity merchandise, free throughout the season" is all the brief gives. Which items and how often are not stated.
+  · Champions competitions and Pro coaching. Which competitions are free, and how drivers are chosen for coaching, are not in the brief.
+  · Ambassadors Pro membership. The public membership page (read 16 Dec 2026) is one page for Houston and Dallas. Pro there is $169 a month and is tied to the home location picked at joining. The brief plans new membership tiers for these programs, so it is not confirmed that an Ambassador's membership carries today's Pro entitlements, or how the home location is chosen. The page therefore links to the plan ("See what the Pro plan includes today") and lists no entitlement. Confirm, then list them here if wanted.
+  · Ambassadors merchandise bag, special discounts and visitors. The brief gives no contents for the bag, no list of the discounts, and no scope for the 10% visitor discount. The page repeats the brief's words and adds nothing.
+  · Promo codes. Champions and Ambassadors each get a unique 10% code. Confirm the 10% is settled, since it sits in the same line as the earnings.
+  · Drivers sign-up. No form exists. The page prints no claim steps, collects nothing, and shows "Sign-up details coming soon". Confirm how a Driver registers and how the license or receipt is checked.
+  · Drivers discount. Written as "25% off bookings, walk-ins only", the brief's words. Confirm what it covers (rigs, food, events) and whether it combines with other offers.
+  · "HPE" is written as in the brief. Many clubs write "HPDE".
+  · Lounges. The brief names no lounge. The page says "Velocity Sim Racing Lounge" and no city.
+  · Season dates. The page says "2027 season" and no start or end date.
+  · Dollar values are the brief's: $10,000, $1,000, $1,000 (Champions), $2,000, $1,000 (Ambassadors). No totals are shown.
+  · Porsche Club of America is named as the brief's example of an automotive community. Confirm it may be named.
+  · Ambassadors: the brief says "must apply" and no more, so the page says only that every Ambassador must apply. Confirm what happens after an application is sent.
+  · Ambassadors routes. The brief gives two: social media influencers with audiences of 10K+, and non-influencers in an official leadership position within an automotive community. The page shows them as Route 1 or Route 2. Which platforms count toward 10K, and which communities count, are not in the brief.
+  · Drivers: the brief says "active license and/or receipt of registration". The page says one is enough.
+  · No age, residency or other eligibility rule was in the brief, so the page states none.
+  · Whether one person can hold two programs is not in the brief. The finder says "Also fits" and makes no promise.
+  · Application forms. Both open and submit to Jotform. Their copy does not match the brief yet:
+    Champions form: browser title "Clone of Velocity Dallas Members RSVP"; a sub-heading reads "2027 entries
+    velocity ambassador program"; it says "at every level from gokarting to the national series" where the
+    brief says regional to national in a sanctioned series; it lists a "Referral program" and a "Media night"
+    and leaves out merchandise, competitions and the promo code; the resume upload is optional; no interview
+    is mentioned; "you will be gain".
+    Ambassadors form: browser title "Clone of VELOCITY CHAMPIONS PROGRAM"; tagline "FOR RACERS. BY RACERS.";
+    it invites "Velocity superfans" where the brief asks for a 10K+ audience or a leadership position; it lists
+    a "Referral program" and "Select media opportunities" and leaves out competitions, the merchandise bag,
+    discounts, visitors and the promo code; none of the four commitments is mentioned; "you will be gain".
+  · Champions photo. The podium photo was replaced because it is used on many pages. The replacement is a
+    stand-in from the Media Library. The Google Drive candidates could not be opened in this session.
+
+  ── ASSET ──
+  Photos are existing Media Library files, each offered in three or four sizes (srcset).
+  · Hero: Velocity_610Launch_QUITNGUYEN_DSCF3105 (768, 1024, 1536 and the 2000 px original).
+  · Champions: Dedicated_Sims (768, 1024, 1536). Stand-in, see CONFIRM.
+  · Ambassadors: Velocity_GrandOpening_QUITNGUYEN_DSCF7601 (768, 1024, 1536; JPEG). A group on the lounge
+    sofas under the Race Control sign. It is a Houston photo, also used on the Semi-Private pages.
+  · Drivers: Pro-card-photo (768, 1024, 1536).
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="dns-prefetch" href="https://velocitysimlounge.com">
+<link rel="preload" as="image" href="https://velocitysimlounge.com/wp-content/uploads/2026/04/Velocity_610Launch_QUITNGUYEN_DSCF3105-1536x1024.webp" imagesrcset="https://velocitysimlounge.com/wp-content/uploads/2026/04/Velocity_610Launch_QUITNGUYEN_DSCF3105-768x512.webp 768w, https://velocitysimlounge.com/wp-content/uploads/2026/04/Velocity_610Launch_QUITNGUYEN_DSCF3105-1024x683.webp 1024w, https://velocitysimlounge.com/wp-content/uploads/2026/04/Velocity_610Launch_QUITNGUYEN_DSCF3105-1536x1024.webp 1536w, https://velocitysimlounge.com/wp-content/uploads/2026/04/Velocity_610Launch_QUITNGUYEN_DSCF3105.webp 2000w" imagesizes="100vw" fetchpriority="high">
+<link href="https://fonts.googleapis.com/css2?family=Khand:wght@400;500;600;700&family=Archivo+Narrow:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&display=swap" rel="stylesheet">
+<style>
+  .elementor-widget-html a[class*="vsl-rwv"] {
+    text-decoration: none !important;
+    text-decoration-line: none !important;
+  }
+
+  /* ── Page shell: full-bleed like the other Velocity modules ──────────── */
+  .vsl-rwv {
+    --navy: #10182B;
+    --deep-indigo: #191B4D;
+    --magenta: #EE265F;
+    --blue: #293893;
+    --yellow: #FDC70C;
+    --red: #D22026;
+    --circuit-white: #EAEAEA;
+    --silver: #DFDFDE;
+    --mist: #B2AEBF;
+    --slate-violet: #5F5782;
+    --ink: #393452;
+    --muted: #574E76;
+    /* Each program has a brand colour: Champions yellow, Ambassadors magenta,
+       Drivers circuit white. Set per element with data-rwv-tier. */
+    --tier: var(--yellow);
+    --tier-rgb: 253, 199, 12;
+    --tier-ink: var(--navy);
+    --title-accent: var(--yellow);
+    --focus: var(--yellow);
+    --gutter: 24px;
+    --page-margin: 64px;
+    --font-display: 'Khand', system-ui, sans-serif;
+    --font-body: 'Archivo Narrow', 'Inter', system-ui, sans-serif;
+    --text-section: clamp(1.9rem, 0.85rem + 4.8vw, 3.15rem);
+    --text-section-sub: clamp(1.0625rem, 0.92rem + 0.42vw, 1.1875rem);
+    --vsl-hero-finish: url("https://velocitysimlounge.com/wp-content/uploads/2026/03/Finish-LineAsset-179@300x.png");
+    --vsl-hero-finish-h: clamp(16px, 2.8vw + 9px, 39px);
+    --rw-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+
+    font-family: var(--font-body);
+    color: var(--navy);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    -webkit-text-size-adjust: 100%;
+    box-sizing: border-box;
+    position: relative;
+    width: 100vw;
+    max-width: 100vw;
+    margin-left: calc(50% - 50vw);
+    margin-right: calc(50% - 50vw);
+    margin-top: 0;
+    margin-bottom: 0;
+    padding: 0;
+    overflow: visible;
+  }
+  .vsl-rwv *,
+  .vsl-rwv *::before,
+  .vsl-rwv *::after { box-sizing: border-box; }
+  :where(.vsl-rwv) :where(h1, h2, h3, h4, p, ul, ol, dl, dt, dd, figure, fieldset, legend) {
+    margin: 0;
+    padding: 0;
+  }
+  .vsl-rwv ul, .vsl-rwv ol { list-style: none; }
+  /* In-page anchors land below the fixed navbar. */
+  .vsl-rwv [id^="rwv-"] { scroll-margin-top: 6rem; }
+  .vsl-rwv section[tabindex="-1"]:focus { outline: none; }
+  .vsl-rwv svg { display: block; }
+  .vsl-rwv button {
+    -webkit-appearance: none;
+    appearance: none;
+    margin: 0;
+    font: inherit;
+    letter-spacing: inherit;
+    text-transform: none;
+    cursor: pointer;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .vsl-rwv > main {
+    display: block;
+    margin: 0;
+    padding: 0;
+    background-color: var(--navy);
+    overflow: visible;
+    min-height: min-content;
+  }
+  .elementor-widget-html .elementor-widget-container:has(> .vsl-rwv) {
+    padding: 0 !important;
+    margin: 0 !important;
+    max-width: none !important;
+    overflow: visible !important;
+  }
+  .elementor-section:has(.vsl-rwv),
+  .elementor-container:has(.vsl-rwv),
+  .elementor-column:has(.vsl-rwv),
+  .elementor-column-wrap:has(.vsl-rwv),
+  .elementor-widget-wrap:has(.vsl-rwv),
+  .elementor-widget:has(.vsl-rwv),
+  .e-con:has(.vsl-rwv),
+  .e-con-inner:has(.vsl-rwv) {
+    padding: 0 !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    margin-top: 0 !important;
+    max-width: 100% !important;
+    width: 100% !important;
+    overflow: visible !important;
+    height: auto !important;
+    max-height: none !important;
+  }
+  html:has(.vsl-rwv),
+  body:has(.vsl-rwv) {
+    overflow-x: clip;
+    max-width: 100%;
+  }
+
+  .vsl-rwv [data-rwv-tier="champions"] { --tier: var(--yellow); --tier-rgb: 253, 199, 12; --tier-ink: var(--navy); --title-accent: var(--yellow); }
+  .vsl-rwv [data-rwv-tier="ambassadors"] { --tier: var(--magenta); --tier-rgb: 238, 38, 95; --tier-ink: #fff; --title-accent: var(--magenta); }
+  .vsl-rwv [data-rwv-tier="drivers"] { --tier: var(--circuit-white); --tier-rgb: 234, 234, 234; --tier-ink: var(--navy); --title-accent: var(--yellow); }
+
+  .vsl-rwv-sr {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+  .vsl-rwv-grid {
+    position: relative;
+    z-index: 2;
+    width: min(1240px, calc(100% - 2 * clamp(20px, 5vw, var(--page-margin))));
+    margin-inline: auto;
+  }
+  .vsl-rwv-section-title {
+    margin: 0 auto 0.3em;
+    font-family: var(--font-display);
+    font-size: var(--text-section);
+    font-weight: 700;
+    font-style: italic;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    line-height: 1.1;
+    text-align: center;
+    text-wrap: balance;
+    color: var(--circuit-white);
+  }
+  .vsl-rwv-section-title em { font-style: italic; color: var(--magenta); }
+  .vsl-rwv-section-sub {
+    margin: 0 auto 1.5rem;
+    text-align: center;
+    font-size: var(--text-section-sub);
+    font-weight: 500;
+    line-height: 1.5;
+    max-width: 52ch;
+    color: rgba(234,234,234,0.82);
+  }
+
+  /* ── Buttons and links ───────────────────────────────────────────────── */
+  .vsl-rwv .vsl-rwv-btn,
+  .vsl-rwv .vsl-rwv-btn:focus {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 52px;
+    padding: 12px 28px;
+    font-family: var(--font-display);
+    font-size: 1.0625rem;
+    font-weight: 700;
+    font-style: italic;
+    letter-spacing: 0.09em;
+    line-height: 1.2;
+    text-transform: uppercase;
+    text-decoration: none;
+    text-align: center;
+    color: #fff !important;
+    -webkit-text-fill-color: #fff !important;
+    cursor: pointer;
+    border: 2px solid var(--magenta);
+    border-radius: 8px;
+    background-color: var(--magenta);
+    box-shadow: 0 4px 16px rgba(238,38,95,0.25);
+    transition: background-color 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease, transform 0.14s ease;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .vsl-rwv .vsl-rwv-btn:hover { background-color: #d41e52; border-color: #d41e52; box-shadow: 0 8px 28px rgba(238,38,95,0.35); }
+  .vsl-rwv .vsl-rwv-btn:active { transform: scale(0.98); }
+  .vsl-rwv .vsl-rwv-btn:focus-visible { outline: 3px solid var(--focus); outline-offset: 4px; }
+  .vsl-rwv-btn svg { flex: 0 0 18px; width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: transform 0.25s var(--rw-ease); }
+  .vsl-rwv-btn[aria-expanded="true"] svg { transform: rotate(180deg); }
+  .vsl-rwv .vsl-rwv-btn--ghost,
+  .vsl-rwv .vsl-rwv-btn--ghost:focus {
+    background: transparent;
+    border-color: rgba(234,234,234,0.45);
+    box-shadow: none;
+  }
+  .vsl-rwv .vsl-rwv-btn--ghost:hover { background: rgba(255,255,255,0.08); border-color: rgba(234,234,234,0.7); box-shadow: none; }
+  /* A button and its waiting note share one place; the script shows one of them. */
+  .vsl-rwv-slot { display: contents; }
+  .vsl-rwv-wait {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 52px;
+    padding: 10px 20px;
+    border-radius: 8px;
+    border: 2px dashed rgba(234,234,234,0.45);
+    font-family: var(--font-display);
+    font-size: 1.0625rem;
+    font-weight: 700;
+    font-style: italic;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    line-height: 1.2;
+    color: var(--circuit-white);
+  }
+  .vsl-rwv-wait::before {
+    content: '';
+    flex: 0 0 8px;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--yellow);
+  }
+  .vsl-rwv .vsl-rwv-link,
+  .vsl-rwv .vsl-rwv-link:hover,
+  .vsl-rwv .vsl-rwv-link:focus {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 48px;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    border-bottom: 2px solid rgba(var(--tier-rgb), 0.9);
+    background: none;
+    box-shadow: none;
+    font-family: var(--font-display);
+    font-size: 1.0625rem;
+    font-weight: 700;
+    font-style: italic;
+    letter-spacing: 0.09em;
+    line-height: 1.2;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: #fff;
+  }
+  .vsl-rwv .vsl-rwv-link:hover { border-bottom-color: #fff; }
+  .vsl-rwv .vsl-rwv-link:focus-visible { outline: 3px solid var(--focus); outline-offset: 4px; }
+  .vsl-rwv-link svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+
+  /* ── Sector bars: three segments, one per program ────────────────────── */
+  .vsl-rwv-sectors { display: inline-flex; gap: 5px; vertical-align: middle; }
+  .vsl-rwv-sectors span {
+    display: block;
+    width: 30px;
+    height: 7px;
+    border-radius: 1px;
+    transform: skewX(-24deg);
+    background: rgba(234,234,234,0.22);
+    transition: background-color 0.3s ease, box-shadow 0.3s ease;
+  }
+  .vsl-rwv-sectors span:nth-child(2) { --rw-n: 1; }
+  .vsl-rwv-sectors span:nth-child(3) { --rw-n: 2; }
+  .vsl-rwv-sectors span.is-on:nth-child(1) { background: var(--yellow); box-shadow: 0 0 12px rgba(253,199,12,0.5); }
+  .vsl-rwv-sectors span.is-on:nth-child(2) { background: var(--magenta); box-shadow: 0 0 12px rgba(238,38,95,0.5); }
+  .vsl-rwv-sectors span.is-on:nth-child(3) { background: var(--circuit-white); box-shadow: 0 0 12px rgba(234,234,234,0.45); }
+  .vsl-rwv-sectors--hero { display: flex; gap: 7px; margin: 0 0 16px; }
+  .vsl-rwv-sectors--hero span { width: clamp(44px, 6vw, 76px); height: 10px; }
+  .vsl-rwv-sectors--lg span { width: 38px; height: 9px; }
+
+  /* ── Hero ────────────────────────────────────────────────────────────── */
+  .vsl-rwv-hero {
+    --hero-f: clamp(3rem, min(1rem + 7.2vw, 12.5vh), 5.9rem);
+    --hero-f2: clamp(1.2rem, min(0.85rem + 1.5vw, 4vh), 1.75rem);
+    --hp-padt: clamp(32px, 6vh, 64px);
+    --hp-pad: clamp(20px, 5vw, var(--page-margin));
+    --hp-gap: clamp(28px, 4vw, 56px);
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    overflow: clip;
+    isolation: isolate;
+    width: 100%;
+    min-height: min(70vh, 700px);
+    min-height: min(70svh, 700px);
+    background-color: var(--navy);
+    color: var(--circuit-white);
+  }
+  .vsl-rwv-hero__photo {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+    pointer-events: none;
+    background-color: var(--navy);
+  }
+  /* A racer at the wheel fills the hero. The copy side is darkened; the side
+     where the passes hang is left bright so the photo leads. */
+  .vsl-rwv-hero__photo img {
+    display: block;
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    object-fit: cover;
+    object-position: 62% 40%;
+    transform-origin: 60% 45%;
+  }
+  .vsl-rwv-hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background:
+      linear-gradient(90deg, rgba(16,24,43,0.95) 0%, rgba(16,24,43,0.82) 30%, rgba(16,24,43,0.3) 58%, rgba(16,24,43,0.18) 100%),
+      linear-gradient(180deg, rgba(16,24,43,0.35) 0%, rgba(16,24,43,0) 30%, rgba(16,24,43,0) 62%, rgba(16,24,43,0.92) 100%);
+  }
+  .vsl-rwv-hero__inner {
+    position: relative;
+    z-index: 3;
+    flex: 1 1 auto;
+    display: grid;
+    grid-template-columns: minmax(430px, 0.9fr) minmax(0, 1.1fr);
+    align-items: center;
+    gap: var(--hp-gap);
+    padding: var(--hp-padt) var(--hp-pad) clamp(32px, 5vh, 52px);
+    width: min(1480px, 100%);
+    margin: 0 auto;
+  }
+  .vsl-rwv-hero__copy { display: flex; flex-direction: column; align-items: flex-start; min-width: 0; }
+  .vsl-rwv-hero__eyebrow {
+    display: inline-block;
+    margin: 0 0 14px;
+    padding: 7px 16px 5px;
+    font-family: var(--font-display);
+    font-size: clamp(0.95rem, 0.75rem + 0.8vw, 1.1rem);
+    font-weight: 700;
+    font-style: italic;
+    letter-spacing: 0.15em;
+    line-height: 1.2;
+    text-transform: uppercase;
+    color: var(--navy);
+    background: var(--yellow);
+  }
+  .vsl-rwv-hero__title {
+    margin: 0 0 16px;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-style: italic;
+    text-transform: uppercase;
+    line-height: 0.95;
+    letter-spacing: 0.02em;
+    color: #fff;
+  }
+  .vsl-rwv-hero__title-line {
+    display: block;
+    font-size: var(--hero-f);
+    text-shadow: 0 12px 40px rgba(0,0,0,0.45);
+  }
+  .vsl-rwv-hero__title-line--glow {
+    color: var(--magenta);
+    text-shadow: 0 0 22px rgba(238,38,95,0.4), 0 12px 40px rgba(0,0,0,0.45);
+  }
+  .vsl-rwv-hero__title-tag {
+    display: block;
+    margin-top: 0.5em;
+    font-size: var(--hero-f2);
+    font-weight: 600;
+    letter-spacing: 0.07em;
+    line-height: 1.1;
+    color: var(--circuit-white);
+  }
+  .vsl-rwv-hero__sub {
+    margin: 0 0 1.35rem;
+    font-size: clamp(1.125rem, 1rem + 0.45vw, 1.3rem);
+    font-weight: 500;
+    line-height: 1.45;
+    color: rgba(234,234,234,0.94);
+    max-width: 30em;
+    text-wrap: pretty;
+  }
+  .vsl-rwv-hero__actions { display: flex; flex-wrap: wrap; gap: 12px 14px; align-items: center; }
+
+  /* Hero passes: three credentials on lanyards, one per program. Each is a
+     link to its section. The script turns each into a pendulum; without it
+     they hang still at a slight tilt. */
+  .vsl-rwv-hero__visual { position: relative; align-self: start; min-width: 0; }
+  .vsl-rwv-passes {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+    align-items: start;
+    padding-top: clamp(20px, 4.5vh, 56px);
+  }
+  .vsl-rwv-pass {
+    --tilt: 0deg;
+    --drop: 0px;
+    --len: 300px;
+    position: relative;
+    z-index: 1;
+    margin-top: var(--drop);
+    transform: rotate(var(--tilt));
+    transform-origin: 50% calc(var(--len) * -1);
+  }
+  .vsl-rwv-pass:nth-child(1) { --tilt: 2.4deg; --drop: 18px; --len: 318px; }
+  .vsl-rwv-pass:nth-child(2) { --tilt: -0.8deg; --drop: 58px; --len: 358px; --rw-n: 1; }
+  .vsl-rwv-pass:nth-child(3) { --tilt: -3deg; --drop: 0px; --len: 300px; --rw-n: 2; }
+  .vsl-rwv-pass__strap {
+    position: absolute;
+    left: 50%;
+    bottom: calc(100% - 4px);
+    width: 18px;
+    height: 680px;
+    margin-left: -9px;
+    background-color: var(--tier);
+    background-image:
+      linear-gradient(90deg, rgba(16,24,43,0.4) 0%, rgba(16,24,43,0) 32%, rgba(16,24,43,0) 68%, rgba(16,24,43,0.4) 100%),
+      repeating-linear-gradient(135deg, rgba(16,24,43,0.22) 0 5px, rgba(16,24,43,0) 5px 14px);
+    box-shadow: 0 0 18px rgba(var(--tier-rgb), 0.3);
+  }
+  /* The metal crimp at the end of the lanyard. */
+  .vsl-rwv-pass__strap::after {
+    content: '';
+    position: absolute;
+    left: -4px;
+    right: -4px;
+    bottom: 12px;
+    height: 12px;
+    border-radius: 3px;
+    background: var(--silver);
+    box-shadow: inset 0 -4px 0 rgba(16,24,43,0.25), 0 2px 6px rgba(0,0,0,0.35);
+  }
+  /* The pass itself, laid out like an event credential: a band in the
+     program's colour with the punched slot, the printed face, then a stub
+     under a finish-line tear strip. */
+  .vsl-rwv .vsl-rwv-pass__card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    min-height: 318px;
+    padding: 0;
+    border-radius: 18px;
+    border: 1px solid rgba(var(--tier-rgb), 0.7);
+    background-color: #10182B;
+    background-image:
+      repeating-linear-gradient(118deg, rgba(234,234,234,0.04) 0 1px, rgba(234,234,234,0) 1px 9px),
+      linear-gradient(165deg, #191B4D 0%, #10182B 100%);
+    box-shadow: 0 8px 16px rgba(0,0,0,0.25), 0 26px 60px rgba(0,0,0,0.5);
+    text-decoration: none;
+    color: #fff;
+    transition: box-shadow 0.3s ease, border-color 0.3s ease;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .vsl-rwv-pass__card:focus-visible { outline: 3px solid var(--focus); outline-offset: 4px; }
+  /* The punched slot, and the metal ring that hooks through it. */
+  .vsl-rwv-pass__card::before {
+    content: '';
+    position: absolute;
+    z-index: 2;
+    top: 10px;
+    left: 50%;
+    width: 46px;
+    height: 10px;
+    margin-left: -23px;
+    border-radius: 999px;
+    background: rgba(8,12,24,0.95);
+    box-shadow: inset 0 1px 2px rgba(0,0,0,0.6), 0 1px 0 rgba(255,255,255,0.3);
+  }
+  .vsl-rwv-pass__card::after {
+    content: '';
+    position: absolute;
+    z-index: 3;
+    top: -16px;
+    left: 50%;
+    width: 22px;
+    height: 33px;
+    margin-left: -11px;
+    border-radius: 8px;
+    border: 4px solid var(--silver);
+    box-shadow: 0 2px 5px rgba(0,0,0,0.4), inset 0 1px 2px rgba(0,0,0,0.35);
+  }
+  .vsl-rwv-pass__head {
+    position: relative;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 2px 10px;
+    padding: 32px 14px 8px;
+    border-radius: 17px 17px 0 0;
+    background-color: var(--tier);
+    background-image: repeating-linear-gradient(118deg, rgba(16,24,43,0.07) 0 2px, rgba(16,24,43,0) 2px 8px);
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-style: italic;
+    text-transform: uppercase;
+    line-height: 1.05;
+    color: var(--tier-ink);
+  }
+  .vsl-rwv-pass__tier { font-size: 1.35rem; letter-spacing: 0.08em; white-space: nowrap; }
+  .vsl-rwv-pass__year { font-size: 1.2rem; letter-spacing: 0.1em; white-space: nowrap; }
+  .vsl-rwv-pass__body {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 auto;
+    gap: 6px;
+    padding: 14px 14px 12px;
+    overflow: hidden;
+  }
+  /* The program's number, printed large and faint behind the offer. */
+  .vsl-rwv-pass__num {
+    position: absolute;
+    right: -2px;
+    bottom: -20px;
+    font-family: var(--font-display);
+    font-size: 6.6rem;
+    font-weight: 700;
+    font-style: italic;
+    line-height: 1;
+    letter-spacing: -0.02em;
+    color: rgba(var(--tier-rgb), 0.05);
+    -webkit-text-stroke: 1.5px rgba(var(--tier-rgb), 0.24);
+    pointer-events: none;
+    -webkit-user-select: none;
+    user-select: none;
+  }
+  .vsl-rwv-pass__name {
+    position: relative;
+    font-family: var(--font-display);
+    font-size: clamp(1.35rem, 0.4rem + 1.45vw, 1.95rem);
+    font-weight: 700;
+    font-style: italic;
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+    line-height: 1;
+    color: #fff;
+  }
+  .vsl-rwv-pass__for { position: relative; font-size: 1rem; line-height: 1.3; color: rgba(234,234,234,0.86); }
+  .vsl-rwv-pass__perk {
+    position: relative;
+    margin-top: auto;
+    padding-top: 10px;
+    font-family: var(--font-display);
+    font-size: clamp(1.1rem, 0.75rem + 0.5vw, 1.3rem);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    line-height: 1.1;
+    color: #fff;
+    text-shadow: 0 1px 6px rgba(16,24,43,0.9);
+    text-wrap: balance;
+  }
+  .vsl-rwv-pass__label {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    margin-bottom: 4px;
+    font-size: 0.95rem;
+    letter-spacing: 0.16em;
+    line-height: 1.2;
+    color: rgba(234,234,234,0.84);
+  }
+  .vsl-rwv-pass__label::before {
+    content: '';
+    flex: 0 0 8px;
+    width: 8px;
+    height: 8px;
+    background: var(--tier);
+    transform: skewX(-14deg);
+  }
+  .vsl-rwv-pass__stub {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 15px 14px 10px;
+    border-radius: 0 0 17px 17px;
+    background: rgba(234,234,234,0.04);
+  }
+  /* Tear strip: a short run of finish line across the pass. */
+  .vsl-rwv-pass__stub::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    height: 6px;
+    background: repeating-conic-gradient(rgba(234,234,234,0.88) 0 25%, rgba(16,24,43,0.9) 0 50%) 0 0 / 6px 6px;
+  }
+  /* Printed bars, for the look only. */
+  .vsl-rwv-pass__code {
+    flex: 0 1 46px;
+    min-width: 0;
+    height: 24px;
+    opacity: 0.62;
+    background: repeating-linear-gradient(90deg, #EAEAEA 0 2px, rgba(234,234,234,0) 2px 4px, #EAEAEA 4px 5px, rgba(234,234,234,0) 5px 8px, #EAEAEA 8px 11px, rgba(234,234,234,0) 11px 13px, #EAEAEA 13px 14px, rgba(234,234,234,0) 14px 17px);
+  }
+  /* Laminate: a band of glare lies across the pass and slides over it as
+     the pass swings (the script moves --rw-glint with the angle). */
+  .vsl-rwv-pass__shine {
+    position: absolute;
+    z-index: 1;
+    inset: 0;
+    border-radius: 17px;
+    overflow: hidden;
+    pointer-events: none;
+  }
+  .vsl-rwv-pass__shine::before {
+    content: '';
+    position: absolute;
+    top: -10%;
+    bottom: -10%;
+    left: 27%;
+    width: 46%;
+    background: linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.1) 40%, rgba(255,255,255,0.2) 50%, rgba(255,255,255,0.1) 60%, rgba(255,255,255,0) 100%);
+    transform: translateX(calc(var(--rw-glint, -5) * 13%)) skewX(-17deg);
+  }
+  .vsl-rwv-pass__go {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    flex: 0 0 auto;
+    font-family: var(--font-display);
+    font-size: 0.95rem;
+    font-weight: 700;
+    font-style: italic;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    line-height: 1.2;
+    color: rgba(234,234,234,0.92);
+  }
+  .vsl-rwv-pass__go svg { flex: 0 0 18px; width: 18px; height: 18px; fill: none; stroke: var(--tier); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+  .vsl-rwv-rail__dots { display: none; }
+  .vsl-rwv-hero__finish {
+    position: relative;
+    z-index: 4;
+    flex-shrink: 0;
+    width: 100%;
+    height: var(--vsl-hero-finish-h);
+    background-color: var(--navy);
+    background-image: var(--vsl-hero-finish);
+    background-repeat: repeat-x;
+    background-position: center bottom;
+    background-size: auto 100%;
+    border-bottom: 1px solid #000;
+  }
+
+  /* ── Program sections ────────────────────────────────────────────────── */
+  .vsl-rwv-story {
+    position: relative;
+    padding: clamp(48px, 7vh, 84px) 0;
+    overflow: hidden;
+    overflow: clip;
+    background: var(--navy);
+    color: var(--circuit-white);
+  }
+  .vsl-rwv-story::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background:
+      radial-gradient(ellipse 50% 42% at 96% 0%, rgba(41,56,147,0.38) 0%, transparent 65%),
+      radial-gradient(ellipse 45% 40% at 0% 100%, rgba(41,56,147,0.34) 0%, transparent 70%);
+  }
+  .vsl-rwv-story--light { --focus: var(--blue); background: #F4F5F9; color: var(--navy); }
+  .vsl-rwv-story--light::before { display: none; }
+  .vsl-rwv-story--indigo { background: linear-gradient(160deg, var(--deep-indigo) 0%, var(--blue) 170%); }
+  .vsl-rwv-story--indigo::before { display: none; }
+  .vsl-rwv-story__layout {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: clamp(28px, 4vw, 60px);
+    align-items: center;
+  }
+  .vsl-rwv-story--flip .vsl-rwv-story__layout { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
+  .vsl-rwv-story--flip .vsl-rwv-story__media { order: 2; }
+  /* The photo is a portrait crop that stays in view while its section is read. */
+  .vsl-rwv-story__media {
+    position: -webkit-sticky;
+    position: sticky;
+    top: calc(var(--vsl-navbar-height, 72px) + 78px);
+    align-self: start;
+    aspect-ratio: 4 / 5;
+    max-height: min(640px, calc(100vh - var(--vsl-navbar-height, 72px) - 110px));
+    width: 100%;
+    border-radius: 20px;
+    overflow: hidden;
+    border: 1px solid rgba(234,234,234,0.14);
+    box-shadow: 0 26px 60px -20px rgba(0,0,0,0.55);
+    background: var(--navy);
+  }
+  .vsl-rwv-story--light .vsl-rwv-story__media { border-color: rgba(41,56,147,0.14); box-shadow: 0 26px 54px -26px rgba(16,24,43,0.5); }
+  .vsl-rwv-story__media img { display: block; position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: 62% 50%; }
+  /* Ambassadors: keep the group on the sofas and the sign above them in the portrait crop. */
+  .vsl-rwv-story[data-rwv-tier="ambassadors"] .vsl-rwv-story__media img { object-position: 66% 50%; }
+  /* Finish line along the foot of each photo. */
+  .vsl-rwv-story__media::after {
+    content: '';
+    position: absolute;
+    left: 0; right: 0; bottom: 0;
+    height: 12px;
+    background: repeating-conic-gradient(rgba(255,255,255,0.94) 0 25%, rgba(16,24,43,0.94) 0 50%);
+    background-size: 12px 12px;
+  }
+  .vsl-rwv-story__copy { min-width: 0; }
+  /* Tier header: a plate in the tier's colour and the program's name, across
+     the top of each program section. */
+  .vsl-rwv-tierhead {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px 18px;
+    margin-bottom: clamp(22px, 3vw, 36px);
+    padding-bottom: 16px;
+    border-bottom: 3px solid var(--tier);
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-style: italic;
+    text-transform: uppercase;
+    line-height: 1;
+  }
+  .vsl-rwv-tierhead__plate {
+    flex: 0 0 auto;
+    padding: 11px 30px 6px 16px;
+    font-size: clamp(1.5rem, 1.1rem + 1.3vw, 2rem);
+    letter-spacing: 0.08em;
+    white-space: nowrap;
+    background: var(--tier);
+    color: var(--tier-ink);
+    -webkit-clip-path: polygon(0 0, 100% 0, calc(100% - 16px) 100%, 0 100%);
+    clip-path: polygon(0 0, 100% 0, calc(100% - 16px) 100%, 0 100%);
+  }
+  .vsl-rwv-tierhead__name {
+    flex: 0 1 auto;
+    min-width: 0;
+    padding-top: 5px;
+    font-size: clamp(1.9rem, 1.2rem + 2.4vw, 2.9rem);
+    letter-spacing: 0.04em;
+    color: #fff;
+  }
+  .vsl-rwv-story--light .vsl-rwv-tierhead__name { color: var(--navy); }
+  .vsl-rwv-tierhead .vsl-rwv-sectors { margin-left: auto; }
+  .vsl-rwv-story--light .vsl-rwv-sectors span:not(.is-on) { background: rgba(16,24,43,0.16); }
+
+  /* Tier bar: stays under the navbar while the programs are on screen. The
+     tier being read is filled with its colour. */
+  .vsl-rwv-programs { position: relative; }
+  .vsl-rwv .vsl-rwv-story[id] { scroll-margin-top: calc(var(--vsl-navbar-height, 72px) + 54px); }
+  .vsl-rwv-tiers {
+    position: -webkit-sticky;
+    position: sticky;
+    top: calc(var(--vsl-navbar-height, 72px) - 1px);
+    z-index: 30;
+    background: var(--navy);
+    border-top: 1px solid rgba(234,234,234,0.14);
+    box-shadow: 0 12px 26px -14px rgba(0,0,0,0.75);
+  }
+  .vsl-rwv-tiers__list {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    width: min(1240px, calc(100% - 2 * clamp(20px, 5vw, var(--page-margin))));
+    margin-inline: auto;
+  }
+  .vsl-rwv .vsl-rwv-tiers__tab {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 54px;
+    padding: 9px 10px 5px;
+    border-bottom: 4px solid rgba(var(--tier-rgb), 0.4);
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-style: italic;
+    text-transform: uppercase;
+    text-decoration: none;
+    line-height: 1;
+    color: rgba(234,234,234,0.82);
+  }
+  .vsl-rwv-tiers__n {
+    flex: 0 0 auto;
+    padding: 5px 7px 2px;
+    border: 1px solid rgba(var(--tier-rgb), 0.75);
+    border-radius: 4px;
+    font-size: 0.9375rem;
+    font-style: normal;
+    letter-spacing: 0.1em;
+    white-space: nowrap;
+    color: var(--tier);
+  }
+  .vsl-rwv-tiers__name {
+    min-width: 0;
+    padding-top: 3px;
+    font-size: 1.375rem;
+    letter-spacing: 0.06em;
+    white-space: nowrap;
+  }
+  .vsl-rwv .vsl-rwv-tiers__tab.is-current { background: var(--tier); border-bottom-color: var(--tier); color: var(--tier-ink); }
+  .vsl-rwv-tiers__tab.is-current .vsl-rwv-tiers__n { background: var(--navy); border-color: var(--navy); color: #fff; }
+  .vsl-rwv .vsl-rwv-tiers__tab:focus-visible { outline: 3px solid #fff; outline-offset: -5px; }
+  .vsl-rwv .vsl-rwv-tiers__tab.is-current:focus-visible { outline-color: var(--navy); }
+  .vsl-rwv-flag {
+    display: inline-block;
+    padding: 5px 10px 3px;
+    border-radius: 4px;
+    font-style: normal;
+    font-size: 0.95rem;
+    letter-spacing: 0.1em;
+    line-height: 1.2;
+    background: var(--yellow);
+    color: var(--navy);
+  }
+  .vsl-rwv h2.vsl-rwv-story__title {
+    font-family: var(--font-display);
+    font-size: clamp(2.35rem, 1.2rem + 3.6vw, 3.7rem);
+    font-weight: 700;
+    font-style: italic;
+    text-transform: uppercase;
+    letter-spacing: 0.025em;
+    line-height: 0.98;
+    text-wrap: balance;
+    color: #fff;
+  }
+  .vsl-rwv-story__title em { display: block; font-style: italic; color: var(--title-accent); }
+  .vsl-rwv-story--light h2.vsl-rwv-story__title { color: var(--navy); }
+  .vsl-rwv-story__who {
+    margin-top: 14px;
+    max-width: 60ch;
+    font-size: clamp(1.125rem, 1.02rem + 0.4vw, 1.25rem);
+    line-height: 1.5;
+    color: rgba(234,234,234,0.92);
+    text-wrap: pretty;
+  }
+  .vsl-rwv-story__who strong { font-weight: 700; color: #fff; }
+  .vsl-rwv-story--light .vsl-rwv-story__who { color: var(--ink); }
+  .vsl-rwv-story--light .vsl-rwv-story__who strong { color: var(--navy); }
+  /* Under a label, the label's own margin is the gap. */
+  .vsl-rwv h3.vsl-rwv-label + .vsl-rwv-story__who { margin-top: 0; }
+  .vsl-rwv-story__get { max-width: 60ch; font-size: clamp(1.125rem, 1.02rem + 0.4vw, 1.25rem); line-height: 1.5; color: rgba(234,234,234,0.92); }
+  .vsl-rwv-story__get strong { font-weight: 700; color: #fff; }
+  .vsl-rwv h3.vsl-rwv-label {
+    margin: 22px 0 10px;
+    font-family: var(--font-display);
+    font-size: 1.125rem;
+    font-weight: 700;
+    font-style: italic;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    line-height: 1.2;
+    color: var(--title-accent);
+  }
+  .vsl-rwv-story--light h3.vsl-rwv-label { color: var(--blue); }
+
+  /* Benefit cards: a clean ring icon, a solid value badge, readable body copy. */
+  .vsl-rwv-perks {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .vsl-rwv-perk {
+    display: grid;
+    grid-template-columns: 46px minmax(0, 1fr);
+    column-gap: 14px;
+    align-items: start;
+    padding: 16px 16px 15px;
+    border-radius: 14px;
+    border: 1px solid rgba(234,234,234,0.16);
+    background: rgba(234,234,234,0.04);
+  }
+  .vsl-rwv-story--indigo .vsl-rwv-perk { background: rgba(234,234,234,0.07); }
+  .vsl-rwv-story--light .vsl-rwv-perk { background: #fff; border-color: rgba(41,56,147,0.14); box-shadow: 0 16px 40px -30px rgba(16,24,43,0.45); }
+  .vsl-rwv-perk__icon {
+    display: grid;
+    place-items: center;
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    border: 2px solid var(--tier);
+    color: var(--tier);
+  }
+  .vsl-rwv-perk__icon svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+  .vsl-rwv-perk__body { min-width: 0; }
+  .vsl-rwv-chip {
+    display: inline-block;
+    margin-bottom: 6px;
+    padding: 4px 9px 2px;
+    border-radius: 4px;
+    font-family: var(--font-display);
+    font-size: 0.95rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    line-height: 1.25;
+    background: var(--tier);
+    color: var(--tier-ink);
+  }
+  .vsl-rwv-story--light .vsl-rwv-chip { background: var(--navy); color: #fff; }
+  .vsl-rwv h4.vsl-rwv-perk__title {
+    font-family: var(--font-display);
+    font-size: clamp(1.3rem, 1.15rem + 0.5vw, 1.5rem);
+    font-weight: 700;
+    font-style: italic;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    line-height: 1.05;
+    color: #fff;
+  }
+  .vsl-rwv-story--light h4.vsl-rwv-perk__title { color: var(--navy); }
+  .vsl-rwv-perk__text { margin-top: 4px; font-size: 1.125rem; line-height: 1.4; color: rgba(234,234,234,0.9); }
+  .vsl-rwv-story--light .vsl-rwv-perk__text { color: var(--ink); }
+  /* A link inside a benefit: its own line, so it is easy to tap. */
+  .vsl-rwv a.vsl-rwv-inlink,
+  .vsl-rwv a.vsl-rwv-inlink:hover,
+  .vsl-rwv a.vsl-rwv-inlink:focus {
+    display: block;
+    width: -webkit-fit-content;
+    width: fit-content;
+    padding: 10px 0;
+    font-weight: 700;
+    color: #fff;
+  }
+  /* The underline is a border: the site switches text-decoration off for module links. */
+  .vsl-rwv-inlink span { border-bottom: 2px solid currentColor; }
+  .vsl-rwv .vsl-rwv-story--light a.vsl-rwv-inlink,
+  .vsl-rwv .vsl-rwv-story--light a.vsl-rwv-inlink:focus { color: var(--blue); }
+  .vsl-rwv .vsl-rwv-story--light a.vsl-rwv-inlink:hover { color: var(--navy); }
+  .vsl-rwv a.vsl-rwv-inlink:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+
+  /* Two ways in, with an "or" between them: either card is enough. */
+  .vsl-rwv-either {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    align-items: stretch;
+  }
+  .vsl-rwv-either__card {
+    padding: 16px 16px 15px;
+    border-radius: 14px;
+    border: 1px solid rgba(var(--tier-rgb), 0.5);
+    background: rgba(234,234,234,0.06);
+  }
+  .vsl-rwv-story--light .vsl-rwv-either__card { background: #fff; box-shadow: 0 16px 40px -30px rgba(16,24,43,0.45); }
+  .vsl-rwv-either__tag {
+    display: block;
+    margin-bottom: 6px;
+    font-family: var(--font-display);
+    font-size: 0.95rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    line-height: 1.2;
+    color: var(--mist);
+  }
+  .vsl-rwv-story--light .vsl-rwv-either__tag { color: var(--blue); }
+  .vsl-rwv-either__card--icon { display: grid; grid-template-columns: 46px minmax(0, 1fr); column-gap: 14px; align-content: start; }
+  .vsl-rwv-either__icon {
+    grid-row: 1 / span 2;
+    display: grid;
+    place-items: center;
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    border: 2px solid var(--tier);
+    color: var(--tier);
+  }
+  .vsl-rwv-either__icon svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+  .vsl-rwv h4.vsl-rwv-either__title {
+    font-family: var(--font-display);
+    font-size: clamp(1.3rem, 1.15rem + 0.5vw, 1.5rem);
+    font-weight: 700;
+    font-style: italic;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    line-height: 1.05;
+    color: #fff;
+  }
+  .vsl-rwv-story--light h4.vsl-rwv-either__title { color: var(--navy); }
+  .vsl-rwv-either__text { margin-top: 4px; font-size: 1.125rem; line-height: 1.4; color: rgba(234,234,234,0.9); }
+  .vsl-rwv-story--light .vsl-rwv-either__text { color: var(--ink); }
+  .vsl-rwv-either__or { display: grid; place-items: center; padding: 0 10px; }
+  .vsl-rwv-either__or span {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    padding-top: 2px;
+    border-radius: 50%;
+    font-family: var(--font-display);
+    font-size: 1.125rem;
+    font-weight: 700;
+    font-style: italic;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    line-height: 1;
+    background: var(--tier);
+    color: var(--tier-ink);
+  }
+  .vsl-rwv-either__note { margin-top: 12px; font-size: 1.125rem; line-height: 1.45; color: rgba(234,234,234,0.92); }
+  .vsl-rwv-either__note strong { font-weight: 700; color: #fff; }
+  .vsl-rwv-story--light .vsl-rwv-either__note { color: var(--ink); }
+  .vsl-rwv-story--light .vsl-rwv-either__note strong { color: var(--navy); }
+
+  .vsl-rwv-checks li {
+    display: grid;
+    grid-template-columns: 22px minmax(0, 1fr);
+    column-gap: 12px;
+    align-items: start;
+    padding: 5px 0;
+    font-size: 1.125rem;
+    line-height: 1.4;
+    color: rgba(234,234,234,0.94);
+  }
+  .vsl-rwv-checks li:nth-child(2) { --rw-n: 1; }
+  .vsl-rwv-checks li:nth-child(3) { --rw-n: 2; }
+  .vsl-rwv-checks li:nth-child(4) { --rw-n: 3; }
+  .vsl-rwv-story--light .vsl-rwv-checks li { color: var(--ink); }
+  .vsl-rwv-checks svg { width: 22px; height: 22px; margin-top: 2px; fill: none; stroke: var(--tier); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+
+  .vsl-rwv-story__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; margin-top: 22px; }
+  .vsl-rwv-story__actions--tight { margin-top: 0; }
+  .vsl-rwv-story__note { flex: 1 1 14em; font-size: 1.0625rem; line-height: 1.4; color: rgba(234,234,234,0.86); }
+  .vsl-rwv-story--light .vsl-rwv-story__note { color: var(--muted); }
+  .vsl-rwv-story--light .vsl-rwv-wait { border-color: rgba(16,24,43,0.4); color: var(--navy); }
+  .vsl-rwv-story--light .vsl-rwv-wait::before { background: var(--magenta); }
+
+  /* The rest of what a program includes: a short list under the cards, always
+     in view, so nothing is tucked away. */
+  .vsl-rwv-also { margin-top: 12px; }
+  .vsl-rwv-fine {
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px solid rgba(234,234,234,0.18);
+    max-width: 60ch;
+    font-size: 1rem;
+    line-height: 1.45;
+    color: rgba(234,234,234,0.82);
+  }
+  .vsl-rwv-story--light .vsl-rwv-fine { border-top-color: rgba(16,24,43,0.16); color: var(--muted); }
+  .vsl-rwv-story__next { margin-bottom: 12px; font-size: 1.125rem; line-height: 1.4; color: rgba(234,234,234,0.94); }
+  .vsl-rwv-story--light .vsl-rwv-story__next { color: var(--ink); }
+  .vsl-rwv-steps + .vsl-rwv-story__actions { margin-top: 12px; }
+  .vsl-rwv-also li {
+    position: relative;
+    padding: 5px 0 5px 22px;
+    font-size: 1.125rem;
+    line-height: 1.4;
+    color: rgba(234,234,234,0.94);
+  }
+  .vsl-rwv-story--light .vsl-rwv-also li { color: var(--ink); }
+  .vsl-rwv-also li::before {
+    content: '';
+    position: absolute;
+    left: 2px;
+    top: 0.78em;
+    width: 11px;
+    height: 5px;
+    border-radius: 1px;
+    transform: skewX(-24deg);
+    background: var(--tier);
+  }
+  .vsl-rwv-also strong { font-weight: 700; color: #fff; }
+  .vsl-rwv-story--light .vsl-rwv-also strong { color: var(--navy); }
+  /* A term that is still open. */
+  .vsl-rwv-pending { display: block; margin-top: 2px; font-style: italic; }
+  .vsl-rwv-steps { counter-reset: rwv-step; }
+  .vsl-rwv-steps li {
+    counter-increment: rwv-step;
+    display: grid;
+    grid-template-columns: 32px minmax(0, 1fr);
+    column-gap: 12px;
+    align-items: start;
+    padding: 5px 0;
+    font-size: 1.125rem;
+    line-height: 1.4;
+    color: rgba(234,234,234,0.94);
+  }
+  .vsl-rwv-story--light .vsl-rwv-steps li { color: var(--ink); }
+  .vsl-rwv-steps li::before {
+    content: counter(rwv-step);
+    display: grid;
+    place-items: center;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    font-family: var(--font-display);
+    font-size: 1.15rem;
+    font-weight: 700;
+    line-height: 1;
+    background: var(--tier);
+    color: var(--tier-ink);
+  }
+  .vsl-rwv-steps strong { font-weight: 700; color: #fff; }
+  .vsl-rwv-story--light .vsl-rwv-steps strong { color: var(--navy); }
+
+  /* ── The application form, opened in place ───────────────────────────── */
+  .vsl-rwv-apply {
+    display: grid;
+    grid-template-rows: 0fr;
+    visibility: hidden;
+    transition: grid-template-rows 0.45s var(--rw-ease), visibility 0s linear 0.45s;
+  }
+  .vsl-rwv-apply.is-open {
+    grid-template-rows: 1fr;
+    visibility: visible;
+    transition: grid-template-rows 0.45s var(--rw-ease), visibility 0s;
+  }
+  .vsl-rwv-apply__clip { min-height: 0; overflow: hidden; }
+  .vsl-rwv-apply__box {
+    margin-top: clamp(22px, 3vw, 34px);
+    border-radius: 18px;
+    border: 1px solid rgba(var(--tier-rgb), 0.6);
+    background: rgba(234,234,234,0.04);
+    overflow: hidden;
+  }
+  .vsl-rwv-apply__bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 18px;
+    padding: 2px clamp(14px, 2vw, 22px);
+    border-bottom: 1px solid rgba(234,234,234,0.16);
+    background: rgba(16,24,43,0.6);
+  }
+  .vsl-rwv h3.vsl-rwv-apply__title {
+    flex: 1 1 12em;
+    font-family: var(--font-display);
+    font-size: clamp(1.3rem, 1.1rem + 0.7vw, 1.6rem);
+    font-weight: 700;
+    font-style: italic;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    line-height: 1.1;
+    color: #fff;
+  }
+  .vsl-rwv-apply__title:focus { outline: none; }
+  .vsl-rwv-apply__title:focus-visible { outline: 3px solid var(--focus); outline-offset: 4px; }
+  .vsl-rwv .vsl-rwv-textbtn,
+  .vsl-rwv .vsl-rwv-textbtn:hover,
+  .vsl-rwv .vsl-rwv-textbtn:focus {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 48px;
+    padding: 6px 4px;
+    border: 0;
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+    font-family: var(--font-display);
+    font-size: 1.0625rem;
+    font-weight: 700;
+    font-style: italic;
+    letter-spacing: 0.09em;
+    line-height: 1.2;
+    text-transform: uppercase;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    color: #fff;
+  }
+  .vsl-rwv .vsl-rwv-textbtn:hover { color: var(--yellow); }
+  .vsl-rwv .vsl-rwv-textbtn:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+  .vsl-rwv-textbtn svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+  .vsl-rwv-apply__state { padding: 14px clamp(14px, 2vw, 22px) 0; font-size: 1.0625rem; line-height: 1.45; color: rgba(234,234,234,0.9); }
+  /* The form brings its own dark margin, so the frame adds none: the form
+     sits edge to edge in the window, right under the bar. */
+  .vsl-rwv-apply__frame { padding: 0; }
+  .vsl-rwv-apply__frame iframe {
+    display: block;
+    width: 100%;
+    min-width: 100%;
+    height: 760px;
+    border: 0;
+    border-radius: 0;
+    background: var(--navy);
+  }
+
+  .vsl-rwv [hidden] { display: none !important; }
+
+  /* The site reveal script shifts sections with translateX(-40px) until an
+     observer fires. On mobile that observer can miss, so the page loads
+     sitting off to the left. Keep every section in place. */
+  .vsl-rwv [class*="vsl-reveal"],
+  .vsl-rwv [class*="vsl-reveal"] [data-vsl-stagger] {
+    opacity: 1 !important;
+    transform: none !important;
+    visibility: visible !important;
+    transition: none !important;
+    animation: none !important;
+  }
+
+  /* ── Closing CTA ─────────────────────────────────────────────────────── */
+  .vsl-rwv-cta {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(160deg, var(--navy) 0%, var(--deep-indigo) 100%);
+    padding: clamp(46px, 6.5vh, 72px) 0 clamp(54px, 8vh, 88px);
+    color: #fff;
+    text-align: center;
+    border-top: 1px solid rgba(234,234,234,0.1);
+  }
+  .vsl-rwv-cta::before {
+    content: '';
+    position: absolute;
+    left: 0; right: 0; top: 0;
+    height: 10px;
+    background: repeating-conic-gradient(rgba(255,255,255,0.85) 0 25%, transparent 0 50%);
+    background-size: 10px 10px;
+    opacity: 0.8;
+  }
+  .vsl-rwv-cta .vsl-rwv-sectors { margin-bottom: 14px; }
+  .vsl-rwv-cta__actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px 14px; }
+
+  /* ── Dialogs: the program finder and the comparison ──────────────────── */
+  .vsl-rwv dialog.vsl-rwv-modal {
+    position: fixed;
+    inset: 0;
+    margin: auto;
+    padding: 0;
+    border: 1px solid rgba(234,234,234,0.2);
+    width: min(680px, calc(100vw - 32px));
+    max-width: none;
+    height: -webkit-fit-content;
+    height: fit-content;
+    max-height: min(88vh, 860px);
+    max-height: min(88dvh, 860px);
+    overflow: hidden;
+    border-radius: 20px;
+    background: linear-gradient(160deg, #191B4D 0%, #10182B 100%);
+    color: var(--circuit-white);
+    box-shadow: 0 40px 100px rgba(0,0,0,0.6);
+    font-family: var(--font-body);
+    text-align: left;
+    --focus: var(--yellow);
+  }
+  .vsl-rwv dialog.vsl-rwv-modal:not([open]) { display: none; }
+  .vsl-rwv dialog.vsl-rwv-modal::backdrop { background: rgba(6, 10, 22, 0.8); }
+  .vsl-rwv dialog.vsl-rwv-modal--finder { width: min(980px, calc(100vw - 32px)); height: min(660px, 88vh); height: min(660px, 88dvh); }
+  .vsl-rwv dialog.vsl-rwv-modal--compare { width: min(1080px, calc(100vw - 32px)); }
+  .vsl-rwv-modal__inner { display: flex; flex-direction: column; height: 100%; max-height: min(88vh, 860px); max-height: min(88dvh, 860px); }
+  .vsl-rwv-modal__bar {
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 14px 14px 12px clamp(16px, 2.6vw, 28px);
+    border-bottom: 1px solid rgba(234,234,234,0.16);
+    background: rgba(16,24,43,0.72);
+  }
+  .vsl-rwv h2.vsl-rwv-modal__title {
+    flex: 1 1 auto;
+    font-family: var(--font-display);
+    font-size: clamp(1.6rem, 1.2rem + 1.6vw, 2.2rem);
+    font-weight: 700;
+    font-style: italic;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    line-height: 1.05;
+    color: #fff;
+  }
+  .vsl-rwv-modal__title em { font-style: italic; color: var(--magenta); }
+  .vsl-rwv .vsl-rwv-modal__close,
+  .vsl-rwv .vsl-rwv-modal__close:focus {
+    flex: 0 0 48px;
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    padding: 0;
+    border: 1px solid rgba(234,234,234,0.3);
+    border-radius: 50%;
+    background: transparent;
+    box-shadow: none;
+    color: #fff;
+  }
+  .vsl-rwv .vsl-rwv-modal__close:hover { background: rgba(255,255,255,0.12); border-color: rgba(234,234,234,0.6); color: #fff; }
+  .vsl-rwv .vsl-rwv-modal__close:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+  .vsl-rwv-modal__close svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; }
+  .vsl-rwv-modal__body {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+    padding: clamp(16px, 2.4vw, 26px) clamp(16px, 2.6vw, 28px) clamp(18px, 2.6vw, 28px);
+  }
+
+  /* Finder */
+  .vsl-rwv-fit__layout { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: clamp(18px, 2.4vw, 28px); align-items: start; }
+  .vsl-rwv-fit__form { display: grid; gap: 10px; min-width: 0; border: 0; }
+  .vsl-rwv-fit__legend {
+    float: left;
+    width: 100%;
+    margin-bottom: 2px;
+    font-family: var(--font-display);
+    font-size: 1.125rem;
+    font-weight: 700;
+    font-style: italic;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    line-height: 1.2;
+    color: var(--mist);
+  }
+  .vsl-rwv-pick {
+    position: relative;
+    clear: both;
+    display: grid;
+    grid-template-columns: 30px minmax(0, 1fr);
+    column-gap: 14px;
+    row-gap: 3px;
+    align-items: start;
+    padding: 14px 16px;
+    border-radius: 14px;
+    background: rgba(234,234,234,0.04);
+    border: 2px solid rgba(234,234,234,0.18);
+    cursor: pointer;
+    transition: border-color 0.25s ease, background-color 0.25s ease, transform 0.25s var(--rw-ease);
+    -webkit-tap-highlight-color: transparent;
+  }
+  .vsl-rwv-pick input {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    opacity: 0;
+    cursor: pointer;
+  }
+  .vsl-rwv-pick__box {
+    grid-row: 1 / span 2;
+    display: grid;
+    place-items: center;
+    width: 30px;
+    height: 30px;
+    border-radius: 8px;
+    border: 2px solid rgba(234,234,234,0.7);
+    background: transparent;
+    color: var(--tier-ink);
+    transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.25s var(--rw-ease);
+  }
+  .vsl-rwv-pick__box svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 24; stroke-dashoffset: 24; transition: stroke-dashoffset 0.28s ease 0.05s; }
+  .vsl-rwv-pick strong {
+    font-family: var(--font-display);
+    font-size: 1.3rem;
+    font-weight: 700;
+    font-style: italic;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    line-height: 1.1;
+    color: #fff;
+  }
+  .vsl-rwv-pick__hint { grid-column: 2; font-size: 1.0625rem; line-height: 1.35; color: rgba(234,234,234,0.84); }
+  .vsl-rwv-pick:hover { border-color: rgba(var(--tier-rgb), 0.7); }
+  .vsl-rwv-pick.is-on { border-color: var(--tier); background: rgba(var(--tier-rgb), 0.1); }
+  .vsl-rwv-pick input:checked + .vsl-rwv-pick__box { background: var(--tier); border-color: var(--tier); }
+  .vsl-rwv-pick input:checked + .vsl-rwv-pick__box svg { stroke-dashoffset: 0; }
+  .vsl-rwv-pick input:focus-visible + .vsl-rwv-pick__box { outline: 3px solid var(--focus); outline-offset: 3px; }
+  .vsl-rwv-fit__out { min-width: 0; }
+  .vsl-rwv-fit__top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; }
+  .vsl-rwv-fit__status {
+    flex: 1 1 12em;
+    font-family: var(--font-display);
+    font-size: 1.125rem;
+    font-weight: 700;
+    font-style: italic;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    line-height: 1.25;
+    color: var(--mist);
+  }
+  /* A result opens and closes by height, so nothing jumps. */
+  .vsl-rwv-result,
+  .vsl-rwv-fit__empty {
+    display: grid;
+    grid-template-rows: 0fr;
+    opacity: 0;
+    visibility: hidden;
+    transition: grid-template-rows 0.42s var(--rw-ease), opacity 0.3s ease, visibility 0s linear 0.42s;
+  }
+  .vsl-rwv-result.is-on,
+  .vsl-rwv-fit__empty.is-on {
+    grid-template-rows: 1fr;
+    opacity: 1;
+    visibility: visible;
+    transition: grid-template-rows 0.42s var(--rw-ease), opacity 0.4s ease 0.08s, visibility 0s;
+  }
+  .vsl-rwv-result__clip,
+  .vsl-rwv-fit__empty > div { min-height: 0; overflow: hidden; }
+  .vsl-rwv-result__card {
+    margin-top: 12px;
+    padding: 14px 16px 16px;
+    border-radius: 14px;
+    border: 1px solid rgba(234,234,234,0.16);
+    border-left: 5px solid var(--tier);
+    background: rgba(234,234,234,0.05);
+    transition: border-color 0.3s ease, background-color 0.3s ease;
+  }
+  .vsl-rwv-result.is-best .vsl-rwv-result__card { border-color: rgba(var(--tier-rgb), 0.7); border-left-color: var(--tier); background: rgba(var(--tier-rgb), 0.09); }
+  .vsl-rwv-result__tag {
+    display: inline-block;
+    padding: 4px 9px 2px;
+    border-radius: 4px;
+    font-family: var(--font-display);
+    font-size: 0.95rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    line-height: 1.25;
+    border: 1px solid rgba(234,234,234,0.5);
+    color: var(--circuit-white);
+  }
+  .vsl-rwv-result.is-best .vsl-rwv-result__tag { background: var(--tier); border-color: var(--tier); color: var(--tier-ink); }
+  .vsl-rwv h3.vsl-rwv-result__name {
+    margin-top: 8px;
+    font-family: var(--font-display);
+    font-size: clamp(1.45rem, 1.2rem + 0.7vw, 1.75rem);
+    font-weight: 700;
+    font-style: italic;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    line-height: 1;
+    color: #fff;
+  }
+  .vsl-rwv-result__line { margin-top: 5px; font-size: 1.125rem; line-height: 1.4; color: rgba(234,234,234,0.92); }
+  .vsl-rwv-result__next { margin-top: 8px; padding-top: 8px; border-top: 1px dashed rgba(234,234,234,0.26); font-size: 1.125rem; line-height: 1.4; color: rgba(234,234,234,0.94); }
+  .vsl-rwv-result__next b {
+    display: block;
+    font-family: var(--font-display);
+    font-size: 0.98rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    line-height: 1.3;
+    color: var(--title-accent);
+  }
+  .vsl-rwv-result__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; margin-top: 12px; }
+  .vsl-rwv-fit__empty > div > p {
+    margin-top: 12px;
+    padding: 22px 18px;
+    border-radius: 14px;
+    border: 2px dashed rgba(234,234,234,0.3);
+    font-size: 1.125rem;
+    line-height: 1.45;
+    color: rgba(234,234,234,0.88);
+  }
+  .vsl-rwv-fit__foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 18px; margin-top: 14px; padding-top: 8px; border-top: 1px solid rgba(234,234,234,0.16); }
+
+  /* Compare: four short rows per program. The full lists stay in the sections. */
+  .vsl-rwv-cmp__lead { margin-bottom: 12px; font-size: 1.0625rem; line-height: 1.4; color: var(--mist); }
+  .vsl-rwv-cmp { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; }
+  .vsl-rwv-cmp__col {
+    display: grid;
+    grid-row: span 10;
+    grid-template-rows: subgrid;
+    align-content: start;
+    padding: 0 clamp(14px, 1.8vw, 24px);
+  }
+  @supports not (grid-template-rows: subgrid) {
+    .vsl-rwv-cmp__col { display: block; }
+  }
+  .vsl-rwv-cmp__col:first-child { padding-left: 0; }
+  .vsl-rwv-cmp__col:last-child { padding-right: 0; }
+  .vsl-rwv-cmp__col + .vsl-rwv-cmp__col { border-left: 1px solid rgba(234,234,234,0.18); }
+  .vsl-rwv-cmp__col dl { display: contents; }
+  .vsl-rwv h3.vsl-rwv-cmp__name {
+    padding-bottom: 8px;
+    border-bottom: 5px solid var(--tier);
+    font-family: var(--font-display);
+    font-size: clamp(1.5rem, 1.2rem + 0.9vw, 1.9rem);
+    font-weight: 700;
+    font-style: italic;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    line-height: 1;
+    color: #fff;
+  }
+  .vsl-rwv-cmp__name small {
+    display: block;
+    margin-bottom: 4px;
+    font-size: 0.98rem;
+    font-style: normal;
+    letter-spacing: 0.16em;
+    color: var(--mist);
+  }
+  .vsl-rwv-cmp dt {
+    margin-top: 13px;
+    font-family: var(--font-display);
+    font-size: 1.0625rem;
+    font-weight: 700;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+    line-height: 1.25;
+    color: var(--title-accent);
+  }
+  .vsl-rwv-cmp dd { margin-top: 3px; font-size: 1.1875rem; line-height: 1.38; color: rgba(234,234,234,0.96); }
+  .vsl-rwv-nw { white-space: nowrap; }
+  .vsl-rwv-cmp dd strong { font-weight: 700; color: #fff; }
+  .vsl-rwv-cmp__actions { display: flex; flex-direction: column; align-items: stretch; gap: 2px; margin-top: 14px; }
+  .vsl-rwv-cmp__actions .vsl-rwv-btn,
+  .vsl-rwv-cmp__actions .vsl-rwv-wait { width: 100%; padding-inline: 14px; }
+  .vsl-rwv-cmp__actions .vsl-rwv-link { align-self: center; }
+
+  /* ── Responsive ──────────────────────────────────────────────────────── */
+  @media (max-width: 1100px) {
+    .vsl-rwv-hero { min-height: 0; }
+    .vsl-rwv-hero__inner { grid-template-columns: minmax(0, 1fr); align-items: start; gap: 22px; padding-bottom: 18px; }
+    /* One column: the photo sits behind the top of the hero and fades into
+       navy, and the passes hang from a rail that swipes sideways. */
+    .vsl-rwv-hero__photo { bottom: auto; height: min(74%, 520px); }
+    .vsl-rwv-hero__photo img { object-position: 62% 30%; }
+    .vsl-rwv-hero::before {
+      background:
+        linear-gradient(180deg, rgba(16,24,43,0.5) 0%, rgba(16,24,43,0.62) 26%, rgba(16,24,43,0.9) 50%, #10182B 70%);
+    }
+    .vsl-rwv-hero__copy { max-width: 640px; }
+    .vsl-rwv-hero__visual { align-self: auto; margin-inline: calc(var(--hp-pad) * -1); }
+    .vsl-rwv-rail {
+      overflow-x: auto;
+      overflow-y: hidden;
+      overscroll-behavior-x: contain;
+      scroll-snap-type: x proximity;
+      scroll-padding-inline: var(--hp-pad);
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+    }
+    .vsl-rwv-rail::-webkit-scrollbar { display: none; }
+    .vsl-rwv-passes {
+      display: flex;
+      align-items: stretch;
+      gap: 14px;
+      width: -webkit-max-content;
+      width: max-content;
+      min-width: 100%;
+      padding: 46px var(--hp-pad) 30px;
+    }
+    /* The rail the lanyards hang from. */
+    .vsl-rwv-passes::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 6px;
+      height: 6px;
+      background: linear-gradient(180deg, rgba(234,234,234,0.62) 0%, rgba(234,234,234,0.22) 100%);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+    }
+    .vsl-rwv-pass,
+    .vsl-rwv-pass:nth-child(n) { --drop: 0px; --len: 34px; flex: 0 0 clamp(214px, 60vw, 256px); margin-top: 0; scroll-snap-align: start; }
+    .vsl-rwv-pass:nth-child(1) { --tilt: 1.2deg; }
+    .vsl-rwv-pass:nth-child(2) { --tilt: -1deg; }
+    .vsl-rwv-pass:nth-child(3) { --tilt: 0.8deg; }
+    .vsl-rwv-pass__strap { height: 38px; width: 16px; margin-left: -8px; }
+    .vsl-rwv .vsl-rwv-pass__card { min-height: 0; height: 100%; }
+    .vsl-rwv-pass__head { padding-top: 30px; }
+    .vsl-rwv-pass__body { padding: 12px 14px 10px; }
+    .vsl-rwv-pass__name { font-size: 1.7rem; }
+    .vsl-rwv-pass__for { line-height: 1.25; }
+    .vsl-rwv-pass__perk { padding-top: 8px; font-size: 1.2rem; }
+    .vsl-rwv-hero__visual.is-swipe .vsl-rwv-rail__dots { display: flex; justify-content: center; gap: 6px; margin: -8px 0 6px; }
+    .vsl-rwv-rail__dots span { width: 26px; height: 6px; }
+  }
+  /* Tablets: all three passes fit on the rail, so there is nothing to swipe. */
+  @media (min-width: 700px) and (max-width: 1100px) {
+    .vsl-rwv-passes { width: 100%; }
+    .vsl-rwv-pass,
+    .vsl-rwv-pass:nth-child(n) { flex: 1 1 0; min-width: 0; }
+  }
+  @media (max-width: 980px) {
+    .vsl-rwv-story__layout { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+    .vsl-rwv-story--flip .vsl-rwv-story__layout { grid-template-columns: minmax(0, 1fr); }
+    .vsl-rwv-story--flip .vsl-rwv-story__media { order: 0; }
+    .vsl-rwv-story__media { position: relative; top: auto; aspect-ratio: 16 / 9; max-height: none; max-width: 720px; }
+    /* Landscape crop: bring the group a little closer and keep the sign whole. */
+    .vsl-rwv-story[data-rwv-tier="ambassadors"] .vsl-rwv-story__media img { transform: scale(1.15); transform-origin: 62% 55%; }
+    .vsl-rwv dialog.vsl-rwv-modal--finder { height: -webkit-fit-content; height: fit-content; }
+    .vsl-rwv-fit__layout { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  }
+  @media (max-width: 820px) {
+    /* One card per program; each row is a label beside its answer. */
+    .vsl-rwv-cmp { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
+    .vsl-rwv-cmp__col,
+    .vsl-rwv-cmp__col:first-child,
+    .vsl-rwv-cmp__col:last-child {
+      display: block;
+      padding: 16px 16px 12px;
+      border-radius: 14px;
+      border: 1px solid rgba(234,234,234,0.18);
+      border-top: 5px solid var(--tier);
+      background: rgba(234,234,234,0.05);
+    }
+    .vsl-rwv-cmp__col + .vsl-rwv-cmp__col { border-left: 1px solid rgba(234,234,234,0.18); }
+    .vsl-rwv h3.vsl-rwv-cmp__name { padding-bottom: 0; border-bottom: 0; }
+    .vsl-rwv-cmp__col dl { display: grid; grid-template-columns: 5.4em minmax(0, 1fr); gap: 10px 12px; margin-top: 14px; }
+    .vsl-rwv-cmp dt { margin-top: 0; padding-top: 3px; letter-spacing: 0.1em; }
+    .vsl-rwv-cmp dd { margin-top: 0; }
+    /* The button and the link to the full section share a row. */
+    .vsl-rwv-cmp__actions { flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 18px; margin-top: 14px; }
+    .vsl-rwv-cmp__actions .vsl-rwv-btn,
+    .vsl-rwv-cmp__actions .vsl-rwv-wait { flex: 1 1 9em; width: auto; }
+    .vsl-rwv-cmp__actions .vsl-rwv-link { flex: 0 0 auto; }
+  }
+  /* Phones: most visitors. Everything is one column, buttons are full width,
+     and the dialogs are sheets that rise from the bottom edge. */
+  @media (max-width: 640px) {
+    .vsl-rwv-hero { --hero-f: clamp(2.9rem, 14.5vw, 4.1rem); --hero-f2: clamp(1.15rem, 5.2vw, 1.4rem); --hp-padt: 26px; }
+    .vsl-rwv-hero__eyebrow { margin-bottom: 12px; }
+    .vsl-rwv-hero__title { margin-bottom: 14px; }
+    .vsl-rwv-sectors--hero { margin-bottom: 14px; }
+    .vsl-rwv-hero__sub { margin-bottom: 1.15rem; font-size: 1.125rem; }
+    .vsl-rwv-hero__actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; width: 100%; }
+    .vsl-rwv-hero__actions .vsl-rwv-btn { width: 100%; padding-inline: 10px; letter-spacing: 0.06em; }
+    .vsl-rwv-hero__actions .vsl-rwv-btn:only-child,
+    .vsl-rwv-hero__actions [data-rwv-nojs] { grid-column: 1 / -1; }
+    .vsl-rwv-hide-sm { display: none; }
+    /* Phones: the bar runs edge to edge so each tier gets a full third. */
+    .vsl-rwv-tiers__list { width: 100%; grid-template-columns: minmax(0, 10fr) minmax(0, 12fr) minmax(0, 8fr); }
+    .vsl-rwv .vsl-rwv-tiers__tab { min-height: 50px; gap: 7px; padding-inline: 4px; }
+    .vsl-rwv-tiers__n { padding: 4px 6px 1px; font-size: 0.875rem; letter-spacing: 0; }
+    .vsl-rwv-tiers__name { font-size: 1.125rem; letter-spacing: 0.03em; }
+    .vsl-rwv .vsl-rwv-story[id] { scroll-margin-top: calc(var(--vsl-navbar-height, 72px) + 50px); }
+    .vsl-rwv-tierhead { gap: 8px 14px; padding-bottom: 12px; }
+    .vsl-rwv-tierhead .vsl-rwv-sectors { display: none; }
+    .vsl-rwv-tierhead .vsl-rwv-flag { margin-left: auto; }
+  }
+  /* Small phones: the heading right below already says "Walk-ins only". */
+  @media (max-width: 480px) {
+    .vsl-rwv-tierhead .vsl-rwv-flag { display: none; }
+  }
+  @media (max-width: 640px) {
+    .vsl-rwv-pass,
+    .vsl-rwv-pass:nth-child(n) { flex-basis: clamp(206px, 62vw, 250px); }
+
+    .vsl-rwv-story { padding: 40px 0 44px; }
+    .vsl-rwv-story__media { aspect-ratio: 16 / 10; border-radius: 16px; }
+    .vsl-rwv-perks { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+    .vsl-rwv-perk { padding: 12px 14px; }
+    .vsl-rwv-either { grid-template-columns: minmax(0, 1fr); }
+    .vsl-rwv-either__card { padding: 14px; }
+    /* Stacked, the "or" sits on the seam between the two cards. */
+    .vsl-rwv-either__or { position: relative; z-index: 1; display: block; height: 16px; padding: 0; }
+    .vsl-rwv-either__or span { position: absolute; left: 50%; top: 50%; margin: -22px 0 0 -22px; }
+    .vsl-rwv-story__actions .vsl-rwv-btn,
+    .vsl-rwv-story__actions .vsl-rwv-wait,
+    .vsl-rwv-cta__actions .vsl-rwv-btn,
+    .vsl-rwv-cta__actions .vsl-rwv-wait,
+    .vsl-rwv-result__actions .vsl-rwv-btn,
+    .vsl-rwv-result__actions .vsl-rwv-wait { width: 100%; }
+    .vsl-rwv-story__note { flex-basis: 100%; }
+    .vsl-rwv-apply__box { margin-inline: -8px; border-radius: 14px; }
+    .vsl-rwv-apply__bar { gap: 0 18px; padding-top: 12px; }
+    .vsl-rwv dialog.vsl-rwv-modal,
+    .vsl-rwv dialog.vsl-rwv-modal--finder,
+    .vsl-rwv dialog.vsl-rwv-modal--compare {
+      inset: auto 0 0 0;
+      margin: 0;
+      width: 100%;
+      max-width: 100%;
+      height: auto;
+      max-height: 92vh;
+      max-height: 92dvh;
+      border-radius: 20px 20px 0 0;
+      border-width: 1px 0 0;
+    }
+    .vsl-rwv dialog.vsl-rwv-modal--finder { height: 92vh; height: 92dvh; }
+    .vsl-rwv-modal__inner { max-height: 92vh; max-height: 92dvh; }
+    .vsl-rwv-modal__bar .vsl-rwv-sectors { display: none; }
+    .vsl-rwv-pick { padding: 13px 14px; column-gap: 12px; }
+    .vsl-rwv-pick strong { font-size: 1.25rem; }
+  }
+  @media (max-width: 359px) {
+    .vsl-rwv-hero__actions { grid-template-columns: minmax(0, 1fr); }
+  }
+
+  /* ── Motion ──────────────────────────────────────────────────────────────
+     Decoration only: every fact is in the markup without it. The script adds
+     .vsl-rwv-motion to the wrapper unless the visitor asked for reduced
+     motion. Without that class (or without JavaScript) nothing here applies,
+     so nothing is hidden and nothing moves. */
+
+  /* Hero: the copy comes up in turn and the sector bar lights one segment at
+     a time. The passes fade in while the script lets them swing to rest. */
+  .vsl-rwv.vsl-rwv-motion .vsl-rwv-hero__eyebrow { animation: vsl-rwv-rise 0.6s var(--rw-ease) backwards; }
+  .vsl-rwv.vsl-rwv-motion .vsl-rwv-hero__title-line { animation: vsl-rwv-line 0.7s var(--rw-ease) 80ms backwards; }
+  .vsl-rwv.vsl-rwv-motion .vsl-rwv-hero__title-line--glow { animation: vsl-rwv-line 0.7s var(--rw-ease) 170ms backwards; }
+  .vsl-rwv.vsl-rwv-motion .vsl-rwv-hero__title-tag { animation: vsl-rwv-rise 0.6s var(--rw-ease) 240ms backwards; }
+  .vsl-rwv.vsl-rwv-motion .vsl-rwv-sectors--hero span {
+    animation: vsl-rwv-sector 0.5s var(--rw-ease) backwards;
+    animation-delay: calc(420ms + var(--rw-n, 0) * 160ms);
+  }
+  .vsl-rwv.vsl-rwv-motion .vsl-rwv-hero__sub { animation: vsl-rwv-rise 0.6s var(--rw-ease) 320ms backwards; }
+  .vsl-rwv.vsl-rwv-motion .vsl-rwv-hero__actions { animation: vsl-rwv-rise 0.6s var(--rw-ease) 460ms backwards; }
+  .vsl-rwv.vsl-rwv-motion .vsl-rwv-pass {
+    will-change: transform;
+    animation: vsl-rwv-fade 0.5s ease backwards;
+    animation-delay: calc(200ms + var(--rw-n, 0) * 110ms);
+  }
+  /* The card swivels on its clip, at the top edge. */
+  .vsl-rwv.vsl-rwv-motion .vsl-rwv-pass__card { transform-origin: 50% 0; }
+  .vsl-rwv.vsl-rwv-motion .vsl-rwv-pass__shine::before { will-change: transform; }
+  .vsl-rwv.vsl-rwv-motion .vsl-rwv-hero__photo img { animation: vsl-rwv-zoom 4.5s var(--rw-ease) backwards; }
+
+  /* Sections come in as they are scrolled to. --rw-i is the item's place in
+     the group that arrived together (set by the script). */
+  .vsl-rwv.vsl-rwv-motion [data-rwv-reveal="rise"]:not(.is-in),
+  .vsl-rwv.vsl-rwv-motion [data-rwv-reveal="left"]:not(.is-in),
+  .vsl-rwv.vsl-rwv-motion [data-rwv-reveal="right"]:not(.is-in) { opacity: 0; }
+  .vsl-rwv.vsl-rwv-motion [data-rwv-reveal="rise"].is-in {
+    animation: vsl-rwv-rise 0.7s var(--rw-ease) backwards;
+    animation-delay: calc(var(--rw-i, 0) * 90ms);
+  }
+  .vsl-rwv.vsl-rwv-motion [data-rwv-reveal="left"].is-in { animation: vsl-rwv-from-left 0.8s var(--rw-ease) backwards; }
+  .vsl-rwv.vsl-rwv-motion [data-rwv-reveal="right"].is-in { animation: vsl-rwv-from-right 0.8s var(--rw-ease) backwards; }
+  .vsl-rwv.vsl-rwv-motion .vsl-rwv-tierhead.is-in .vsl-rwv-tierhead__plate { animation: vsl-rwv-num 0.6s var(--rw-ease) 0.2s backwards; }
+  .vsl-rwv.vsl-rwv-motion .vsl-rwv-tiers__tab { transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease; }
+  .vsl-rwv.vsl-rwv-motion .vsl-rwv-tiers__n { transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease; }
+  .vsl-rwv.vsl-rwv-motion .is-in .vsl-rwv-perk__icon { animation: vsl-rwv-pop 0.55s var(--rw-ease) 0.3s backwards; }
+  .vsl-rwv.vsl-rwv-motion .is-in .vsl-rwv-perk:nth-child(2) .vsl-rwv-perk__icon { animation-delay: 0.38s; }
+  .vsl-rwv.vsl-rwv-motion .is-in .vsl-rwv-perk:nth-child(3) .vsl-rwv-perk__icon { animation-delay: 0.46s; }
+  .vsl-rwv.vsl-rwv-motion .is-in .vsl-rwv-perk:nth-child(4) .vsl-rwv-perk__icon { animation-delay: 0.54s; }
+  .vsl-rwv.vsl-rwv-motion .is-in .vsl-rwv-checks li {
+    animation: vsl-rwv-row 0.45s var(--rw-ease) backwards;
+    animation-delay: calc(480ms + var(--rw-n, 0) * 80ms);
+  }
+  .vsl-rwv.vsl-rwv-motion .vsl-rwv-wait::before { animation: vsl-rwv-ping 1.9s ease-out 2; }
+
+  /* Dialogs rise in; finder results land with a small pop on the tag. */
+  .vsl-rwv.vsl-rwv-motion dialog.vsl-rwv-modal[open] { animation: vsl-rwv-dialog 0.38s var(--rw-ease); }
+  .vsl-rwv.vsl-rwv-motion dialog.vsl-rwv-modal[open]::backdrop { animation: vsl-rwv-fade 0.3s ease; }
+  .vsl-rwv.vsl-rwv-motion .vsl-rwv-result.is-on .vsl-rwv-result__card { animation: vsl-rwv-land 0.5s var(--rw-ease) backwards; }
+  .vsl-rwv.vsl-rwv-motion .vsl-rwv-result.is-best .vsl-rwv-result__tag { animation: vsl-rwv-pop 0.45s var(--rw-ease); }
+  .vsl-rwv.vsl-rwv-motion .vsl-rwv-pick.is-on .vsl-rwv-pick__box { animation: vsl-rwv-pop 0.4s var(--rw-ease); }
+  .vsl-rwv.vsl-rwv-motion .vsl-rwv-fit__status.is-new { animation: vsl-rwv-open 0.35s var(--rw-ease); }
+  @media (max-width: 640px) {
+    .vsl-rwv.vsl-rwv-motion dialog.vsl-rwv-modal[open] { animation-name: vsl-rwv-sheet; }
+  }
+
+  @media (hover: hover) {
+    .vsl-rwv .vsl-rwv-pass__card:hover {
+      border-color: var(--tier);
+      box-shadow: 0 8px 16px rgba(0,0,0,0.25), 0 30px 64px rgba(0,0,0,0.55), 0 0 34px rgba(var(--tier-rgb), 0.45);
+    }
+    .vsl-rwv.vsl-rwv-motion .vsl-rwv-perk { transition: transform 0.25s var(--rw-ease), border-color 0.25s ease; }
+    .vsl-rwv.vsl-rwv-motion .vsl-rwv-perk:hover { transform: translateY(-3px); border-color: rgba(var(--tier-rgb), 0.7); }
+    .vsl-rwv.vsl-rwv-motion .vsl-rwv-pick:hover { transform: translateY(-2px); }
+  }
+  @media (hover: hover) and (min-width: 981px) {
+    .vsl-rwv.vsl-rwv-motion .vsl-rwv-story__media img { transition: transform 0.9s var(--rw-ease); }
+    .vsl-rwv.vsl-rwv-motion .vsl-rwv-story__media:hover img { transform: scale(1.04); }
+  }
+
+  /* One column: sideways reveals rise instead. */
+  @media (max-width: 980px) {
+    .vsl-rwv.vsl-rwv-motion [data-rwv-reveal="left"].is-in,
+    .vsl-rwv.vsl-rwv-motion [data-rwv-reveal="right"].is-in { animation-name: vsl-rwv-rise; }
+  }
+
+  @keyframes vsl-rwv-rise {
+    from { opacity: 0; transform: translateY(28px); }
+  }
+  @keyframes vsl-rwv-fade {
+    from { opacity: 0; }
+  }
+  @keyframes vsl-rwv-line {
+    from { opacity: 0; transform: translateY(0.45em) skewX(-7deg); }
+  }
+  @keyframes vsl-rwv-pop {
+    0% { opacity: 0; transform: scale(0.8); }
+    60% { opacity: 1; transform: scale(1.08); }
+  }
+  @keyframes vsl-rwv-row {
+    from { opacity: 0; transform: translateX(-12px); }
+  }
+  @keyframes vsl-rwv-open {
+    from { opacity: 0; transform: translateY(-8px); }
+  }
+  @keyframes vsl-rwv-land {
+    from { opacity: 0; transform: translateY(14px) scale(0.98); }
+  }
+  @keyframes vsl-rwv-num {
+    from { opacity: 0; transform: translateX(-24px); }
+  }
+  @keyframes vsl-rwv-zoom {
+    from { transform: scale(1.07); }
+  }
+  @keyframes vsl-rwv-from-left {
+    from { opacity: 0; transform: translateX(-60px); }
+  }
+  @keyframes vsl-rwv-from-right {
+    from { opacity: 0; transform: translateX(60px); }
+  }
+  @keyframes vsl-rwv-ping {
+    0% { box-shadow: 0 0 0 0 rgba(253,199,12,0.7); }
+    100% { box-shadow: 0 0 0 7px rgba(253,199,12,0); }
+  }
+  @keyframes vsl-rwv-dialog {
+    from { opacity: 0; transform: translateY(18px) scale(0.97); }
+  }
+  @keyframes vsl-rwv-sheet {
+    from { transform: translateY(100%); }
+  }
+  /* A segment of the sector bar switching on. */
+  @keyframes vsl-rwv-sector {
+    from { background-color: rgba(234,234,234,0.2); box-shadow: none; transform: skewX(-24deg) scaleX(0.4); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .vsl-rwv *,
+    .vsl-rwv *::before,
+    .vsl-rwv *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
+  }
+</style>
+
+<div class="vsl-rwv" data-vsl-config='{"links":{"champions":"https://form.jotform.com/263325679604161","ambassadors":"https://form.jotform.com/263325873731158","drivers":""},"status":{"champions":"","ambassadors":"","drivers":""},"embed":{"champions":true},"referral":{"champions":"","ambassadors":""}}'>
+  <main id="primary-content">
+
+    <!-- Reusable SVG symbols -->
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+      <defs>
+        <symbol id="vsl-rwv-sym-out" viewBox="0 0 24 24"><path d="M14 5h5v5M19 5l-8 8M17 14v5H5V7h5"/></symbol>
+        <symbol id="vsl-rwv-sym-go" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+        <symbol id="vsl-rwv-sym-check" viewBox="0 0 24 24"><path d="M5 12.5 10 17 19 7"/></symbol>
+        <symbol id="vsl-rwv-sym-down" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+        <symbol id="vsl-rwv-sym-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+      </defs>
+    </svg>
+
+    <!-- ═══════ HERO ═══════ -->
+    <section class="vsl-rwv-hero" id="rwv-hero" aria-labelledby="rwv-hero-title">
+      <div class="vsl-rwv-hero__photo" aria-hidden="true">
+        <img src="https://velocitysimlounge.com/wp-content/uploads/2026/04/Velocity_610Launch_QUITNGUYEN_DSCF3105-1536x1024.webp" srcset="https://velocitysimlounge.com/wp-content/uploads/2026/04/Velocity_610Launch_QUITNGUYEN_DSCF3105-768x512.webp 768w, https://velocitysimlounge.com/wp-content/uploads/2026/04/Velocity_610Launch_QUITNGUYEN_DSCF3105-1024x683.webp 1024w, https://velocitysimlounge.com/wp-content/uploads/2026/04/Velocity_610Launch_QUITNGUYEN_DSCF3105-1536x1024.webp 1536w, https://velocitysimlounge.com/wp-content/uploads/2026/04/Velocity_610Launch_QUITNGUYEN_DSCF3105.webp 2000w" sizes="100vw" alt="" width="1536" height="1024" decoding="async" fetchpriority="high">
+      </div>
+      <div class="vsl-rwv-hero__inner">
+        <div class="vsl-rwv-hero__copy">
+          <span class="vsl-rwv-hero__eyebrow">New for the 2027 season</span>
+          <h1 class="vsl-rwv-hero__title" id="rwv-hero-title">
+            <span class="vsl-rwv-hero__title-line">Race with</span>
+            <span class="vsl-rwv-hero__title-line vsl-rwv-hero__title-line--glow">Velocity</span>
+            <span class="vsl-rwv-hero__title-tag">2027 Support &amp; Ambassador Programs</span>
+          </h1>
+          <span class="vsl-rwv-sectors vsl-rwv-sectors--hero" aria-hidden="true"><span class="is-on"></span><span class="is-on"></span><span class="is-on"></span></span>
+          <p class="vsl-rwv-hero__sub">Three programs for racers, creators and track-day drivers. See who each is for, what you get, what we ask and how to start.</p>
+          <div class="vsl-rwv-hero__actions">
+            <a class="vsl-rwv-btn" href="#rwv-champions" data-rwv-nojs>See the programs</a>
+            <button class="vsl-rwv-btn" type="button" data-rwv-open="finder" aria-haspopup="dialog" hidden>Find my program</button>
+            <button class="vsl-rwv-btn vsl-rwv-btn--ghost" type="button" data-rwv-open="compare" aria-haspopup="dialog" hidden><span>Compare<span class="vsl-rwv-hide-sm"> programs</span><span class="vsl-rwv-sr"> the three programs</span></span></button>
+          </div>
+        </div>
+        <div class="vsl-rwv-hero__visual" data-rwv-passes>
+          <div class="vsl-rwv-rail" data-rwv-rail>
+            <ul class="vsl-rwv-passes" role="list" aria-label="The three programs">
+              <li class="vsl-rwv-pass" data-rwv-tier="champions">
+                <span class="vsl-rwv-pass__strap" aria-hidden="true"></span>
+                <a class="vsl-rwv-pass__card" href="#rwv-champions">
+                  <span class="vsl-rwv-pass__head">
+                    <span class="vsl-rwv-pass__tier">Tier 1</span>
+                    <span class="vsl-rwv-pass__year">2027</span>
+                  </span>
+                  <span class="vsl-rwv-pass__body">
+                    <span class="vsl-rwv-pass__num" aria-hidden="true">01</span>
+                    <span class="vsl-rwv-pass__name">Champions</span>
+                    <span class="vsl-rwv-pass__for">For active racers in a sanctioned series</span>
+                    <span class="vsl-rwv-pass__perk"><span class="vsl-rwv-pass__label">You get</span>Unlimited sim racing all season</span>
+                  </span>
+                  <span class="vsl-rwv-pass__stub">
+                    <span class="vsl-rwv-pass__go"><span>See program</span><svg aria-hidden="true"><use href="#vsl-rwv-sym-go"/></svg></span>
+                    <span class="vsl-rwv-pass__code" aria-hidden="true"></span>
+                  </span>
+                  <span class="vsl-rwv-pass__shine" aria-hidden="true"></span>
+                </a>
+              </li>
+              <li class="vsl-rwv-pass" data-rwv-tier="ambassadors">
+                <span class="vsl-rwv-pass__strap" aria-hidden="true"></span>
+                <a class="vsl-rwv-pass__card" href="#rwv-ambassadors">
+                  <span class="vsl-rwv-pass__head">
+                    <span class="vsl-rwv-pass__tier">Tier 2</span>
+                    <span class="vsl-rwv-pass__year">2027</span>
+                  </span>
+                  <span class="vsl-rwv-pass__body">
+                    <span class="vsl-rwv-pass__num" aria-hidden="true">02</span>
+                    <span class="vsl-rwv-pass__name">Ambassadors</span>
+                    <span class="vsl-rwv-pass__for">For 10K+ creators and community leaders</span>
+                    <span class="vsl-rwv-pass__perk"><span class="vsl-rwv-pass__label">You get</span>A year of Pro membership</span>
+                  </span>
+                  <span class="vsl-rwv-pass__stub">
+                    <span class="vsl-rwv-pass__go"><span>See program</span><svg aria-hidden="true"><use href="#vsl-rwv-sym-go"/></svg></span>
+                    <span class="vsl-rwv-pass__code" aria-hidden="true"></span>
+                  </span>
+                  <span class="vsl-rwv-pass__shine" aria-hidden="true"></span>
+                </a>
+              </li>
+              <li class="vsl-rwv-pass" data-rwv-tier="drivers">
+                <span class="vsl-rwv-pass__strap" aria-hidden="true"></span>
+                <a class="vsl-rwv-pass__card" href="#rwv-drivers">
+                  <span class="vsl-rwv-pass__head">
+                    <span class="vsl-rwv-pass__tier">Tier 3</span>
+                    <span class="vsl-rwv-pass__year">2027</span>
+                  </span>
+                  <span class="vsl-rwv-pass__body">
+                    <span class="vsl-rwv-pass__num" aria-hidden="true">03</span>
+                    <span class="vsl-rwv-pass__name">Drivers</span>
+                    <span class="vsl-rwv-pass__for">For license holders and track-day drivers</span>
+                    <span class="vsl-rwv-pass__perk"><span class="vsl-rwv-pass__label">You get</span>25% off bookings, <span class="vsl-rwv-nw">walk-ins</span> only</span>
+                  </span>
+                  <span class="vsl-rwv-pass__stub">
+                    <span class="vsl-rwv-pass__go"><span>See program</span><svg aria-hidden="true"><use href="#vsl-rwv-sym-go"/></svg></span>
+                    <span class="vsl-rwv-pass__code" aria-hidden="true"></span>
+                  </span>
+                  <span class="vsl-rwv-pass__shine" aria-hidden="true"></span>
+                </a>
+              </li>
+            </ul>
+          </div>
+          <span class="vsl-rwv-sectors vsl-rwv-rail__dots" aria-hidden="true" data-rwv-dots><span class="is-on"></span><span></span><span></span></span>
+        </div>
+      </div>
+      <div class="vsl-rwv-hero__finish" role="presentation" aria-hidden="true"></div>
+    </section>
+
+    <!-- ═══════ PROGRAMS ═══════
+         The tier bar stays under the navbar while the three programs are on
+         screen and fills in the tier being read. -->
+    <div class="vsl-rwv-programs">
+    <div class="vsl-rwv-tiers" role="group" aria-label="Jump to a program" data-rwv-tiers>
+      <ul class="vsl-rwv-tiers__list">
+        <li><a class="vsl-rwv-tiers__tab" href="#rwv-champions" data-rwv-tab="champions" data-rwv-tier="champions"><span class="vsl-rwv-tiers__n"><span class="vsl-rwv-hide-sm">Tier </span>1</span><span class="vsl-rwv-tiers__name">Champions</span></a></li>
+        <li><a class="vsl-rwv-tiers__tab" href="#rwv-ambassadors" data-rwv-tab="ambassadors" data-rwv-tier="ambassadors"><span class="vsl-rwv-tiers__n"><span class="vsl-rwv-hide-sm">Tier </span>2</span><span class="vsl-rwv-tiers__name">Ambassadors</span></a></li>
+        <li><a class="vsl-rwv-tiers__tab" href="#rwv-drivers" data-rwv-tab="drivers" data-rwv-tier="drivers"><span class="vsl-rwv-tiers__n"><span class="vsl-rwv-hide-sm">Tier </span>3</span><span class="vsl-rwv-tiers__name">Drivers</span></a></li>
+      </ul>
+    </div>
+
+    <!-- ═══════ TIER 1: CHAMPIONS ═══════ -->
+    <section class="vsl-rwv-story" id="rwv-champions" data-rwv-tier="champions" aria-labelledby="rwv-champions-title">
+      <div class="vsl-rwv-grid">
+        <p class="vsl-rwv-tierhead" aria-hidden="true" data-rwv-reveal="rise"><span class="vsl-rwv-tierhead__plate">Tier 1</span><span class="vsl-rwv-tierhead__name"><span class="vsl-rwv-hide-sm">Velocity </span>Champions</span><span class="vsl-rwv-sectors vsl-rwv-sectors--lg"><span class="is-on"></span><span></span><span></span></span></p>
+        <div class="vsl-rwv-story__layout">
+          <figure class="vsl-rwv-story__media" data-rwv-reveal="left">
+            <img src="https://velocitysimlounge.com/wp-content/uploads/2026/04/Dedicated_Sims-1536x1024.webp" srcset="https://velocitysimlounge.com/wp-content/uploads/2026/04/Dedicated_Sims-768x512.webp 768w, https://velocitysimlounge.com/wp-content/uploads/2026/04/Dedicated_Sims-1024x683.webp 1024w, https://velocitysimlounge.com/wp-content/uploads/2026/04/Dedicated_Sims-1536x1024.webp 1536w" sizes="(max-width: 980px) 100vw, 42vw" alt="Drivers wearing headsets race side by side in simulators at Velocity Sim Racing Lounge" width="1536" height="1024" loading="lazy" decoding="async">
+          </figure>
+          <div class="vsl-rwv-story__copy" data-rwv-reveal="rise">
+            <h2 class="vsl-rwv-story__title" id="rwv-champions-title"><span class="vsl-rwv-sr">Tier 1, Velocity Champions: </span>Unlimited sim racing. <em>All season.</em></h2>
+
+            <h3 class="vsl-rwv-label">Who it&rsquo;s for</h3>
+            <p class="vsl-rwv-story__who"><strong>Active racers</strong> in karting, cars or motorcycles, at regional to national level. Your series must be an <strong>officially recognized, sanctioned racing series</strong>.</p>
+
+            <h3 class="vsl-rwv-label">What you get</h3>
+            <ul class="vsl-rwv-perks" role="list">
+              <li class="vsl-rwv-perk">
+                <span class="vsl-rwv-perk__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 12c-1.6-2-3.2-3.5-5.2-3.5a3.5 3.5 0 0 0 0 7c2 0 3.6-1.5 5.2-3.5zm0 0c1.6 2 3.2 3.5 5.2 3.5a3.5 3.5 0 0 0 0-7c-2 0-3.6 1.5-5.2 3.5z"/></svg></span>
+                <div class="vsl-rwv-perk__body">
+                  <span class="vsl-rwv-chip">Est. value $10,000</span>
+                  <h4 class="vsl-rwv-perk__title">Unlimited sim racing</h4>
+                  <p class="vsl-rwv-perk__text">Race on Velocity&rsquo;s simulators all season long. Our goal is to be your training spot.</p>
+                </div>
+              </li>
+              <li class="vsl-rwv-perk">
+                <span class="vsl-rwv-perk__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 4 4 6.5 5.5 11 8 10v10h8V10l2.5 1L20 6.5 15 4a3 3 0 0 1-6 0z"/></svg></span>
+                <div class="vsl-rwv-perk__body">
+                  <span class="vsl-rwv-chip">Est. value $1,000</span>
+                  <h4 class="vsl-rwv-perk__title">Free merchandise</h4>
+                  <p class="vsl-rwv-perk__text">Select Velocity merchandise, free throughout the season.</p>
+                </div>
+              </li>
+              <li class="vsl-rwv-perk">
+                <span class="vsl-rwv-perk__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 4h8v5a4 4 0 0 1-8 0zM8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M8.5 20h7M10 17h4"/></svg></span>
+                <div class="vsl-rwv-perk__body">
+                  <span class="vsl-rwv-chip">Est. value $1,000</span>
+                  <h4 class="vsl-rwv-perk__title">Free competition entry</h4>
+                  <p class="vsl-rwv-perk__text">Take part in Velocity competitions at no charge.</p>
+                </div>
+              </li>
+              <li class="vsl-rwv-perk">
+                <span class="vsl-rwv-perk__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="14" r="7"/><path d="M12 14v-4M10 3h4M12 3v4M18.5 7.5 20 6"/></svg></span>
+                <div class="vsl-rwv-perk__body">
+                  <h4 class="vsl-rwv-perk__title">Pro coaching</h4>
+                  <p class="vsl-rwv-perk__text">Offered to select drivers and riders, not every Champion.</p>
+                </div>
+              </li>
+            </ul>
+            <ul class="vsl-rwv-also" role="list">
+              <li><strong>Marketing opportunities</strong> at Velocity events and special events, to promote you and your racing program.</li>
+              <li><strong>Your own unique 10% promo code.</strong> <span class="vsl-rwv-pending" data-rwv-referral="champions">Earning revenue on bookings is not part of the offer yet. No rate or terms are set for 2027.</span></li>
+            </ul>
+            <p class="vsl-rwv-fine">Est. value is Velocity&rsquo;s estimate of what a benefit is worth over the season. It is not cash, credit or a spending allowance.</p>
+
+            <h3 class="vsl-rwv-label">What we ask</h3>
+            <ul class="vsl-rwv-checks" role="list">
+              <li><svg aria-hidden="true"><use href="#vsl-rwv-sym-check"/></svg><span>Velocity branding on your vehicle, helmet and suit.</span></li>
+              <li><svg aria-hidden="true"><use href="#vsl-rwv-sym-check"/></svg><span>Take part in Velocity competitions and member nights, when they don&rsquo;t conflict with your racing calendar.</span></li>
+              <li><svg aria-hidden="true"><use href="#vsl-rwv-sym-check"/></svg><span>Create social media content with Velocity 1 to 2 times per quarter.</span></li>
+            </ul>
+
+            <h3 class="vsl-rwv-label">Next step</h3>
+            <ol class="vsl-rwv-steps">
+              <li><span><strong>Apply</strong> and include your racing resume.</span></li>
+              <li><span><strong>Interview</strong> with Velocity. Champions must pass it.</span></li>
+            </ol>
+            <div class="vsl-rwv-story__actions vsl-rwv-story__actions--tight">
+              <span class="vsl-rwv-slot" data-rwv-slot="champions">
+                <a class="vsl-rwv-btn" data-rwv-link data-rwv-form-toggle="champions" href="https://form.jotform.com/263325679604161" target="_blank" rel="noopener noreferrer">Apply for Champions<span class="vsl-rwv-sr" data-rwv-newtab> (opens in a new tab)</span><svg aria-hidden="true"><use href="#vsl-rwv-sym-out"/></svg></a>
+                <span class="vsl-rwv-wait" data-rwv-wait hidden>Applications open soon</span>
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <!-- The Champions application, opened in place by the Apply button. -->
+        <div class="vsl-rwv-apply" id="rwv-apply-champions" data-rwv-form="champions">
+          <div class="vsl-rwv-apply__clip">
+            <div class="vsl-rwv-apply__box" role="region" aria-labelledby="rwv-apply-champions-title">
+              <div class="vsl-rwv-apply__bar">
+                <h3 class="vsl-rwv-apply__title" id="rwv-apply-champions-title" tabindex="-1">Champions application</h3>
+                <a class="vsl-rwv-textbtn" data-rwv-form-out href="https://form.jotform.com/263325679604161" target="_blank" rel="noopener noreferrer">Open in a new tab<span class="vsl-rwv-sr">: Champions application</span><svg aria-hidden="true"><use href="#vsl-rwv-sym-out"/></svg></a>
+                <button class="vsl-rwv-textbtn" type="button" data-rwv-form-close>Hide form<svg aria-hidden="true"><use href="#vsl-rwv-sym-x"/></svg></button>
+              </div>
+              <p class="vsl-rwv-apply__state" role="status" data-rwv-form-state>Loading the application form.</p>
+              <div class="vsl-rwv-apply__frame" data-rwv-form-frame></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════ TIER 2: AMBASSADORS ═══════ -->
+    <section class="vsl-rwv-story vsl-rwv-story--light vsl-rwv-story--flip" id="rwv-ambassadors" data-rwv-tier="ambassadors" aria-labelledby="rwv-ambassadors-title">
+      <div class="vsl-rwv-grid">
+        <p class="vsl-rwv-tierhead" aria-hidden="true" data-rwv-reveal="rise"><span class="vsl-rwv-tierhead__plate">Tier 2</span><span class="vsl-rwv-tierhead__name"><span class="vsl-rwv-hide-sm">Velocity </span>Ambassadors</span><span class="vsl-rwv-sectors vsl-rwv-sectors--lg"><span></span><span class="is-on"></span><span></span></span></p>
+        <div class="vsl-rwv-story__layout">
+          <figure class="vsl-rwv-story__media" data-rwv-reveal="right">
+            <img src="https://velocitysimlounge.com/wp-content/uploads/2025/04/Velocity_GrandOpening_QUITNGUYEN_DSCF7601-1536x1024.jpg" srcset="https://velocitysimlounge.com/wp-content/uploads/2025/04/Velocity_GrandOpening_QUITNGUYEN_DSCF7601-768x512.jpg 768w, https://velocitysimlounge.com/wp-content/uploads/2025/04/Velocity_GrandOpening_QUITNGUYEN_DSCF7601-1024x683.jpg 1024w, https://velocitysimlounge.com/wp-content/uploads/2025/04/Velocity_GrandOpening_QUITNGUYEN_DSCF7601-1536x1024.jpg 1536w" sizes="(max-width: 980px) 100vw, 42vw" alt="A group of friends talk and laugh on lounge seating under the Race Control sign at Velocity Sim Racing Lounge" width="1536" height="1024" loading="lazy" decoding="async">
+          </figure>
+          <div class="vsl-rwv-story__copy" data-rwv-reveal="rise">
+            <h2 class="vsl-rwv-story__title" id="rwv-ambassadors-title"><span class="vsl-rwv-sr">Tier 2, Velocity Ambassadors: </span>A Pro membership. <em>All year.</em></h2>
+
+            <h3 class="vsl-rwv-label">Who it&rsquo;s for: one of two routes</h3>
+            <ul class="vsl-rwv-either" role="list">
+              <li class="vsl-rwv-either__card">
+                <span class="vsl-rwv-either__tag">Route 1</span>
+                <h4 class="vsl-rwv-either__title">Social media influencer</h4>
+                <p class="vsl-rwv-either__text">An audience of 10K or more.</p>
+              </li>
+              <li class="vsl-rwv-either__or" aria-hidden="true"><span>or</span></li>
+              <li class="vsl-rwv-either__card">
+                <span class="vsl-rwv-either__tag"><span class="vsl-rwv-sr">Or </span>Route 2</span>
+                <h4 class="vsl-rwv-either__title">Community leader</h4>
+                <p class="vsl-rwv-either__text">An official leadership position in an automotive community, such as Porsche Club of America.</p>
+              </li>
+            </ul>
+            <p class="vsl-rwv-either__note"><strong>Either route makes you eligible to apply.</strong> You don&rsquo;t need to be an active racer.</p>
+
+            <h3 class="vsl-rwv-label">What you get</h3>
+            <ul class="vsl-rwv-perks" role="list">
+              <li class="vsl-rwv-perk">
+                <span class="vsl-rwv-perk__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18M7 15h4"/></svg></span>
+                <div class="vsl-rwv-perk__body">
+                  <span class="vsl-rwv-chip">Est. value $2,000</span>
+                  <h4 class="vsl-rwv-perk__title">A year of Pro membership</h4>
+                  <p class="vsl-rwv-perk__text">Pro is a Velocity membership plan. Ambassadors receive it for the year. <a class="vsl-rwv-inlink" href="https://velocitysimlounge.com/membership/"><span>See what the Pro plan includes today</span></a></p>
+                </div>
+              </li>
+              <li class="vsl-rwv-perk">
+                <span class="vsl-rwv-perk__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg></span>
+                <div class="vsl-rwv-perk__body">
+                  <span class="vsl-rwv-chip">Est. value $1,000</span>
+                  <h4 class="vsl-rwv-perk__title">Free event entry</h4>
+                  <p class="vsl-rwv-perk__text">Take part in select Velocity competitions and events at no charge.</p>
+                </div>
+              </li>
+            </ul>
+            <ul class="vsl-rwv-also" role="list">
+              <li><strong>A Velocity merchandise bag.</strong></li>
+              <li><strong>Special discounts</strong> throughout the season.</li>
+              <li><strong>10% off for visitors</strong> you bring.</li>
+              <li><strong>Your own unique 10% off promo code.</strong> <span class="vsl-rwv-pending" data-rwv-referral="ambassadors">Earning revenue on bookings is not part of the offer yet. No rate or terms are set for 2027.</span></li>
+            </ul>
+            <p class="vsl-rwv-fine">Est. value is Velocity&rsquo;s estimate of what a benefit is worth over the season. It is not cash, credit or a spending allowance.</p>
+
+            <h3 class="vsl-rwv-label">What we ask</h3>
+            <ul class="vsl-rwv-checks" role="list">
+              <li><svg aria-hidden="true"><use href="#vsl-rwv-sym-check"/></svg><span>4 social media posts per month.</span></li>
+              <li><svg aria-hidden="true"><use href="#vsl-rwv-sym-check"/></svg><span>Take part in Velocity Member Nights.</span></li>
+              <li><svg aria-hidden="true"><use href="#vsl-rwv-sym-check"/></svg><span>Promote the Velocity Members program.</span></li>
+              <li><svg aria-hidden="true"><use href="#vsl-rwv-sym-check"/></svg><span>Create social media content with Velocity once per quarter.</span></li>
+            </ul>
+
+            <h3 class="vsl-rwv-label">Next step</h3>
+            <p class="vsl-rwv-story__next">Apply online. Every Ambassador must apply.</p>
+            <div class="vsl-rwv-story__actions vsl-rwv-story__actions--tight">
+              <span class="vsl-rwv-slot" data-rwv-slot="ambassadors">
+                <a class="vsl-rwv-btn" data-rwv-link href="https://form.jotform.com/263325873731158" target="_blank" rel="noopener noreferrer">Apply for Ambassadors<span class="vsl-rwv-sr" data-rwv-newtab> (opens in a new tab)</span><svg aria-hidden="true"><use href="#vsl-rwv-sym-out"/></svg></a>
+                <span class="vsl-rwv-wait" data-rwv-wait hidden>Applications open soon</span>
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════ TIER 3: DRIVERS ═══════ -->
+    <section class="vsl-rwv-story vsl-rwv-story--indigo" id="rwv-drivers" data-rwv-tier="drivers" aria-labelledby="rwv-drivers-title">
+      <div class="vsl-rwv-grid">
+        <p class="vsl-rwv-tierhead" aria-hidden="true" data-rwv-reveal="rise"><span class="vsl-rwv-tierhead__plate">Tier 3</span><span class="vsl-rwv-tierhead__name"><span class="vsl-rwv-hide-sm">Velocity </span>Drivers</span><span class="vsl-rwv-flag">Walk-ins only</span><span class="vsl-rwv-sectors vsl-rwv-sectors--lg"><span></span><span></span><span class="is-on"></span></span></p>
+        <div class="vsl-rwv-story__layout">
+          <figure class="vsl-rwv-story__media" data-rwv-reveal="left">
+            <img src="https://velocitysimlounge.com/wp-content/uploads/2026/04/Pro-card-photo-1536x960.webp" srcset="https://velocitysimlounge.com/wp-content/uploads/2026/04/Pro-card-photo-768x480.webp 768w, https://velocitysimlounge.com/wp-content/uploads/2026/04/Pro-card-photo-1024x640.webp 1024w, https://velocitysimlounge.com/wp-content/uploads/2026/04/Pro-card-photo-1536x960.webp 1536w" sizes="(max-width: 980px) 100vw, 42vw" alt="A driver wearing a headset races in a Pro simulator at Velocity Sim Racing Lounge" width="1536" height="960" loading="lazy" decoding="async">
+          </figure>
+          <div class="vsl-rwv-story__copy" data-rwv-reveal="rise">
+            <h2 class="vsl-rwv-story__title" id="rwv-drivers-title"><span class="vsl-rwv-sr">Tier 3, Velocity Drivers: </span>25% off bookings. <em>Walk-ins only.</em></h2>
+
+            <h3 class="vsl-rwv-label">Who it&rsquo;s for: you need one of these</h3>
+            <ul class="vsl-rwv-either" role="list">
+              <li class="vsl-rwv-either__card vsl-rwv-either__card--icon">
+                <span class="vsl-rwv-either__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="11" r="2"/><path d="M5.5 16a3 3 0 0 1 6 0M14 10h4M14 14h4"/></svg></span>
+                <h4 class="vsl-rwv-either__title">An active racing license</h4>
+                <p class="vsl-rwv-either__text">Kart, car or moto.</p>
+              </li>
+              <li class="vsl-rwv-either__or" aria-hidden="true"><span>or</span></li>
+              <li class="vsl-rwv-either__card vsl-rwv-either__card--icon">
+                <span class="vsl-rwv-either__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6"/></svg></span>
+                <h4 class="vsl-rwv-either__title"><span class="vsl-rwv-sr">Or </span>An event registration</h4>
+                <p class="vsl-rwv-either__text">Your receipt of registration for an upcoming track day, HPE or race weekend, for kart, car or moto.</p>
+              </li>
+            </ul>
+            <p class="vsl-rwv-either__note"><strong>One is enough.</strong> You don&rsquo;t need both.</p>
+
+            <h3 class="vsl-rwv-label">What you get</h3>
+            <p class="vsl-rwv-story__get"><strong>25% off bookings</strong> at Velocity. The discount is for <strong><span class="vsl-rwv-nw">walk-ins</span> only</strong>.</p>
+
+            <h3 class="vsl-rwv-label">Next step</h3>
+            <div class="vsl-rwv-story__actions vsl-rwv-story__actions--tight">
+              <span class="vsl-rwv-slot" data-rwv-slot="drivers">
+                <a class="vsl-rwv-btn" data-rwv-link href="#rwv-drivers" target="_blank" rel="noopener noreferrer" hidden>Register as a Driver<span class="vsl-rwv-sr" data-rwv-newtab> (opens in a new tab)</span><svg aria-hidden="true"><use href="#vsl-rwv-sym-out"/></svg></a>
+                <span class="vsl-rwv-wait" data-rwv-wait>Sign-up details coming soon</span>
+              </span>
+              <p class="vsl-rwv-story__note" data-rwv-drivers-soon>How Drivers sign up is still being finalized. There is nothing to send yet.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    </div>
+
+    <!-- ═══════ CTA ═══════ -->
+    <section class="vsl-rwv-cta" id="rwv-cta" aria-labelledby="rwv-cta-title">
+      <div class="vsl-rwv-grid">
+        <div data-rwv-reveal="rise">
+          <span class="vsl-rwv-sectors vsl-rwv-sectors--lg" aria-hidden="true"><span class="is-on"></span><span class="is-on"></span><span class="is-on"></span></span>
+          <h2 class="vsl-rwv-section-title" id="rwv-cta-title">Ready to <em>race with us?</em></h2>
+          <p class="vsl-rwv-section-sub">Champions and Ambassadors apply online for the 2027 season.</p>
+        </div>
+        <div class="vsl-rwv-cta__actions" data-rwv-reveal="rise">
+          <span class="vsl-rwv-slot" data-rwv-slot="champions">
+            <a class="vsl-rwv-btn" data-rwv-link href="https://form.jotform.com/263325679604161" target="_blank" rel="noopener noreferrer">Apply for Champions<span class="vsl-rwv-sr" data-rwv-newtab> (opens in a new tab)</span><svg aria-hidden="true"><use href="#vsl-rwv-sym-out"/></svg></a>
+            <span class="vsl-rwv-wait" data-rwv-wait hidden>Applications open soon</span>
+          </span>
+          <span class="vsl-rwv-slot" data-rwv-slot="ambassadors">
+            <a class="vsl-rwv-btn" data-rwv-link href="https://form.jotform.com/263325873731158" target="_blank" rel="noopener noreferrer">Apply for Ambassadors<span class="vsl-rwv-sr" data-rwv-newtab> (opens in a new tab)</span><svg aria-hidden="true"><use href="#vsl-rwv-sym-out"/></svg></a>
+            <span class="vsl-rwv-wait" data-rwv-wait hidden>Applications open soon</span>
+          </span>
+          <button class="vsl-rwv-btn vsl-rwv-btn--ghost" type="button" data-rwv-open="finder" aria-haspopup="dialog" hidden>Find my program</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════ PROGRAM FINDER (dialog) ═══════ -->
+    <dialog class="vsl-rwv-modal vsl-rwv-modal--finder" id="rwv-finder" data-rwv-dialog="finder" data-rwv-fit aria-labelledby="rwv-finder-title">
+      <div class="vsl-rwv-modal__inner">
+        <div class="vsl-rwv-modal__bar">
+          <h2 class="vsl-rwv-modal__title" id="rwv-finder-title">Which one <em>is yours?</em></h2>
+          <span class="vsl-rwv-sectors vsl-rwv-sectors--lg" aria-hidden="true"><span data-rwv-seg="champions"></span><span data-rwv-seg="ambassadors"></span><span data-rwv-seg="drivers"></span></span>
+          <button class="vsl-rwv-modal__close" type="button" data-rwv-close aria-label="Close the program finder"><svg aria-hidden="true"><use href="#vsl-rwv-sym-x"/></svg></button>
+        </div>
+        <div class="vsl-rwv-modal__body" data-rwv-fit-body>
+          <div class="vsl-rwv-fit__layout">
+            <fieldset class="vsl-rwv-fit__form">
+              <legend class="vsl-rwv-fit__legend">Tick everything that fits</legend>
+              <label class="vsl-rwv-pick" data-rwv-tier="champions">
+                <input type="checkbox" data-rwv-pick="champions" autofocus>
+                <span class="vsl-rwv-pick__box" aria-hidden="true"><svg><use href="#vsl-rwv-sym-check"/></svg></span>
+                <strong>I race in a sanctioned series</strong>
+                <span class="vsl-rwv-pick__hint">Karting, cars or motorcycles, regional to national.</span>
+              </label>
+              <label class="vsl-rwv-pick" data-rwv-tier="ambassadors">
+                <input type="checkbox" data-rwv-pick="ambassadors">
+                <span class="vsl-rwv-pick__box" aria-hidden="true"><svg><use href="#vsl-rwv-sym-check"/></svg></span>
+                <strong>I create content or lead a club</strong>
+                <span class="vsl-rwv-pick__hint">A social media audience of 10K+, or an official leadership position in an automotive community.</span>
+              </label>
+              <label class="vsl-rwv-pick" data-rwv-tier="drivers">
+                <input type="checkbox" data-rwv-pick="drivers">
+                <span class="vsl-rwv-pick__box" aria-hidden="true"><svg><use href="#vsl-rwv-sym-check"/></svg></span>
+                <strong>I hold a racing license or have a track day coming up</strong>
+                <span class="vsl-rwv-pick__hint">One is enough: an active kart, car or moto license, or a registration for an upcoming track day, HPE or race weekend.</span>
+              </label>
+            </fieldset>
+
+            <div class="vsl-rwv-fit__out">
+              <div class="vsl-rwv-fit__top">
+                <p class="vsl-rwv-fit__status" role="status" aria-live="polite" data-rwv-fit-status>Your match shows here</p>
+              </div>
+              <div class="vsl-rwv-fit__empty is-on" data-rwv-fit-empty><div><p>Tick a box. Every program that fits shows up with its next step.</p></div></div>
+
+              <div class="vsl-rwv-result" data-rwv-match="champions" data-rwv-tier="champions">
+                <div class="vsl-rwv-result__clip">
+                  <article class="vsl-rwv-result__card">
+                    <p class="vsl-rwv-result__tag" data-rwv-match-tag>Match</p>
+                    <h3 class="vsl-rwv-result__name">Velocity Champions</h3>
+                    <p class="vsl-rwv-result__line">Unlimited racing on Velocity&rsquo;s simulators, all season.</p>
+                    <p class="vsl-rwv-result__next"><b>Next step</b>Apply with your racing resume, then interview with Velocity.</p>
+                    <div class="vsl-rwv-result__actions">
+                      <span class="vsl-rwv-slot" data-rwv-slot="champions">
+                        <a class="vsl-rwv-btn" data-rwv-link href="https://form.jotform.com/263325679604161" target="_blank" rel="noopener noreferrer">Apply for Champions<span class="vsl-rwv-sr" data-rwv-newtab> (opens in a new tab)</span><svg aria-hidden="true"><use href="#vsl-rwv-sym-out"/></svg></a>
+                        <span class="vsl-rwv-wait" data-rwv-wait hidden>Applications open soon</span>
+                      </span>
+                      <a class="vsl-rwv-link" href="#rwv-champions">See the program<span class="vsl-rwv-sr">: Velocity Champions</span></a>
+                    </div>
+                  </article>
+                </div>
+              </div>
+
+              <div class="vsl-rwv-result" data-rwv-match="ambassadors" data-rwv-tier="ambassadors">
+                <div class="vsl-rwv-result__clip">
+                  <article class="vsl-rwv-result__card">
+                    <p class="vsl-rwv-result__tag" data-rwv-match-tag>Match</p>
+                    <h3 class="vsl-rwv-result__name">Velocity Ambassadors</h3>
+                    <p class="vsl-rwv-result__line">A year of Velocity membership at the Pro tier.</p>
+                    <p class="vsl-rwv-result__next"><b>Next step</b>Apply online. Every Ambassador must apply.</p>
+                    <div class="vsl-rwv-result__actions">
+                      <span class="vsl-rwv-slot" data-rwv-slot="ambassadors">
+                        <a class="vsl-rwv-btn" data-rwv-link href="https://form.jotform.com/263325873731158" target="_blank" rel="noopener noreferrer">Apply for Ambassadors<span class="vsl-rwv-sr" data-rwv-newtab> (opens in a new tab)</span><svg aria-hidden="true"><use href="#vsl-rwv-sym-out"/></svg></a>
+                        <span class="vsl-rwv-wait" data-rwv-wait hidden>Applications open soon</span>
+                      </span>
+                      <a class="vsl-rwv-link" href="#rwv-ambassadors">See the program<span class="vsl-rwv-sr">: Velocity Ambassadors</span></a>
+                    </div>
+                  </article>
+                </div>
+              </div>
+
+              <div class="vsl-rwv-result" data-rwv-match="drivers" data-rwv-tier="drivers">
+                <div class="vsl-rwv-result__clip">
+                  <article class="vsl-rwv-result__card">
+                    <p class="vsl-rwv-result__tag" data-rwv-match-tag>Match</p>
+                    <h3 class="vsl-rwv-result__name">Velocity Drivers</h3>
+                    <p class="vsl-rwv-result__line">25% off bookings, walk-ins only.</p>
+                    <p class="vsl-rwv-result__next"><b>Next step</b><span data-rwv-drivers-soon>Nothing to send yet. How Drivers sign up is still being finalized. See what counts in the meantime.</span><span data-rwv-drivers-open hidden>Register online. The discount is for walk-ins only.</span></p>
+                    <div class="vsl-rwv-result__actions">
+                      <span class="vsl-rwv-slot" data-rwv-slot="drivers">
+                        <a class="vsl-rwv-btn" data-rwv-link href="#rwv-drivers" target="_blank" rel="noopener noreferrer" hidden>Register as a Driver<span class="vsl-rwv-sr" data-rwv-newtab> (opens in a new tab)</span><svg aria-hidden="true"><use href="#vsl-rwv-sym-out"/></svg></a>
+                        <span class="vsl-rwv-wait" data-rwv-wait data-rwv-wait-quiet hidden>Sign-up details coming soon</span>
+                      </span>
+                      <a class="vsl-rwv-btn vsl-rwv-btn--ghost" href="#rwv-drivers">See what counts<span class="vsl-rwv-sr"> for Velocity Drivers</span><svg aria-hidden="true"><use href="#vsl-rwv-sym-go"/></svg></a>
+                    </div>
+                  </article>
+                </div>
+              </div>
+
+              <div class="vsl-rwv-fit__foot">
+                <button class="vsl-rwv-textbtn" type="button" data-rwv-fit-reset hidden>Start over</button>
+                <button class="vsl-rwv-textbtn" type="button" data-rwv-open="compare">Compare programs<svg aria-hidden="true"><use href="#vsl-rwv-sym-go"/></svg></button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </dialog>
+
+    <!-- ═══════ COMPARE THE PROGRAMS (dialog) ═══════
+         A short summary: who, the main benefit, what is asked, the next step.
+         The full list of benefits and conditions stays in each program section. -->
+    <dialog class="vsl-rwv-modal vsl-rwv-modal--compare" id="rwv-compare" data-rwv-dialog="compare" aria-labelledby="rwv-compare-title">
+      <div class="vsl-rwv-modal__inner">
+        <div class="vsl-rwv-modal__bar">
+          <h2 class="vsl-rwv-modal__title" id="rwv-compare-title">Compare <em>the programs</em></h2>
+          <button class="vsl-rwv-modal__close" type="button" data-rwv-close aria-label="Close the program comparison"><svg aria-hidden="true"><use href="#vsl-rwv-sym-x"/></svg></button>
+        </div>
+        <div class="vsl-rwv-modal__body">
+          <p class="vsl-rwv-cmp__lead">A quick summary. Each program&rsquo;s section lists every benefit and condition.</p>
+          <div class="vsl-rwv-cmp">
+            <section class="vsl-rwv-cmp__col" data-rwv-tier="champions" aria-labelledby="rwv-cmp-champions">
+              <h3 class="vsl-rwv-cmp__name" id="rwv-cmp-champions"><small>Tier 1</small>Champions</h3>
+              <dl>
+                <dt>For</dt>
+                <dd>Active racers in a sanctioned series.</dd>
+                <dt>You get</dt>
+                <dd><strong>Unlimited sim racing all season</strong>, plus free merchandise and competition entry.</dd>
+                <dt>We ask</dt>
+                <dd>Velocity branding, events when your calendar allows, and social content.</dd>
+                <dt>Next step</dt>
+                <dd>Apply with your racing resume, then interview.</dd>
+              </dl>
+              <div class="vsl-rwv-cmp__actions">
+                <span class="vsl-rwv-slot" data-rwv-slot="champions">
+                  <a class="vsl-rwv-btn" data-rwv-link href="https://form.jotform.com/263325679604161" target="_blank" rel="noopener noreferrer">Apply<span class="vsl-rwv-sr"> for Champions</span><span class="vsl-rwv-sr" data-rwv-newtab> (opens in a new tab)</span><svg aria-hidden="true"><use href="#vsl-rwv-sym-out"/></svg></a>
+                  <span class="vsl-rwv-wait" data-rwv-wait hidden>Applications open soon</span>
+                </span>
+                <a class="vsl-rwv-link" href="#rwv-champions">Full details<span class="vsl-rwv-sr">: Velocity Champions</span></a>
+              </div>
+            </section>
+
+            <section class="vsl-rwv-cmp__col" data-rwv-tier="ambassadors" aria-labelledby="rwv-cmp-ambassadors">
+              <h3 class="vsl-rwv-cmp__name" id="rwv-cmp-ambassadors"><small>Tier 2</small>Ambassadors</h3>
+              <dl>
+                <dt>For</dt>
+                <dd>Influencers with a 10K+ audience, or automotive community leaders.</dd>
+                <dt>You get</dt>
+                <dd><strong>A year of Pro membership</strong>, plus free select events and special discounts.</dd>
+                <dt>We ask</dt>
+                <dd>4 posts a month, Member Nights and promoting Velocity Members.</dd>
+                <dt>Next step</dt>
+                <dd>Apply online.</dd>
+              </dl>
+              <div class="vsl-rwv-cmp__actions">
+                <span class="vsl-rwv-slot" data-rwv-slot="ambassadors">
+                  <a class="vsl-rwv-btn" data-rwv-link href="https://form.jotform.com/263325873731158" target="_blank" rel="noopener noreferrer">Apply<span class="vsl-rwv-sr"> for Ambassadors</span><span class="vsl-rwv-sr" data-rwv-newtab> (opens in a new tab)</span><svg aria-hidden="true"><use href="#vsl-rwv-sym-out"/></svg></a>
+                  <span class="vsl-rwv-wait" data-rwv-wait hidden>Applications open soon</span>
+                </span>
+                <a class="vsl-rwv-link" href="#rwv-ambassadors">Full details<span class="vsl-rwv-sr">: Velocity Ambassadors</span></a>
+              </div>
+            </section>
+
+            <section class="vsl-rwv-cmp__col" data-rwv-tier="drivers" aria-labelledby="rwv-cmp-drivers">
+              <h3 class="vsl-rwv-cmp__name" id="rwv-cmp-drivers"><small>Tier 3</small>Drivers</h3>
+              <dl>
+                <dt>For</dt>
+                <dd>Racing license holders and track-day drivers.</dd>
+                <dt>You get</dt>
+                <dd><strong>25% off bookings</strong>, <span class="vsl-rwv-nw">walk-ins</span> only.</dd>
+                <dt>You need</dt>
+                <dd>An active racing license or an event registration. One is enough.</dd>
+                <dt>Next step</dt>
+                <dd><span data-rwv-drivers-soon>Nothing to send yet. Sign-up is being finalized.</span><span data-rwv-drivers-open hidden>Register online.</span></dd>
+              </dl>
+              <div class="vsl-rwv-cmp__actions">
+                <span class="vsl-rwv-slot" data-rwv-slot="drivers">
+                  <a class="vsl-rwv-btn" data-rwv-link href="#rwv-drivers" target="_blank" rel="noopener noreferrer" hidden>Register<span class="vsl-rwv-sr"> as a Driver</span><span class="vsl-rwv-sr" data-rwv-newtab> (opens in a new tab)</span><svg aria-hidden="true"><use href="#vsl-rwv-sym-out"/></svg></a>
+                  <span class="vsl-rwv-wait" data-rwv-wait>Sign-up details coming soon</span>
+                </span>
+                <a class="vsl-rwv-link" href="#rwv-drivers">Full details<span class="vsl-rwv-sr">: Velocity Drivers</span></a>
+              </div>
+            </section>
+          </div>
+        </div>
+      </div>
+    </dialog>
+
+  </main>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  var ORDER = ['champions', 'ambassadors', 'drivers'];
+  var NAMES = {
+    champions: 'Velocity Champions',
+    ambassadors: 'Velocity Ambassadors',
+    drivers: 'Velocity Drivers'
+  };
+  var WAIT = {
+    champions: { soon: 'Applications open soon', closed: 'Applications closed' },
+    ambassadors: { soon: 'Applications open soon', closed: 'Applications closed' },
+    drivers: { soon: 'Sign-up details coming soon', closed: 'Sign-up closed' }
+  };
+  var FORM_HOST = /^https:\/\/form\.jotform\.com\/(\d{6,20})\/?$/i;
+
+  function isUrl(value) {
+    return typeof value === 'string' && /^https:\/\/\S+$/i.test(value.trim());
+  }
+  function clamp(n, lo, hi) { return n < lo ? lo : (n > hi ? hi : n); }
+  function closest(el, sel) {
+    return el && el.closest ? el.closest(sel) : null;
+  }
+
+  function init() {
+    var root = document.querySelector('.vsl-rwv');
+    if (!root || root._vslRwvInit) return;
+    root._vslRwvInit = true;
+
+    var cfg = {};
+    try { cfg = JSON.parse(root.getAttribute('data-vsl-config') || '{}') || {}; } catch (e) { cfg = {}; }
+    var links = cfg.links || {};
+    var status = cfg.status || {};
+    var referral = cfg.referral || {};
+    var embed = cfg.embed || {};
+
+    /* Motion is opt-out: the class that switches it on is only added when the
+       visitor has not asked for reduced motion. */
+    var reduce = false;
+    try { reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (err0) {}
+    var motion = !reduce;
+    var wired = false;
+    if (motion) {
+      root.classList.add('vsl-rwv-motion');
+      /* If anything below throws before the reveals are wired, take the class
+         back off so no section is left waiting to be shown. */
+      window.setTimeout(function () { if (!wired) root.classList.remove('vsl-rwv-motion'); }, 0);
+    }
+
+    /* Scroll to a section, clear of the fixed navbar, and move focus there so
+       the next Tab continues from that section. */
+    function scrollToEl(target) {
+      var nav = document.querySelector('.vsl-navbar, header');
+      var navH = nav ? Math.round(nav.getBoundingClientRect().height) : 72;
+      /* Inside the programs the tier bar is stuck under the navbar as well. */
+      var bar = root.querySelector('[data-rwv-tiers]');
+      var barH = bar && closest(target, '.vsl-rwv-programs') ? Math.round(bar.getBoundingClientRect().height) : 0;
+      var gap = barH && target.classList.contains('vsl-rwv-story') ? -1 : 16;
+      var top = target.getBoundingClientRect().top + window.pageYOffset - navH - barH - gap;
+      try { window.scrollTo({ top: top, behavior: reduce ? 'auto' : 'smooth' }); } catch (err) { window.scrollTo(0, top); }
+    }
+    function goTo(target, focusEl) {
+      scrollToEl(target);
+      var f = focusEl || target;
+      if (!f.hasAttribute('tabindex')) f.setAttribute('tabindex', '-1');
+      try { f.focus({ preventScroll: true }); } catch (err1) {}
+    }
+    function closeDialogOf(el) {
+      var dlg = closest(el, 'dialog');
+      if (dlg && dlg.open && dlg.close) dlg.close();
+      return !!dlg;
+    }
+
+    /* ── The application form, opened in place ──
+       The frame holds the existing form, so it posts to the same place with
+       the same fields. It is only loaded when someone asks for it. */
+    var forms = {};
+    root.querySelectorAll('[data-rwv-form]').forEach(function (el) {
+      forms[el.getAttribute('data-rwv-form')] = {
+        el: el,
+        frame: el.querySelector('[data-rwv-form-frame]'),
+        state: el.querySelector('[data-rwv-form-state]'),
+        title: el.querySelector('.vsl-rwv-apply__title'),
+        out: el.querySelector('[data-rwv-form-out]'),
+        iframe: null,
+        id: '',
+        w: 0,
+        hold: 0,
+        sized: false,
+        open: false
+      };
+    });
+    function inlineUrl(tier) {
+      var url = isUrl(links[tier]) ? links[tier].trim() : '';
+      return embed[tier] === true && forms[tier] && FORM_HOST.test(url) ? url : '';
+    }
+    function toggles(tier) {
+      return root.querySelectorAll('[data-rwv-form-toggle="' + tier + '"]');
+    }
+    /* The form's page is always a few pixels taller than whatever frame it is
+       given (it fills the frame, then adds its own page margin), so a frame
+       that is allowed to scroll always shows a scrollbar. Like Jotform's own
+       embed code, the frame does not scroll: it is kept the height of the
+       form instead, and the page does the scrolling. */
+    function buildFrame(f, tier, url, canScroll) {
+      var frame = document.createElement('iframe');
+      frame.title = NAMES[tier] + ' application form';
+      frame.setAttribute('allow', 'fullscreen');
+      frame.setAttribute('scrolling', canScroll ? 'auto' : 'no');
+      frame.addEventListener('load', function () {
+        if (f.state) f.state.hidden = true;
+        if (canScroll) return;
+        /* Safety net: if the form never says how tall it is, a frame that
+           cannot scroll would cut it off. Load it again in one that can. */
+        window.setTimeout(function () {
+          if (f.sized || f.iframe !== frame) return;
+          f.frame.removeChild(frame);
+          buildFrame(f, tier, url, true);
+        }, 4000);
+      });
+      /* Jotform's own embed flag: the same form, but it knows it is in a
+         frame, so it reports its height again whenever its width changes
+         (a resized window, a turned phone). Without it the frame keeps
+         the first height and ends up too tall or too short. */
+      frame.src = url + (url.indexOf('?') === -1 ? '?' : '&') + 'isIframeEmbed=1';
+      f.frame.appendChild(frame);
+      f.iframe = frame;
+      f.w = frame.clientWidth;
+    }
+    function openForm(tier, from) {
+      var f = forms[tier];
+      var url = inlineUrl(tier);
+      if (!f || !url) return false;
+      if (!f.iframe) {
+        f.id = (FORM_HOST.exec(url) || [])[1] || '';
+        buildFrame(f, tier, url, false);
+      }
+      f.open = true;
+      f.el.classList.add('is-open');
+      toggles(tier).forEach(function (t) { t.setAttribute('aria-expanded', 'true'); });
+      window.setTimeout(function () {
+        goTo(f.el, f.title);
+      }, from && closest(from, 'dialog') ? 60 : 0);
+      return true;
+    }
+    function closeForm(tier) {
+      var f = forms[tier];
+      if (!f) return;
+      f.open = false;
+      f.el.classList.remove('is-open');
+      var first = null;
+      toggles(tier).forEach(function (t) { t.setAttribute('aria-expanded', 'false'); if (!first) first = t; });
+      if (first) {
+        try { first.focus({ preventScroll: true }); } catch (err2) {}
+        var r = first.getBoundingClientRect();
+        if (r.top < 90 || r.bottom > (window.innerHeight || 0)) scrollToEl(first);
+      }
+    }
+    /* The form tells its frame how tall it is. */
+    window.addEventListener('message', function (e) {
+      if (!/^https:\/\/([a-z0-9-]+\.)*jotform\.com$/i.test(e.origin || '')) return;
+      if (typeof e.data !== 'string') return;
+      var parts = e.data.split(':');
+      if (parts[0] !== 'setHeight') return;
+      var h = parseInt(parts[1], 10);
+      if (!(h > 200 && h < 20000)) return;
+      ORDER.forEach(function (tier) {
+        var f = forms[tier];
+        if (!f || !f.iframe) return;
+        if (parts[2] && f.id && parts[2] !== f.id) return;
+        if (e.source && f.iframe.contentWindow && e.source !== f.iframe.contentWindow) return;
+        f.sized = true;
+        /* The form stretches to fill its frame, so a height that is no more
+           than the frame's own only means "I fill it". Acting on it would
+           grow the frame a step at a time. */
+        if (h <= f.iframe.offsetHeight + 1) return;
+        /* The form's page sits 8px down in the frame and the frame does not
+           scroll, so the last pixels would be cut off. The extra keeps the
+           margin under the form the same as the one above it. */
+        f.iframe.style.height = (h + 16) + 'px';
+        if (f.hold) {
+          window.clearTimeout(f.hold);
+          f.hold = 0;
+          f.frame.style.minHeight = '';
+        }
+      });
+    });
+    /* The form fills whatever frame it is given, so it asks for more height
+       when it needs it but never for less. A wider frame means a shorter
+       form, which would leave empty space under it. So when the frame gets
+       wider it is let go for a moment and the form reports its real height.
+       The box keeps its size meanwhile, so the page does not jump, and
+       nothing is reloaded, so anything typed stays. */
+    function remeasure(f) {
+      if (!f || !f.iframe) return;
+      var w = f.iframe.clientWidth;
+      var wider = w > f.w + 8;
+      f.w = w;
+      if (!wider || f.hold) return;
+      var was = f.iframe.style.height;
+      f.frame.style.minHeight = f.frame.offsetHeight + 'px';
+      f.iframe.style.height = '240px';
+      f.hold = window.setTimeout(function () {
+        /* No answer: put the frame back as it was. */
+        f.hold = 0;
+        f.iframe.style.height = was;
+        f.frame.style.minHeight = '';
+      }, 1500);
+    }
+    var formTick = 0;
+    window.addEventListener('resize', function () {
+      window.clearTimeout(formTick);
+      formTick = window.setTimeout(function () {
+        ORDER.forEach(function (tier) { remeasure(forms[tier]); });
+      }, 200);
+    });
+    root.querySelectorAll('[data-rwv-form-close]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var holder = closest(btn, '[data-rwv-form]');
+        if (holder) closeForm(holder.getAttribute('data-rwv-form'));
+      });
+    });
+
+    /* One click handler for the page: in-place applications first, then
+       in-page links. */
+    root.addEventListener('click', function (e) {
+      if (e.defaultPrevented) return;
+      var a = closest(e.target, 'a');
+      if (!a || !root.contains(a)) return;
+      var tier = a.getAttribute('data-rwv-inline');
+      if (tier) {
+        if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button) return;
+        if (!inlineUrl(tier)) return;
+        e.preventDefault();
+        closeDialogOf(a);
+        if (a.hasAttribute('data-rwv-form-toggle') && forms[tier].open) closeForm(tier);
+        else openForm(tier, a);
+        return;
+      }
+      var href = a.getAttribute('href') || '';
+      if (href.charAt(0) !== '#' || href.length < 2) return;
+      var target = document.getElementById(href.slice(1));
+      if (!target || !root.contains(target)) return;
+      e.preventDefault();
+      var wasInDialog = closeDialogOf(a);
+      window.setTimeout(function () { goTo(target); }, wasInDialog ? 60 : 0);
+    });
+    root.addEventListener('keydown', function (e) {
+      if (e.key !== ' ' && e.key !== 'Spacebar') return;
+      var a = closest(e.target, 'a[data-rwv-inline][role="button"]');
+      if (!a) return;
+      e.preventDefault();
+      a.click();
+    });
+
+    /* ── Buttons: each program has one switch for every place it is offered ──
+       A usable link shows the button. No link shows the waiting note. A
+       status of "closed" shows the closed note. */
+    function paintSlots() {
+      ORDER.forEach(function (tier) {
+        var url = isUrl(links[tier]) ? links[tier].trim() : '';
+        var closed = String(status[tier] || '').toLowerCase() === 'closed';
+        var open = !!url && !closed;
+        var inline = open && !!inlineUrl(tier);
+        root.querySelectorAll('[data-rwv-slot="' + tier + '"]').forEach(function (slot) {
+          var a = slot.querySelector('[data-rwv-link]');
+          var wait = slot.querySelector('[data-rwv-wait]');
+          if (a) {
+            a.hidden = !open;
+            if (open) a.href = url;
+            if (inline) {
+              /* This button opens the form on the page instead of a new tab. */
+              a.setAttribute('data-rwv-inline', tier);
+              a.setAttribute('role', 'button');
+              var note = a.querySelector('[data-rwv-newtab]');
+              if (note) note.parentNode.removeChild(note);
+              var use = a.querySelector('use');
+              if (use) use.setAttribute('href', a.hasAttribute('data-rwv-form-toggle') ? '#vsl-rwv-sym-down' : '#vsl-rwv-sym-go');
+              if (a.hasAttribute('data-rwv-form-toggle')) {
+                a.setAttribute('aria-expanded', 'false');
+                a.setAttribute('aria-controls', forms[tier].el.id);
+              }
+            }
+          }
+          if (wait) {
+            /* A quiet note sits beside its own explanation, so it only shows when closed. */
+            wait.hidden = open || (wait.hasAttribute('data-rwv-wait-quiet') && !closed);
+            wait.textContent = closed ? WAIT[tier].closed : WAIT[tier].soon;
+          }
+        });
+        if (forms[tier] && forms[tier].out && url) forms[tier].out.href = url;
+        if (tier === 'drivers') {
+          root.querySelectorAll('[data-rwv-drivers-soon]').forEach(function (el) { el.hidden = open || closed; });
+          root.querySelectorAll('[data-rwv-drivers-open]').forEach(function (el) { el.hidden = !open; });
+        }
+      });
+    }
+
+    /* ── Earnings: no rate is printed until one is set in the config ── */
+    function paintReferral() {
+      root.querySelectorAll('[data-rwv-referral]').forEach(function (el) {
+        var rate = referral[el.getAttribute('data-rwv-referral')];
+        rate = typeof rate === 'string' ? rate.trim() : '';
+        if (!/^\d{1,2}(\.\d)?%$/.test(rate)) return;
+        el.textContent = 'Earning rate for 2027: ' + rate + ' of bookings, after fees and taxes.';
+      });
+    }
+
+    /* ── Tier bar: fill in the tier that is being read ── */
+    function wireTiers() {
+      var bar = root.querySelector('[data-rwv-tiers]');
+      if (!bar) return;
+      var tabs = {};
+      var secs = {};
+      ORDER.forEach(function (tier) {
+        tabs[tier] = bar.querySelector('[data-rwv-tab="' + tier + '"]');
+        secs[tier] = root.querySelector('#rwv-' + tier);
+      });
+      var current = null;
+      var tick = false;
+      function sync() {
+        tick = false;
+        var vh = window.innerHeight || document.documentElement.clientHeight;
+        /* A tier counts as being read once its top is in the upper part of
+           the screen, or has reached the bar. */
+        var stuck = (parseFloat(window.getComputedStyle(bar).top) || 72) + bar.offsetHeight;
+        var line = Math.max(stuck + 8, vh * 0.38);
+        var found = '';
+        ORDER.forEach(function (tier) {
+          if (secs[tier] && secs[tier].getBoundingClientRect().top <= line) found = tier;
+        });
+        if (found === current) return;
+        current = found;
+        ORDER.forEach(function (tier) {
+          var tab = tabs[tier];
+          if (!tab) return;
+          var on = tier === current;
+          tab.classList.toggle('is-current', on);
+          if (on) tab.setAttribute('aria-current', 'true');
+          else tab.removeAttribute('aria-current');
+        });
+      }
+      function queue() {
+        if (tick) return;
+        tick = true;
+        if (window.requestAnimationFrame) window.requestAnimationFrame(sync);
+        else window.setTimeout(sync, 16);
+      }
+      window.addEventListener('scroll', queue, { passive: true });
+      window.addEventListener('resize', queue);
+      sync();
+    }
+
+    /* ── Dialogs ── */
+    function wireDialogs() {
+      var dialogs = {};
+      var ok = true;
+      root.querySelectorAll('dialog[data-rwv-dialog]').forEach(function (d) {
+        dialogs[d.getAttribute('data-rwv-dialog')] = d;
+        if (typeof d.showModal !== 'function') ok = false;
+      });
+      if (!ok) return;
+      function open(name) {
+        var d = dialogs[name];
+        if (!d) return;
+        Object.keys(dialogs).forEach(function (k) { if (dialogs[k].open) dialogs[k].close(); });
+        d.showModal();
+        var body = d.querySelector('.vsl-rwv-modal__body');
+        if (body) body.scrollTop = 0;
+      }
+      root.querySelectorAll('[data-rwv-open]').forEach(function (btn) {
+        btn.hidden = false;
+        btn.addEventListener('click', function () { open(btn.getAttribute('data-rwv-open')); });
+      });
+      root.querySelectorAll('[data-rwv-nojs]').forEach(function (el) { el.hidden = true; });
+      root.querySelectorAll('[data-rwv-close]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var d = closest(btn, 'dialog');
+          if (d) d.close();
+        });
+      });
+      Object.keys(dialogs).forEach(function (k) {
+        var d = dialogs[k];
+        /* A click on the backdrop lands on the dialog element itself. */
+        d.addEventListener('click', function (e) { if (e.target === d) d.close(); });
+      });
+    }
+
+    /* ── Program finder ── */
+    function wireFinder() {
+      var fit = root.querySelector('[data-rwv-fit]');
+      if (!fit) return;
+      var statusEl = fit.querySelector('[data-rwv-fit-status]');
+      var empty = fit.querySelector('[data-rwv-fit-empty]');
+      var reset = fit.querySelector('[data-rwv-fit-reset]');
+      var body = fit.querySelector('[data-rwv-fit-body]');
+      var boxes = {};
+      var cards = {};
+      var segs = {};
+      ORDER.forEach(function (tier) {
+        boxes[tier] = fit.querySelector('input[data-rwv-pick="' + tier + '"]');
+        cards[tier] = fit.querySelector('[data-rwv-match="' + tier + '"]');
+        segs[tier] = fit.querySelector('[data-rwv-seg="' + tier + '"]');
+      });
+      if (!statusEl || ORDER.some(function (t) { return !boxes[t] || !cards[t]; })) return;
+
+      function say(text) {
+        if (statusEl.textContent === text) return;
+        statusEl.textContent = text;
+        statusEl.classList.remove('is-new');
+        void statusEl.offsetWidth;
+        statusEl.classList.add('is-new');
+      }
+      /* Bring a result that just opened into view inside the dialog. */
+      function showCard(tier) {
+        if (!body) return;
+        window.setTimeout(function () {
+          var c = cards[tier].getBoundingClientRect();
+          var b = body.getBoundingClientRect();
+          var over = c.bottom - b.bottom + 14;
+          if (over <= 0) return;
+          var top = body.scrollTop + Math.min(over, c.top - b.top - 10);
+          try { body.scrollTo({ top: top, behavior: reduce ? 'auto' : 'smooth' }); } catch (err3) { body.scrollTop = top; }
+        }, reduce ? 0 : 440);
+      }
+      function paint(changed) {
+        var picked = ORDER.filter(function (tier) { return boxes[tier].checked; });
+        var best = picked[0] || '';
+        ORDER.forEach(function (tier) {
+          var on = picked.indexOf(tier) !== -1;
+          var card = cards[tier];
+          var tag = card.querySelector('[data-rwv-match-tag]');
+          card.classList.toggle('is-on', on);
+          card.classList.toggle('is-best', tier === best);
+          if (tag && on) tag.textContent = picked.length === 1 ? 'Your match' : (tier === best ? 'Best match' : 'Also fits');
+          if (segs[tier]) segs[tier].classList.toggle('is-on', on);
+          var pick = closest(boxes[tier], '.vsl-rwv-pick');
+          if (pick) pick.classList.toggle('is-on', on);
+        });
+        if (empty) empty.classList.toggle('is-on', !picked.length);
+        if (reset) reset.hidden = !picked.length;
+        if (!picked.length) {
+          say('Your match shows here');
+        } else if (picked.length === 1) {
+          say('Your match: ' + NAMES[best]);
+        } else {
+          say(picked.length + ' matches. Best match: ' + NAMES[best] + '. Also fits: ' +
+            picked.slice(1).map(function (t) { return NAMES[t]; }).join(' and ') + '.');
+        }
+        if (changed && boxes[changed].checked) showCard(changed);
+      }
+
+      ORDER.forEach(function (tier) {
+        boxes[tier].addEventListener('change', function () { paint(tier); });
+      });
+      if (reset) {
+        reset.addEventListener('click', function () {
+          ORDER.forEach(function (tier) { boxes[tier].checked = false; });
+          paint('');
+          if (body) body.scrollTop = 0;
+          try { boxes[ORDER[0]].focus(); } catch (err4) {}
+        });
+      }
+      paint('');
+    }
+
+    /* ── Hero passes ──
+       Each pass is a damped pendulum hung from the top of its lanyard, and
+       the card swivels a little on its clip. The pointer pushes it, harder
+       the faster it moves; a swipe along the rail swings all three. A pass
+       that has come to rest is left alone, so nothing moves on its own. */
+    function wirePasses() {
+      var visual = root.querySelector('[data-rwv-passes]');
+      var rail = visual ? visual.querySelector('[data-rwv-rail]') : null;
+      if (!visual || !rail) return;
+      var els = Array.prototype.slice.call(visual.querySelectorAll('.vsl-rwv-pass'));
+      var dots = Array.prototype.slice.call(visual.querySelectorAll('[data-rwv-dots] span'));
+      if (!els.length) return;
+
+      /* Which pass the rail is showing (the three bars under it). */
+      var railTick = false;
+      function syncRail() {
+        railTick = false;
+        var swipe = rail.scrollWidth - rail.clientWidth > 8;
+        visual.classList.toggle('is-swipe', swipe);
+        if (!swipe || !dots.length) return;
+        var box = rail.getBoundingClientRect();
+        var mid = box.left + box.width / 2;
+        var near = 0;
+        var gap = Infinity;
+        var atEnd = rail.scrollLeft + rail.clientWidth >= rail.scrollWidth - 4;
+        els.forEach(function (el, i) {
+          var r = el.getBoundingClientRect();
+          var d = Math.abs(r.left + r.width / 2 - mid);
+          if (d < gap) { gap = d; near = i; }
+        });
+        if (rail.scrollLeft < 4) near = 0;
+        else if (atEnd) near = els.length - 1;
+        dots.forEach(function (dot, i) { dot.classList.toggle('is-on', i === near); });
+      }
+      function queueRail() {
+        if (railTick) return;
+        railTick = true;
+        if (window.requestAnimationFrame) window.requestAnimationFrame(syncRail);
+        else window.setTimeout(syncRail, 16);
+      }
+      window.addEventListener('resize', queueRail);
+      syncRail();
+
+      if (!motion || !window.requestAnimationFrame) {
+        rail.addEventListener('scroll', queueRail, { passive: true });
+        return;
+      }
+
+      var narrow = null;
+      try { narrow = window.matchMedia('(max-width: 1100px)'); } catch (err5) {}
+      function isNarrow() { return !!(narrow && narrow.matches); }
+
+      var TWO_PI = Math.PI * 2;
+      var RAD = Math.PI / 180;
+      var DEG = 180 / Math.PI;
+      var z = 2;
+      /* a, w: the lanyard's angle about its top anchor and how fast it turns.
+         b, bw: the card's own swivel on its clip, which trails the lanyard. */
+      var passes = els.map(function (el, i) {
+        return {
+          el: el, card: el.querySelector('.vsl-rwv-pass__card'), i: i,
+          a: 0, w: 0, b: 0, bw: 0,
+          rest: 0, len: 300, k: 0, c: 0, kb: 0, cb: 0,
+          hi: 0, lo: 0, maxHi: 0, maxLo: 0, drag: 0, dragT: 0, g: -5
+        };
+      });
+      /* Longer lanyards swing more slowly, as they would. */
+      function tune() {
+        var small = isNarrow();
+        /* The first pass hangs next to the hero buttons: keep its swing clear of them. */
+        var edge = 0;
+        var box = null;
+        if (!small) {
+          root.querySelectorAll('.vsl-rwv-hero__actions > *').forEach(function (el) {
+            var r = el.getBoundingClientRect();
+            if (r.width && r.right > edge) edge = r.right;
+          });
+          if (els[0].parentNode) box = els[0].parentNode.getBoundingClientRect();
+        }
+        passes.forEach(function (p) {
+          var cs = window.getComputedStyle(p.el);
+          var rest = parseFloat(cs.getPropertyValue('--tilt')) || 0;
+          var len = parseFloat(cs.getPropertyValue('--len')) || 300;
+          var hz = small ? 1.15 : 0.86 * Math.sqrt(300 / len);
+          var w0 = TWO_PI * hz;
+          var lim = small ? 8.5 : 12;
+          var wb = TWO_PI * (small ? 2.3 : 1.8);
+          p.rest = rest;
+          p.len = len;
+          p.k = w0 * w0;
+          p.c = 2 * (small ? 0.23 : 0.21) * w0;
+          p.kb = wb * wb;
+          p.cb = 2 * 0.26 * wb;
+          p.hi = lim;
+          p.lo = lim;
+          if (p.i === 0 && box && edge) {
+            /* A positive angle carries the foot of the card to the left. */
+            var room = box.left + p.el.offsetLeft - edge - 10;
+            var reach = len + p.el.offsetHeight;
+            var most = Math.asin(clamp(room / reach, 0, 1)) * DEG - rest;
+            p.hi = clamp(most, 4.5, lim);
+          }
+          /* The fastest it may turn each way, so a hard push still ends near the cushion. */
+          p.maxHi = p.hi * w0 * 1.08;
+          p.maxLo = p.lo * w0 * 1.08;
+        });
+      }
+      tune();
+
+      var raf = 0;
+      var last = 0;
+      function draw(p) {
+        p.el.style.transform = 'rotate(' + p.a.toFixed(3) + 'deg)';
+        if (p.card) p.card.style.transform = Math.abs(p.b) < 0.002 ? '' : 'rotate(' + p.b.toFixed(3) + 'deg)';
+        /* The glare on the laminate slides across as the pass turns. */
+        var g = -5 + (p.a - p.rest + p.b) * 1.1;
+        if (Math.abs(g - p.g) > 0.02) {
+          p.g = g;
+          p.el.style.setProperty('--rw-glint', g.toFixed(2));
+        }
+      }
+      function step(t) {
+        raf = 0;
+        var dt = last ? Math.min((t - last) / 1000, 0.034) : 1 / 60;
+        last = t;
+        var awake = false;
+        passes.forEach(function (p) {
+          var off = p.a - p.rest;
+          /* Gravity pulls it back toward rest; the air and the clip slow it. */
+          var acc = -p.k * Math.sin(off * RAD) * DEG - p.c * p.w;
+          /* At the end of its travel it is cushioned, not bounced. */
+          var over = off > p.hi ? off - p.hi : (off < -p.lo ? off + p.lo : 0);
+          if (over) acc -= p.k * 14 * over + (over * p.w > 0 ? p.c * 6 * p.w : 0);
+          /* A pointer brushing across it drags it along for as long as it moves. */
+          if (p.dragT) {
+            if (t - p.dragT > 90) p.dragT = 0;
+            else {
+              /* It can be carried less far the closer it is to the end of its travel. */
+              var room = p.drag > 0 ? (p.hi - off) / p.hi : (p.lo + off) / p.lo;
+              acc += 7 * (p.drag * clamp(room, 0, 1) - p.w);
+            }
+          }
+          p.w += acc * dt;
+          p.a += p.w * dt;
+          /* The card swivels on its clip and trails the lanyard. */
+          p.bw += (-p.kb * p.b - p.cb * p.bw - 0.9 * acc) * dt;
+          p.b = clamp(p.b + p.bw * dt, -8, 8);
+          if (Math.abs(p.b) >= 8) p.bw = 0;
+          if (!p.dragT && Math.abs(p.w) < 0.4 && Math.abs(p.a - p.rest) < 0.04 && Math.abs(p.bw) < 0.6 && Math.abs(p.b) < 0.05) {
+            p.a = p.rest; p.w = 0; p.b = 0; p.bw = 0;
+          } else awake = true;
+          draw(p);
+        });
+        if (awake) raf = window.requestAnimationFrame(step);
+        else last = 0;
+      }
+      function wake() {
+        if (raf) return;
+        last = 0;
+        raf = window.requestAnimationFrame(step);
+      }
+      /* Give a pass a push, in degrees per second. The card trails it, and its
+         neighbours feel a little of it. */
+      function push(p, dw) {
+        var was = p.w;
+        p.w = clamp(p.w + dw, -p.maxLo, p.maxHi);
+        p.bw -= (p.w - was) * 0.9;
+      }
+      function kick(i, dw, spread) {
+        var p = passes[i];
+        if (!p) return;
+        push(p, dw);
+        p.el.style.zIndex = String(++z);
+        if (spread) {
+          if (passes[i - 1]) push(passes[i - 1], dw * 0.12);
+          if (passes[i + 1]) push(passes[i + 1], dw * 0.12);
+        }
+        wake();
+      }
+      /* How fast a pass turns when something moving sideways at vx (pixels per
+         millisecond) catches it at height y. Lower on the card is a longer
+         lever, so the same push turns it less. A push to the right swings it
+         anticlockwise. */
+      function spin(p, vx, y) {
+        var top = p.el.getBoundingClientRect().top;
+        var arm = Math.max(p.len + Math.max(y - top, 0), 260);
+        return -(vx * 1000 / arm) * DEG;
+      }
+
+      /* Pointer speed, in pixels per millisecond, smoothed over the last moves. */
+      var pv = { x: 0, y: 0, t: 0, vx: 0, vy: 0 };
+      function track(e) {
+        var now = e.timeStamp || Date.now();
+        var dt = now - pv.t;
+        if (pv.t && dt > 0 && dt < 120) {
+          pv.vx = pv.vx * 0.45 + ((e.clientX - pv.x) / dt) * 0.55;
+          pv.vy = pv.vy * 0.45 + ((e.clientY - pv.y) / dt) * 0.55;
+        } else if (dt >= 120 || !pv.t) {
+          pv.vx = 0;
+          pv.vy = 0;
+        }
+        if (dt !== 0) { pv.x = e.clientX; pv.y = e.clientY; pv.t = now; }
+      }
+      function speedNow(e) {
+        var now = e.timeStamp || Date.now();
+        if (now - pv.t > 90) return 0;
+        return Math.sqrt(pv.vx * pv.vx + pv.vy * pv.vy);
+      }
+      function clock() {
+        return window.performance && window.performance.now ? window.performance.now() : Date.now();
+      }
+      /* The pointer came onto, or went off, a pass: one push, sized by how
+         fast it was moving sideways. A still pointer does nothing, and one
+         moving straight up or down only grazes it. */
+      function strike(p, e, gain) {
+        track(e);
+        var speed = speedNow(e);
+        if (speed < 0.03) return;
+        var vx = clamp(pv.vx, -3.2, 3.2);
+        if (Math.abs(vx) < 0.05) {
+          var r = p.el.getBoundingClientRect();
+          vx = (e.clientX < r.left + r.width / 2 ? 1 : -1) * Math.min(speed, 3.2) * 0.2;
+        }
+        kick(p.i, spin(p, vx, e.clientY) * gain, true);
+      }
+      /* While something keeps moving across a pass it is carried along, up to
+         a share of that speed. This is a steady pull, not a hit per event. */
+      function brush(p, vx, y, share) {
+        p.drag = clamp(spin(p, clamp(vx, -3.2, 3.2), y) * share, -p.maxLo, p.maxHi);
+        p.dragT = clock();
+        wake();
+      }
+      root.addEventListener('pointermove', function (e) {
+        if (e.pointerType === 'touch') return;
+        track(e);
+      }, { passive: true });
+      passes.forEach(function (p) {
+        p.el.addEventListener('pointerenter', function (e) {
+          if (e.pointerType === 'touch') return;
+          strike(p, e, 0.3);
+        });
+        p.el.addEventListener('pointerleave', function (e) {
+          if (e.pointerType === 'touch') return;
+          p.dragT = 0;
+          strike(p, e, 0.2);
+        });
+        p.el.addEventListener('pointermove', function (e) {
+          if (e.pointerType === 'touch') {
+            /* On the swiping rail the scroll itself swings the passes. */
+            if (visual.classList.contains('is-swipe')) return;
+            var now = e.timeStamp || Date.now();
+            var dt = now - p.tt;
+            if (p.tt && dt > 0 && dt < 120) {
+              p.tv = (p.tv || 0) * 0.4 + ((e.clientX - p.tx) / dt) * 0.6;
+              if (Math.abs(p.tv) > 0.05) brush(p, p.tv, e.clientY, 0.3);
+            } else {
+              p.tv = 0;
+            }
+            p.tx = e.clientX;
+            p.tt = now;
+            return;
+          }
+          if (speedNow(e) < 0.05) return;
+          brush(p, pv.vx, e.clientY, 0.3);
+        }, { passive: true });
+        /* A touch gives the pass a small tap. */
+        p.el.addEventListener('pointerdown', function (e) {
+          if (e.pointerType !== 'touch') return;
+          p.tt = 0;
+          p.tv = 0;
+          var r = p.el.getBoundingClientRect();
+          kick(p.i, (e.clientX < r.left + r.width / 2 ? -1 : 1) * 20, false);
+        }, { passive: true });
+        /* Keyboard focus brings the pass to the front with a small nudge. */
+        var link = p.el.querySelector('a');
+        if (link) {
+          link.addEventListener('focus', function () {
+            var visible = false;
+            try { visible = link.matches(':focus-visible'); } catch (err6) {}
+            if (visible) kick(p.i, p.i % 2 ? 16 : -16, false);
+            else p.el.style.zIndex = String(++z);
+          });
+        }
+      });
+
+      /* Swiping the rail moves the anchors: the passes lag behind and swing
+         back, more for a quick flick than for a slow drag. */
+      var sv = { x: rail.scrollLeft, t: 0, v: 0 };
+      rail.addEventListener('scroll', function () {
+        queueRail();
+        var now = clock();
+        var x = rail.scrollLeft;
+        var dt = now - sv.t;
+        if (sv.t && dt > 0 && dt < 220) {
+          var v = (x - sv.x) / dt;
+          var dv = clamp(v - sv.v, -1.8, 1.8);
+          sv.v = v;
+          if (Math.abs(dv) > 0.012) {
+            passes.forEach(function (p) { push(p, -dv * 30); });
+            wake();
+          }
+        } else {
+          sv.v = 0;
+        }
+        sv.x = x;
+        sv.t = now;
+      }, { passive: true });
+
+      function retune() {
+        tune();
+        passes.forEach(function (p) { if (!raf) { p.a = p.rest; p.w = 0; p.b = 0; p.bw = 0; draw(p); } });
+      }
+      window.addEventListener('resize', retune);
+
+      /* On arrival each pass starts a little off-centre and swings to rest. */
+      var start = isNarrow() ? [5, -4, 3.5] : [9, -7, 6];
+      passes.forEach(function (p, i) {
+        p.a = p.rest + Math.min(start[i] || 0, p.hi);
+        draw(p);
+      });
+      wake();
+    }
+
+    paintSlots();
+    paintReferral();
+    wireDialogs();
+    wireFinder();
+    wirePasses();
+    wireTiers();
+
+    if (!motion) return;
+
+    /* Reveals. A scroll check instead of an observer: it cannot miss, and
+       anything already on screen at load shows straight away. Items that
+       arrive in the same pass come in one after another (--rw-i). */
+    var pending = Array.prototype.slice.call(root.querySelectorAll('[data-rwv-reveal]'));
+    var ticking = false;
+    var check = function () {
+      ticking = false;
+      if (!document.documentElement.contains(root)) {
+        window.removeEventListener('scroll', onScroll);
+        window.removeEventListener('resize', onScroll);
+        return;
+      }
+      var vh = window.innerHeight || document.documentElement.clientHeight;
+      var place = 0;
+      pending = pending.filter(function (el) {
+        var r = el.getBoundingClientRect();
+        var seen = r.top < vh * 0.9 && r.bottom > 0;
+        /* Still below the screen: keep waiting. Above it (an anchor jump went
+           past, or the element is hidden): show it without a delay. */
+        if (!seen && r.bottom > 0) return true;
+        el.style.setProperty('--rw-i', seen ? Math.min(place++, 7) : 0);
+        el.classList.add('is-in');
+        return false;
+      });
+    };
+    function onScroll() {
+      if (ticking) return;
+      ticking = true;
+      if (window.requestAnimationFrame) window.requestAnimationFrame(check);
+      else window.setTimeout(check, 16);
+    }
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+    check();
+    wired = true;
+    window.setTimeout(check, 600);
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+})();
+</script>
