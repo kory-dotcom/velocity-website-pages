@@ -19,6 +19,7 @@
     blackfriday: { title: "Black Friday 2026", modulePath: "../Black Friday/velocity-blackfriday-elementor.html" },
     nye: { title: "New Year's Eve Party + NYE 26 Grand Prix", modulePath: "../New Years Eve/velocity-nye-elementor.html" },
     "2026-racing-bonanza": { title: "2026 End of Year Racing Bonanza", modulePath: "../Racing Bonanza/velocity-racing-bonanza-elementor.html" },
+    "race-with-velocity-2027": { title: "Race With Velocity: 2027 Support & Ambassador Programs", modulePath: "../Race With Velocity/velocity-race-with-velocity-elementor.html" },
     "parties-events": { title: "Group Events", modulePath: "../Parties & Events/velocity-parties-events-elementor.html" },
     "party-packs": { title: "Party Packs", modulePath: "../Party Packs/velocity-party-packs-elementor.html" },
     "semi-private": { title: "Semi-Private", modulePath: "../Semi-Private/velocity-semi-private-elementor.html" },
@@ -75,6 +76,8 @@
     "/nye": "index.html?p=nye",
     "/2026-racing-bonanza/": "index.html?p=2026-racing-bonanza",
     "/2026-racing-bonanza": "index.html?p=2026-racing-bonanza",
+    "/race-with-velocity-2027/": "index.html?p=race-with-velocity-2027",
+    "/race-with-velocity-2027": "index.html?p=race-with-velocity-2027",
     "/food-and-drink/": "index.html?p=food-drink",
     "/food-and-drink": "index.html?p=food-drink",
     "/ignition/": "index.html?p=ignition",
@@ -1089,11 +1092,12 @@
     blackfriday: 1,
     nye: 1,
     "2026-racing-bonanza": 1,
+    "race-with-velocity-2027": 1,
     blog: 1
   };
 
   /* One URL serves both lounges; arriving here must not overwrite the visitor's saved city. */
-  var SHARED_LOCATION_PAGE_KEYS = { "gift-cards": 1, "holiday-parties": 1, lemans: 1, halloween: 1, membership: 1, blackfriday: 1, nye: 1, "2026-racing-bonanza": 1 };
+  var SHARED_LOCATION_PAGE_KEYS = { "gift-cards": 1, "holiday-parties": 1, lemans: 1, halloween: 1, membership: 1, blackfriday: 1, nye: 1, "2026-racing-bonanza": 1, "race-with-velocity-2027": 1 };
 
   var REPLICA_SLUG_PAGE_KEYS = {
     home: { houston: "home", dallas: "dallas-home" },
@@ -1117,6 +1121,7 @@
     spookeasy: { houston: "spookeasy", dallas: "spookeasy" },
     nye: { houston: "nye", dallas: "nye" },
     "2026-racing-bonanza": { houston: "2026-racing-bonanza", dallas: "2026-racing-bonanza" },
+    "race-with-velocity-2027": { houston: "race-with-velocity-2027", dallas: "race-with-velocity-2027" },
     ignition: { houston: "ignition", dallas: "dallas-contact" },
     "summer-special": { houston: "summer-special", dallas: "dallas-home" },
     "fathers-day": { houston: "fathers-day", dallas: "dallas-home" }
@@ -1150,6 +1155,7 @@
     spookeasy: "spookeasy",
     nye: "nye",
     "2026-racing-bonanza": "2026-racing-bonanza",
+    "race-with-velocity-2027": "race-with-velocity-2027",
     "parties-events": "group-events",
     "party-packs": "party-packs",
     "semi-private": "semi-private",
@@ -1743,6 +1749,7 @@
       '<li><a href="index.html?p=spookeasy">Spookeasy Halloween Party (tickets)</a></li>' +
       '<li><a href="index.html?p=nye">New Year&rsquo;s Eve Party + NYE 26 Grand Prix</a></li>' +
       '<li><a href="index.html?p=2026-racing-bonanza">2026 End of Year Racing Bonanza</a></li>' +
+      '<li><a href="index.html?p=race-with-velocity-2027">Race With Velocity: 2027 Support &amp; Ambassador Programs (draft)</a></li>' +
       '<li><a href="index.html?p=halloween-banner">Halloween home popup (preview)</a></li>' +
       '<li><a href="index.html?p=nye-banner">New Year&rsquo;s Eve home popup (preview)</a></li>' +
       '<li><a href="index.html?p=fathers-day">Father\'s Day Bundles</a></li>' +
