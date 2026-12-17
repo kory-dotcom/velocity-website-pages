@@ -1,12 +1,12 @@
 <!--
 Velocity Sim Racing Lounge — Race With Velocity: 2027 Support & Ambassador Programs
-  Elementor Custom HTML module  ·  v0.5.1  ·  build 20261216h  ·  DRAFT for review
+  Elementor Custom HTML module  ·  v0.6.0  ·  build 20261216i  ·  DRAFT for review
   Brief: "2027 Velocity Support & Ambassador Programs" (three tiers).
   Not on WordPress. Do not paste until the CONFIRM list below is answered.
 
   ── Built from (made with the /newpage skill) ──
   Page shell, hero frame, buttons, closing CTA, scroll motion ... Winter Promotions/velocity-winter-elementor.html
-  New here: three passes that hang and swing in the hero, sector bars, the
+  New here: three pit garages in the hero with roller doors, sector bars, the
   three photo-led program sections, the program finder and the program
   comparison (both open as dialogs), the Champions application that opens in place.
 
@@ -20,17 +20,15 @@ Velocity Sim Racing Lounge — Race With Velocity: 2027 Support & Ambassador Pro
 
   ── How it works ──
   One URL for every lounge. The page has no lounge control, names no city, and never reads or writes the navbar city.
-  Hero: three passes hang on lanyards. Each is a link to its program section. On narrow screens they hang
-  from a rail that swipes sideways. A pass is laid out like an event credential: a header band with the
-  punched slot ("Tier 1", "2027"), the program name, who it is for, "You get" and the main benefit, then
-  a dark stub under a finish-line strip with "See program". Each pass is printed in its own colour so the
-  three read apart: Champions gold with navy type, Ambassadors red with white type, Drivers silver with
-  navy type. Behind the offer each carries the Velocity swoosh in foil (the brand file in
-  Deliverables/V Swoosh, same shape and proportions, bleeding off the left edge). The swoosh, the printed
-  bars and the glare are decoration and are hidden from screen readers. The pass prints no code or serial
-  number, so nothing on it can be mistaken for a promo code.
-  Type contrast on the passes, measured from the rendered page: 4.9:1 or better for the small type on
-  every pass (the red pass is the lowest; gold and silver are above 7:1). The type sits above the glare.
+  Hero: three pit garages stand side by side on a pit lane, one per program, like a paddock. Each garage
+  is one link to its program section. On narrow screens the row swipes sideways, garage to garage. Over
+  each opening is a board in the program's colour ("Tier 1" and the program name): Champions gold with
+  navy type, Ambassadors red to magenta with white type, Drivers silver with navy type. Inside, lit in
+  that colour, are who it is for, "You get" and the main benefit, and "See program", in white on navy.
+  The Velocity swoosh is on the back wall (the brand file in Deliverables/V Swoosh, same shape and
+  proportions, bleeding off the left edge). The roller door is painted in the program's colour with its
+  tier number and sits rolled up under the board. The swoosh, the door, its number and the pit lane
+  markings are decoration and are hidden from screen readers.
   Each program has one section, always in the same order: a tier header (plate in the tier's colour and
   the program name), the main benefit as the heading, who it is for, what you get, what we ask, the next
   step. Nothing is behind a disclosure. A benefit with a dollar figure in the brief carries an "Est. value"
@@ -64,21 +62,14 @@ Velocity Sim Racing Lounge — Race With Velocity: 2027 Support & Ambassador Pro
   link to the form, and all three program sections are on the page in full.
 
   ── Motion (decoration only; every fact is in the markup without it) ──
-  · The passes are damped pendulums hung from the top of their lanyards, and each card also swivels a
-    little on its clip, trailing the lanyard. Moving the pointer onto or off a pass pushes it once, sized by
-    how fast the pointer was moving sideways; moving across it carries it along. On a touch screen swiping
-    the rail swings them, more for a quick flick than a slow drag, and a tap gives a small nudge. The swing
-    is cushioned at about 12 degrees (8.5 on the rail), less toward the hero buttons, so passes may overlap
-    each other briefly but come to rest apart, clear of the text and buttons, within about three seconds.
-    The pass last touched (pointer, tap or keyboard focus) is the one in front, but the order never
-    changes while one card lies over another: the change waits until the two have swung clear, so no
-    card is seen to jump through the one over it.
-    Nothing moves on its own after that. A wide, soft band of light on each pass, brighter on the foil
-    swoosh, slides across with the swing. It also crosses each swoosh once as the passes arrive, and
-    slides as the page is scrolled where the browser supports scroll timelines (elsewhere it stays put).
+  · The garage doors start shut and roll up once a garage is in view (more than half of it inside the
+    row and the window): one after another when the page arrives, and as each is swiped to on a phone.
+    What is inside comes up into the light just behind the door. Keyboard focus opens a garage at once.
+    A door opens once and stays open; nothing moves on its own after that. Pointing at a garage lifts
+    the door's edge a little further and brightens the light inside.
   · Sections rise in as they are scrolled to. Finder results open and close smoothly.
   The script adds .vsl-rwv-motion to the wrapper only when the visitor has not asked for reduced motion.
-  Without that class (or without JavaScript) the passes hang still and everything is visible.
+  Without that class (or without JavaScript) the doors are open from the start and everything is visible.
 
   ── Config (data-vsl-config on .vsl-rwv) ──
   links.champions     Application form (https). Empty: every Champions button reads "Applications open soon".
@@ -440,7 +431,7 @@ Velocity Sim Racing Lounge — Race With Velocity: 2027 Support & Ambassador Pro
     background-color: var(--navy);
   }
   /* A racer at the wheel fills the hero. The copy side is darkened; the side
-     where the passes hang is left bright so the photo leads. */
+     where the garages stand is left bright so the photo leads. */
   .vsl-rwv-hero__photo img {
     display: block;
     position: absolute;
@@ -528,236 +519,165 @@ Velocity Sim Racing Lounge — Race With Velocity: 2027 Support & Ambassador Pro
   }
   .vsl-rwv-hero__actions { display: flex; flex-wrap: wrap; gap: 12px 14px; align-items: center; }
 
-  /* Hero passes: three credentials on lanyards, one per program. Each is a
-     link to its section. The script turns each into a pendulum; without it
-     they hang still at a slight tilt. */
-  .vsl-rwv-hero__visual { position: relative; align-self: start; min-width: 0; }
-  .vsl-rwv-passes {
+  /* Hero garages: three pit garages side by side on a pit lane, one per
+     program, like walking down a paddock. Each garage is a link to its
+     section. Over the opening is the board in the program's colour (tier
+     and name). Inside are who it is for and the main benefit, lit in that
+     colour, with the Velocity swoosh on the back wall. The roller door,
+     painted in the program's colour with its number, is rolled up under
+     the board. With the script the doors start shut and roll up as each
+     garage comes into view; without it they are simply open. */
+  .vsl-rwv-hero__visual { position: relative; align-self: center; min-width: 0; }
+  .vsl-rwv-pits {
     position: relative;
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 14px;
-    align-items: start;
-    padding-top: clamp(20px, 4.5vh, 56px);
+    gap: 12px;
+    align-items: stretch;
+    margin: 0;
+    padding: 0 0 18px;
   }
-  .vsl-rwv-pass {
-    --tilt: 0deg;
-    --drop: 0px;
-    --len: 300px;
-    position: relative;
-    z-index: 1;
-    margin-top: var(--drop);
-    transform: rotate(var(--tilt));
-    transform-origin: 50% calc(var(--len) * -1);
-  }
-  .vsl-rwv-pass:nth-child(1) { --tilt: 2.4deg; --drop: 18px; --len: 318px; }
-  .vsl-rwv-pass:nth-child(2) { --tilt: -0.8deg; --drop: 58px; --len: 358px; --rw-n: 1; }
-  .vsl-rwv-pass:nth-child(3) { --tilt: -3deg; --drop: 0px; --len: 300px; --rw-n: 2; }
-  .vsl-rwv-pass__strap {
-    position: absolute;
-    left: 50%;
-    bottom: calc(100% - 4px);
-    width: 18px;
-    height: 680px;
-    margin-left: -9px;
-    background-color: var(--tier);
-    background-image:
-      linear-gradient(90deg, rgba(16,24,43,0.4) 0%, rgba(16,24,43,0) 32%, rgba(16,24,43,0) 68%, rgba(16,24,43,0.4) 100%),
-      repeating-linear-gradient(135deg, rgba(16,24,43,0.22) 0 5px, rgba(16,24,43,0) 5px 14px);
-    box-shadow: 0 0 18px rgba(var(--tier-rgb), 0.3);
-  }
-  /* The metal crimp at the end of the lanyard. */
-  .vsl-rwv-pass__strap::after {
+  /* Pit lane markings: a solid line along the garages, a broken one outside it. */
+  .vsl-rwv-pits::before,
+  .vsl-rwv-pits::after {
     content: '';
     position: absolute;
-    left: -4px;
-    right: -4px;
-    bottom: 12px;
-    height: 12px;
-    border-radius: 3px;
-    background: var(--silver);
-    box-shadow: inset 0 -4px 0 rgba(16,24,43,0.25), 0 2px 6px rgba(0,0,0,0.35);
+    left: -12px;
+    right: -12px;
+    pointer-events: none;
   }
-  /* The pass itself, laid out like an event credential: the punched slot
-     and a header band, the printed face, then a dark stub under a
-     finish-line tear strip. Each pass is printed in its program's colour
-     (gold, red, silver), so the three read apart at a glance.
-     --pass-ink is the type colour on that field, --pass-soft the quieter
-     type, --pass-mark the swoosh, --pass-sheen and --pass-glare how
-     strongly the swoosh and the laminate catch the light.
-     Contrast: navy type on gold and silver is 6.5:1 or better everywhere.
-     White type on the red pass is the tight one, so its field is red
-     (not magenta) under the small type and its light is kept low: 4.9:1
-     or better with the glare at its brightest, 5.3:1 without it. All
-     type sits above the glare, so light never washes over a letter. */
-  .vsl-rwv-pass {
-    --pass-ink: var(--navy);
-    --pass-ink-rgb: 16, 24, 43;
-    --pass-soft: rgba(16,24,43,0.86);
-    --pass-mark: rgba(255,255,255,0.3);
-    --pass-sheen: 0.42;
-    --pass-glare: 0.26;
+  .vsl-rwv-pits::before { bottom: 9px; height: 4px; background: rgba(234,234,234,0.8); }
+  .vsl-rwv-pits::after {
+    bottom: 0;
+    height: 3px;
+    background: repeating-linear-gradient(90deg, rgba(234,234,234,0.42) 0 20px, rgba(234,234,234,0) 20px 36px);
   }
-  .vsl-rwv-pass[data-rwv-tier="ambassadors"] {
-    --pass-ink: #fff;
-    --pass-ink-rgb: 255, 255, 255;
-    --pass-soft: #fff;
-    --pass-mark: rgba(16,24,43,0.2);
-    --pass-sheen: 0.13;
-    --pass-glare: 0.07;
-  }
-  .vsl-rwv-pass[data-rwv-tier="drivers"] {
-    --pass-mark: rgba(41,56,147,0.13);
-    --pass-sheen: 0.7;
-    --pass-glare: 0.5;
-  }
-  .vsl-rwv .vsl-rwv-pass__card {
+  .vsl-rwv-bay { --door-ink: 16, 24, 43; position: relative; display: flex; min-width: 0; }
+  .vsl-rwv-bay:nth-child(2) { --rw-n: 1; }
+  .vsl-rwv-bay:nth-child(3) { --rw-n: 2; }
+  .vsl-rwv-bay[data-rwv-tier="ambassadors"] { --door-ink: 255, 255, 255; }
+  /* One garage: wall, board, opening, and the strip of pit lane in front. */
+  .vsl-rwv .vsl-rwv-bay__link {
     position: relative;
     display: flex;
     flex-direction: column;
-    min-height: 318px;
-    padding: 0;
-    border-radius: 18px;
-    border: 1px solid rgba(var(--tier-rgb), 0.7);
-    background-color: var(--tier);
-    box-shadow: 0 8px 16px rgba(0,0,0,0.25), 0 26px 60px rgba(0,0,0,0.5);
+    flex: 1 1 auto;
+    min-width: 0;
+    padding: 7px 7px 0;
+    border: 1px solid rgba(234,234,234,0.22);
+    border-bottom: 0;
+    border-radius: 12px 12px 0 0;
+    background-color: #10182B;
+    background-image: linear-gradient(180deg, rgba(234,234,234,0.13) 0%, rgba(234,234,234,0.05) 100%);
+    box-shadow: 0 22px 50px rgba(0,0,0,0.5);
     text-decoration: none;
-    color: var(--pass-ink);
-    transition: box-shadow 0.3s ease, border-color 0.3s ease;
+    color: #fff;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
     -webkit-tap-highlight-color: transparent;
   }
-  /* Gold: fine pinstripes. */
-  .vsl-rwv .vsl-rwv-pass[data-rwv-tier="champions"] .vsl-rwv-pass__card {
-    background-image: repeating-linear-gradient(118deg, rgba(16,24,43,0.07) 0 2px, rgba(16,24,43,0) 2px 9px);
-  }
-  /* Red: magenta at the header only, red below it, under broad speed bands. */
-  .vsl-rwv .vsl-rwv-pass[data-rwv-tier="ambassadors"] .vsl-rwv-pass__card {
-    background-color: var(--red);
-    background-image:
-      repeating-linear-gradient(118deg, rgba(16,24,43,0.07) 0 12px, rgba(16,24,43,0) 12px 26px),
-      linear-gradient(168deg, #EE265F 0%, #D22026 26%);
-  }
-  /* Silver: brushed, with fine level lines. */
-  .vsl-rwv .vsl-rwv-pass[data-rwv-tier="drivers"] .vsl-rwv-pass__card {
-    background-color: var(--silver);
-    background-image:
-      repeating-linear-gradient(0deg, rgba(16,24,43,0.06) 0 1px, rgba(16,24,43,0) 1px 4px),
-      linear-gradient(rgba(16,24,43,0.07), rgba(16,24,43,0.07));
-  }
-  .vsl-rwv-pass__card:focus-visible { outline: 3px solid var(--focus); outline-offset: 4px; }
-  /* The punched slot, and the metal ring that hooks through it. */
-  .vsl-rwv-pass__card::before {
-    content: '';
-    position: absolute;
-    z-index: 2;
-    top: 10px;
-    left: 50%;
-    width: 46px;
-    height: 10px;
-    margin-left: -23px;
-    border-radius: 999px;
-    background: rgba(8,12,24,0.95);
-    box-shadow: inset 0 1px 2px rgba(0,0,0,0.6), 0 1px 0 rgba(255,255,255,0.3);
-  }
-  .vsl-rwv-pass__card::after {
-    content: '';
-    position: absolute;
-    z-index: 3;
-    top: -16px;
-    left: 50%;
-    width: 22px;
-    height: 33px;
-    margin-left: -11px;
-    border-radius: 8px;
-    border: 4px solid var(--silver);
-    box-shadow: 0 2px 5px rgba(0,0,0,0.4), inset 0 1px 2px rgba(0,0,0,0.35);
-  }
-  .vsl-rwv-pass__head {
+  .vsl-rwv-bay__link:focus-visible { outline: 3px solid var(--focus); outline-offset: 4px; }
+  /* The board over the door. */
+  .vsl-rwv-bay__board {
     position: relative;
     display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: 2px 10px;
-    padding: 32px 14px 7px;
-    border-radius: 17px 17px 0 0;
-    border-bottom: 2px solid rgba(var(--pass-ink-rgb), 0.9);
-    background: rgba(16,24,43,0.09);
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+    padding: 8px 10px 5px;
+    border-radius: 6px 6px 0 0;
+    background-color: var(--tier);
+    background-image: repeating-linear-gradient(118deg, rgba(16,24,43,0.07) 0 2px, rgba(16,24,43,0) 2px 9px);
     font-family: var(--font-display);
     font-weight: 700;
     font-style: italic;
     text-transform: uppercase;
-    line-height: 1.05;
-    color: var(--pass-ink);
+    line-height: 1;
+    color: var(--tier-ink);
   }
-  .vsl-rwv-pass__tier { position: relative; z-index: 2; font-size: 1.35rem; letter-spacing: 0.08em; white-space: nowrap; }
-  .vsl-rwv-pass__year { position: relative; z-index: 2; font-size: 1.2rem; letter-spacing: 0.1em; white-space: nowrap; }
-  .vsl-rwv-pass__body {
+  .vsl-rwv-bay[data-rwv-tier="ambassadors"] .vsl-rwv-bay__board {
+    background-color: var(--red);
+    background-image:
+      repeating-linear-gradient(118deg, rgba(16,24,43,0.07) 0 2px, rgba(16,24,43,0) 2px 9px),
+      linear-gradient(100deg, #D22026 0%, #EE265F 100%);
+  }
+  .vsl-rwv-bay__tier {
+    padding: 3px 7px 1px;
+    background: var(--navy);
+    font-size: 0.875rem;
+    letter-spacing: 0.14em;
+    white-space: nowrap;
+    color: #fff;
+  }
+  .vsl-rwv-bay__name {
+    font-size: clamp(1.2rem, 0.35rem + 1.35vw, 1.8rem);
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+  }
+  /* The opening. The light inside is the program's colour. */
+  .vsl-rwv-bay__mouth {
+    position: relative;
+    display: flex;
+    flex: 1 1 auto;
+    min-height: 232px;
+    overflow: hidden;
+    background-color: #10182B;
+    background-image:
+      linear-gradient(rgba(var(--tier-rgb), 0.95), rgba(var(--tier-rgb), 0.95)),
+      linear-gradient(0deg, rgba(234,234,234,0.09) 0%, rgba(234,234,234,0) 24%),
+      radial-gradient(ellipse 100% 64% at 50% 0%, rgba(var(--tier-rgb), 0.3) 0%, rgba(var(--tier-rgb), 0) 76%),
+      linear-gradient(180deg, #191B4D 0%, #10182B 80%);
+    /* The first layer is the strip light on the ceiling, just under the door. */
+    background-size: 52% 3px, auto, auto, auto;
+    background-position: 50% 37px, 0 0, 0 0, 0 0;
+    background-repeat: no-repeat;
+    box-shadow: inset 0 0 0 1px rgba(0,0,0,0.55);
+  }
+  /* More light when the garage is pointed at. */
+  .vsl-rwv-bay__mouth::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 120% 85% at 50% 0%, rgba(var(--tier-rgb), 0.3) 0%, rgba(var(--tier-rgb), 0) 80%);
+    opacity: 0;
+    pointer-events: none;
+  }
+  /* The tracks the door runs in, one down each side of the opening. */
+  .vsl-rwv-bay__mouth::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    background:
+      linear-gradient(90deg, rgba(223,223,222,0.62) 0 3px, rgba(16,24,43,0.5) 3px 5px, rgba(16,24,43,0) 5px) 0 0 / 5px 100% no-repeat,
+      linear-gradient(270deg, rgba(223,223,222,0.62) 0 3px, rgba(16,24,43,0.5) 3px 5px, rgba(16,24,43,0) 5px) 100% 0 / 5px 100% no-repeat;
+    pointer-events: none;
+  }
+  /* The Velocity swoosh on the back wall. It is the brand file "V Swoosh"
+     (Deliverables/V Swoosh/SVG), used as a mask so it keeps its drawn shape
+     and proportions, and it bleeds off the left edge. */
+  .vsl-rwv-bay__mark {
+    position: absolute;
+    left: -30px;
+    bottom: 40px;
+    height: 58%;
+    aspect-ratio: 437.9 / 308.98;
+    background-color: rgba(var(--tier-rgb), 0.15);
+    background-image: linear-gradient(100deg, rgba(255,255,255,0) 10%, rgba(255,255,255,0.1) 58%, rgba(255,255,255,0) 100%);
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 437.9 308.98'%3E%3Cpath d='m437.9,0l-166.17,292.22c-5.83,10.43-16.76,16.76-28.88,16.76s-23.25-6.67-29.04-17.26l-19.5-35.71c-9.22-16.91-26.98-27.51-46.14-27.51-4.27,0-9.04.68-13.99,1.87L0,267.59v-121.81s161.16.18,161.16.18c17.78,0,34.18,9.72,42.72,25.27l39.47,72.13L381.69,0h56.22Z'/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 437.9 308.98'%3E%3Cpath d='m437.9,0l-166.17,292.22c-5.83,10.43-16.76,16.76-28.88,16.76s-23.25-6.67-29.04-17.26l-19.5-35.71c-9.22-16.91-26.98-27.51-46.14-27.51-4.27,0-9.04.68-13.99,1.87L0,267.59v-121.81s161.16.18,161.16.18c17.78,0,34.18,9.72,42.72,25.27l39.47,72.13L381.69,0h56.22Z'/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat;
+    pointer-events: none;
+  }
+  .vsl-rwv-bay__inside {
     position: relative;
     display: flex;
     flex-direction: column;
     flex: 1 1 auto;
     gap: 6px;
-    padding: 14px 14px 12px;
-    overflow: hidden;
+    min-width: 0;
+    padding: 52px 14px 10px;
   }
-  /* The Velocity swoosh, stamped in foil behind the offer. It is the brand
-     file "V Swoosh" (Deliverables/V Swoosh/SVG), used as a mask so it keeps
-     its drawn shape and proportions, and it bleeds off the left edge. The
-     foil has a faint fixed sheen; ::after is the soft light that slides
-     over it with the swing, ::before one slow sweep as the passes arrive.
-     Every light is a wide band that fades out at both sides, with no edge. */
-  .vsl-rwv-pass__mark {
-    position: absolute;
-    left: -34px;
-    bottom: 7px;
-    height: 82%;
-    aspect-ratio: 437.9 / 308.98;
-    background-color: var(--pass-mark);
-    background-image: linear-gradient(100deg, rgba(255,255,255,0) 0%, rgba(255,255,255,calc(var(--pass-sheen) * 0.3)) 55%, rgba(255,255,255,0) 100%);
-    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 437.9 308.98'%3E%3Cpath d='m437.9,0l-166.17,292.22c-5.83,10.43-16.76,16.76-28.88,16.76s-23.25-6.67-29.04-17.26l-19.5-35.71c-9.22-16.91-26.98-27.51-46.14-27.51-4.27,0-9.04.68-13.99,1.87L0,267.59v-121.81s161.16.18,161.16.18c17.78,0,34.18,9.72,42.72,25.27l39.47,72.13L381.69,0h56.22Z'/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat;
-    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 437.9 308.98'%3E%3Cpath d='m437.9,0l-166.17,292.22c-5.83,10.43-16.76,16.76-28.88,16.76s-23.25-6.67-29.04-17.26l-19.5-35.71c-9.22-16.91-26.98-27.51-46.14-27.51-4.27,0-9.04.68-13.99,1.87L0,267.59v-121.81s161.16.18,161.16.18c17.78,0,34.18,9.72,42.72,25.27l39.47,72.13L381.69,0h56.22Z'/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat;
-    pointer-events: none;
-  }
-  .vsl-rwv-pass__mark::before,
-  .vsl-rwv-pass__mark::after {
-    content: '';
-    position: absolute;
-    top: -10%;
-    bottom: -10%;
-  }
-  .vsl-rwv-pass__mark::before,
-  .vsl-rwv-pass__mark::after {
-    background: linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,255,255,calc(var(--pass-sheen) * 0.1)) 16%, rgba(255,255,255,calc(var(--pass-sheen) * 0.42)) 32%, rgba(255,255,255,var(--pass-sheen)) 50%, rgba(255,255,255,calc(var(--pass-sheen) * 0.42)) 68%, rgba(255,255,255,calc(var(--pass-sheen) * 0.1)) 84%, rgba(255,255,255,0) 100%);
-  }
-  /* At rest the light lies over the rising arm of the V, clear of the offer. */
-  .vsl-rwv-pass__mark::after {
-    left: 42%;
-    width: 78%;
-    transform: translateX(calc((var(--rw-glint, -5) + 5) * 9%)) skewX(-17deg);
-  }
-  .vsl-rwv-pass__mark::before {
-    left: 0;
-    width: 70%;
-    transform: translateX(-130%) skewX(-17deg);
-  }
-  .vsl-rwv-pass__name {
-    position: relative;
-    z-index: 2;
-    font-family: var(--font-display);
-    font-size: clamp(1.35rem, 0.4rem + 1.45vw, 1.95rem);
-    font-weight: 700;
-    font-style: italic;
-    text-transform: uppercase;
-    letter-spacing: 0.02em;
-    line-height: 1;
-    color: var(--pass-ink);
-  }
-  .vsl-rwv-pass__for { position: relative; z-index: 2; font-size: 1rem; line-height: 1.3; color: var(--pass-soft); }
-  .vsl-rwv-pass[data-rwv-tier="ambassadors"] .vsl-rwv-pass__for { font-weight: 500; }
-  .vsl-rwv-pass__perk {
-    position: relative;
-    z-index: 2;
+  .vsl-rwv-bay__for { font-size: 1rem; line-height: 1.3; color: rgba(234,234,234,0.94); }
+  .vsl-rwv-bay__perk {
     margin-top: auto;
     padding-top: 10px;
     font-family: var(--font-display);
@@ -766,11 +686,11 @@ Velocity Sim Racing Lounge — Race With Velocity: 2027 Support & Ambassador Pro
     text-transform: uppercase;
     letter-spacing: 0.03em;
     line-height: 1.1;
-    color: var(--pass-ink);
+    color: #fff;
+    text-shadow: 0 1px 6px rgba(16,24,43,0.9);
     text-wrap: balance;
   }
-  .vsl-rwv-pass[data-rwv-tier="ambassadors"] .vsl-rwv-pass__perk { text-shadow: 0 1px 3px rgba(16,24,43,0.35); }
-  .vsl-rwv-pass__label {
+  .vsl-rwv-bay__label {
     display: flex;
     align-items: center;
     gap: 7px;
@@ -778,72 +698,23 @@ Velocity Sim Racing Lounge — Race With Velocity: 2027 Support & Ambassador Pro
     font-size: 0.95rem;
     letter-spacing: 0.16em;
     line-height: 1.2;
-    color: var(--pass-soft);
-    text-shadow: none;
+    color: rgba(234,234,234,0.86);
   }
-  .vsl-rwv-pass__label::before {
+  .vsl-rwv-bay__label::before {
     content: '';
     flex: 0 0 8px;
     width: 8px;
     height: 8px;
-    background: var(--pass-ink);
+    background: var(--tier);
     transform: skewX(-14deg);
   }
-  .vsl-rwv-pass__stub {
-    position: relative;
-    z-index: 2;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-    padding: 15px 14px 10px;
-    border-radius: 0 0 17px 17px;
-    background: linear-gradient(165deg, #191B4D 0%, #10182B 100%);
-  }
-  /* Tear strip: a short run of finish line across the pass. */
-  .vsl-rwv-pass__stub::before {
-    content: '';
-    position: absolute;
-    left: 0;
-    right: 0;
-    top: 0;
-    height: 6px;
-    background: repeating-conic-gradient(rgba(234,234,234,0.88) 0 25%, rgba(16,24,43,0.9) 0 50%) 0 0 / 6px 6px;
-  }
-  /* Printed bars, for the look only. */
-  .vsl-rwv-pass__code {
-    flex: 0 1 46px;
-    min-width: 0;
-    height: 24px;
-    opacity: 0.62;
-    background: repeating-linear-gradient(90deg, #EAEAEA 0 2px, rgba(234,234,234,0) 2px 4px, #EAEAEA 4px 5px, rgba(234,234,234,0) 5px 8px, #EAEAEA 8px 11px, rgba(234,234,234,0) 11px 13px, #EAEAEA 13px 14px, rgba(234,234,234,0) 14px 17px);
-  }
-  /* Laminate: a wide, soft band of light lies across the pass and slides
-     over it as the pass swings (the script moves --rw-glint with the
-     angle). It sits under the type. */
-  .vsl-rwv-pass__shine {
-    position: absolute;
-    z-index: 1;
-    inset: 0;
-    border-radius: 17px;
-    overflow: hidden;
-    pointer-events: none;
-  }
-  .vsl-rwv-pass__shine::before {
-    content: '';
-    position: absolute;
-    top: -10%;
-    bottom: -10%;
-    left: 12%;
-    width: 76%;
-    background: linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,255,255,calc(var(--pass-glare) * 0.1)) 16%, rgba(255,255,255,calc(var(--pass-glare) * 0.42)) 32%, rgba(255,255,255,var(--pass-glare)) 50%, rgba(255,255,255,calc(var(--pass-glare) * 0.42)) 68%, rgba(255,255,255,calc(var(--pass-glare) * 0.1)) 84%, rgba(255,255,255,0) 100%);
-    transform: translateX(calc(var(--rw-glint, -5) * 8%)) skewX(-17deg);
-  }
-  .vsl-rwv-pass__go {
+  .vsl-rwv-bay__go {
     display: inline-flex;
     align-items: center;
     gap: 6px;
-    flex: 0 0 auto;
+    margin-top: 6px;
+    padding-top: 9px;
+    border-top: 1px solid rgba(234,234,234,0.18);
     font-family: var(--font-display);
     font-size: 0.95rem;
     font-weight: 700;
@@ -851,9 +722,78 @@ Velocity Sim Racing Lounge — Race With Velocity: 2027 Support & Ambassador Pro
     letter-spacing: 0.12em;
     text-transform: uppercase;
     line-height: 1.2;
-    color: rgba(234,234,234,0.92);
+    color: rgba(234,234,234,0.94);
   }
-  .vsl-rwv-pass__go svg { flex: 0 0 18px; width: 18px; height: 18px; fill: none; stroke: var(--tier); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+  .vsl-rwv-bay__go svg { flex: 0 0 18px; width: 18px; height: 18px; fill: none; stroke: var(--tier); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+  /* The roller door: slats in the program's colour, a metal bottom rail and
+     a handle. Open, only its bottom edge shows under the board. */
+  .vsl-rwv-bay__door {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--tier);
+    background-image:
+      linear-gradient(180deg, rgba(16,24,43,0.3) 0%, rgba(16,24,43,0) 36%),
+      repeating-linear-gradient(180deg, rgba(16,24,43,0) 0 12px, rgba(16,24,43,0.2) 12px 14px);
+    font-family: var(--font-display);
+    font-size: 6rem;
+    font-weight: 700;
+    font-style: italic;
+    line-height: 1;
+    color: rgba(var(--door-ink), 0.22);
+    transform: translateY(calc(-100% + 30px));
+    pointer-events: none;
+    -webkit-user-select: none;
+    user-select: none;
+  }
+  .vsl-rwv-bay[data-rwv-tier="ambassadors"] .vsl-rwv-bay__door {
+    background-color: var(--red);
+    background-image:
+      linear-gradient(180deg, rgba(16,24,43,0.3) 0%, rgba(16,24,43,0) 36%),
+      repeating-linear-gradient(180deg, rgba(16,24,43,0) 0 12px, rgba(16,24,43,0.2) 12px 14px),
+      linear-gradient(100deg, #D22026 0%, #EE265F 100%);
+  }
+  .vsl-rwv-bay__door::before {
+    content: '';
+    position: absolute;
+    left: 50%;
+    bottom: 13px;
+    width: 30px;
+    height: 5px;
+    margin-left: -15px;
+    border-radius: 3px;
+    background: rgba(16,24,43,0.6);
+  }
+  .vsl-rwv-bay__door::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 9px;
+    background: var(--silver);
+    box-shadow: inset 0 -3px 0 rgba(16,24,43,0.3), 0 5px 12px rgba(0,0,0,0.55);
+  }
+  .vsl-rwv-bay.is-shut .vsl-rwv-bay__door { transform: translateY(0); }
+  /* The strip of pit lane in front of the garage, with its box line. */
+  .vsl-rwv-bay__apron {
+    position: relative;
+    height: 22px;
+    margin: 0 -7px;
+    background: linear-gradient(180deg, rgba(8,12,24,0.96) 0%, rgba(16,24,43,0.92) 100%);
+  }
+  .vsl-rwv-bay__apron::before {
+    content: '';
+    position: absolute;
+    left: 12px;
+    right: 12px;
+    top: 8px;
+    height: 3px;
+    background: var(--tier);
+  }
   .vsl-rwv-rail__dots { display: none; }
   .vsl-rwv-hero__finish {
     position: relative;
@@ -1729,7 +1669,7 @@ Velocity Sim Racing Lounge — Race With Velocity: 2027 Support & Ambassador Pro
     .vsl-rwv-hero { min-height: 0; }
     .vsl-rwv-hero__inner { grid-template-columns: minmax(0, 1fr); align-items: start; gap: 22px; padding-bottom: 18px; }
     /* One column: the photo sits behind the top of the hero and fades into
-       navy, and the passes hang from a rail that swipes sideways. */
+       navy, and the garages line a pit lane that swipes sideways. */
     .vsl-rwv-hero__photo { bottom: auto; height: min(74%, 520px); }
     .vsl-rwv-hero__photo img { object-position: 62% 30%; }
     .vsl-rwv-hero::before {
@@ -1748,46 +1688,29 @@ Velocity Sim Racing Lounge — Race With Velocity: 2027 Support & Ambassador Pro
       -webkit-overflow-scrolling: touch;
     }
     .vsl-rwv-rail::-webkit-scrollbar { display: none; }
-    .vsl-rwv-passes {
+    .vsl-rwv-pits {
       display: flex;
       align-items: stretch;
-      gap: 14px;
+      gap: 12px;
       width: -webkit-max-content;
       width: max-content;
       min-width: 100%;
-      padding: 46px var(--hp-pad) 30px;
+      padding: 8px var(--hp-pad) 18px;
     }
-    /* The rail the lanyards hang from. */
-    .vsl-rwv-passes::before {
-      content: '';
-      position: absolute;
-      left: 0;
-      right: 0;
-      top: 6px;
-      height: 6px;
-      background: linear-gradient(180deg, rgba(234,234,234,0.62) 0%, rgba(234,234,234,0.22) 100%);
-      box-shadow: 0 4px 12px rgba(0,0,0,0.4);
-    }
-    .vsl-rwv-pass,
-    .vsl-rwv-pass:nth-child(n) { --drop: 0px; --len: 34px; flex: 0 0 clamp(214px, 60vw, 256px); margin-top: 0; scroll-snap-align: start; }
-    .vsl-rwv-pass:nth-child(1) { --tilt: 1.2deg; }
-    .vsl-rwv-pass:nth-child(2) { --tilt: -1deg; }
-    .vsl-rwv-pass:nth-child(3) { --tilt: 0.8deg; }
-    .vsl-rwv-pass__strap { height: 38px; width: 16px; margin-left: -8px; }
-    .vsl-rwv .vsl-rwv-pass__card { min-height: 0; height: 100%; }
-    .vsl-rwv-pass__head { padding-top: 30px; }
-    .vsl-rwv-pass__body { padding: 12px 14px 10px; }
-    .vsl-rwv-pass__name { font-size: 1.7rem; }
-    .vsl-rwv-pass__for { line-height: 1.25; }
-    .vsl-rwv-pass__perk { padding-top: 8px; font-size: 1.2rem; }
-    .vsl-rwv-hero__visual.is-swipe .vsl-rwv-rail__dots { display: flex; justify-content: center; gap: 6px; margin: -8px 0 6px; }
+    .vsl-rwv-pits::before,
+    .vsl-rwv-pits::after { left: 0; right: 0; }
+    .vsl-rwv-bay { flex: 0 0 clamp(214px, 60vw, 256px); scroll-snap-align: start; }
+    .vsl-rwv-bay__name { font-size: 1.7rem; }
+    .vsl-rwv-bay__mouth { min-height: 214px; }
+    .vsl-rwv-bay__for { line-height: 1.25; }
+    .vsl-rwv-bay__perk { padding-top: 8px; font-size: 1.2rem; }
+    .vsl-rwv-hero__visual.is-swipe .vsl-rwv-rail__dots { display: flex; justify-content: center; gap: 6px; margin: 10px 0 6px; }
     .vsl-rwv-rail__dots span { width: 26px; height: 6px; }
   }
-  /* Tablets: all three passes fit on the rail, so there is nothing to swipe. */
+  /* Tablets: all three garages fit across, so there is nothing to swipe. */
   @media (min-width: 700px) and (max-width: 1100px) {
-    .vsl-rwv-passes { width: 100%; }
-    .vsl-rwv-pass,
-    .vsl-rwv-pass:nth-child(n) { flex: 1 1 0; min-width: 0; }
+    .vsl-rwv-pits { width: 100%; }
+    .vsl-rwv-bay { flex: 1 1 0; min-width: 0; }
   }
   @media (max-width: 980px) {
     .vsl-rwv-story__layout { grid-template-columns: minmax(0, 1fr); gap: 24px; }
@@ -1851,8 +1774,7 @@ Velocity Sim Racing Lounge — Race With Velocity: 2027 Support & Ambassador Pro
     .vsl-rwv-tierhead .vsl-rwv-flag { display: none; }
   }
   @media (max-width: 640px) {
-    .vsl-rwv-pass,
-    .vsl-rwv-pass:nth-child(n) { flex-basis: clamp(206px, 62vw, 250px); }
+    .vsl-rwv-bay { flex-basis: clamp(206px, 62vw, 250px); }
 
     .vsl-rwv-story { padding: 40px 0 44px; }
     .vsl-rwv-story__media { aspect-ratio: 16 / 10; border-radius: 16px; }
@@ -1902,7 +1824,7 @@ Velocity Sim Racing Lounge — Race With Velocity: 2027 Support & Ambassador Pro
      so nothing is hidden and nothing moves. */
 
   /* Hero: the copy comes up in turn and the sector bar lights one segment at
-     a time. The passes fade in while the script lets them swing to rest. */
+     a time. The garages fade in, then the script rolls their doors up. */
   .vsl-rwv.vsl-rwv-motion .vsl-rwv-hero__eyebrow { animation: vsl-rwv-rise 0.6s var(--rw-ease) backwards; }
   .vsl-rwv.vsl-rwv-motion .vsl-rwv-hero__title-line { animation: vsl-rwv-line 0.7s var(--rw-ease) 80ms backwards; }
   .vsl-rwv.vsl-rwv-motion .vsl-rwv-hero__title-line--glow { animation: vsl-rwv-line 0.7s var(--rw-ease) 170ms backwards; }
@@ -1913,30 +1835,19 @@ Velocity Sim Racing Lounge — Race With Velocity: 2027 Support & Ambassador Pro
   }
   .vsl-rwv.vsl-rwv-motion .vsl-rwv-hero__sub { animation: vsl-rwv-rise 0.6s var(--rw-ease) 320ms backwards; }
   .vsl-rwv.vsl-rwv-motion .vsl-rwv-hero__actions { animation: vsl-rwv-rise 0.6s var(--rw-ease) 460ms backwards; }
-  .vsl-rwv.vsl-rwv-motion .vsl-rwv-pass {
-    will-change: transform;
+  .vsl-rwv.vsl-rwv-motion .vsl-rwv-bay {
     animation: vsl-rwv-fade 0.5s ease backwards;
     animation-delay: calc(200ms + var(--rw-n, 0) * 110ms);
   }
-  /* The card swivels on its clip, at the top edge. */
-  .vsl-rwv.vsl-rwv-motion .vsl-rwv-pass__card { transform-origin: 50% 0; }
-  .vsl-rwv.vsl-rwv-motion .vsl-rwv-pass__shine::before,
-  .vsl-rwv.vsl-rwv-motion .vsl-rwv-pass__mark::after { will-change: transform; }
-  /* One slow, soft sweep across each swoosh as the passes arrive. */
-  .vsl-rwv.vsl-rwv-motion .vsl-rwv-pass__mark::before {
-    animation: vsl-rwv-gleam 1.9s ease-in-out backwards;
-    animation-delay: calc(900ms + var(--rw-n, 0) * 260ms);
-  }
-  /* Scrolling the page slides the glare across, like tilting the pass.
-     Browsers without scroll timelines keep the glare where it rests. */
-  @supports (animation-timeline: scroll()) {
-    .vsl-rwv.vsl-rwv-motion .vsl-rwv-pass__shine::before,
-    .vsl-rwv.vsl-rwv-motion .vsl-rwv-pass__mark::after {
-      animation: vsl-rwv-glare linear both;
-      animation-timeline: scroll(root block);
-      animation-range: 0 760px;
-    }
-  }
+  .vsl-rwv.vsl-rwv-motion .vsl-rwv-pits::before,
+  .vsl-rwv.vsl-rwv-motion .vsl-rwv-pits::after { animation: vsl-rwv-fade 0.5s ease 200ms backwards; }
+  /* The door rolls up (the script takes .is-shut off), and what is inside
+     comes up into the light just behind it. .is-live is added one frame
+     after the doors are shut, so shutting them is never animated. */
+  .vsl-rwv.vsl-rwv-motion .vsl-rwv-bay.is-live .vsl-rwv-bay__door { transition: transform 0.95s cubic-bezier(0.6, 0, 0.2, 1); }
+  .vsl-rwv.vsl-rwv-motion .vsl-rwv-bay.is-live .vsl-rwv-bay__inside { transition: opacity 0.5s ease 0.3s, transform 0.6s var(--rw-ease) 0.3s; }
+  .vsl-rwv.vsl-rwv-motion .vsl-rwv-bay.is-live .vsl-rwv-bay__mouth::before { transition: opacity 0.3s ease; }
+  .vsl-rwv.vsl-rwv-motion .vsl-rwv-bay.is-shut .vsl-rwv-bay__inside { opacity: 0; transform: translateY(10px); }
   .vsl-rwv.vsl-rwv-motion .vsl-rwv-hero__photo img { animation: vsl-rwv-zoom 4.5s var(--rw-ease) backwards; }
 
   /* Sections come in as they are scrolled to. --rw-i is the item's place in
@@ -1975,10 +1886,12 @@ Velocity Sim Racing Lounge — Race With Velocity: 2027 Support & Ambassador Pro
   }
 
   @media (hover: hover) {
-    .vsl-rwv .vsl-rwv-pass__card:hover {
-      border-color: var(--tier);
-      box-shadow: 0 8px 16px rgba(0,0,0,0.25), 0 30px 64px rgba(0,0,0,0.55), 0 0 34px rgba(var(--tier-rgb), 0.45);
+    .vsl-rwv .vsl-rwv-bay__link:hover {
+      border-color: rgba(var(--tier-rgb), 0.8);
+      box-shadow: 0 22px 50px rgba(0,0,0,0.5), 0 0 34px rgba(var(--tier-rgb), 0.32);
     }
+    .vsl-rwv .vsl-rwv-bay:not(.is-shut) .vsl-rwv-bay__link:hover .vsl-rwv-bay__mouth::before { opacity: 1; }
+    .vsl-rwv .vsl-rwv-bay:not(.is-shut) .vsl-rwv-bay__link:hover .vsl-rwv-bay__door { transform: translateY(calc(-100% + 16px)); }
     .vsl-rwv.vsl-rwv-motion .vsl-rwv-perk { transition: transform 0.25s var(--rw-ease), border-color 0.25s ease; }
     .vsl-rwv.vsl-rwv-motion .vsl-rwv-perk:hover { transform: translateY(-3px); border-color: rgba(var(--tier-rgb), 0.7); }
     .vsl-rwv.vsl-rwv-motion .vsl-rwv-pick:hover { transform: translateY(-2px); }
@@ -2021,13 +1934,6 @@ Velocity Sim Racing Lounge — Race With Velocity: 2027 Support & Ambassador Pro
   }
   @keyframes vsl-rwv-zoom {
     from { transform: scale(1.07); }
-  }
-  @keyframes vsl-rwv-gleam {
-    from { transform: translateX(-130%) skewX(-17deg); }
-    to { transform: translateX(175%) skewX(-17deg); }
-  }
-  @keyframes vsl-rwv-glare {
-    to { translate: 175% 0; }
   }
   @keyframes vsl-rwv-from-left {
     from { opacity: 0; transform: translateX(-60px); }
@@ -2092,67 +1998,61 @@ Velocity Sim Racing Lounge — Race With Velocity: 2027 Support & Ambassador Pro
             <button class="vsl-rwv-btn vsl-rwv-btn--ghost" type="button" data-rwv-open="compare" aria-haspopup="dialog" hidden><span>Compare<span class="vsl-rwv-hide-sm"> programs</span><span class="vsl-rwv-sr"> the three programs</span></span></button>
           </div>
         </div>
-        <div class="vsl-rwv-hero__visual" data-rwv-passes>
+        <div class="vsl-rwv-hero__visual" data-rwv-pits>
           <div class="vsl-rwv-rail" data-rwv-rail>
-            <ul class="vsl-rwv-passes" role="list" aria-label="The three programs">
-              <li class="vsl-rwv-pass" data-rwv-tier="champions">
-                <span class="vsl-rwv-pass__strap" aria-hidden="true"></span>
-                <a class="vsl-rwv-pass__card" href="#rwv-champions">
-                  <span class="vsl-rwv-pass__head">
-                    <span class="vsl-rwv-pass__tier">Tier 1</span>
-                    <span class="vsl-rwv-pass__year">2027</span>
+            <ul class="vsl-rwv-pits" role="list" aria-label="The three programs">
+              <li class="vsl-rwv-bay" data-rwv-tier="champions">
+                <a class="vsl-rwv-bay__link" href="#rwv-champions">
+                  <span class="vsl-rwv-bay__board">
+                    <span class="vsl-rwv-bay__tier">Tier 1</span>
+                    <span class="vsl-rwv-bay__name">Champions</span>
                   </span>
-                  <span class="vsl-rwv-pass__body">
-                    <span class="vsl-rwv-pass__mark" aria-hidden="true"></span>
-                    <span class="vsl-rwv-pass__name">Champions</span>
-                    <span class="vsl-rwv-pass__for">For active racers in a sanctioned series</span>
-                    <span class="vsl-rwv-pass__perk"><span class="vsl-rwv-pass__label">You get</span>Unlimited sim racing all season</span>
+                  <span class="vsl-rwv-bay__mouth">
+                    <span class="vsl-rwv-bay__mark" aria-hidden="true"></span>
+                    <span class="vsl-rwv-bay__inside">
+                      <span class="vsl-rwv-bay__for">For active racers in a sanctioned series</span>
+                      <span class="vsl-rwv-bay__perk"><span class="vsl-rwv-bay__label">You get</span>Unlimited sim racing all season</span>
+                      <span class="vsl-rwv-bay__go"><span>See program</span><svg aria-hidden="true"><use href="#vsl-rwv-sym-go"/></svg></span>
+                    </span>
+                    <span class="vsl-rwv-bay__door" aria-hidden="true">1</span>
                   </span>
-                  <span class="vsl-rwv-pass__stub">
-                    <span class="vsl-rwv-pass__go"><span>See program</span><svg aria-hidden="true"><use href="#vsl-rwv-sym-go"/></svg></span>
-                    <span class="vsl-rwv-pass__code" aria-hidden="true"></span>
-                  </span>
-                  <span class="vsl-rwv-pass__shine" aria-hidden="true"></span>
+                  <span class="vsl-rwv-bay__apron" aria-hidden="true"></span>
                 </a>
               </li>
-              <li class="vsl-rwv-pass" data-rwv-tier="ambassadors">
-                <span class="vsl-rwv-pass__strap" aria-hidden="true"></span>
-                <a class="vsl-rwv-pass__card" href="#rwv-ambassadors">
-                  <span class="vsl-rwv-pass__head">
-                    <span class="vsl-rwv-pass__tier">Tier 2</span>
-                    <span class="vsl-rwv-pass__year">2027</span>
+              <li class="vsl-rwv-bay" data-rwv-tier="ambassadors">
+                <a class="vsl-rwv-bay__link" href="#rwv-ambassadors">
+                  <span class="vsl-rwv-bay__board">
+                    <span class="vsl-rwv-bay__tier">Tier 2</span>
+                    <span class="vsl-rwv-bay__name">Ambassadors</span>
                   </span>
-                  <span class="vsl-rwv-pass__body">
-                    <span class="vsl-rwv-pass__mark" aria-hidden="true"></span>
-                    <span class="vsl-rwv-pass__name">Ambassadors</span>
-                    <span class="vsl-rwv-pass__for">For 10K+ creators and community leaders</span>
-                    <span class="vsl-rwv-pass__perk"><span class="vsl-rwv-pass__label">You get</span>A year of Pro membership</span>
+                  <span class="vsl-rwv-bay__mouth">
+                    <span class="vsl-rwv-bay__mark" aria-hidden="true"></span>
+                    <span class="vsl-rwv-bay__inside">
+                      <span class="vsl-rwv-bay__for">For 10K+ creators and community leaders</span>
+                      <span class="vsl-rwv-bay__perk"><span class="vsl-rwv-bay__label">You get</span>A year of Pro membership</span>
+                      <span class="vsl-rwv-bay__go"><span>See program</span><svg aria-hidden="true"><use href="#vsl-rwv-sym-go"/></svg></span>
+                    </span>
+                    <span class="vsl-rwv-bay__door" aria-hidden="true">2</span>
                   </span>
-                  <span class="vsl-rwv-pass__stub">
-                    <span class="vsl-rwv-pass__go"><span>See program</span><svg aria-hidden="true"><use href="#vsl-rwv-sym-go"/></svg></span>
-                    <span class="vsl-rwv-pass__code" aria-hidden="true"></span>
-                  </span>
-                  <span class="vsl-rwv-pass__shine" aria-hidden="true"></span>
+                  <span class="vsl-rwv-bay__apron" aria-hidden="true"></span>
                 </a>
               </li>
-              <li class="vsl-rwv-pass" data-rwv-tier="drivers">
-                <span class="vsl-rwv-pass__strap" aria-hidden="true"></span>
-                <a class="vsl-rwv-pass__card" href="#rwv-drivers">
-                  <span class="vsl-rwv-pass__head">
-                    <span class="vsl-rwv-pass__tier">Tier 3</span>
-                    <span class="vsl-rwv-pass__year">2027</span>
+              <li class="vsl-rwv-bay" data-rwv-tier="drivers">
+                <a class="vsl-rwv-bay__link" href="#rwv-drivers">
+                  <span class="vsl-rwv-bay__board">
+                    <span class="vsl-rwv-bay__tier">Tier 3</span>
+                    <span class="vsl-rwv-bay__name">Drivers</span>
                   </span>
-                  <span class="vsl-rwv-pass__body">
-                    <span class="vsl-rwv-pass__mark" aria-hidden="true"></span>
-                    <span class="vsl-rwv-pass__name">Drivers</span>
-                    <span class="vsl-rwv-pass__for">For license holders and track-day drivers</span>
-                    <span class="vsl-rwv-pass__perk"><span class="vsl-rwv-pass__label">You get</span>25% off bookings, <span class="vsl-rwv-nw">walk-ins</span> only</span>
+                  <span class="vsl-rwv-bay__mouth">
+                    <span class="vsl-rwv-bay__mark" aria-hidden="true"></span>
+                    <span class="vsl-rwv-bay__inside">
+                      <span class="vsl-rwv-bay__for">For license holders and track-day drivers</span>
+                      <span class="vsl-rwv-bay__perk"><span class="vsl-rwv-bay__label">You get</span>25% off bookings, <span class="vsl-rwv-nw">walk-ins</span> only</span>
+                      <span class="vsl-rwv-bay__go"><span>See program</span><svg aria-hidden="true"><use href="#vsl-rwv-sym-go"/></svg></span>
+                    </span>
+                    <span class="vsl-rwv-bay__door" aria-hidden="true">3</span>
                   </span>
-                  <span class="vsl-rwv-pass__stub">
-                    <span class="vsl-rwv-pass__go"><span>See program</span><svg aria-hidden="true"><use href="#vsl-rwv-sym-go"/></svg></span>
-                    <span class="vsl-rwv-pass__code" aria-hidden="true"></span>
-                  </span>
-                  <span class="vsl-rwv-pass__shine" aria-hidden="true"></span>
+                  <span class="vsl-rwv-bay__apron" aria-hidden="true"></span>
                 </a>
               </li>
             </ul>
@@ -2613,7 +2513,6 @@ Velocity Sim Racing Lounge — Race With Velocity: 2027 Support & Ambassador Pro
   function isUrl(value) {
     return typeof value === 'string' && /^https:\/\/\S+$/i.test(value.trim());
   }
-  function clamp(n, lo, hi) { return n < lo ? lo : (n > hi ? hi : n); }
   function closest(el, sel) {
     return el && el.closest ? el.closest(sel) : null;
   }
@@ -3060,23 +2959,26 @@ Velocity Sim Racing Lounge — Race With Velocity: 2027 Support & Ambassador Pro
       paint('');
     }
 
-    /* ── Hero passes ──
-       Each pass is a damped pendulum hung from the top of its lanyard, and
-       the card swivels a little on its clip. The pointer pushes it, harder
-       the faster it moves; a swipe along the rail swings all three. A pass
-       that has come to rest is left alone, so nothing moves on its own. */
-    function wirePasses() {
-      var visual = root.querySelector('[data-rwv-passes]');
+    /* ── Hero garages ──
+       The three garages swipe sideways on a phone, and the bars under them
+       show which one is in view. With motion on, each roller door starts
+       shut and rolls up once its garage is in view: one after another when
+       the page arrives, and as each is swiped to. Nothing moves on its own
+       after that. */
+    function wirePits() {
+      var visual = root.querySelector('[data-rwv-pits]');
       var rail = visual ? visual.querySelector('[data-rwv-rail]') : null;
       if (!visual || !rail) return;
-      var els = Array.prototype.slice.call(visual.querySelectorAll('.vsl-rwv-pass'));
+      var els = Array.prototype.slice.call(visual.querySelectorAll('.vsl-rwv-bay'));
       var dots = Array.prototype.slice.call(visual.querySelectorAll('[data-rwv-dots] span'));
       if (!els.length) return;
 
-      /* Which pass the rail is showing (the three bars under it). */
+      /* Which garage the rail is showing (the three bars under it). */
       var railTick = false;
+      var look = null;
       function syncRail() {
         railTick = false;
+        if (look) look();
         var swipe = rail.scrollWidth - rail.clientWidth > 8;
         visual.classList.toggle('is-swipe', swipe);
         if (!swipe || !dots.length) return;
@@ -3103,366 +3005,64 @@ Velocity Sim Racing Lounge — Race With Velocity: 2027 Support & Ambassador Pro
       window.addEventListener('resize', queueRail);
       syncRail();
 
-      if (!motion || !window.requestAnimationFrame) {
-        rail.addEventListener('scroll', queueRail, { passive: true });
-        return;
+      rail.addEventListener('scroll', queueRail, { passive: true });
+      if (!motion) return;
+
+      /* Doors. Shut them first, then switch the transition on (.is-live),
+         so the shutting itself is never seen. */
+      var shut = els.slice();
+      var queued = [];
+      var due = Date.now() + 650;
+      els.forEach(function (el) { el.classList.add('is-shut'); });
+      void rail.offsetWidth;
+      els.forEach(function (el) { el.classList.add('is-live'); });
+
+      function open(el) {
+        var i = shut.indexOf(el);
+        if (i < 0) return;
+        shut.splice(i, 1);
+        el.classList.remove('is-shut');
+        if (!shut.length) {
+          look = null;
+          window.removeEventListener('scroll', queueRail);
+        }
       }
-
-      var narrow = null;
-      try { narrow = window.matchMedia('(max-width: 1100px)'); } catch (err5) {}
-      function isNarrow() { return !!(narrow && narrow.matches); }
-
-      var TWO_PI = Math.PI * 2;
-      var RAD = Math.PI / 180;
-      var DEG = 180 / Math.PI;
-      var z = 2;
-      /* a, w: the lanyard's angle about its top anchor and how fast it turns.
-         b, bw: the card's own swivel on its clip, which trails the lanyard.
-         z: its place in the stack (higher is nearer the viewer). */
-      var passes = els.map(function (el, i) {
-        return {
-          el: el, card: el.querySelector('.vsl-rwv-pass__card'), i: i,
-          a: 0, w: 0, b: 0, bw: 0,
-          rest: 0, len: 300, k: 0, c: 0, kb: 0, cb: 0,
-          hi: 0, lo: 0, maxHi: 0, maxLo: 0, drag: 0, dragT: 0, g: -5, z: 1
-        };
+      /* In view: more than half of the garage is inside the rail and the
+         window, and its top is on screen. */
+      function inView(el) {
+        var r = el.getBoundingClientRect();
+        if (!r.width) return false;
+        var box = rail.getBoundingClientRect();
+        var vw = window.innerWidth || document.documentElement.clientWidth || 0;
+        var vh = window.innerHeight || document.documentElement.clientHeight || 0;
+        var seen = Math.min(r.right, box.right, vw) - Math.max(r.left, box.left, 0);
+        return seen >= r.width * 0.55 && r.top < vh * 0.92 && r.bottom > 0;
+      }
+      /* Doors that come into view together go up one after another. */
+      look = function () {
+        var now = Date.now();
+        shut.forEach(function (el) {
+          if (queued.indexOf(el) > -1 || !inView(el)) return;
+          queued.push(el);
+          var at = Math.max(now + 140, due);
+          due = at + 240;
+          window.setTimeout(function () { open(el); }, at - now);
+        });
+      };
+      window.addEventListener('scroll', queueRail, { passive: true });
+      /* Keyboard focus opens a garage straight away. */
+      els.forEach(function (el) {
+        var link = el.querySelector('a');
+        if (link) link.addEventListener('focus', function () { open(el); });
       });
-
-      /* Which pass is in front. The pass last touched comes to the front, but
-         never while it is under another one: the change waits until the two
-         have swung clear of each other, so a card is never seen to jump
-         through the one over it. */
-      var want = null;
-      /* The card's four corners as it hangs right now, in the rail's own
-         coordinates: swivelled on its clip, then swung on its lanyard. */
-      function corners(p) {
-        var w = p.el.offsetWidth / 2 + 1;
-        var h = p.el.offsetHeight + 1;
-        var px = p.el.offsetLeft + p.el.offsetWidth / 2;
-        var py = p.el.offsetTop - p.len;
-        var sa = Math.sin(p.a * RAD);
-        var ca = Math.cos(p.a * RAD);
-        var sb = Math.sin(p.b * RAD);
-        var cb = Math.cos(p.b * RAD);
-        return [[-w, -1], [w, -1], [w, h], [-w, h]].map(function (q) {
-          var x = q[0] * cb - q[1] * sb;
-          var y = q[0] * sb + q[1] * cb + p.len;
-          return [px + x * ca - y * sa, py + x * sa + y * ca];
-        });
-      }
-      /* True when two cards do not touch (separating axis, two edges of each). */
-      function apart(A, B) {
-        var both = [A, B];
-        for (var n = 0; n < 2; n++) {
-          for (var i = 0; i < 2; i++) {
-            var nx = both[n][i][1] - both[n][i + 1][1];
-            var ny = both[n][i + 1][0] - both[n][i][0];
-            var a0 = Infinity, a1 = -Infinity, b0 = Infinity, b1 = -Infinity;
-            for (var k = 0; k < 4; k++) {
-              var da = A[k][0] * nx + A[k][1] * ny;
-              var db = B[k][0] * nx + B[k][1] * ny;
-              if (da < a0) a0 = da;
-              if (da > a1) a1 = da;
-              if (db < b0) b0 = db;
-              if (db > b1) b1 = db;
-            }
-            if (a1 < b0 || b1 < a0) return true;
-          }
-        }
-        return false;
-      }
-      function isOver(q, p) { return q.z > p.z || (q.z === p.z && q.i > p.i); }
-      /* Bring the waiting pass forward if nothing lies over it. Once every
-         pass is at rest (now is true) it comes forward regardless. */
-      function settle(now) {
-        var p = want;
-        if (!p) return;
-        var mine = null;
-        var covered = false;
-        var free = passes.every(function (q) {
-          if (q === p || !isOver(q, p)) return true;
-          covered = true;
-          if (now) return true;
-          if (!mine) mine = corners(p);
-          return apart(mine, corners(q));
-        });
-        if (!free) return;
-        want = null;
-        if (!covered) return;
-        p.z = ++z;
-        p.el.style.zIndex = String(z);
-      }
-      /* Longer lanyards swing more slowly, as they would. */
-      function tune() {
-        var small = isNarrow();
-        /* The first pass hangs next to the hero buttons: keep its swing clear of them. */
-        var edge = 0;
-        var box = null;
-        if (!small) {
-          root.querySelectorAll('.vsl-rwv-hero__actions > *').forEach(function (el) {
-            var r = el.getBoundingClientRect();
-            if (r.width && r.right > edge) edge = r.right;
-          });
-          if (els[0].parentNode) box = els[0].parentNode.getBoundingClientRect();
-        }
-        passes.forEach(function (p) {
-          var cs = window.getComputedStyle(p.el);
-          var rest = parseFloat(cs.getPropertyValue('--tilt')) || 0;
-          var len = parseFloat(cs.getPropertyValue('--len')) || 300;
-          var hz = small ? 1.15 : 0.86 * Math.sqrt(300 / len);
-          var w0 = TWO_PI * hz;
-          var lim = small ? 8.5 : 12;
-          var wb = TWO_PI * (small ? 2.3 : 1.8);
-          p.rest = rest;
-          p.len = len;
-          p.k = w0 * w0;
-          p.c = 2 * (small ? 0.23 : 0.21) * w0;
-          p.kb = wb * wb;
-          p.cb = 2 * 0.26 * wb;
-          p.hi = lim;
-          p.lo = lim;
-          if (p.i === 0 && box && edge) {
-            /* A positive angle carries the foot of the card to the left. */
-            var room = box.left + p.el.offsetLeft - edge - 10;
-            var reach = len + p.el.offsetHeight;
-            var most = Math.asin(clamp(room / reach, 0, 1)) * DEG - rest;
-            p.hi = clamp(most, 4.5, lim);
-          }
-          /* The fastest it may turn each way, so a hard push still ends near the cushion. */
-          p.maxHi = p.hi * w0 * 1.08;
-          p.maxLo = p.lo * w0 * 1.08;
-        });
-      }
-      tune();
-
-      var raf = 0;
-      var last = 0;
-      function draw(p) {
-        p.el.style.transform = 'rotate(' + p.a.toFixed(3) + 'deg)';
-        if (p.card) p.card.style.transform = Math.abs(p.b) < 0.002 ? '' : 'rotate(' + p.b.toFixed(3) + 'deg)';
-        /* The glare on the laminate slides across as the pass turns. */
-        var g = -5 + (p.a - p.rest + p.b) * 1.1;
-        if (Math.abs(g - p.g) > 0.02) {
-          p.g = g;
-          p.el.style.setProperty('--rw-glint', g.toFixed(2));
-        }
-      }
-      function step(t) {
-        raf = 0;
-        var dt = last ? Math.min((t - last) / 1000, 0.034) : 1 / 60;
-        last = t;
-        var awake = false;
-        passes.forEach(function (p) {
-          var off = p.a - p.rest;
-          /* Gravity pulls it back toward rest; the air and the clip slow it. */
-          var acc = -p.k * Math.sin(off * RAD) * DEG - p.c * p.w;
-          /* At the end of its travel it is cushioned, not bounced. */
-          var over = off > p.hi ? off - p.hi : (off < -p.lo ? off + p.lo : 0);
-          if (over) acc -= p.k * 14 * over + (over * p.w > 0 ? p.c * 6 * p.w : 0);
-          /* A pointer brushing across it drags it along for as long as it moves. */
-          if (p.dragT) {
-            if (t - p.dragT > 90) p.dragT = 0;
-            else {
-              /* It can be carried less far the closer it is to the end of its travel. */
-              var room = p.drag > 0 ? (p.hi - off) / p.hi : (p.lo + off) / p.lo;
-              acc += 7 * (p.drag * clamp(room, 0, 1) - p.w);
-            }
-          }
-          p.w += acc * dt;
-          p.a += p.w * dt;
-          /* The card swivels on its clip and trails the lanyard. */
-          p.bw += (-p.kb * p.b - p.cb * p.bw - 0.9 * acc) * dt;
-          p.b = clamp(p.b + p.bw * dt, -8, 8);
-          if (Math.abs(p.b) >= 8) p.bw = 0;
-          if (!p.dragT && Math.abs(p.w) < 0.4 && Math.abs(p.a - p.rest) < 0.04 && Math.abs(p.bw) < 0.6 && Math.abs(p.b) < 0.05) {
-            p.a = p.rest; p.w = 0; p.b = 0; p.bw = 0;
-          } else awake = true;
-          draw(p);
-        });
-        settle(!awake);
-        if (awake) raf = window.requestAnimationFrame(step);
-        else last = 0;
-      }
-      /* Ask for a pass to come to the front. With nothing moving it does so
-         at once; otherwise the next frames bring it forward when it is clear. */
-      function front(p) {
-        want = p;
-        if (!raf) settle(true);
-      }
-      function wake() {
-        if (raf) return;
-        last = 0;
-        raf = window.requestAnimationFrame(step);
-      }
-      /* Give a pass a push, in degrees per second. The card trails it, and its
-         neighbours feel a little of it. */
-      function push(p, dw) {
-        var was = p.w;
-        p.w = clamp(p.w + dw, -p.maxLo, p.maxHi);
-        p.bw -= (p.w - was) * 0.9;
-      }
-      function kick(i, dw, spread) {
-        var p = passes[i];
-        if (!p) return;
-        push(p, dw);
-        front(p);
-        if (spread) {
-          if (passes[i - 1]) push(passes[i - 1], dw * 0.12);
-          if (passes[i + 1]) push(passes[i + 1], dw * 0.12);
-        }
-        wake();
-      }
-      /* How fast a pass turns when something moving sideways at vx (pixels per
-         millisecond) catches it at height y. Lower on the card is a longer
-         lever, so the same push turns it less. A push to the right swings it
-         anticlockwise. */
-      function spin(p, vx, y) {
-        var top = p.el.getBoundingClientRect().top;
-        var arm = Math.max(p.len + Math.max(y - top, 0), 260);
-        return -(vx * 1000 / arm) * DEG;
-      }
-
-      /* Pointer speed, in pixels per millisecond, smoothed over the last moves. */
-      var pv = { x: 0, y: 0, t: 0, vx: 0, vy: 0 };
-      function track(e) {
-        var now = e.timeStamp || Date.now();
-        var dt = now - pv.t;
-        if (pv.t && dt > 0 && dt < 120) {
-          pv.vx = pv.vx * 0.45 + ((e.clientX - pv.x) / dt) * 0.55;
-          pv.vy = pv.vy * 0.45 + ((e.clientY - pv.y) / dt) * 0.55;
-        } else if (dt >= 120 || !pv.t) {
-          pv.vx = 0;
-          pv.vy = 0;
-        }
-        if (dt !== 0) { pv.x = e.clientX; pv.y = e.clientY; pv.t = now; }
-      }
-      function speedNow(e) {
-        var now = e.timeStamp || Date.now();
-        if (now - pv.t > 90) return 0;
-        return Math.sqrt(pv.vx * pv.vx + pv.vy * pv.vy);
-      }
-      function clock() {
-        return window.performance && window.performance.now ? window.performance.now() : Date.now();
-      }
-      /* The pointer came onto, or went off, a pass: one push, sized by how
-         fast it was moving sideways. A still pointer does nothing, and one
-         moving straight up or down only grazes it. */
-      function strike(p, e, gain) {
-        track(e);
-        var speed = speedNow(e);
-        if (speed < 0.03) return;
-        var vx = clamp(pv.vx, -3.2, 3.2);
-        if (Math.abs(vx) < 0.05) {
-          var r = p.el.getBoundingClientRect();
-          vx = (e.clientX < r.left + r.width / 2 ? 1 : -1) * Math.min(speed, 3.2) * 0.2;
-        }
-        kick(p.i, spin(p, vx, e.clientY) * gain, true);
-      }
-      /* While something keeps moving across a pass it is carried along, up to
-         a share of that speed. This is a steady pull, not a hit per event. */
-      function brush(p, vx, y, share) {
-        p.drag = clamp(spin(p, clamp(vx, -3.2, 3.2), y) * share, -p.maxLo, p.maxHi);
-        p.dragT = clock();
-        wake();
-      }
-      root.addEventListener('pointermove', function (e) {
-        if (e.pointerType === 'touch') return;
-        track(e);
-      }, { passive: true });
-      passes.forEach(function (p) {
-        p.el.addEventListener('pointerenter', function (e) {
-          if (e.pointerType === 'touch') return;
-          /* The pass under the pointer is the one that should end up in front. */
-          front(p);
-          strike(p, e, 0.3);
-        });
-        p.el.addEventListener('pointerleave', function (e) {
-          if (e.pointerType === 'touch') return;
-          p.dragT = 0;
-          strike(p, e, 0.2);
-        });
-        p.el.addEventListener('pointermove', function (e) {
-          if (e.pointerType === 'touch') {
-            /* On the swiping rail the scroll itself swings the passes. */
-            if (visual.classList.contains('is-swipe')) return;
-            var now = e.timeStamp || Date.now();
-            var dt = now - p.tt;
-            if (p.tt && dt > 0 && dt < 120) {
-              p.tv = (p.tv || 0) * 0.4 + ((e.clientX - p.tx) / dt) * 0.6;
-              if (Math.abs(p.tv) > 0.05) brush(p, p.tv, e.clientY, 0.3);
-            } else {
-              p.tv = 0;
-            }
-            p.tx = e.clientX;
-            p.tt = now;
-            return;
-          }
-          if (speedNow(e) < 0.05) return;
-          brush(p, pv.vx, e.clientY, 0.3);
-        }, { passive: true });
-        /* A touch gives the pass a small tap. */
-        p.el.addEventListener('pointerdown', function (e) {
-          if (e.pointerType !== 'touch') return;
-          p.tt = 0;
-          p.tv = 0;
-          var r = p.el.getBoundingClientRect();
-          kick(p.i, (e.clientX < r.left + r.width / 2 ? -1 : 1) * 20, false);
-        }, { passive: true });
-        /* Keyboard focus brings the pass to the front with a small nudge. */
-        var link = p.el.querySelector('a');
-        if (link) {
-          link.addEventListener('focus', function () {
-            var visible = false;
-            try { visible = link.matches(':focus-visible'); } catch (err6) {}
-            if (visible) kick(p.i, p.i % 2 ? 16 : -16, false);
-            else front(p);
-          });
-        }
-      });
-
-      /* Swiping the rail moves the anchors: the passes lag behind and swing
-         back, more for a quick flick than for a slow drag. */
-      var sv = { x: rail.scrollLeft, t: 0, v: 0 };
-      rail.addEventListener('scroll', function () {
-        queueRail();
-        var now = clock();
-        var x = rail.scrollLeft;
-        var dt = now - sv.t;
-        if (sv.t && dt > 0 && dt < 220) {
-          var v = (x - sv.x) / dt;
-          var dv = clamp(v - sv.v, -1.8, 1.8);
-          sv.v = v;
-          if (Math.abs(dv) > 0.012) {
-            passes.forEach(function (p) { push(p, -dv * 30); });
-            wake();
-          }
-        } else {
-          sv.v = 0;
-        }
-        sv.x = x;
-        sv.t = now;
-      }, { passive: true });
-
-      function retune() {
-        tune();
-        passes.forEach(function (p) { if (!raf) { p.a = p.rest; p.w = 0; p.b = 0; p.bw = 0; draw(p); } });
-      }
-      window.addEventListener('resize', retune);
-
-      /* On arrival each pass starts a little off-centre and swings to rest. */
-      var start = isNarrow() ? [5, -4, 3.5] : [9, -7, 6];
-      passes.forEach(function (p, i) {
-        p.a = p.rest + Math.min(start[i] || 0, p.hi);
-        draw(p);
-      });
-      wake();
+      look();
     }
 
     paintSlots();
     paintReferral();
     wireDialogs();
     wireFinder();
-    wirePasses();
+    wirePits();
     wireTiers();
 
     if (!motion) return;
