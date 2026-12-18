@@ -1,6 +1,6 @@
 <!--
 Velocity Sim Racing Lounge — Race With Velocity: 2027 Racer Support & Ambassador Program
-  Elementor Custom HTML module  ·  v0.7.0  ·  build 20261217a  ·  DRAFT for review
+  Elementor Custom HTML module  ·  v0.7.1  ·  build 20261218a  ·  DRAFT for review
   Brief: "2027 Velocity Support & Ambassador Programs" (three tiers).
   Copy follows the Canva review of 17 Dec 2026. The tier numbers are internal: nothing a visitor sees
   or hears says Tier 1, 2 or 3. (Class names and data-rwv-tier keep the word; they are not shown.)
@@ -54,7 +54,10 @@ Velocity Sim Racing Lounge — Race With Velocity: 2027 Racer Support & Ambassad
   Compare the programs (dialog): a short summary per program (For, You get, We ask or You need, and
   for Champions the next step), side by side on wide screens and one card per program on phones. It is
   a summary on purpose: each card links to "Full details", the program's section.
-  Champions application: the Apply button opens the application form in place, inside the Champions
+  Champions application: every Champions Apply button opens the Jotform in a new tab, the same as
+  Ambassadors (embed.champions is false, since 18 Dec 2026). The in-place form below is switched off,
+  not removed; setting embed.champions to true brings it back.
+  In-place form (off): the Apply button opens the application form in place, inside the Champions
   section. The form is the existing Jotform in a frame, so it submits to the same place with the same
   fields and file upload. "Open in a new tab" stays beside it. The frame adds "?isIframeEmbed=1" to the
   form address. That is Jotform's own flag for an embedded form: it is the same form, but it reports its
@@ -1865,7 +1868,7 @@ Velocity Sim Racing Lounge — Race With Velocity: 2027 Racer Support & Ambassad
   }
 </style>
 
-<div class="vsl-rwv" data-vsl-config='{"links":{"champions":"https://form.jotform.com/263325679604161","ambassadors":"https://form.jotform.com/263325873731158"},"status":{"champions":"","ambassadors":""},"embed":{"champions":true}}'>
+<div class="vsl-rwv" data-vsl-config='{"links":{"champions":"https://form.jotform.com/263325679604161","ambassadors":"https://form.jotform.com/263325873731158"},"status":{"champions":"","ambassadors":""},"embed":{"champions":false}}'>
   <main id="primary-content">
 
     <!-- Reusable SVG symbols -->
