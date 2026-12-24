@@ -1,6 +1,6 @@
 <!--
 Velocity Sim Racing Lounge — Race With Velocity: 2027 Racer Support & Ambassador Program
-  Elementor Custom HTML module  ·  v0.7.1  ·  build 20261218a  ·  DRAFT for review
+  Elementor Custom HTML module  ·  v0.7.2  ·  build 20261224a  ·  DRAFT for review
   Brief: "2027 Velocity Support & Ambassador Programs" (three tiers).
   Copy follows the Canva review of 17 Dec 2026. The tier numbers are internal: nothing a visitor sees
   or hears says Tier 1, 2 or 3. (Class names and data-rwv-tier keep the word; they are not shown.)
@@ -35,8 +35,8 @@ Velocity Sim Racing Lounge — Race With Velocity: 2027 Racer Support & Ambassad
   headline, who it is for and what you get. Nothing is behind a disclosure. A benefit with a dollar
   figure in the brief carries an "Est. value" chip, and a line under the benefits says an estimate is
   not cash, credit or an allowance.
-  · Champions: "Win with Velocity." with one line under it on what is expected ("Represent Velocity in
-    the paddock and on the grid."), then what we ask, the two next steps and the Apply button.
+  · Champions: "Win with Velocity." with one line under it on what is expected ("Represent Velocity on
+    the grid and in the paddock."), then what we ask, the two next steps and the Apply button.
   · Ambassadors: "Become a Velocity Ambassador.", what we ask, then the Apply button with no heading
     or sentence over it.
   · Drivers: ends on what you get. There is no next step, button or claim instruction.
@@ -124,8 +124,9 @@ Velocity Sim Racing Lounge — Race With Velocity: 2027 Racer Support & Ambassad
     it invites "Velocity superfans" where the brief asks for a 10K+ audience or a leadership position; it lists
     a "Referral program" and "Select media opportunities" and leaves out competitions, the merchandise bag,
     discounts, visitors and the promo code; none of the four commitments is mentioned; "you will be gain".
-  · Champions photo. The podium photo was replaced because it is used on many pages. The replacement is a
-    stand-in from the Media Library. The Google Drive candidates could not be opened in this session.
+  · Champions photo. On 24 Dec 2026 the request was a younger driver in place of the earlier stand-in.
+    This one was chosen from a shortlist. It is a driver at the lounge from the Media Library, not a
+    Velocity Champion or a sanctioned racer. A photo of a real Champion would be better once there is one.
   · Ambassadors photo. The 17 Dec review asked for a photo featuring women guests; this one was chosen
     from a shortlist. The Media Library copy is only 1024 px wide, so it can look soft on a large
     high-density screen. A larger original would fix that.
@@ -133,7 +134,8 @@ Velocity Sim Racing Lounge — Race With Velocity: 2027 Racer Support & Ambassad
   ── ASSET ──
   Photos are existing Media Library files, each offered in two to four sizes (srcset).
   · Hero: Velocity_610Launch_QUITNGUYEN_DSCF3105 (768, 1024, 1536 and the 2000 px original).
-  · Champions: Dedicated_Sims (768, 1024, 1536). Stand-in, see CONFIRM.
+  · Champions: FOHVelocity-62 (768, 1024, 1536). A driver in a white cap seen from above, hands on the
+    wheel. Also used on the Father's Day bundles page. See CONFIRM.
   · Ambassadors: velocity-group-events-birthdays (768 and the 1024 px original). Three guests at the bar
     beside the Paddock Suite. Also used on the Parties and Events pages.
   · Drivers: Pro-card-photo (768, 1024, 1536).
@@ -810,6 +812,8 @@ Velocity Sim Racing Lounge — Race With Velocity: 2027 Racer Support & Ambassad
   }
   .vsl-rwv-story--light .vsl-rwv-story__media { border-color: rgba(41,56,147,0.14); box-shadow: 0 26px 54px -26px rgba(16,24,43,0.5); }
   .vsl-rwv-story__media img { display: block; position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: 62% 50%; }
+  /* Champions: keep the driver and his hands on the wheel inside the portrait crop. */
+  .vsl-rwv-story[data-rwv-tier="champions"] .vsl-rwv-story__media img { object-position: 14% 50%; }
   /* Ambassadors: keep all three faces at the bar inside the portrait crop. */
   .vsl-rwv-story[data-rwv-tier="ambassadors"] .vsl-rwv-story__media img { object-position: 48% 50%; }
   /* Finish line along the foot of each photo. */
@@ -1982,11 +1986,11 @@ Velocity Sim Racing Lounge — Race With Velocity: 2027 Racer Support & Ambassad
         <p class="vsl-rwv-tierhead" aria-hidden="true" data-rwv-reveal="rise"><span class="vsl-rwv-tierhead__plate"><span class="vsl-rwv-hide-sm">Velocity </span>Champions</span><span class="vsl-rwv-sectors vsl-rwv-sectors--lg"><span class="is-on"></span><span></span><span></span></span></p>
         <div class="vsl-rwv-story__layout">
           <figure class="vsl-rwv-story__media" data-rwv-reveal="left">
-            <img src="https://velocitysimlounge.com/wp-content/uploads/2026/04/Dedicated_Sims-1536x1024.webp" srcset="https://velocitysimlounge.com/wp-content/uploads/2026/04/Dedicated_Sims-768x512.webp 768w, https://velocitysimlounge.com/wp-content/uploads/2026/04/Dedicated_Sims-1024x683.webp 1024w, https://velocitysimlounge.com/wp-content/uploads/2026/04/Dedicated_Sims-1536x1024.webp 1536w" sizes="(max-width: 980px) 100vw, 42vw" alt="Drivers wearing headsets race side by side in simulators at Velocity Sim Racing Lounge" width="1536" height="1024" loading="lazy" decoding="async">
+            <img src="https://velocitysimlounge.com/wp-content/uploads/2026/06/FOHVelocity-62-1536x1024.webp" srcset="https://velocitysimlounge.com/wp-content/uploads/2026/06/FOHVelocity-62-768x512.webp 768w, https://velocitysimlounge.com/wp-content/uploads/2026/06/FOHVelocity-62-1024x683.webp 1024w, https://velocitysimlounge.com/wp-content/uploads/2026/06/FOHVelocity-62-1536x1024.webp 1536w" sizes="(max-width: 980px) 100vw, 42vw" alt="A driver in a white cap and headset, seen from above, grips the wheel of a simulator with a race track on the curved screen at Velocity Sim Racing Lounge" width="1536" height="1024" loading="lazy" decoding="async">
           </figure>
           <div class="vsl-rwv-story__copy" data-rwv-reveal="rise">
             <h2 class="vsl-rwv-story__title" id="rwv-champions-title"><span class="vsl-rwv-sr">Velocity Champions: </span>Win with <em>Velocity.</em></h2>
-            <p class="vsl-rwv-story__lead">Represent Velocity in the paddock and on the grid.</p>
+            <p class="vsl-rwv-story__lead">Represent Velocity on the grid and in the paddock.</p>
 
             <h3 class="vsl-rwv-label">Who it&rsquo;s for</h3>
             <p class="vsl-rwv-story__who"><strong>Active racers</strong> in karting, cars or motorcycles, at regional to national level. Your series must be an <strong>officially recognized, sanctioned racing series</strong>.</p>
