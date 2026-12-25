@@ -4,7 +4,13 @@
   var REPLICA_PAGES = {
     home: { title: "Home", modulePath: "../Home/velocity-home-elementor.html" },
     about: { title: "About", modulePath: "../About : How it Works Page_files/velocity-about-how-it-works-elementor.html" },
-    "book-now": { title: "Book Now", modulePath: "../Book Now/velocity-book-now-elementor.html" },
+    /* Booking journey trial, staging only. Book Now shows the staging module in
+       "Book Now/staging/" (paths by group size, updated product cards). The page that
+       gets pasted into the live site is unchanged and stays viewable at
+       ?p=book-now-current. To go back, point "book-now" at the -elementor file again.
+       Same for Dallas below. */
+    "book-now": { title: "Book Now", modulePath: "../Book Now/staging/velocity-book-now-journey.html" },
+    "book-now-current": { title: "Book Now (current live page)", modulePath: "../Book Now/velocity-book-now-elementor.html" },
     contact: { title: "Contact", modulePath: "../Contact/velocity-contact-elementor.html" },
     "corporate-events": { title: "Corporate Events", modulePath: "../Corporate Events/velocity-corporate-events-elementor.html" },
     "food-drink": { title: "Food & Drink", modulePath: "../Food & Drink/velocity-food-drink-elementor.html" },
@@ -33,7 +39,8 @@
     "promotions": { title: "Promotions", modulePath: "../Promotions/velocity-promotions-elementor.html" },
     "buyout": { title: "Full Venue Buyout", modulePath: "../Buyout/velocity-buyout-elementor.html" },
     "dallas-home": { title: "Dallas Home", modulePath: "../Dallas/Home/velocity-home-elementor.html" },
-    "dallas-book-now": { title: "Dallas Book Now", modulePath: "../Dallas/Book Now/velocity-book-now-elementor.html" },
+    "dallas-book-now": { title: "Dallas Book Now", modulePath: "../Dallas/Book Now/staging/velocity-book-now-journey.html" },
+    "dallas-book-now-current": { title: "Dallas Book Now (current live page)", modulePath: "../Dallas/Book Now/velocity-book-now-elementor.html" },
     "dallas-contact": { title: "Dallas Contact", modulePath: "../Dallas/Contact/velocity-contact-elementor.html" },
     "dallas-corporate-events": { title: "Dallas Corporate Events", modulePath: "../Dallas/Corporate Events/velocity-corporate-events-elementor.html" },
     "dallas-food-drink": { title: "Dallas Food & Drink", modulePath: "../Dallas/Food & Drink/velocity-food-drink-elementor.html" },
@@ -158,7 +165,8 @@
       PRACTICE_BOOKING_BASE = window.localStorage.getItem("vsl-members-base").replace(/\/+$/, "") + "/reserve/test/";
     }
   } catch (e) {}
-  var PRACTICE_BOOKING_PAGES = { "book-now": true };
+  /* "book-now-current" is the comparison copy of the live page; it keeps the practice lounge too. */
+  var PRACTICE_BOOKING_PAGES = { "book-now": true, "book-now-current": true };
   var PRACTICE_BOOKING_RACES = {
     "/book/grand-prix-approx-30-mins/1": "quick-race",
     "/book/double-race-approx-60-mins/2": "double-race",
@@ -1143,6 +1151,7 @@
     home: "home",
     about: "about",
     "book-now": "book-now",
+    "book-now-current": "book-now",
     contact: "contact",
     "food-drink": "food-and-drink",
     ignition: "ignition",
@@ -1166,6 +1175,7 @@
     buyout: "buyout",
     "dallas-home": "home",
     "dallas-book-now": "book-now",
+    "dallas-book-now-current": "book-now",
     "dallas-contact": "contact",
     "dallas-food-drink": "food-and-drink",
     "dallas-parties-events": "group-events",
@@ -1733,7 +1743,8 @@
       "<h1>Velocity Staging Site</h1>" +
       "<p>This staging build mirrors your current modules and navbar for review/testing.</p>" +
       '<ul class="vsl-local-grid">' +
-      '<li><a href="index.html?p=book-now">Book Now</a></li>' +
+      '<li><a href="index.html?p=book-now">Book Now (booking journey trial)</a></li>' +
+      '<li><a href="index.html?p=book-now-current">Book Now (current live page)</a></li>' +
       '<li><a href="index.html?p=about">About / How It Works</a></li>' +
       '<li><a href="index.html?p=food-drink">Food &amp; Drink</a></li>' +
       '<li><a href="index.html?p=menu-2025">Menu 2025</a></li>' +
@@ -1761,7 +1772,8 @@
       "<h2>Dallas pages</h2>" +
       '<ul class="vsl-local-grid">' +
       '<li><a href="index.html?p=dallas-home">Dallas Home</a></li>' +
-      '<li><a href="index.html?p=dallas-book-now">Dallas Book Now</a></li>' +
+      '<li><a href="index.html?p=dallas-book-now">Dallas Book Now (booking journey trial)</a></li>' +
+      '<li><a href="index.html?p=dallas-book-now-current">Dallas Book Now (current live page)</a></li>' +
       '<li><a href="index.html?p=dallas-contact">Dallas Contact</a></li>' +
       '<li><a href="index.html?p=dallas-party-packs">Dallas Party Packs</a></li>' +
       '<li><a href="index.html?p=dallas-parties-events">Dallas Group Events</a></li>' +
