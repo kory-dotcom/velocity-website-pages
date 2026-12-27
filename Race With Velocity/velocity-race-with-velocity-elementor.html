@@ -1,31 +1,32 @@
 <!--
-Velocity Sim Racing Lounge — Race With Velocity: 2027 Racer Support & Ambassador Program
-  Elementor Custom HTML module  ·  v0.7.2  ·  build 20261224a  ·  DRAFT for review
-  Brief: "2027 Velocity Support & Ambassador Programs" (three tiers).
-  Copy follows the Canva review of 17 Dec 2026. The tier numbers are internal: nothing a visitor sees
-  or hears says Tier 1, 2 or 3. (Class names and data-rwv-tier keep the word; they are not shown.)
-  Not on WordPress. Do not paste until the CONFIRM list below is answered.
+Velocity Sim Racing Lounge — Race With Velocity: 2027 Racer Support Program
+  Elementor Custom HTML module  ·  v0.9.0  ·  build 20261227b
+  First published 24 Dec 2026 at /race-with-velocity-2027/. At /race-with-velocity/ since 27 Dec 2026.
+  The Ambassadors program has its own page since v0.8.0 (27 Dec 2026):
+  Ambassadors/velocity-ambassadors-elementor.html, for /ambassadors/.
+  This comment is part of the public page source. Open questions and launch notes are kept in the
+  repo beside this file (LAUNCH-NOTES.md), not here.
 
-  ── Built from (made with the /newpage skill) ──
+  ── Built from ──
   Page shell, hero frame, buttons, scroll motion ... Winter Promotions/velocity-winter-elementor.html
-  New here: three pit garages in the hero with roller doors, sector bars, the
-  three photo-led program sections, the program finder and the program
+  New here: two pit garages in the hero with roller doors, sector bars, the
+  two photo-led program sections, the program finder and the program
   comparison (both open as dialogs), the Champions application that opens in place.
 
   ── SEO Handoff ──
-  Meta title:    Race With Velocity 2027 | Champions, Ambassadors & Drivers
-  Meta desc:     Velocity's 2027 programs: unlimited sim racing for active racers, a Pro membership for creators and community leaders, 25% off walk-ins for license holders.
-  Canonical:     https://velocitysimlounge.com/race-with-velocity-2027/
+  Meta title:    Race With Velocity 2027 | Champions & Drivers Programs
+  Meta desc:     Velocity's 2027 racer support: a season-long training center with unlimited sim racing for active racers, and 25% off walk-ins for license holders.
+  Canonical:     https://velocitysimlounge.com/race-with-velocity/
   OG image:      https://velocitysimlounge.com/wp-content/uploads/2026/04/Velocity_610Launch_QUITNGUYEN_DSCF3105-1536x1024.webp
-  Robots:        noindex, nofollow until the programs are announced. Then index, follow.
+  Robots:        index, follow.
   Schema:        None in this widget.
 
   ── How it works ──
   One URL for every lounge. The page has no lounge control, names no city, and never reads or writes the navbar city.
-  Hero: three pit garages stand side by side on a pit lane, one per program, like a paddock. Each garage
+  Hero: two pit garages stand side by side on a pit lane, one per program, like a paddock. Each garage
   is one link to its program section. On narrow screens the row swipes sideways, garage to garage. Over
   each opening is a board in the program's colour with the program name: Champions gold with navy
-  type, Ambassadors red to magenta with white type, Drivers silver with navy type. Inside, lit in
+  type, Drivers silver with navy type. Inside, lit in
   that colour, are who it is for, "You get" and the main benefit, and "See program", in white on navy.
   The Velocity swoosh is on the back wall (the brand file in Deliverables/V Swoosh, same shape and
   proportions, bleeding off the left edge). The roller door is painted in the program's colour and sits
@@ -36,26 +37,32 @@ Velocity Sim Racing Lounge — Race With Velocity: 2027 Racer Support & Ambassad
   figure in the brief carries an "Est. value" chip, and a line under the benefits says an estimate is
   not cash, credit or an allowance.
   · Champions: "Win with Velocity." with one line under it on what is expected ("Represent Velocity on
-    the grid and in the paddock."), then what we ask, the two next steps and the Apply button.
-  · Ambassadors: "Become a Velocity Ambassador.", what we ask, then the Apply button with no heading
-    or sentence over it.
+    the grid and in the paddock."), then a panel in the program's colour, "What the program is for":
+    it is Velocity's support program for active racers, Velocity becomes the racer's training center
+    for the season, and what that includes. Then who it is for, what you get, what we ask, the two
+    next steps and the Apply button.
   · Drivers: ends on what you get. There is no next step, button or claim instruction.
-  Where two things qualify (the two Ambassador routes, the Drivers license or registration) they are two
-  cards with "or" between them.
-  The Ambassadors Pro membership links to the public membership page for what the Pro plan includes today.
-  The page does not list those entitlements itself (see CONFIRM).
-  Program bar: three links (Champions, Ambassadors, Drivers) that stay under the navbar while the
-  programs are on screen. The program being read is filled with its colour. It sits below
-  --vsl-navbar-height, which the navbar publishes. Without JavaScript it is three plain jump links.
+  Where two things qualify (the Drivers license or registration) they are two cards with "or" between them.
+  Colour (v0.9.0): the page alternates dark and light so it is not one run of blue. The hero is a
+  photo under a navy scrim, Champions is a light paper section with navy text and white cards, and
+  Drivers is plain navy with a warm corner light. On the light section the program's colour is only
+  ever a fill (name plate, chips, icon discs, the stroke under the headline), never the colour of
+  text. Body text is near white on dark and dark ink on light.
+  Program bar: two links (Champions, Drivers) that stay at the top of the window while
+  the programs are on screen. The program being read is filled with its colour. The script measures
+  what the site keeps pinned above it (--rw-pin) instead of assuming the navbar is: on the live site
+  the navbar scrolls away, so the bar sits at the very top on phones and right under the Book Now tab
+  on wide screens; in the staging preview the navbar stays, so the bar sits under it.
+  Without JavaScript it is two plain jump links pinned to the top of the window.
   The page ends on the Drivers section. There is no closing section.
-  Program finder (dialog): three checkboxes. Every ticked program shows. Champions and Ambassadors
-  carry their Apply button; Drivers links to its section. The first ticked, in page order, is tagged
+  Program finder (dialog): two checkboxes. Every ticked program shows. Champions
+  carries its Apply button; Drivers links to its section. The first ticked, in page order, is tagged
   "Best match", the others "Also fits".
   Compare the programs (dialog): a short summary per program (For, You get, We ask or You need, and
   for Champions the next step), side by side on wide screens and one card per program on phones. It is
   a summary on purpose: each card links to "Full details", the program's section.
-  Champions application: every Champions Apply button opens the Jotform in a new tab, the same as
-  Ambassadors (embed.champions is false, since 18 Dec 2026). The in-place form below is switched off,
+  Champions application: every Champions Apply button opens the Jotform in a new tab
+  (embed.champions is false, since 18 Dec 2026). The in-place form below is switched off,
   not removed; setting embed.champions to true brings it back.
   In-place form (off): the Apply button opens the application form in place, inside the Champions
   section. The form is the existing Jotform in a frame, so it submits to the same place with the same
@@ -71,7 +78,7 @@ Velocity Sim Racing Lounge — Race With Velocity: 2027 Racer Support & Ambassad
   reports, so nothing is cut off and the margin under the form matches the one above it. If the form
   never reports a height within 4 seconds of loading, it is loaded again in a frame that can scroll.
   Without JavaScript: the dialogs and the in-place form are not offered. Every Apply button is a plain
-  link to the form, and all three program sections are on the page in full.
+  link to the form, and both program sections are on the page in full.
 
   ── Motion (decoration only; every fact is in the markup without it) ──
   · The garage doors start shut and roll up once a garage is in view (more than half of it inside the
@@ -85,59 +92,15 @@ Velocity Sim Racing Lounge — Race With Velocity: 2027 Racer Support & Ambassad
 
   ── Config (data-vsl-config on .vsl-rwv) ──
   links.champions     Application form (https). Empty: every Champions button reads "Applications open soon".
-  links.ambassadors   Application form (https). Empty: every Ambassadors button reads "Applications open soon".
-  status.<program>    "closed" disables that program's buttons ("Applications closed"). Champions and Ambassadors only.
+  status.champions    "closed" disables the Champions buttons ("Applications closed").
   embed.champions     true: Apply opens the form in place. false: Apply opens the form in a new tab.
   Drivers has no link, status or button.
-
-  ── CONFIRM before launch ──
-  · Page address. The brief shows /race-with-velocity-2027 as the text and /race-with-us as the link. Neither exists yet. This draft uses /race-with-velocity-2027/.
-  · Page name. The hero now reads "2027 Racer Support & Ambassador Program". The staging router title and the README row still use "2027 Support & Ambassador Programs".
-  · Taken off the page in the 17 Dec review: Champions marketing opportunities, the unique 10% promo code for Champions and for Ambassadors (Ambassadors: "for now"), and every mention of earning on bookings. All are in the brief. Before any of them returns, confirm the rates, which bookings count, how earnings are paid, and that the 10% is settled.
-  · Estimated values. The brief writes "($10,000 value)" and so on. The page labels each "Est. value" and says it is Velocity's estimate, not cash, credit or a spending allowance. Confirm that reading, above all for Champions merchandise ($1,000): an estimate, or a limit on what can be taken?
-  · Champions unlimited racing. The page says "Race on Velocity's simulators all season long. Velocity is now your training center." Not in the brief: which simulators, which days and hours, how sessions are booked, which lounge, and whether the racer's team is included (the brief mentions "these racers and their teams" as a goal only, so the page does not promise it).
-  · Champions merchandise. "Select Velocity merchandise, free throughout the season" is all the brief gives. Which items and how often are not stated.
-  · Champions competitions and Pro coaching. Which competitions are free, and how drivers are chosen for coaching, are not in the brief.
-  · Champions selection. The page says "Only a select few will be chosen" (the review's words). How many is not stated.
-  · Ambassadors Pro membership. The page says "Velocity Pro Members get monthly races and exclusive benefits" (the review's words; the public membership page also says monthly races) and links to the plan. That page (read 16 Dec 2026) is one page for Houston and Dallas. Pro there is $169 a month and is tied to the home location picked at joining. The brief plans new membership tiers for these programs, so it is not confirmed that an Ambassador's membership carries today's Pro entitlements, or how the home location is chosen.
-  · Ambassadors merchandise bag, special discounts and visitors. The brief gives no contents for the bag, no list of the discounts, and no scope for the 10% visitor discount. With the promo code off the page, nothing says how a visitor gets the 10%.
-  · Drivers claim. No form exists. The review took out the next step and "Sign-up details coming soon", so the section ends on the benefit. It says "Bring your receipt of registration" (the review's words) and, by request, gives no place or step. Confirm how a Driver claims the discount and how the license or receipt is checked, and brief the front desk.
-  · Drivers discount. Written as "25% off bookings, walk-ins only", the brief's words. Confirm what it covers (rigs, food, events) and whether it combines with other offers.
-  · Lounges. The brief names no lounge. The page says "Velocity Sim Racing Lounge" and no city.
-  · Season dates. The page says "2027 season" and no start or end date.
-  · Dollar values are the brief's: $10,000, $1,000, $1,000 (Champions), $2,000, $1,000 (Ambassadors). No totals are shown.
-  · Porsche Club of America is named as the brief's example of an automotive community. Confirm it may be named.
-  · Ambassadors: the brief says "must apply" and no more. The page now carries only the button "Apply to become an Ambassador". Confirm what happens after an application is sent.
-  · Ambassadors routes. The brief gives two: social media influencers with audiences of 10K+, and non-influencers in an official leadership position within an automotive community. The page shows them as Route 1 or Route 2. Which platforms count toward 10K, and which communities count, are not in the brief.
-  · Drivers: the brief says "active license and/or receipt of registration". The page shows the two with "or" between them under "you need one of these". It writes "HPDE" (the review) where the brief has "HPE".
-  · No age, residency or other eligibility rule was in the brief, so the page states none.
-  · Whether one person can hold two programs is not in the brief. The finder says "Also fits" and makes no promise.
-  · Application forms. Both open and submit to Jotform. Flagged for separate review; the forms were not
-    changed. Both still list a "Referral program" and media opportunities, which the page no longer
-    mentions after the 17 Dec review. Their copy does not match the brief either:
-    Champions form: browser title "Clone of Velocity Dallas Members RSVP"; a sub-heading reads "2027 entries
-    velocity ambassador program"; it says "at every level from gokarting to the national series" where the
-    brief says regional to national in a sanctioned series; it lists a "Referral program" and a "Media night"
-    and leaves out merchandise, competitions and the promo code; the resume upload is optional; no interview
-    is mentioned; "you will be gain".
-    Ambassadors form: browser title "Clone of VELOCITY CHAMPIONS PROGRAM"; tagline "FOR RACERS. BY RACERS.";
-    it invites "Velocity superfans" where the brief asks for a 10K+ audience or a leadership position; it lists
-    a "Referral program" and "Select media opportunities" and leaves out competitions, the merchandise bag,
-    discounts, visitors and the promo code; none of the four commitments is mentioned; "you will be gain".
-  · Champions photo. On 24 Dec 2026 the request was a younger driver in place of the earlier stand-in.
-    This one was chosen from a shortlist. It is a driver at the lounge from the Media Library, not a
-    Velocity Champion or a sanctioned racer. A photo of a real Champion would be better once there is one.
-  · Ambassadors photo. The 17 Dec review asked for a photo featuring women guests; this one was chosen
-    from a shortlist. The Media Library copy is only 1024 px wide, so it can look soft on a large
-    high-density screen. A larger original would fix that.
 
   ── ASSET ──
   Photos are existing Media Library files, each offered in two to four sizes (srcset).
   · Hero: Velocity_610Launch_QUITNGUYEN_DSCF3105 (768, 1024, 1536 and the 2000 px original).
   · Champions: FOHVelocity-62 (768, 1024, 1536). A driver in a white cap seen from above, hands on the
-    wheel. Also used on the Father's Day bundles page. See CONFIRM.
-  · Ambassadors: velocity-group-events-birthdays (768 and the 1024 px original). Three guests at the bar
-    beside the Paddock Suite. Also used on the Parties and Events pages.
+    wheel. Also used on the Father's Day bundles page.
   · Drivers: Pro-card-photo (768, 1024, 1536).
 -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -165,8 +128,8 @@ Velocity Sim Racing Lounge — Race With Velocity: 2027 Racer Support & Ambassad
     --slate-violet: #5F5782;
     --ink: #393452;
     --muted: #574E76;
-    /* Each program has a brand colour: Champions yellow, Ambassadors magenta,
-       Drivers circuit white. Set per element with data-rwv-tier. */
+    /* Each program has a brand colour: Champions yellow, Drivers circuit
+       white. Set per element with data-rwv-tier. */
     --tier: var(--yellow);
     --tier-rgb: 253, 199, 12;
     --tier-ink: var(--navy);
@@ -179,6 +142,9 @@ Velocity Sim Racing Lounge — Race With Velocity: 2027 Racer Support & Ambassad
     --vsl-hero-finish: url("https://velocitysimlounge.com/wp-content/uploads/2026/03/Finish-LineAsset-179@300x.png");
     --vsl-hero-finish-h: clamp(16px, 2.8vw + 9px, 39px);
     --rw-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+    /* Height of whatever the site keeps pinned to the top of the window while
+       the page is scrolled. The script measures it; 0 means nothing is pinned. */
+    --rw-pin: 0px;
 
     font-family: var(--font-body);
     color: var(--navy);
@@ -258,7 +224,6 @@ Velocity Sim Racing Lounge — Race With Velocity: 2027 Racer Support & Ambassad
   }
 
   .vsl-rwv [data-rwv-tier="champions"] { --tier: var(--yellow); --tier-rgb: 253, 199, 12; --tier-ink: var(--navy); --title-accent: var(--yellow); }
-  .vsl-rwv [data-rwv-tier="ambassadors"] { --tier: var(--magenta); --tier-rgb: 238, 38, 95; --tier-ink: #fff; --title-accent: var(--magenta); }
   .vsl-rwv [data-rwv-tier="drivers"] { --tier: var(--circuit-white); --tier-rgb: 234, 234, 234; --tier-ink: var(--navy); --title-accent: var(--yellow); }
 
   .vsl-rwv-sr {
@@ -374,7 +339,7 @@ Velocity Sim Racing Lounge — Race With Velocity: 2027 Racer Support & Ambassad
   .vsl-rwv .vsl-rwv-link:focus-visible { outline: 3px solid var(--focus); outline-offset: 4px; }
   .vsl-rwv-link svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
 
-  /* ── Sector bars: three segments, one per program ────────────────────── */
+  /* ── Sector bars: two segments, one per program ──────────────────────── */
   .vsl-rwv-sectors { display: inline-flex; gap: 5px; vertical-align: middle; }
   .vsl-rwv-sectors span {
     display: block;
@@ -386,10 +351,8 @@ Velocity Sim Racing Lounge — Race With Velocity: 2027 Racer Support & Ambassad
     transition: background-color 0.3s ease, box-shadow 0.3s ease;
   }
   .vsl-rwv-sectors span:nth-child(2) { --rw-n: 1; }
-  .vsl-rwv-sectors span:nth-child(3) { --rw-n: 2; }
   .vsl-rwv-sectors span.is-on:nth-child(1) { background: var(--yellow); box-shadow: 0 0 12px rgba(253,199,12,0.5); }
-  .vsl-rwv-sectors span.is-on:nth-child(2) { background: var(--magenta); box-shadow: 0 0 12px rgba(238,38,95,0.5); }
-  .vsl-rwv-sectors span.is-on:nth-child(3) { background: var(--circuit-white); box-shadow: 0 0 12px rgba(234,234,234,0.45); }
+  .vsl-rwv-sectors span.is-on:nth-child(2) { background: var(--circuit-white); box-shadow: 0 0 12px rgba(234,234,234,0.45); }
   .vsl-rwv-sectors--hero { display: flex; gap: 7px; margin: 0 0 16px; }
   .vsl-rwv-sectors--hero span { width: clamp(44px, 6vw, 76px); height: 10px; }
   .vsl-rwv-sectors--lg span { width: 38px; height: 9px; }
@@ -440,7 +403,7 @@ Velocity Sim Racing Lounge — Race With Velocity: 2027 Racer Support & Ambassad
     z-index: 1;
     pointer-events: none;
     background:
-      linear-gradient(90deg, rgba(16,24,43,0.95) 0%, rgba(16,24,43,0.82) 30%, rgba(16,24,43,0.3) 58%, rgba(16,24,43,0.18) 100%),
+      linear-gradient(90deg, rgba(16,24,43,0.97) 0%, rgba(16,24,43,0.9) 34%, rgba(16,24,43,0.4) 60%, rgba(16,24,43,0.2) 100%),
       linear-gradient(180deg, rgba(16,24,43,0.35) 0%, rgba(16,24,43,0) 30%, rgba(16,24,43,0) 62%, rgba(16,24,43,0.92) 100%);
   }
   .vsl-rwv-hero__inner {
@@ -487,28 +450,29 @@ Velocity Sim Racing Lounge — Race With Velocity: 2027 Racer Support & Ambassad
   }
   .vsl-rwv-hero__sub {
     margin: 0 0 1.35rem;
-    font-size: clamp(1.125rem, 1rem + 0.45vw, 1.3rem);
+    font-size: clamp(1.1875rem, 1.05rem + 0.45vw, 1.375rem);
     font-weight: 500;
     line-height: 1.45;
-    color: rgba(234,234,234,0.94);
+    color: #fff;
+    text-shadow: 0 1px 14px rgba(16,24,43,0.85);
     max-width: 30em;
     text-wrap: pretty;
   }
   .vsl-rwv-hero__actions { display: flex; flex-wrap: wrap; gap: 12px 14px; align-items: center; }
 
-  /* Hero garages: three pit garages side by side on a pit lane, one per
+  /* Hero garages: two pit garages side by side on a pit lane, one per
      program, like walking down a paddock. Each garage is a link to its
-     section. Over the opening is the board in the program's colour (tier
-     and name). Inside are who it is for and the main benefit, lit in that
+     section. Over the opening is the board in the program's colour with
+     its name. Inside are who it is for and the main benefit, lit in that
      colour, with the Velocity swoosh on the back wall. The roller door,
-     painted in the program's colour with its number, is rolled up under
-     the board. With the script the doors start shut and roll up as each
-     garage comes into view; without it they are simply open. */
+     painted in the program's colour, is rolled up under the board. With
+     the script the doors start shut and roll up as each garage comes into
+     view; without it they are simply open. */
   .vsl-rwv-hero__visual { position: relative; align-self: center; min-width: 0; }
   .vsl-rwv-pits {
     position: relative;
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 12px;
     align-items: stretch;
     margin: 0;
@@ -531,7 +495,6 @@ Velocity Sim Racing Lounge — Race With Velocity: 2027 Racer Support & Ambassad
   }
   .vsl-rwv-bay { position: relative; display: flex; min-width: 0; }
   .vsl-rwv-bay:nth-child(2) { --rw-n: 1; }
-  .vsl-rwv-bay:nth-child(3) { --rw-n: 2; }
   /* One garage: wall, board, opening, and the strip of pit lane in front. */
   .vsl-rwv .vsl-rwv-bay__link {
     position: relative;
@@ -569,12 +532,6 @@ Velocity Sim Racing Lounge — Race With Velocity: 2027 Racer Support & Ambassad
     line-height: 1;
     color: var(--tier-ink);
   }
-  .vsl-rwv-bay[data-rwv-tier="ambassadors"] .vsl-rwv-bay__board {
-    background-color: var(--red);
-    background-image:
-      repeating-linear-gradient(118deg, rgba(16,24,43,0.07) 0 2px, rgba(16,24,43,0) 2px 9px),
-      linear-gradient(100deg, #D22026 0%, #EE265F 100%);
-  }
   .vsl-rwv-bay__name {
     font-size: clamp(1.2rem, 0.35rem + 1.35vw, 1.8rem);
     letter-spacing: 0.02em;
@@ -592,7 +549,7 @@ Velocity Sim Racing Lounge — Race With Velocity: 2027 Racer Support & Ambassad
       linear-gradient(rgba(var(--tier-rgb), 0.95), rgba(var(--tier-rgb), 0.95)),
       linear-gradient(0deg, rgba(234,234,234,0.09) 0%, rgba(234,234,234,0) 24%),
       radial-gradient(ellipse 100% 64% at 50% 0%, rgba(var(--tier-rgb), 0.3) 0%, rgba(var(--tier-rgb), 0) 76%),
-      linear-gradient(180deg, #191B4D 0%, #10182B 80%);
+      linear-gradient(180deg, #1C2233 0%, #0E1424 80%);
     /* The first layer is the strip light on the ceiling, just under the door. */
     background-size: 52% 3px, auto, auto, auto;
     background-position: 50% 37px, 0 0, 0 0, 0 0;
@@ -643,7 +600,7 @@ Velocity Sim Racing Lounge — Race With Velocity: 2027 Racer Support & Ambassad
     min-width: 0;
     padding: 52px 14px 10px;
   }
-  .vsl-rwv-bay__for { font-size: 1rem; line-height: 1.3; color: rgba(234,234,234,0.94); }
+  .vsl-rwv-bay__for { font-size: 1.0625rem; font-weight: 500; line-height: 1.3; color: #fff; text-shadow: 0 1px 6px rgba(16,24,43,0.9); }
   .vsl-rwv-bay__perk {
     margin-top: auto;
     padding-top: 10px;
@@ -665,7 +622,7 @@ Velocity Sim Racing Lounge — Race With Velocity: 2027 Racer Support & Ambassad
     font-size: 0.95rem;
     letter-spacing: 0.16em;
     line-height: 1.2;
-    color: rgba(234,234,234,0.86);
+    color: rgba(255,255,255,0.94);
   }
   .vsl-rwv-bay__label::before {
     content: '';
@@ -704,13 +661,6 @@ Velocity Sim Racing Lounge — Race With Velocity: 2027 Racer Support & Ambassad
       repeating-linear-gradient(180deg, rgba(16,24,43,0) 0 12px, rgba(16,24,43,0.2) 12px 14px);
     transform: translateY(calc(-100% + 30px));
     pointer-events: none;
-  }
-  .vsl-rwv-bay[data-rwv-tier="ambassadors"] .vsl-rwv-bay__door {
-    background-color: var(--red);
-    background-image:
-      linear-gradient(180deg, rgba(16,24,43,0.3) 0%, rgba(16,24,43,0) 36%),
-      repeating-linear-gradient(180deg, rgba(16,24,43,0) 0 12px, rgba(16,24,43,0.2) 12px 14px),
-      linear-gradient(100deg, #D22026 0%, #EE265F 100%);
   }
   .vsl-rwv-bay__door::before {
     content: '';
@@ -779,14 +729,16 @@ Velocity Sim Racing Lounge — Race With Velocity: 2027 Racer Support & Ambassad
     position: absolute;
     inset: 0;
     pointer-events: none;
+    /* Dark sections: plain navy, warmed by magenta light from the top corner
+       and a few slanted lanes. No blue wash. */
     background:
-      radial-gradient(ellipse 50% 42% at 96% 0%, rgba(41,56,147,0.38) 0%, transparent 65%),
-      radial-gradient(ellipse 45% 40% at 0% 100%, rgba(41,56,147,0.34) 0%, transparent 70%);
+      radial-gradient(ellipse 52% 48% at 100% 0%, rgba(238,38,95,0.2) 0%, rgba(238,38,95,0) 68%),
+      repeating-linear-gradient(112deg, rgba(234,234,234,0.03) 0 2px, rgba(234,234,234,0) 2px 86px);
   }
+  /* Light sections: near-white paper with navy text, the easiest to read.
+     The long program section uses it, so the page is not one run of blue. */
   .vsl-rwv-story--light { --focus: var(--blue); background: #F4F5F9; color: var(--navy); }
-  .vsl-rwv-story--light::before { display: none; }
-  .vsl-rwv-story--indigo { background: linear-gradient(160deg, var(--deep-indigo) 0%, var(--blue) 170%); }
-  .vsl-rwv-story--indigo::before { display: none; }
+  .vsl-rwv-story--light::before { background: repeating-linear-gradient(112deg, rgba(16,24,43,0.035) 0 2px, rgba(16,24,43,0) 2px 86px); }
   .vsl-rwv-story__layout {
     display: grid;
     grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
@@ -799,10 +751,10 @@ Velocity Sim Racing Lounge — Race With Velocity: 2027 Racer Support & Ambassad
   .vsl-rwv-story__media {
     position: -webkit-sticky;
     position: sticky;
-    top: calc(var(--vsl-navbar-height, 72px) + 78px);
+    top: calc(var(--rw-pin) + 78px);
     align-self: start;
     aspect-ratio: 4 / 5;
-    max-height: min(640px, calc(100vh - var(--vsl-navbar-height, 72px) - 110px));
+    max-height: min(640px, calc(100vh - var(--rw-pin) - 110px));
     width: 100%;
     border-radius: 20px;
     overflow: hidden;
@@ -810,12 +762,10 @@ Velocity Sim Racing Lounge — Race With Velocity: 2027 Racer Support & Ambassad
     box-shadow: 0 26px 60px -20px rgba(0,0,0,0.55);
     background: var(--navy);
   }
-  .vsl-rwv-story--light .vsl-rwv-story__media { border-color: rgba(41,56,147,0.14); box-shadow: 0 26px 54px -26px rgba(16,24,43,0.5); }
+  .vsl-rwv-story--light .vsl-rwv-story__media { border-color: rgba(16,24,43,0.14); box-shadow: 0 26px 54px -26px rgba(16,24,43,0.5); }
   .vsl-rwv-story__media img { display: block; position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: 62% 50%; }
   /* Champions: keep the driver and his hands on the wheel inside the portrait crop. */
   .vsl-rwv-story[data-rwv-tier="champions"] .vsl-rwv-story__media img { object-position: 14% 50%; }
-  /* Ambassadors: keep all three faces at the bar inside the portrait crop. */
-  .vsl-rwv-story[data-rwv-tier="ambassadors"] .vsl-rwv-story__media img { object-position: 48% 50%; }
   /* Finish line along the foot of each photo. */
   .vsl-rwv-story__media::after {
     content: '';
@@ -856,22 +806,34 @@ Velocity Sim Racing Lounge — Race With Velocity: 2027 Racer Support & Ambassad
   .vsl-rwv-tierhead .vsl-rwv-sectors { margin-left: auto; }
   .vsl-rwv-story--light .vsl-rwv-sectors span:not(.is-on) { background: rgba(16,24,43,0.16); }
 
-  /* Program bar: stays under the navbar while the programs are on screen.
+  /* Program bar: stays at the top of the window while the programs are on
+     screen, right under whatever the site keeps pinned there (--rw-pin). Where
+     the navbar scrolls away with the page, that is the very top of the window.
      The program being read is filled with its colour. */
   .vsl-rwv-programs { position: relative; }
-  .vsl-rwv .vsl-rwv-story[id] { scroll-margin-top: calc(var(--vsl-navbar-height, 72px) + 54px); }
+  .vsl-rwv .vsl-rwv-story[id] { scroll-margin-top: calc(var(--rw-pin) + 54px); }
   .vsl-rwv-tiers {
     position: -webkit-sticky;
     position: sticky;
-    top: calc(var(--vsl-navbar-height, 72px) - 1px);
+    top: calc(var(--rw-pin) - 1px);
     z-index: 30;
     background: var(--navy);
     border-top: 1px solid rgba(234,234,234,0.14);
     box-shadow: 0 12px 26px -14px rgba(0,0,0,0.75);
   }
+  /* Where the pinned thing is narrower than the window (the Book Now tab on
+     wide screens), the bar's navy runs up behind it to the top of the window,
+     so no page shows through above the bar. */
+  .vsl-rwv-tiers.is-stuck::before {
+    content: '';
+    position: absolute;
+    left: 0; right: 0; bottom: 100%;
+    height: var(--rw-pin);
+    background: var(--navy);
+  }
   .vsl-rwv-tiers__list {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     width: min(1240px, calc(100% - 2 * clamp(20px, 5vw, var(--page-margin))));
     margin-inline: auto;
   }
@@ -889,7 +851,7 @@ Velocity Sim Racing Lounge — Race With Velocity: 2027 Racer Support & Ambassad
     text-transform: uppercase;
     text-decoration: none;
     line-height: 1;
-    color: rgba(234,234,234,0.82);
+    color: rgba(255,255,255,0.92);
   }
   .vsl-rwv-tiers__name {
     min-width: 0;
@@ -935,12 +897,31 @@ Velocity Sim Racing Lounge — Race With Velocity: 2027 Racer Support & Ambassad
     color: #fff;
   }
   .vsl-rwv-story--light .vsl-rwv-story__lead { color: var(--navy); }
+  /* What the program is for and what it does for the racer: a panel in the
+     program's colour, straight under the headline. */
+  .vsl-rwv-why {
+    margin-top: 18px;
+    padding: 16px 18px 15px;
+    border-radius: 14px;
+    border: 1px solid rgba(var(--tier-rgb), 0.4);
+    border-left: 5px solid var(--tier);
+    background: rgba(var(--tier-rgb), 0.08);
+  }
+  .vsl-rwv .vsl-rwv-why h3.vsl-rwv-label { margin: 0 0 6px; }
+  .vsl-rwv-why__text {
+    max-width: 62ch;
+    font-size: clamp(1.1875rem, 1.08rem + 0.4vw, 1.3rem);
+    line-height: 1.5;
+    color: rgba(255,255,255,0.94);
+    text-wrap: pretty;
+  }
+  .vsl-rwv-why__text strong { font-weight: 700; color: #fff; }
   .vsl-rwv-story__who {
     margin-top: 14px;
     max-width: 60ch;
-    font-size: clamp(1.125rem, 1.02rem + 0.4vw, 1.25rem);
+    font-size: clamp(1.1875rem, 1.08rem + 0.4vw, 1.3rem);
     line-height: 1.5;
-    color: rgba(234,234,234,0.92);
+    color: rgba(255,255,255,0.94);
     text-wrap: pretty;
   }
   .vsl-rwv-story__who strong { font-weight: 700; color: #fff; }
@@ -948,7 +929,7 @@ Velocity Sim Racing Lounge — Race With Velocity: 2027 Racer Support & Ambassad
   .vsl-rwv-story--light .vsl-rwv-story__who strong { color: var(--navy); }
   /* Under a label, the label's own margin is the gap. */
   .vsl-rwv h3.vsl-rwv-label + .vsl-rwv-story__who { margin-top: 0; }
-  .vsl-rwv-story__get { max-width: 60ch; font-size: clamp(1.125rem, 1.02rem + 0.4vw, 1.25rem); line-height: 1.5; color: rgba(234,234,234,0.92); }
+  .vsl-rwv-story__get { max-width: 60ch; font-size: clamp(1.1875rem, 1.08rem + 0.4vw, 1.3rem); line-height: 1.5; color: rgba(255,255,255,0.94); }
   .vsl-rwv-story__get strong { font-weight: 700; color: #fff; }
   .vsl-rwv h3.vsl-rwv-label {
     margin: 22px 0 10px;
@@ -961,7 +942,18 @@ Velocity Sim Racing Lounge — Race With Velocity: 2027 Racer Support & Ambassad
     line-height: 1.2;
     color: var(--title-accent);
   }
-  .vsl-rwv-story--light h3.vsl-rwv-label { color: var(--blue); }
+  /* On paper a label is navy, with a short bar in the program's colour. */
+  .vsl-rwv-story--light h3.vsl-rwv-label { display: flex; align-items: center; gap: 10px; color: var(--navy); }
+  .vsl-rwv-story--light h3.vsl-rwv-label::before {
+    content: '';
+    flex: 0 0 26px;
+    width: 26px;
+    height: 8px;
+    margin-top: -3px;
+    border-radius: 1px;
+    transform: skewX(-24deg);
+    background: var(--tier);
+  }
 
   /* Benefit cards: a clean ring icon, a solid value badge, readable body copy. */
   .vsl-rwv-perks {
@@ -979,8 +971,7 @@ Velocity Sim Racing Lounge — Race With Velocity: 2027 Racer Support & Ambassad
     border: 1px solid rgba(234,234,234,0.16);
     background: rgba(234,234,234,0.04);
   }
-  .vsl-rwv-story--indigo .vsl-rwv-perk { background: rgba(234,234,234,0.07); }
-  .vsl-rwv-story--light .vsl-rwv-perk { background: #fff; border-color: rgba(41,56,147,0.14); box-shadow: 0 16px 40px -30px rgba(16,24,43,0.45); }
+  .vsl-rwv-story--light .vsl-rwv-perk { background: #fff; border-color: rgba(16,24,43,0.12); box-shadow: 0 16px 40px -30px rgba(16,24,43,0.45); }
   .vsl-rwv-perk__icon {
     display: grid;
     place-items: center;
@@ -1006,7 +997,6 @@ Velocity Sim Racing Lounge — Race With Velocity: 2027 Racer Support & Ambassad
     background: var(--tier);
     color: var(--tier-ink);
   }
-  .vsl-rwv-story--light .vsl-rwv-chip { background: var(--navy); color: #fff; }
   .vsl-rwv h4.vsl-rwv-perk__title {
     font-family: var(--font-display);
     font-size: clamp(1.3rem, 1.15rem + 0.5vw, 1.5rem);
@@ -1018,25 +1008,8 @@ Velocity Sim Racing Lounge — Race With Velocity: 2027 Racer Support & Ambassad
     color: #fff;
   }
   .vsl-rwv-story--light h4.vsl-rwv-perk__title { color: var(--navy); }
-  .vsl-rwv-perk__text { margin-top: 4px; font-size: 1.125rem; line-height: 1.4; color: rgba(234,234,234,0.9); }
+  .vsl-rwv-perk__text { margin-top: 4px; font-size: 1.125rem; line-height: 1.4; color: rgba(255,255,255,0.92); }
   .vsl-rwv-story--light .vsl-rwv-perk__text { color: var(--ink); }
-  /* A link inside a benefit: its own line, so it is easy to tap. */
-  .vsl-rwv a.vsl-rwv-inlink,
-  .vsl-rwv a.vsl-rwv-inlink:hover,
-  .vsl-rwv a.vsl-rwv-inlink:focus {
-    display: block;
-    width: -webkit-fit-content;
-    width: fit-content;
-    padding: 10px 0;
-    font-weight: 700;
-    color: #fff;
-  }
-  /* The underline is a border: the site switches text-decoration off for module links. */
-  .vsl-rwv-inlink span { border-bottom: 2px solid currentColor; }
-  .vsl-rwv .vsl-rwv-story--light a.vsl-rwv-inlink,
-  .vsl-rwv .vsl-rwv-story--light a.vsl-rwv-inlink:focus { color: var(--blue); }
-  .vsl-rwv .vsl-rwv-story--light a.vsl-rwv-inlink:hover { color: var(--navy); }
-  .vsl-rwv a.vsl-rwv-inlink:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
 
   /* Two ways in, with an "or" between them: either card is enough. */
   .vsl-rwv-either {
@@ -1048,21 +1021,9 @@ Velocity Sim Racing Lounge — Race With Velocity: 2027 Racer Support & Ambassad
     padding: 16px 16px 15px;
     border-radius: 14px;
     border: 1px solid rgba(var(--tier-rgb), 0.5);
-    background: rgba(234,234,234,0.06);
+    background: rgba(255,255,255,0.08);
   }
   .vsl-rwv-story--light .vsl-rwv-either__card { background: #fff; box-shadow: 0 16px 40px -30px rgba(16,24,43,0.45); }
-  .vsl-rwv-either__tag {
-    display: block;
-    margin-bottom: 6px;
-    font-family: var(--font-display);
-    font-size: 0.95rem;
-    font-weight: 700;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    line-height: 1.2;
-    color: var(--mist);
-  }
-  .vsl-rwv-story--light .vsl-rwv-either__tag { color: var(--blue); }
   .vsl-rwv-either__card--icon { display: grid; grid-template-columns: 46px minmax(0, 1fr); column-gap: 14px; align-content: start; }
   .vsl-rwv-either__icon {
     grid-row: 1 / span 2;
@@ -1086,7 +1047,7 @@ Velocity Sim Racing Lounge — Race With Velocity: 2027 Racer Support & Ambassad
     color: #fff;
   }
   .vsl-rwv-story--light h4.vsl-rwv-either__title { color: var(--navy); }
-  .vsl-rwv-either__text { margin-top: 4px; font-size: 1.125rem; line-height: 1.4; color: rgba(234,234,234,0.9); }
+  .vsl-rwv-either__text { margin-top: 4px; font-size: 1.125rem; line-height: 1.4; color: rgba(255,255,255,0.94); }
   .vsl-rwv-story--light .vsl-rwv-either__text { color: var(--ink); }
   .vsl-rwv-either__or { display: grid; place-items: center; padding: 0 10px; }
   .vsl-rwv-either__or span {
@@ -1117,13 +1078,12 @@ Velocity Sim Racing Lounge — Race With Velocity: 2027 Racer Support & Ambassad
     column-gap: 12px;
     align-items: start;
     padding: 5px 0;
-    font-size: 1.125rem;
+    font-size: 1.1875rem;
     line-height: 1.4;
-    color: rgba(234,234,234,0.94);
+    color: rgba(255,255,255,0.94);
   }
   .vsl-rwv-checks li:nth-child(2) { --rw-n: 1; }
   .vsl-rwv-checks li:nth-child(3) { --rw-n: 2; }
-  .vsl-rwv-checks li:nth-child(4) { --rw-n: 3; }
   .vsl-rwv-story--light .vsl-rwv-checks li { color: var(--ink); }
   .vsl-rwv-checks svg { width: 22px; height: 22px; margin-top: 2px; fill: none; stroke: var(--tier); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
 
@@ -1132,41 +1092,17 @@ Velocity Sim Racing Lounge — Race With Velocity: 2027 Racer Support & Ambassad
   .vsl-rwv-story--light .vsl-rwv-wait { border-color: rgba(16,24,43,0.4); color: var(--navy); }
   .vsl-rwv-story--light .vsl-rwv-wait::before { background: var(--magenta); }
 
-  /* The rest of what a program includes: a short list under the cards, always
-     in view, so nothing is tucked away. */
-  .vsl-rwv-also { margin-top: 12px; }
   .vsl-rwv-fine {
     margin-top: 12px;
     padding-top: 12px;
     border-top: 1px solid rgba(234,234,234,0.18);
     max-width: 60ch;
-    font-size: 1rem;
+    font-size: 1.0625rem;
     line-height: 1.45;
-    color: rgba(234,234,234,0.82);
+    color: rgba(255,255,255,0.86);
   }
   .vsl-rwv-story--light .vsl-rwv-fine { border-top-color: rgba(16,24,43,0.16); color: var(--muted); }
   .vsl-rwv-steps + .vsl-rwv-story__actions { margin-top: 12px; }
-  .vsl-rwv-also li {
-    position: relative;
-    padding: 5px 0 5px 22px;
-    font-size: 1.125rem;
-    line-height: 1.4;
-    color: rgba(234,234,234,0.94);
-  }
-  .vsl-rwv-story--light .vsl-rwv-also li { color: var(--ink); }
-  .vsl-rwv-also li::before {
-    content: '';
-    position: absolute;
-    left: 2px;
-    top: 0.78em;
-    width: 11px;
-    height: 5px;
-    border-radius: 1px;
-    transform: skewX(-24deg);
-    background: var(--tier);
-  }
-  .vsl-rwv-also strong { font-weight: 700; color: #fff; }
-  .vsl-rwv-story--light .vsl-rwv-also strong { color: var(--navy); }
   .vsl-rwv-steps { counter-reset: rwv-step; }
   .vsl-rwv-steps li {
     counter-increment: rwv-step;
@@ -1175,9 +1111,9 @@ Velocity Sim Racing Lounge — Race With Velocity: 2027 Racer Support & Ambassad
     column-gap: 12px;
     align-items: start;
     padding: 5px 0;
-    font-size: 1.125rem;
+    font-size: 1.1875rem;
     line-height: 1.4;
-    color: rgba(234,234,234,0.94);
+    color: rgba(255,255,255,0.94);
   }
   .vsl-rwv-story--light .vsl-rwv-steps li { color: var(--ink); }
   .vsl-rwv-steps li::before {
@@ -1196,6 +1132,31 @@ Velocity Sim Racing Lounge — Race With Velocity: 2027 Racer Support & Ambassad
   }
   .vsl-rwv-steps strong { font-weight: 700; color: #fff; }
   .vsl-rwv-story--light .vsl-rwv-steps strong { color: var(--navy); }
+
+  /* On paper the program's colour is a fill (plate, chip, icon disc, the
+     stroke under the headline), never the colour of text. Yellow or white
+     text on a light page cannot be read. */
+  .vsl-rwv-story--light .vsl-rwv-story__title em {
+    width: -webkit-fit-content;
+    width: fit-content;
+    padding: 0 0.14em 0 0.05em;
+    margin-left: -0.05em;
+    color: var(--navy);
+    background: linear-gradient(var(--tier), var(--tier)) 0 84% / 100% 0.3em no-repeat;
+  }
+  .vsl-rwv-story--light .vsl-rwv-why {
+    border-color: rgba(16,24,43,0.12);
+    border-left-color: var(--tier);
+    background: #fff;
+    box-shadow: 0 16px 40px -30px rgba(16,24,43,0.45);
+  }
+  .vsl-rwv-story--light .vsl-rwv-why__text { color: var(--ink); }
+  .vsl-rwv-story--light .vsl-rwv-why__text strong { color: var(--navy); }
+  .vsl-rwv-story--light .vsl-rwv-perk__icon,
+  .vsl-rwv-story--light .vsl-rwv-either__icon { background: var(--tier); color: var(--tier-ink); }
+  .vsl-rwv-story--light .vsl-rwv-checks svg { padding: 3px; border-radius: 50%; background: var(--tier); stroke: var(--tier-ink); }
+  /* The application window keeps its dark look wherever it opens. */
+  .vsl-rwv-story--light .vsl-rwv-apply__box { background: var(--navy); }
 
   /* ── The application form, opened in place ───────────────────────────── */
   .vsl-rwv-apply {
@@ -1308,7 +1269,7 @@ Velocity Sim Racing Lounge — Race With Velocity: 2027 Racer Support & Ambassad
     max-height: min(88dvh, 860px);
     overflow: hidden;
     border-radius: 20px;
-    background: linear-gradient(160deg, #191B4D 0%, #10182B 100%);
+    background: linear-gradient(160deg, #1C2233 0%, #10182B 100%);
     color: var(--circuit-white);
     box-shadow: 0 40px 100px rgba(0,0,0,0.6);
     font-family: var(--font-body);
@@ -1318,7 +1279,7 @@ Velocity Sim Racing Lounge — Race With Velocity: 2027 Racer Support & Ambassad
   .vsl-rwv dialog.vsl-rwv-modal:not([open]) { display: none; }
   .vsl-rwv dialog.vsl-rwv-modal::backdrop { background: rgba(6, 10, 22, 0.8); }
   .vsl-rwv dialog.vsl-rwv-modal--finder { width: min(980px, calc(100vw - 32px)); height: min(660px, 88vh); height: min(660px, 88dvh); }
-  .vsl-rwv dialog.vsl-rwv-modal--compare { width: min(1080px, calc(100vw - 32px)); }
+  .vsl-rwv dialog.vsl-rwv-modal--compare { width: min(820px, calc(100vw - 32px)); }
   .vsl-rwv-modal__inner { display: flex; flex-direction: column; height: 100%; max-height: min(88vh, 860px); max-height: min(88dvh, 860px); }
   .vsl-rwv-modal__bar {
     flex: 0 0 auto;
@@ -1530,9 +1491,9 @@ Velocity Sim Racing Lounge — Race With Velocity: 2027 Racer Support & Ambassad
 
   /* Compare: up to four short rows per program. The full lists stay in the
      sections. The buttons sit on the last row, so they line up across the
-     three programs whatever the number of rows above them. */
+     two programs whatever the number of rows above them. */
   .vsl-rwv-cmp__lead { margin-bottom: 12px; font-size: 1.0625rem; line-height: 1.4; color: var(--mist); }
-  .vsl-rwv-cmp { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; }
+  .vsl-rwv-cmp { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0; }
   .vsl-rwv-cmp__col {
     display: grid;
     grid-row: span 10;
@@ -1620,7 +1581,7 @@ Velocity Sim Racing Lounge — Race With Velocity: 2027 Racer Support & Ambassad
     .vsl-rwv-hero__visual.is-swipe .vsl-rwv-rail__dots { display: flex; justify-content: center; gap: 6px; margin: 10px 0 6px; }
     .vsl-rwv-rail__dots span { width: 26px; height: 6px; }
   }
-  /* Tablets: all three garages fit across, so there is nothing to swipe. */
+  /* Tablets: both garages fit across, so there is nothing to swipe. */
   @media (min-width: 700px) and (max-width: 1100px) {
     .vsl-rwv-pits { width: 100%; }
     .vsl-rwv-bay { flex: 1 1 0; min-width: 0; }
@@ -1630,8 +1591,6 @@ Velocity Sim Racing Lounge — Race With Velocity: 2027 Racer Support & Ambassad
     .vsl-rwv-story--flip .vsl-rwv-story__layout { grid-template-columns: minmax(0, 1fr); }
     .vsl-rwv-story--flip .vsl-rwv-story__media { order: 0; }
     .vsl-rwv-story__media { position: relative; top: auto; aspect-ratio: 16 / 9; max-height: none; max-width: 720px; }
-    /* Landscape crop: keep the sign above the group in frame. */
-    .vsl-rwv-story[data-rwv-tier="ambassadors"] .vsl-rwv-story__media img { object-position: 48% 6%; }
     .vsl-rwv dialog.vsl-rwv-modal--finder { height: -webkit-fit-content; height: fit-content; }
     .vsl-rwv-fit__layout { grid-template-columns: minmax(0, 1fr); gap: 16px; }
   }
@@ -1665,17 +1624,17 @@ Velocity Sim Racing Lounge — Race With Velocity: 2027 Racer Support & Ambassad
     .vsl-rwv-hero { --hero-f: clamp(2.9rem, 14.5vw, 4.1rem); --hero-f2: clamp(1.15rem, 5.2vw, 1.4rem); --hp-padt: 26px; }
     .vsl-rwv-hero__title { margin-bottom: 14px; }
     .vsl-rwv-sectors--hero { margin-bottom: 14px; }
-    .vsl-rwv-hero__sub { margin-bottom: 1.15rem; font-size: 1.125rem; }
+    .vsl-rwv-hero__sub { margin-bottom: 1.15rem; font-size: 1.1875rem; }
     .vsl-rwv-hero__actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; width: 100%; }
     .vsl-rwv-hero__actions .vsl-rwv-btn { width: 100%; padding-inline: 10px; letter-spacing: 0.06em; }
     .vsl-rwv-hero__actions .vsl-rwv-btn:only-child,
     .vsl-rwv-hero__actions [data-rwv-nojs] { grid-column: 1 / -1; }
     .vsl-rwv-hide-sm { display: none; }
-    /* Phones: the bar runs edge to edge, with room for the longest name. */
-    .vsl-rwv-tiers__list { width: 100%; grid-template-columns: minmax(0, 10fr) minmax(0, 12fr) minmax(0, 8fr); }
+    /* Phones: the bar runs edge to edge. */
+    .vsl-rwv-tiers__list { width: 100%; }
     .vsl-rwv .vsl-rwv-tiers__tab { min-height: 50px; gap: 7px; padding-inline: 4px; }
-    .vsl-rwv-tiers__name { font-size: 1.125rem; letter-spacing: 0.03em; }
-    .vsl-rwv .vsl-rwv-story[id] { scroll-margin-top: calc(var(--vsl-navbar-height, 72px) + 50px); }
+    .vsl-rwv-tiers__name { font-size: 1.25rem; letter-spacing: 0.05em; }
+    .vsl-rwv .vsl-rwv-story[id] { scroll-margin-top: calc(var(--rw-pin) + 50px); }
     .vsl-rwv-tierhead { gap: 8px 14px; padding-bottom: 12px; }
     .vsl-rwv-tierhead .vsl-rwv-sectors { display: none; }
     .vsl-rwv-tierhead .vsl-rwv-flag { margin-left: auto; }
@@ -1872,7 +1831,7 @@ Velocity Sim Racing Lounge — Race With Velocity: 2027 Racer Support & Ambassad
   }
 </style>
 
-<div class="vsl-rwv" data-vsl-config='{"links":{"champions":"https://form.jotform.com/263325679604161","ambassadors":"https://form.jotform.com/263325873731158"},"status":{"champions":"","ambassadors":""},"embed":{"champions":false}}'>
+<div class="vsl-rwv" data-vsl-config='{"links":{"champions":"https://form.jotform.com/263325679604161"},"status":{"champions":""},"embed":{"champions":false}}'>
   <main id="primary-content">
 
     <!-- Reusable SVG symbols -->
@@ -1896,19 +1855,19 @@ Velocity Sim Racing Lounge — Race With Velocity: 2027 Racer Support & Ambassad
           <h1 class="vsl-rwv-hero__title" id="rwv-hero-title">
             <span class="vsl-rwv-hero__title-line">Race with</span>
             <span class="vsl-rwv-hero__title-line vsl-rwv-hero__title-line--glow">Velocity</span>
-            <span class="vsl-rwv-hero__title-tag">2027 Racer Support &amp; Ambassador Program</span>
+            <span class="vsl-rwv-hero__title-tag">2027 Racer Support Program</span>
           </h1>
-          <span class="vsl-rwv-sectors vsl-rwv-sectors--hero" aria-hidden="true"><span class="is-on"></span><span class="is-on"></span><span class="is-on"></span></span>
-          <p class="vsl-rwv-hero__sub">Three programs for racers, creators and track-day drivers. See who each is for, what you get, what we ask and how to start.</p>
+          <span class="vsl-rwv-sectors vsl-rwv-sectors--hero" aria-hidden="true"><span class="is-on"></span><span class="is-on"></span></span>
+          <p class="vsl-rwv-hero__sub">How Velocity supports racers in 2027: a season-long training center for active racers, and 25% off for license holders and track-day drivers.</p>
           <div class="vsl-rwv-hero__actions">
             <a class="vsl-rwv-btn" href="#rwv-champions" data-rwv-nojs>See the programs</a>
             <button class="vsl-rwv-btn" type="button" data-rwv-open="finder" aria-haspopup="dialog" hidden>Find my program</button>
-            <button class="vsl-rwv-btn vsl-rwv-btn--ghost" type="button" data-rwv-open="compare" aria-haspopup="dialog" hidden><span>Compare<span class="vsl-rwv-hide-sm"> programs</span><span class="vsl-rwv-sr"> the three programs</span></span></button>
+            <button class="vsl-rwv-btn vsl-rwv-btn--ghost" type="button" data-rwv-open="compare" aria-haspopup="dialog" hidden><span>Compare<span class="vsl-rwv-hide-sm"> programs</span><span class="vsl-rwv-sr"> the two programs</span></span></button>
           </div>
         </div>
         <div class="vsl-rwv-hero__visual" data-rwv-pits>
           <div class="vsl-rwv-rail" data-rwv-rail>
-            <ul class="vsl-rwv-pits" role="list" aria-label="The three programs">
+            <ul class="vsl-rwv-pits" role="list" aria-label="The two programs">
               <li class="vsl-rwv-bay" data-rwv-tier="champions">
                 <a class="vsl-rwv-bay__link" href="#rwv-champions">
                   <span class="vsl-rwv-bay__board">
@@ -1919,23 +1878,6 @@ Velocity Sim Racing Lounge — Race With Velocity: 2027 Racer Support & Ambassad
                     <span class="vsl-rwv-bay__inside">
                       <span class="vsl-rwv-bay__for">For active racers in a sanctioned series</span>
                       <span class="vsl-rwv-bay__perk"><span class="vsl-rwv-bay__label">You get</span>Unlimited sim racing all season</span>
-                      <span class="vsl-rwv-bay__go"><span>See program</span><svg aria-hidden="true"><use href="#vsl-rwv-sym-go"/></svg></span>
-                    </span>
-                    <span class="vsl-rwv-bay__door" aria-hidden="true"></span>
-                  </span>
-                  <span class="vsl-rwv-bay__apron" aria-hidden="true"></span>
-                </a>
-              </li>
-              <li class="vsl-rwv-bay" data-rwv-tier="ambassadors">
-                <a class="vsl-rwv-bay__link" href="#rwv-ambassadors">
-                  <span class="vsl-rwv-bay__board">
-                    <span class="vsl-rwv-bay__name">Ambassadors</span>
-                  </span>
-                  <span class="vsl-rwv-bay__mouth">
-                    <span class="vsl-rwv-bay__mark" aria-hidden="true"></span>
-                    <span class="vsl-rwv-bay__inside">
-                      <span class="vsl-rwv-bay__for">For 10K+ creators and community leaders</span>
-                      <span class="vsl-rwv-bay__perk"><span class="vsl-rwv-bay__label">You get</span>A year of Pro membership</span>
                       <span class="vsl-rwv-bay__go"><span>See program</span><svg aria-hidden="true"><use href="#vsl-rwv-sym-go"/></svg></span>
                     </span>
                     <span class="vsl-rwv-bay__door" aria-hidden="true"></span>
@@ -1962,28 +1904,27 @@ Velocity Sim Racing Lounge — Race With Velocity: 2027 Racer Support & Ambassad
               </li>
             </ul>
           </div>
-          <span class="vsl-rwv-sectors vsl-rwv-rail__dots" aria-hidden="true" data-rwv-dots><span class="is-on"></span><span></span><span></span></span>
+          <span class="vsl-rwv-sectors vsl-rwv-rail__dots" aria-hidden="true" data-rwv-dots><span class="is-on"></span><span></span></span>
         </div>
       </div>
       <div class="vsl-rwv-hero__finish" role="presentation" aria-hidden="true"></div>
     </section>
 
     <!-- ═══════ PROGRAMS ═══════
-         The program bar stays under the navbar while the three programs are
+         The program bar stays at the top of the window while the two programs are
          on screen and fills in the program being read. -->
     <div class="vsl-rwv-programs">
     <div class="vsl-rwv-tiers" role="group" aria-label="Jump to a program" data-rwv-tiers>
       <ul class="vsl-rwv-tiers__list">
         <li><a class="vsl-rwv-tiers__tab" href="#rwv-champions" data-rwv-tab="champions" data-rwv-tier="champions"><span class="vsl-rwv-tiers__name">Champions</span></a></li>
-        <li><a class="vsl-rwv-tiers__tab" href="#rwv-ambassadors" data-rwv-tab="ambassadors" data-rwv-tier="ambassadors"><span class="vsl-rwv-tiers__name">Ambassadors</span></a></li>
         <li><a class="vsl-rwv-tiers__tab" href="#rwv-drivers" data-rwv-tab="drivers" data-rwv-tier="drivers"><span class="vsl-rwv-tiers__name">Drivers</span></a></li>
       </ul>
     </div>
 
     <!-- ═══════ CHAMPIONS ═══════ -->
-    <section class="vsl-rwv-story" id="rwv-champions" data-rwv-tier="champions" aria-labelledby="rwv-champions-title">
+    <section class="vsl-rwv-story vsl-rwv-story--light" id="rwv-champions" data-rwv-tier="champions" aria-labelledby="rwv-champions-title">
       <div class="vsl-rwv-grid">
-        <p class="vsl-rwv-tierhead" aria-hidden="true" data-rwv-reveal="rise"><span class="vsl-rwv-tierhead__plate"><span class="vsl-rwv-hide-sm">Velocity </span>Champions</span><span class="vsl-rwv-sectors vsl-rwv-sectors--lg"><span class="is-on"></span><span></span><span></span></span></p>
+        <p class="vsl-rwv-tierhead" aria-hidden="true" data-rwv-reveal="rise"><span class="vsl-rwv-tierhead__plate"><span class="vsl-rwv-hide-sm">Velocity </span>Champions</span><span class="vsl-rwv-sectors vsl-rwv-sectors--lg"><span class="is-on"></span><span></span></span></p>
         <div class="vsl-rwv-story__layout">
           <figure class="vsl-rwv-story__media" data-rwv-reveal="left">
             <img src="https://velocitysimlounge.com/wp-content/uploads/2026/06/FOHVelocity-62-1536x1024.webp" srcset="https://velocitysimlounge.com/wp-content/uploads/2026/06/FOHVelocity-62-768x512.webp 768w, https://velocitysimlounge.com/wp-content/uploads/2026/06/FOHVelocity-62-1024x683.webp 1024w, https://velocitysimlounge.com/wp-content/uploads/2026/06/FOHVelocity-62-1536x1024.webp 1536w" sizes="(max-width: 980px) 100vw, 42vw" alt="A driver in a white cap and headset, seen from above, grips the wheel of a simulator with a race track on the curved screen at Velocity Sim Racing Lounge" width="1536" height="1024" loading="lazy" decoding="async">
@@ -1991,6 +1932,11 @@ Velocity Sim Racing Lounge — Race With Velocity: 2027 Racer Support & Ambassad
           <div class="vsl-rwv-story__copy" data-rwv-reveal="rise">
             <h2 class="vsl-rwv-story__title" id="rwv-champions-title"><span class="vsl-rwv-sr">Velocity Champions: </span>Win with <em>Velocity.</em></h2>
             <p class="vsl-rwv-story__lead">Represent Velocity on the grid and in the paddock.</p>
+
+            <div class="vsl-rwv-why">
+              <h3 class="vsl-rwv-label">What the program is for</h3>
+              <p class="vsl-rwv-why__text">Velocity Champions is our support program for active racers. For the 2027 season, <strong>Velocity becomes your training center</strong>: unlimited sim racing, pro coaching for select drivers and riders, free entry to Velocity competitions and select Velocity merchandise.</p>
+            </div>
 
             <h3 class="vsl-rwv-label">Who it&rsquo;s for</h3>
             <p class="vsl-rwv-story__who"><strong>Active racers</strong> in karting, cars or motorcycles, at regional to national level. Your series must be an <strong>officially recognized, sanctioned racing series</strong>.</p>
@@ -2069,84 +2015,12 @@ Velocity Sim Racing Lounge — Race With Velocity: 2027 Racer Support & Ambassad
       </div>
     </section>
 
-    <!-- ═══════ AMBASSADORS ═══════ -->
-    <section class="vsl-rwv-story vsl-rwv-story--light vsl-rwv-story--flip" id="rwv-ambassadors" data-rwv-tier="ambassadors" aria-labelledby="rwv-ambassadors-title">
+    <!-- ═══════ DRIVERS ═══════ -->
+    <section class="vsl-rwv-story vsl-rwv-story--flip" id="rwv-drivers" data-rwv-tier="drivers" aria-labelledby="rwv-drivers-title">
       <div class="vsl-rwv-grid">
-        <p class="vsl-rwv-tierhead" aria-hidden="true" data-rwv-reveal="rise"><span class="vsl-rwv-tierhead__plate"><span class="vsl-rwv-hide-sm">Velocity </span>Ambassadors</span><span class="vsl-rwv-sectors vsl-rwv-sectors--lg"><span></span><span class="is-on"></span><span></span></span></p>
+        <p class="vsl-rwv-tierhead" aria-hidden="true" data-rwv-reveal="rise"><span class="vsl-rwv-tierhead__plate"><span class="vsl-rwv-hide-sm">Velocity </span>Drivers</span><span class="vsl-rwv-flag">Walk-ins only</span><span class="vsl-rwv-sectors vsl-rwv-sectors--lg"><span></span><span class="is-on"></span></span></p>
         <div class="vsl-rwv-story__layout">
           <figure class="vsl-rwv-story__media" data-rwv-reveal="right">
-            <img src="https://velocitysimlounge.com/wp-content/uploads/2026/10/velocity-group-events-birthdays.webp" srcset="https://velocitysimlounge.com/wp-content/uploads/2026/10/velocity-group-events-birthdays-768x512.webp 768w, https://velocitysimlounge.com/wp-content/uploads/2026/10/velocity-group-events-birthdays.webp 1024w" sizes="(max-width: 980px) 100vw, 42vw" alt="Three guests smile at the bar with their drinks, beside the Paddock Suite at Velocity Sim Racing Lounge" width="1024" height="682" loading="lazy" decoding="async">
-          </figure>
-          <div class="vsl-rwv-story__copy" data-rwv-reveal="rise">
-            <h2 class="vsl-rwv-story__title" id="rwv-ambassadors-title"><span class="vsl-rwv-sr">Velocity Ambassadors: </span>Become a Velocity <em>Ambassador.</em></h2>
-
-            <h3 class="vsl-rwv-label">Who it&rsquo;s for: one of two routes</h3>
-            <ul class="vsl-rwv-either" role="list">
-              <li class="vsl-rwv-either__card">
-                <span class="vsl-rwv-either__tag">Route 1</span>
-                <h4 class="vsl-rwv-either__title">Social media influencer</h4>
-                <p class="vsl-rwv-either__text">An audience of 10K or more.</p>
-              </li>
-              <li class="vsl-rwv-either__or" aria-hidden="true"><span>or</span></li>
-              <li class="vsl-rwv-either__card">
-                <span class="vsl-rwv-either__tag"><span class="vsl-rwv-sr">Or </span>Route 2</span>
-                <h4 class="vsl-rwv-either__title">Community leader</h4>
-                <p class="vsl-rwv-either__text">An official leadership position in an automotive community, such as Porsche Club of America.</p>
-              </li>
-            </ul>
-            <p class="vsl-rwv-either__note"><strong>Either route makes you eligible to apply.</strong> You don&rsquo;t need to be an active racer.</p>
-
-            <h3 class="vsl-rwv-label">What you get</h3>
-            <ul class="vsl-rwv-perks" role="list">
-              <li class="vsl-rwv-perk">
-                <span class="vsl-rwv-perk__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18M7 15h4"/></svg></span>
-                <div class="vsl-rwv-perk__body">
-                  <span class="vsl-rwv-chip">Est. value $2,000</span>
-                  <h4 class="vsl-rwv-perk__title">A year of Pro membership</h4>
-                  <p class="vsl-rwv-perk__text">Velocity Pro Members get monthly races and exclusive benefits. <a class="vsl-rwv-inlink" href="https://velocitysimlounge.com/membership/"><span>See what the Pro plan includes today</span></a></p>
-                </div>
-              </li>
-              <li class="vsl-rwv-perk">
-                <span class="vsl-rwv-perk__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg></span>
-                <div class="vsl-rwv-perk__body">
-                  <span class="vsl-rwv-chip">Est. value $1,000</span>
-                  <h4 class="vsl-rwv-perk__title">Free event entry</h4>
-                  <p class="vsl-rwv-perk__text">Take part in select Velocity competitions and events at no charge.</p>
-                </div>
-              </li>
-            </ul>
-            <ul class="vsl-rwv-also" role="list">
-              <li><strong>A Velocity merchandise bag.</strong></li>
-              <li><strong>Special discounts</strong> throughout the season.</li>
-              <li><strong>10% off for visitors</strong> you bring.</li>
-            </ul>
-            <p class="vsl-rwv-fine">Est. value is Velocity&rsquo;s estimate of what a benefit is worth over the season. It is not cash, credit or a spending allowance.</p>
-
-            <h3 class="vsl-rwv-label">What we ask</h3>
-            <ul class="vsl-rwv-checks" role="list">
-              <li><svg aria-hidden="true"><use href="#vsl-rwv-sym-check"/></svg><span>4 social media posts per month.</span></li>
-              <li><svg aria-hidden="true"><use href="#vsl-rwv-sym-check"/></svg><span>Take part in Velocity Member Nights.</span></li>
-              <li><svg aria-hidden="true"><use href="#vsl-rwv-sym-check"/></svg><span>Promote the Velocity Members program.</span></li>
-              <li><svg aria-hidden="true"><use href="#vsl-rwv-sym-check"/></svg><span>Collaborate with Velocity on social media once per quarter.</span></li>
-            </ul>
-
-            <div class="vsl-rwv-story__actions">
-              <span class="vsl-rwv-slot" data-rwv-slot="ambassadors">
-                <a class="vsl-rwv-btn" data-rwv-link href="https://form.jotform.com/263325873731158" target="_blank" rel="noopener noreferrer">Apply to become an Ambassador<span class="vsl-rwv-sr" data-rwv-newtab> (opens in a new tab)</span><svg aria-hidden="true"><use href="#vsl-rwv-sym-out"/></svg></a>
-                <span class="vsl-rwv-wait" data-rwv-wait hidden>Applications open soon</span>
-              </span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ═══════ DRIVERS ═══════ -->
-    <section class="vsl-rwv-story vsl-rwv-story--indigo" id="rwv-drivers" data-rwv-tier="drivers" aria-labelledby="rwv-drivers-title">
-      <div class="vsl-rwv-grid">
-        <p class="vsl-rwv-tierhead" aria-hidden="true" data-rwv-reveal="rise"><span class="vsl-rwv-tierhead__plate"><span class="vsl-rwv-hide-sm">Velocity </span>Drivers</span><span class="vsl-rwv-flag">Walk-ins only</span><span class="vsl-rwv-sectors vsl-rwv-sectors--lg"><span></span><span></span><span class="is-on"></span></span></p>
-        <div class="vsl-rwv-story__layout">
-          <figure class="vsl-rwv-story__media" data-rwv-reveal="left">
             <img src="https://velocitysimlounge.com/wp-content/uploads/2026/04/Pro-card-photo-1536x960.webp" srcset="https://velocitysimlounge.com/wp-content/uploads/2026/04/Pro-card-photo-768x480.webp 768w, https://velocitysimlounge.com/wp-content/uploads/2026/04/Pro-card-photo-1024x640.webp 1024w, https://velocitysimlounge.com/wp-content/uploads/2026/04/Pro-card-photo-1536x960.webp 1536w" sizes="(max-width: 980px) 100vw, 42vw" alt="A driver wearing a headset races in a Pro simulator at Velocity Sim Racing Lounge" width="1536" height="960" loading="lazy" decoding="async">
           </figure>
           <div class="vsl-rwv-story__copy" data-rwv-reveal="rise">
@@ -2181,7 +2055,7 @@ Velocity Sim Racing Lounge — Race With Velocity: 2027 Racer Support & Ambassad
       <div class="vsl-rwv-modal__inner">
         <div class="vsl-rwv-modal__bar">
           <h2 class="vsl-rwv-modal__title" id="rwv-finder-title">Which one <em>is yours?</em></h2>
-          <span class="vsl-rwv-sectors vsl-rwv-sectors--lg" aria-hidden="true"><span data-rwv-seg="champions"></span><span data-rwv-seg="ambassadors"></span><span data-rwv-seg="drivers"></span></span>
+          <span class="vsl-rwv-sectors vsl-rwv-sectors--lg" aria-hidden="true"><span data-rwv-seg="champions"></span><span data-rwv-seg="drivers"></span></span>
           <button class="vsl-rwv-modal__close" type="button" data-rwv-close aria-label="Close the program finder"><svg aria-hidden="true"><use href="#vsl-rwv-sym-x"/></svg></button>
         </div>
         <div class="vsl-rwv-modal__body" data-rwv-fit-body>
@@ -2193,12 +2067,6 @@ Velocity Sim Racing Lounge — Race With Velocity: 2027 Racer Support & Ambassad
                 <span class="vsl-rwv-pick__box" aria-hidden="true"><svg><use href="#vsl-rwv-sym-check"/></svg></span>
                 <strong>I race in a sanctioned series</strong>
                 <span class="vsl-rwv-pick__hint">Karting, cars or motorcycles, regional to national.</span>
-              </label>
-              <label class="vsl-rwv-pick" data-rwv-tier="ambassadors">
-                <input type="checkbox" data-rwv-pick="ambassadors">
-                <span class="vsl-rwv-pick__box" aria-hidden="true"><svg><use href="#vsl-rwv-sym-check"/></svg></span>
-                <strong>I create content or lead a club</strong>
-                <span class="vsl-rwv-pick__hint">A social media audience of 10K+, or an official leadership position in an automotive community.</span>
               </label>
               <label class="vsl-rwv-pick" data-rwv-tier="drivers">
                 <input type="checkbox" data-rwv-pick="drivers">
@@ -2227,23 +2095,6 @@ Velocity Sim Racing Lounge — Race With Velocity: 2027 Racer Support & Ambassad
                         <span class="vsl-rwv-wait" data-rwv-wait hidden>Applications open soon</span>
                       </span>
                       <a class="vsl-rwv-link" href="#rwv-champions">See the program<span class="vsl-rwv-sr">: Velocity Champions</span></a>
-                    </div>
-                  </article>
-                </div>
-              </div>
-
-              <div class="vsl-rwv-result" data-rwv-match="ambassadors" data-rwv-tier="ambassadors">
-                <div class="vsl-rwv-result__clip">
-                  <article class="vsl-rwv-result__card">
-                    <p class="vsl-rwv-result__tag" data-rwv-match-tag>Match</p>
-                    <h3 class="vsl-rwv-result__name">Velocity Ambassadors</h3>
-                    <p class="vsl-rwv-result__line">A year of Velocity Pro membership.</p>
-                    <div class="vsl-rwv-result__actions">
-                      <span class="vsl-rwv-slot" data-rwv-slot="ambassadors">
-                        <a class="vsl-rwv-btn" data-rwv-link href="https://form.jotform.com/263325873731158" target="_blank" rel="noopener noreferrer">Apply to become an Ambassador<span class="vsl-rwv-sr" data-rwv-newtab> (opens in a new tab)</span><svg aria-hidden="true"><use href="#vsl-rwv-sym-out"/></svg></a>
-                        <span class="vsl-rwv-wait" data-rwv-wait hidden>Applications open soon</span>
-                      </span>
-                      <a class="vsl-rwv-link" href="#rwv-ambassadors">See the program<span class="vsl-rwv-sr">: Velocity Ambassadors</span></a>
                     </div>
                   </article>
                 </div>
@@ -2305,25 +2156,6 @@ Velocity Sim Racing Lounge — Race With Velocity: 2027 Racer Support & Ambassad
               </div>
             </section>
 
-            <section class="vsl-rwv-cmp__col" data-rwv-tier="ambassadors" aria-labelledby="rwv-cmp-ambassadors">
-              <h3 class="vsl-rwv-cmp__name" id="rwv-cmp-ambassadors">Ambassadors</h3>
-              <dl>
-                <dt>For</dt>
-                <dd>Influencers with a 10K+ audience, or automotive community leaders.</dd>
-                <dt>You get</dt>
-                <dd><strong>A year of Pro membership</strong>, plus free select events and special discounts.</dd>
-                <dt>We ask</dt>
-                <dd>4 posts a month, Member Nights and promoting Velocity Members.</dd>
-              </dl>
-              <div class="vsl-rwv-cmp__actions">
-                <span class="vsl-rwv-slot" data-rwv-slot="ambassadors">
-                  <a class="vsl-rwv-btn" data-rwv-link href="https://form.jotform.com/263325873731158" target="_blank" rel="noopener noreferrer">Apply<span class="vsl-rwv-sr"> to become an Ambassador</span><span class="vsl-rwv-sr" data-rwv-newtab> (opens in a new tab)</span><svg aria-hidden="true"><use href="#vsl-rwv-sym-out"/></svg></a>
-                  <span class="vsl-rwv-wait" data-rwv-wait hidden>Applications open soon</span>
-                </span>
-                <a class="vsl-rwv-link" href="#rwv-ambassadors">Full details<span class="vsl-rwv-sr">: Velocity Ambassadors</span></a>
-              </div>
-            </section>
-
             <section class="vsl-rwv-cmp__col" data-rwv-tier="drivers" aria-labelledby="rwv-cmp-drivers">
               <h3 class="vsl-rwv-cmp__name" id="rwv-cmp-drivers">Drivers</h3>
               <dl>
@@ -2350,15 +2182,13 @@ Velocity Sim Racing Lounge — Race With Velocity: 2027 Racer Support & Ambassad
 (function () {
   'use strict';
 
-  var ORDER = ['champions', 'ambassadors', 'drivers'];
+  var ORDER = ['champions', 'drivers'];
   var NAMES = {
     champions: 'Velocity Champions',
-    ambassadors: 'Velocity Ambassadors',
     drivers: 'Velocity Drivers'
   };
   var WAIT = {
-    champions: { soon: 'Applications open soon', closed: 'Applications closed' },
-    ambassadors: { soon: 'Applications open soon', closed: 'Applications closed' }
+    champions: { soon: 'Applications open soon', closed: 'Applications closed' }
   };
   var FORM_HOST = /^https:\/\/form\.jotform\.com\/(\d{6,20})\/?$/i;
 
@@ -2393,12 +2223,53 @@ Velocity Sim Racing Lounge — Race With Velocity: 2027 Racer Support & Ambassad
       window.setTimeout(function () { if (!wired) root.classList.remove('vsl-rwv-motion'); }, 0);
     }
 
-    /* Scroll to a section, clear of the fixed navbar, and move focus there so
+    /* ── What stays pinned at the top of the window ──
+       The navbar is not pinned everywhere. On the live site it scrolls away
+       with the page, and on wide screens its Book Now tab drops in from the
+       top instead; in the staging preview the whole navbar stays. So this is
+       measured, never assumed. The answer is for a page scrolled past the
+       navbar, which is where the program bar and the photos stick. */
+    function pinHeight() {
+      /* Signed-in staff also get the WordPress toolbar, fixed on wider screens. */
+      var wp = document.getElementById('wpadminbar');
+      var staff = wp && window.getComputedStyle(wp).position === 'fixed' ? Math.round(wp.offsetHeight) : 0;
+      return Math.max(staff, sitePin());
+    }
+    function sitePin() {
+      var nav = document.querySelector('.vsl-navbar');
+      if (!nav) return 0;
+      var box = nav.getBoundingClientRect();
+      var pinned = false;
+      if ((window.pageYOffset || 0) > box.height + 4) {
+        /* Scrolled past where the navbar started: it is pinned if it is still on screen. */
+        pinned = box.bottom > 1;
+      } else {
+        for (var el = nav; el && el !== document.documentElement; el = el.parentElement) {
+          var pos = window.getComputedStyle(el).position;
+          if (pos === 'fixed' || pos === 'sticky') { pinned = true; break; }
+        }
+      }
+      if (pinned) return Math.round(Math.max(box.bottom, box.height));
+      var tab = nav.querySelector('.vsl-navbar__sticky');
+      if (tab && 'IntersectionObserver' in window && window.getComputedStyle(tab).display !== 'none') {
+        return Math.round(tab.offsetHeight);
+      }
+      return 0;
+    }
+    var pin = -1;
+    function setPin() {
+      var h = pinHeight();
+      if (h === pin) return;
+      pin = h;
+      root.style.setProperty('--rw-pin', h + 'px');
+    }
+
+    /* Scroll to a section, clear of whatever is pinned, and move focus there so
        the next Tab continues from that section. */
     function scrollToEl(target) {
-      var nav = document.querySelector('.vsl-navbar, header');
-      var navH = nav ? Math.round(nav.getBoundingClientRect().height) : 72;
-      /* Inside the programs the program bar is stuck under the navbar as well. */
+      setPin();
+      var navH = pin;
+      /* Inside the programs the program bar is stuck under it as well. */
       var bar = root.querySelector('[data-rwv-tiers]');
       var barH = bar && closest(target, '.vsl-rwv-programs') ? Math.round(bar.getBoundingClientRect().height) : 0;
       var gap = barH && target.classList.contains('vsl-rwv-story') ? -1 : 16;
@@ -2599,8 +2470,8 @@ Velocity Sim Racing Lounge — Race With Velocity: 2027 Racer Support & Ambassad
       a.click();
     });
 
-    /* ── Buttons: Champions and Ambassadors each have one switch for every
-       place the application is offered ──
+    /* ── Buttons: Champions has one switch for every place the application
+       is offered ──
        A usable link shows the button. No link shows the waiting note. A
        status of "closed" shows the closed note. Drivers has no button. */
     function paintSlots() {
@@ -2652,10 +2523,13 @@ Velocity Sim Racing Lounge — Race With Velocity: 2027 Racer Support & Ambassad
       var tick = false;
       function sync() {
         tick = false;
+        setPin();
         var vh = window.innerHeight || document.documentElement.clientHeight;
+        var barTop = parseFloat(window.getComputedStyle(bar).top) || 0;
+        bar.classList.toggle('is-stuck', bar.getBoundingClientRect().top <= barTop + 1);
         /* A tier counts as being read once its top is in the upper part of
            the screen, or has reached the bar. */
-        var stuck = (parseFloat(window.getComputedStyle(bar).top) || 72) + bar.offsetHeight;
+        var stuck = barTop + bar.offsetHeight;
         var line = Math.max(stuck + 8, vh * 0.38);
         var found = '';
         ORDER.forEach(function (tier) {
@@ -2680,6 +2554,9 @@ Velocity Sim Racing Lounge — Race With Velocity: 2027 Racer Support & Ambassad
       }
       window.addEventListener('scroll', queue, { passive: true });
       window.addEventListener('resize', queue);
+      /* The navbar says when its height changes (it can also arrive after this page). */
+      document.addEventListener('vslNavbarHeightChange', queue);
+      window.addEventListener('load', queue);
       sync();
     }
 
@@ -2797,7 +2674,7 @@ Velocity Sim Racing Lounge — Race With Velocity: 2027 Racer Support & Ambassad
     }
 
     /* ── Hero garages ──
-       The three garages swipe sideways on a phone, and the bars under them
+       The two garages swipe sideways on a phone, and the bars under them
        show which one is in view. With motion on, each roller door starts
        shut and rolls up once its garage is in view: one after another when
        the page arrives, and as each is swiped to. Nothing moves on its own
@@ -2810,7 +2687,7 @@ Velocity Sim Racing Lounge — Race With Velocity: 2027 Racer Support & Ambassad
       var dots = Array.prototype.slice.call(visual.querySelectorAll('[data-rwv-dots] span'));
       if (!els.length) return;
 
-      /* Which garage the rail is showing (the three bars under it). */
+      /* Which garage the rail is showing (the two bars under it). */
       var railTick = false;
       var look = null;
       function syncRail() {

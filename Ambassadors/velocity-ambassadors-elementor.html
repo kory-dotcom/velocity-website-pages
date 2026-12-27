@@ -1,0 +1,1580 @@
+<!--
+Velocity Sim Racing Lounge — Velocity Ambassadors: 2027 Ambassador Program
+  Elementor Custom HTML module  ·  v0.3.0  ·  build 20261227d
+  For /ambassadors/. Published 27 Dec 2026.
+  The Ambassadors program was one of three sections on the Race With Velocity page until 27 Dec 2026.
+  It has its own page from this version on; every fact here is carried over from that section.
+  This comment is part of the public page source. Open questions and launch notes are kept in the
+  repo (Race With Velocity/LAUNCH-NOTES.md), not here.
+
+  ── SEO Handoff ──
+  Meta title:    Velocity Ambassadors 2027 | Creator & Community Program
+  Meta desc:     Apply to be a Velocity Ambassador in 2027: a year of Pro membership and free entry to select events for creators with 10K+ followers and car club leaders.
+  Canonical:     https://velocitysimlounge.com/ambassadors/
+  OG image:      https://velocitysimlounge.com/wp-content/uploads/2026/10/velocity-group-events-birthdays.webp
+  Robots:        index, follow.
+  Schema:        None in this widget.
+
+  ── How it works ──
+  One URL for every lounge. The page has no lounge control, names no city, and never reads or writes the navbar city.
+  Hero: the headline "Become a Velocity Ambassador.", who it is for in one line, three of the benefits as a
+  short list, the Apply button and a jump link to the benefits. Beside it (under it on a phone) is the
+  photo in a camera viewfinder frame, with the main benefit on a tag.
+  Who it's for: the two routes as two cards with "or" between them. Either one is enough.
+  What you get: the two benefits that carry a dollar figure are cards with an "Est. value" chip. The other
+  three are tiles under them. A line under the benefits says an estimate is not cash, credit or an allowance.
+  The Pro membership links to the public membership page for what the Pro plan includes today. The page
+  does not list those entitlements itself.
+  The page ends on a band with the Apply button. There is no next-step list.
+  Every Apply button opens the Jotform in a new tab.
+  Without JavaScript: every section is on the page in full and every Apply button is a plain link to the form.
+
+  ── Motion (decoration only; every fact is in the markup without it) ──
+  Hero: the copy comes up in turn; light drifts and a faint streak crosses now and then; a gleam passes
+  over "Ambassador." and the Apply button; the photo zooms slowly, its brackets breathe, and hearts
+  float up its edge like reactions on a live video. On a desktop the photo tilts toward the pointer.
+  Ticker: a strip under the hero scrolls the benefits that are listed in full under "What you get".
+  It is hidden from screen readers because it repeats them.
+  Sections: headings wipe in, cards arrive one after another, the two "Est. value" figures count up to
+  the figure in the markup, and the two route icons keep moving.
+  The button at the end of the ticker pauses and restarts everything that loops.
+  Loops also stop while their section is off screen.
+  The script adds .vsl-amb-motion to the wrapper only when the visitor has not asked for reduced motion.
+  Without that class (or without JavaScript) everything is visible, nothing moves, and the ticker,
+  the streaks and the hearts are not shown at all.
+
+  ── Config (data-vsl-config on .vsl-amb) ──
+  links.apply   Application form (https). Empty: every Apply button reads "Applications open soon".
+  status        "closed" disables every Apply button ("Applications closed").
+
+  ── ASSET ──
+  Photo: velocity-group-events-birthdays (768 and the 1024 px original), an existing Media Library file.
+  Three guests at the bar beside the Paddock Suite. Also used on the Parties and Events pages.
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="dns-prefetch" href="https://velocitysimlounge.com">
+<link rel="preload" as="image" href="https://velocitysimlounge.com/wp-content/uploads/2026/10/velocity-group-events-birthdays.webp" imagesrcset="https://velocitysimlounge.com/wp-content/uploads/2026/10/velocity-group-events-birthdays-768x512.webp 768w, https://velocitysimlounge.com/wp-content/uploads/2026/10/velocity-group-events-birthdays.webp 1024w" imagesizes="(max-width: 980px) 100vw, 40vw" fetchpriority="high">
+<link href="https://fonts.googleapis.com/css2?family=Khand:wght@400;500;600;700&family=Archivo+Narrow:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&display=swap" rel="stylesheet">
+<style>
+  .elementor-widget-html a[class*="vsl-amb"] {
+    text-decoration: none !important;
+    text-decoration-line: none !important;
+  }
+
+  /* ── Page shell: full-bleed like the other Velocity modules ──────────── */
+  .vsl-amb {
+    --navy: #10182B;
+    --deep-indigo: #191B4D;
+    --magenta: #EE265F;
+    --blue: #293893;
+    --yellow: #FDC70C;
+    --red: #D22026;
+    --circuit-white: #EAEAEA;
+    --mist: #B2AEBF;
+    --ink: #393452;
+    --muted: #574E76;
+    --paper: #F4F5F9;
+    --focus: var(--yellow);
+    --page-margin: 64px;
+    --font-display: 'Khand', system-ui, sans-serif;
+    --font-body: 'Archivo Narrow', 'Inter', system-ui, sans-serif;
+    --amb-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+    --vsl-hero-finish: url("https://velocitysimlounge.com/wp-content/uploads/2026/03/Finish-LineAsset-179@300x.png");
+    --vsl-hero-finish-h: clamp(16px, 2.8vw + 9px, 39px);
+
+    font-family: var(--font-body);
+    color: var(--navy);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    -webkit-text-size-adjust: 100%;
+    box-sizing: border-box;
+    position: relative;
+    width: 100vw;
+    max-width: 100vw;
+    margin-left: calc(50% - 50vw);
+    margin-right: calc(50% - 50vw);
+    margin-top: 0;
+    margin-bottom: 0;
+    padding: 0;
+    overflow: visible;
+  }
+  .vsl-amb *,
+  .vsl-amb *::before,
+  .vsl-amb *::after { box-sizing: border-box; }
+  :where(.vsl-amb) :where(h1, h2, h3, p, ul, ol, figure, figcaption) {
+    margin: 0;
+    padding: 0;
+  }
+  .vsl-amb ul { list-style: none; }
+  /* In-page anchors land clear of whatever the site pins to the top of the window. */
+  .vsl-amb [id^="amb-"] { scroll-margin-top: 6rem; }
+  .vsl-amb section[tabindex="-1"]:focus { outline: none; }
+  .vsl-amb svg { display: block; }
+  .vsl-amb [hidden] { display: none !important; }
+  .vsl-amb > main {
+    display: block;
+    margin: 0;
+    padding: 0;
+    background-color: var(--navy);
+    overflow: visible;
+    min-height: min-content;
+  }
+  .elementor-widget-html .elementor-widget-container:has(> .vsl-amb) {
+    padding: 0 !important;
+    margin: 0 !important;
+    max-width: none !important;
+    overflow: visible !important;
+  }
+  .elementor-section:has(.vsl-amb),
+  .elementor-container:has(.vsl-amb),
+  .elementor-column:has(.vsl-amb),
+  .elementor-column-wrap:has(.vsl-amb),
+  .elementor-widget-wrap:has(.vsl-amb),
+  .elementor-widget:has(.vsl-amb),
+  .e-con:has(.vsl-amb),
+  .e-con-inner:has(.vsl-amb) {
+    padding: 0 !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    margin-top: 0 !important;
+    max-width: 100% !important;
+    width: 100% !important;
+    overflow: visible !important;
+    height: auto !important;
+    max-height: none !important;
+  }
+  html:has(.vsl-amb),
+  body:has(.vsl-amb) {
+    overflow-x: clip;
+    max-width: 100%;
+  }
+  .vsl-amb-sr {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+  .vsl-amb-nw { white-space: nowrap; }
+  .vsl-amb-grid {
+    position: relative;
+    z-index: 2;
+    width: min(1160px, calc(100% - 2 * clamp(20px, 5vw, var(--page-margin))));
+    margin-inline: auto;
+  }
+
+  /* ── Buttons and links ───────────────────────────────────────────────── */
+  .vsl-amb .vsl-amb-btn,
+  .vsl-amb .vsl-amb-btn:focus {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 54px;
+    padding: 12px 28px;
+    font-family: var(--font-display);
+    font-size: 1.125rem;
+    font-weight: 700;
+    font-style: italic;
+    letter-spacing: 0.09em;
+    line-height: 1.2;
+    text-transform: uppercase;
+    text-decoration: none;
+    text-align: center;
+    color: #fff !important;
+    -webkit-text-fill-color: #fff !important;
+    cursor: pointer;
+    border: 2px solid var(--magenta);
+    border-radius: 8px;
+    background-color: var(--magenta);
+    box-shadow: 0 4px 16px rgba(238,38,95,0.25);
+    transition: background-color 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease, transform 0.14s ease;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .vsl-amb .vsl-amb-btn:hover { background-color: #d41e52; border-color: #d41e52; box-shadow: 0 8px 28px rgba(238,38,95,0.35); }
+  .vsl-amb .vsl-amb-btn:active { transform: scale(0.98); }
+  .vsl-amb .vsl-amb-btn:focus-visible { outline: 3px solid var(--focus); outline-offset: 4px; }
+  .vsl-amb-btn svg { flex: 0 0 18px; width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .vsl-amb .vsl-amb-btn--ghost,
+  .vsl-amb .vsl-amb-btn--ghost:focus {
+    background: transparent;
+    border-color: rgba(234,234,234,0.45);
+    box-shadow: none;
+  }
+  .vsl-amb .vsl-amb-btn--ghost:hover { background: rgba(255,255,255,0.08); border-color: rgba(234,234,234,0.7); box-shadow: none; }
+  /* A button and its waiting note share one place; the script shows one of them. */
+  .vsl-amb-slot { display: contents; }
+  .vsl-amb-wait {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 54px;
+    padding: 10px 20px;
+    border-radius: 8px;
+    border: 2px dashed rgba(234,234,234,0.45);
+    font-family: var(--font-display);
+    font-size: 1.125rem;
+    font-weight: 700;
+    font-style: italic;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    line-height: 1.2;
+    color: var(--circuit-white);
+  }
+  .vsl-amb-wait::before {
+    content: '';
+    flex: 0 0 8px;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--yellow);
+  }
+
+  /* ── Hero ────────────────────────────────────────────────────────────── */
+  .vsl-amb-hero {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    overflow: clip;
+    isolation: isolate;
+    background-color: var(--navy);
+    color: var(--circuit-white);
+  }
+  /* Magenta light from the photo side, blue from the far corner, and a few
+     slanted lanes across the floor. */
+  .vsl-amb-hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background:
+      radial-gradient(ellipse 52% 60% at 88% 34%, rgba(238,38,95,0.3) 0%, rgba(238,38,95,0) 70%),
+      radial-gradient(ellipse 50% 55% at 0% 100%, rgba(41,56,147,0.5) 0%, rgba(41,56,147,0) 72%),
+      repeating-linear-gradient(112deg, rgba(234,234,234,0.035) 0 2px, rgba(234,234,234,0) 2px 86px);
+  }
+  .vsl-amb-hero__inner {
+    position: relative;
+    z-index: 2;
+    display: grid;
+    grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
+    align-items: center;
+    gap: clamp(28px, 5vw, 76px);
+    width: min(1240px, calc(100% - 2 * clamp(20px, 5vw, var(--page-margin))));
+    margin-inline: auto;
+    padding: clamp(36px, 7vh, 72px) 0 clamp(44px, 8vh, 80px);
+  }
+  .vsl-amb-hero__copy { display: flex; flex-direction: column; align-items: flex-start; min-width: 0; }
+  /* The program's name on a plate, with the season beside it. */
+  .vsl-amb-eyebrow {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 14px;
+    margin-bottom: 16px;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-style: italic;
+    text-transform: uppercase;
+    line-height: 1;
+  }
+  .vsl-amb-plate {
+    padding: 10px 28px 6px 14px;
+    font-size: 1.25rem;
+    letter-spacing: 0.08em;
+    white-space: nowrap;
+    color: #fff;
+    background: linear-gradient(100deg, #D22026 0%, #EE265F 100%);
+    -webkit-clip-path: polygon(0 0, 100% 0, calc(100% - 14px) 100%, 0 100%);
+    clip-path: polygon(0 0, 100% 0, calc(100% - 14px) 100%, 0 100%);
+  }
+  .vsl-amb-eyebrow__season { padding-top: 3px; font-size: 1.125rem; letter-spacing: 0.16em; color: rgba(234,234,234,0.9); }
+  .vsl-amb h1.vsl-amb-hero__title {
+    margin: 0 0 16px;
+    font-family: var(--font-display);
+    font-size: clamp(3rem, 1rem + 4.3vw, 4.6rem);
+    font-weight: 700;
+    font-style: italic;
+    text-transform: uppercase;
+    line-height: 0.95;
+    letter-spacing: 0.02em;
+    color: #fff;
+    text-shadow: 0 12px 40px rgba(0,0,0,0.45);
+  }
+  .vsl-amb-hero__title span { display: block; }
+  .vsl-amb-hero__title-glow {
+    color: var(--magenta);
+    text-shadow: 0 0 22px rgba(238,38,95,0.4), 0 12px 40px rgba(0,0,0,0.45);
+  }
+  .vsl-amb-hero__sub {
+    max-width: 31em;
+    margin-bottom: 16px;
+    font-size: clamp(1.1875rem, 1.05rem + 0.45vw, 1.375rem);
+    font-weight: 500;
+    line-height: 1.45;
+    color: rgba(234,234,234,0.95);
+    text-wrap: pretty;
+  }
+  .vsl-amb-hero__sub strong { font-weight: 700; color: #fff; }
+  /* Three of the benefits, at a glance. */
+  .vsl-amb-facts { display: grid; gap: 7px; margin-bottom: 24px; }
+  .vsl-amb-facts li {
+    display: grid;
+    grid-template-columns: 24px minmax(0, 1fr);
+    column-gap: 10px;
+    align-items: start;
+    font-size: 1.1875rem;
+    font-weight: 600;
+    line-height: 1.3;
+    color: #fff;
+  }
+  .vsl-amb-facts li:nth-child(2) { --amb-n: 1; }
+  .vsl-amb-facts li:nth-child(3) { --amb-n: 2; }
+  .vsl-amb-facts svg { width: 24px; height: 24px; fill: none; stroke: var(--magenta); stroke-width: 2.8; stroke-linecap: round; stroke-linejoin: round; }
+  .vsl-amb-hero__actions { display: flex; flex-wrap: wrap; gap: 12px 14px; align-items: center; }
+
+  /* The photo, framed like a camera viewfinder: a bracket at each corner. */
+  /* The file is 1024 px wide. The frame keeps the photo's own 3:2 shape and
+     stays about 512 px wide, so a sharp screen shows it at its real size
+     instead of stretching a tall crop. */
+  .vsl-amb-shot { position: relative; justify-self: end; width: min(100%, 512px); min-width: 0; }
+  .vsl-amb-shot__frame {
+    position: relative;
+    display: block;
+    aspect-ratio: 3 / 2;
+    border-radius: 18px;
+    overflow: hidden;
+    border: 1px solid rgba(234,234,234,0.18);
+    background: var(--deep-indigo);
+    box-shadow: 0 30px 70px -24px rgba(0,0,0,0.7), 0 0 60px rgba(238,38,95,0.16);
+  }
+  .vsl-amb-shot__frame img {
+    display: block;
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    object-fit: cover;
+    object-position: 50% 50%;
+  }
+  /* Finish line along the foot of the photo. */
+  .vsl-amb-shot__frame::after {
+    content: '';
+    position: absolute;
+    left: 0; right: 0; bottom: 0;
+    height: 12px;
+    background: repeating-conic-gradient(rgba(255,255,255,0.94) 0 25%, rgba(16,24,43,0.94) 0 50%);
+    background-size: 12px 12px;
+  }
+  .vsl-amb-shot__view {
+    position: absolute;
+    inset: -14px;
+    pointer-events: none;
+    background:
+      linear-gradient(var(--magenta), var(--magenta)) 0 0 / 38px 3px no-repeat,
+      linear-gradient(var(--magenta), var(--magenta)) 0 0 / 3px 38px no-repeat,
+      linear-gradient(var(--magenta), var(--magenta)) 100% 0 / 38px 3px no-repeat,
+      linear-gradient(var(--magenta), var(--magenta)) 100% 0 / 3px 38px no-repeat,
+      linear-gradient(var(--magenta), var(--magenta)) 0 100% / 38px 3px no-repeat,
+      linear-gradient(var(--magenta), var(--magenta)) 0 100% / 3px 38px no-repeat,
+      linear-gradient(var(--magenta), var(--magenta)) 100% 100% / 38px 3px no-repeat,
+      linear-gradient(var(--magenta), var(--magenta)) 100% 100% / 3px 38px no-repeat;
+  }
+  /* The main benefit, on a tag that hangs off the foot of the photo, clear
+     of the faces. */
+  .vsl-amb-shot__tag {
+    position: absolute;
+    left: -14px;
+    bottom: -24px;
+    display: grid;
+    gap: 6px;
+    justify-items: start;
+    max-width: calc(100% - 20px);
+    padding: 12px 16px 10px;
+    border-radius: 12px;
+    border: 1px solid rgba(234,234,234,0.2);
+    border-left: 5px solid var(--magenta);
+    background: rgba(16,24,43,0.94);
+    box-shadow: 0 18px 40px -14px rgba(0,0,0,0.7);
+  }
+  .vsl-amb-shot__tag strong {
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    font-weight: 700;
+    font-style: italic;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    line-height: 1.05;
+    color: #fff;
+  }
+  .vsl-amb-chip {
+    display: inline-block;
+    padding: 4px 9px 2px;
+    border-radius: 4px;
+    font-family: var(--font-display);
+    font-size: 0.95rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    line-height: 1.25;
+    background: var(--magenta);
+    color: #fff;
+  }
+  .vsl-amb-hero__finish {
+    position: relative;
+    z-index: 3;
+    flex-shrink: 0;
+    width: 100%;
+    height: var(--vsl-hero-finish-h);
+    background-color: var(--navy);
+    background-image: var(--vsl-hero-finish);
+    background-repeat: repeat-x;
+    background-position: center bottom;
+    background-size: auto 100%;
+    border-bottom: 1px solid #000;
+  }
+
+  /* ── Sections ────────────────────────────────────────────────────────── */
+  .vsl-amb-sec {
+    position: relative;
+    padding: clamp(48px, 7vh, 84px) 0;
+    overflow: hidden;
+    overflow: clip;
+    background: var(--navy);
+    color: var(--circuit-white);
+  }
+  .vsl-amb-sec--light { --focus: var(--blue); background: var(--paper); color: var(--navy); }
+  .vsl-amb-sec--dark::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background:
+      radial-gradient(ellipse 50% 42% at 96% 0%, rgba(238,38,95,0.2) 0%, transparent 65%),
+      radial-gradient(ellipse 45% 40% at 0% 100%, rgba(41,56,147,0.4) 0%, transparent 70%);
+  }
+  .vsl-amb-head { margin-bottom: clamp(20px, 3vw, 32px); }
+  /* Section label: a slanted bar, then the question the section answers. */
+  .vsl-amb-kicker {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 8px;
+    font-family: var(--font-display);
+    font-size: 1.1875rem;
+    font-weight: 700;
+    font-style: italic;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    line-height: 1.2;
+    color: #fff;
+  }
+  .vsl-amb-kicker::before {
+    content: '';
+    flex: 0 0 30px;
+    width: 30px;
+    height: 8px;
+    border-radius: 1px;
+    transform: skewX(-24deg);
+    background: var(--magenta);
+  }
+  .vsl-amb-sec--light .vsl-amb-kicker { color: var(--blue); }
+  .vsl-amb h2.vsl-amb-title {
+    font-family: var(--font-display);
+    font-size: clamp(2.35rem, 1.2rem + 3.4vw, 3.6rem);
+    font-weight: 700;
+    font-style: italic;
+    text-transform: uppercase;
+    letter-spacing: 0.025em;
+    line-height: 0.98;
+    text-wrap: balance;
+    color: #fff;
+  }
+  /* inline-block keeps the coloured words together and lets them wipe in. */
+  .vsl-amb-title em { display: inline-block; font-style: italic; color: var(--magenta); }
+  .vsl-amb-sec--light h2.vsl-amb-title { color: var(--navy); }
+
+  /* Who it's for: two ways in, with an "or" between them. */
+  .vsl-amb-routes {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    align-items: stretch;
+  }
+  .vsl-amb-route {
+    display: grid;
+    grid-template-columns: 56px minmax(0, 1fr);
+    column-gap: 16px;
+    align-content: start;
+    padding: 22px 22px 20px;
+    border-radius: 16px;
+    border: 1px solid rgba(238,38,95,0.45);
+    border-top: 5px solid var(--magenta);
+    background: #fff;
+    box-shadow: 0 20px 46px -32px rgba(16,24,43,0.5);
+  }
+  .vsl-amb-route__icon {
+    grid-row: 1 / span 3;
+    display: grid;
+    place-items: center;
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: var(--navy);
+    color: #fff;
+  }
+  .vsl-amb-route__icon svg { width: 28px; height: 28px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+  .vsl-amb-route__tag {
+    display: block;
+    margin-bottom: 4px;
+    font-family: var(--font-display);
+    font-size: 1rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    line-height: 1.2;
+    color: var(--blue);
+  }
+  .vsl-amb h3.vsl-amb-route__title {
+    font-family: var(--font-display);
+    font-size: clamp(1.6rem, 1.3rem + 0.9vw, 2rem);
+    font-weight: 700;
+    font-style: italic;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    line-height: 1.02;
+    color: var(--navy);
+  }
+  .vsl-amb-route__text { margin-top: 6px; font-size: 1.1875rem; line-height: 1.4; color: var(--ink); }
+  .vsl-amb-routes__or { display: grid; place-items: center; padding: 0 12px; }
+  .vsl-amb-routes__or span {
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    padding-top: 2px;
+    border-radius: 50%;
+    font-family: var(--font-display);
+    font-size: 1.1875rem;
+    font-weight: 700;
+    font-style: italic;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    line-height: 1;
+    background: var(--magenta);
+    color: #fff;
+  }
+  .vsl-amb-routes__note { margin-top: 18px; font-size: 1.1875rem; line-height: 1.45; color: var(--ink); }
+  .vsl-amb-routes__note strong { font-weight: 700; color: var(--navy); }
+
+  /* What you get: the two benefits with a dollar figure are cards; the
+     other three are tiles under them. */
+  .vsl-amb-perks { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+  .vsl-amb-perk {
+    display: grid;
+    grid-template-columns: 56px minmax(0, 1fr);
+    column-gap: 16px;
+    align-items: start;
+    padding: 22px 22px 20px;
+    border-radius: 16px;
+    border: 1px solid rgba(234,234,234,0.18);
+    background: rgba(234,234,234,0.05);
+  }
+  .vsl-amb-perk__icon,
+  .vsl-amb-also__icon {
+    display: grid;
+    place-items: center;
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    border: 2px solid var(--magenta);
+    color: var(--magenta);
+  }
+  .vsl-amb-perk__icon svg,
+  .vsl-amb-also__icon svg { width: 28px; height: 28px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+  .vsl-amb-perk__body { min-width: 0; }
+  .vsl-amb-perk .vsl-amb-chip { margin-bottom: 8px; }
+  .vsl-amb h3.vsl-amb-perk__title {
+    font-family: var(--font-display);
+    font-size: clamp(1.6rem, 1.3rem + 0.9vw, 2rem);
+    font-weight: 700;
+    font-style: italic;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    line-height: 1.02;
+    color: #fff;
+  }
+  .vsl-amb-perk__text { margin-top: 6px; font-size: 1.1875rem; line-height: 1.4; color: rgba(234,234,234,0.92); }
+  /* A link inside a benefit: its own line, so it is easy to tap. */
+  .vsl-amb a.vsl-amb-inlink,
+  .vsl-amb a.vsl-amb-inlink:hover,
+  .vsl-amb a.vsl-amb-inlink:focus {
+    display: block;
+    width: -webkit-fit-content;
+    width: fit-content;
+    padding: 10px 0 4px;
+    font-weight: 700;
+    color: #fff;
+  }
+  /* The underline is a border: the site switches text-decoration off for module links. */
+  .vsl-amb-inlink span { border-bottom: 2px solid var(--magenta); }
+  .vsl-amb a.vsl-amb-inlink:hover span { border-bottom-color: #fff; }
+  .vsl-amb a.vsl-amb-inlink:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+  .vsl-amb-also { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 14px; }
+  .vsl-amb-also li {
+    display: grid;
+    grid-template-columns: 44px minmax(0, 1fr);
+    column-gap: 14px;
+    align-items: center;
+    padding: 16px 18px;
+    border-radius: 14px;
+    border: 1px solid rgba(234,234,234,0.18);
+    background: rgba(234,234,234,0.05);
+    font-size: 1.1875rem;
+    line-height: 1.35;
+    color: rgba(234,234,234,0.94);
+  }
+  .vsl-amb-also__icon { width: 44px; height: 44px; }
+  .vsl-amb-also__icon svg { width: 22px; height: 22px; }
+  .vsl-amb-also strong { font-weight: 700; color: #fff; }
+  .vsl-amb-fine {
+    margin-top: 18px;
+    padding-top: 14px;
+    border-top: 1px solid rgba(234,234,234,0.18);
+    font-size: 1.0625rem;
+    line-height: 1.45;
+    color: rgba(234,234,234,0.84);
+  }
+
+  /* ── Closing band ────────────────────────────────────────────────────── */
+  .vsl-amb-close {
+    position: relative;
+    padding: clamp(44px, 7vh, 76px) 0;
+    overflow: hidden;
+    overflow: clip;
+    background: linear-gradient(160deg, var(--deep-indigo) 0%, var(--blue) 170%);
+    color: #fff;
+    text-align: center;
+  }
+  .vsl-amb-close::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background:
+      radial-gradient(ellipse 46% 80% at 50% 110%, rgba(238,38,95,0.34) 0%, rgba(238,38,95,0) 70%),
+      repeating-linear-gradient(112deg, rgba(234,234,234,0.05) 0 2px, rgba(234,234,234,0) 2px 86px);
+  }
+  .vsl-amb-close .vsl-amb-title { margin-bottom: 22px; }
+  .vsl-amb-close__actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+
+  /* ── Responsive ──────────────────────────────────────────────────────── */
+  @media (max-width: 980px) {
+    /* One column: the copy and the Apply button first, the photo under them. */
+    .vsl-amb-hero__inner { grid-template-columns: minmax(0, 1fr); gap: 34px; padding-top: 32px; }
+    /* Room on each side for the viewfinder brackets. */
+    .vsl-amb-shot { justify-self: start; width: min(calc(100% - 28px), 640px); margin: 0 14px 22px; }
+    .vsl-amb-shot__frame { aspect-ratio: 16 / 10; }
+    /* Landscape crop: keep the sign above the group in frame. */
+    .vsl-amb-shot__frame img { object-position: 48% 6%; }
+    .vsl-amb-also { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  }
+  /* Phones: most visitors. Everything is one column and buttons are full width. */
+  @media (max-width: 700px) {
+    .vsl-amb h1.vsl-amb-hero__title { font-size: clamp(2.5rem, 11.2vw, 3.6rem); margin-bottom: 14px; }
+    .vsl-amb-plate { font-size: 1.125rem; }
+    .vsl-amb-hero__sub { font-size: 1.1875rem; }
+    .vsl-amb-facts { margin-bottom: 20px; }
+    .vsl-amb-hero__actions { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; width: 100%; }
+    .vsl-amb-hero__actions .vsl-amb-btn,
+    .vsl-amb-hero__actions .vsl-amb-wait,
+    .vsl-amb-close__actions .vsl-amb-btn,
+    .vsl-amb-close__actions .vsl-amb-wait { width: 100%; padding-inline: 12px; letter-spacing: 0.05em; }
+    .vsl-amb-shot__tag { padding: 10px 12px 8px; }
+    .vsl-amb-shot__tag strong { font-size: 1.3rem; }
+    .vsl-amb-sec { padding: 40px 0 44px; }
+    .vsl-amb-routes { grid-template-columns: minmax(0, 1fr); }
+    .vsl-amb-route { grid-template-columns: 48px minmax(0, 1fr); column-gap: 14px; padding: 18px 16px 16px; }
+    .vsl-amb-route__icon { width: 48px; height: 48px; }
+    .vsl-amb-route__icon svg { width: 24px; height: 24px; }
+    /* Stacked, the "or" sits on the seam between the two cards. */
+    .vsl-amb-routes__or { position: relative; z-index: 1; display: block; height: 16px; padding: 0; }
+    .vsl-amb-routes__or span { position: absolute; left: 50%; top: 50%; margin: -24px 0 0 -24px; }
+    .vsl-amb-perks { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+    .vsl-amb-perk { grid-template-columns: 48px minmax(0, 1fr); column-gap: 14px; padding: 18px 16px 16px; }
+    .vsl-amb-perk__icon { width: 48px; height: 48px; }
+    .vsl-amb-perk__icon svg { width: 24px; height: 24px; }
+    .vsl-amb-also li { padding: 12px 16px; }
+  }
+
+  /* ── Motion ──────────────────────────────────────────────────────────────
+     Decoration only: every fact is in the markup without it. The script adds
+     .vsl-amb-motion to the wrapper unless the visitor asked for reduced
+     motion. Without that class (or without JavaScript) nothing here applies,
+     so nothing is hidden and nothing moves. */
+  .vsl-amb.vsl-amb-motion .vsl-amb-eyebrow { animation: vsl-amb-rise 0.6s var(--amb-ease) 60ms backwards; }
+  .vsl-amb.vsl-amb-motion .vsl-amb-hero__title span { animation: vsl-amb-line 0.7s var(--amb-ease) 120ms backwards; }
+  .vsl-amb.vsl-amb-motion .vsl-amb-hero__title .vsl-amb-hero__title-glow { animation-delay: 210ms; }
+  .vsl-amb.vsl-amb-motion .vsl-amb-hero__sub { animation: vsl-amb-rise 0.6s var(--amb-ease) 300ms backwards; }
+  .vsl-amb.vsl-amb-motion .vsl-amb-facts li {
+    animation: vsl-amb-row 0.45s var(--amb-ease) backwards;
+    animation-delay: calc(400ms + var(--amb-n, 0) * 90ms);
+  }
+  .vsl-amb.vsl-amb-motion .vsl-amb-hero__actions { animation: vsl-amb-rise 0.6s var(--amb-ease) 620ms backwards; }
+  .vsl-amb.vsl-amb-motion .vsl-amb-shot { animation: vsl-amb-rise 0.8s var(--amb-ease) 260ms backwards; }
+  .vsl-amb.vsl-amb-motion .vsl-amb-facts svg {
+    animation: vsl-amb-icon-in 0.5s var(--amb-ease) backwards;
+    animation-delay: calc(520ms + var(--amb-n, 0) * 90ms);
+  }
+  .vsl-amb.vsl-amb-motion .vsl-amb-wait::before { animation: vsl-amb-ping 1.9s ease-out 2; }
+
+  /* Everything that loops reads --amb-play, so one switch stops all of it:
+     the pause button (on the wrapper) or a section that is off screen. */
+  .vsl-amb { --amb-play: running; }
+  .vsl-amb.is-paused,
+  .vsl-amb [data-amb-live].is-away { --amb-play: paused; }
+
+  /* Pieces that exist only to move. Without motion they are not shown. */
+  .vsl-amb-fx,
+  .vsl-amb-likes,
+  .vsl-amb-ticker { display: none; }
+  .vsl-amb.vsl-amb-motion .vsl-amb-fx,
+  .vsl-amb.vsl-amb-motion .vsl-amb-likes,
+  .vsl-amb.vsl-amb-motion .vsl-amb-ticker { display: block; }
+
+  /* Hero and closing band: light that drifts, and speed streaks. */
+  .vsl-amb-fx { position: absolute; inset: 0; z-index: 1; overflow: hidden; pointer-events: none; }
+  .vsl-amb-glow { position: absolute; width: 56vmax; height: 56vmax; border-radius: 50%; will-change: transform; }
+  .vsl-amb-glow--a {
+    right: -18vmax;
+    top: -24vmax;
+    background: radial-gradient(closest-side, rgba(238,38,95,0.3), rgba(238,38,95,0));
+    animation: vsl-amb-drift-a 13s ease-in-out infinite alternate;
+    animation-play-state: var(--amb-play);
+  }
+  .vsl-amb-glow--b {
+    left: -24vmax;
+    bottom: -30vmax;
+    background: radial-gradient(closest-side, rgba(41,56,147,0.5), rgba(41,56,147,0));
+    animation: vsl-amb-drift-b 17s ease-in-out infinite alternate;
+    animation-play-state: var(--amb-play);
+  }
+  .vsl-amb-streak {
+    position: absolute;
+    left: -34%;
+    top: var(--y, 50%);
+    width: clamp(110px, 16vw, 220px);
+    height: 1px;
+    border-radius: 1px;
+    background: linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.8) 100%);
+    opacity: 0;
+    transform: rotate(-16deg);
+    animation: vsl-amb-streak var(--d, 7s) cubic-bezier(0.3, 0, 0.2, 1) var(--w, 0s) infinite;
+    animation-play-state: var(--amb-play);
+  }
+
+  /* A gleam crosses "Ambassador." every few seconds. The glow moves from a
+     text shadow to a filter, because a shadow shows through clipped text. */
+  @supports ((-webkit-background-clip: text) or (background-clip: text)) {
+    .vsl-amb.vsl-amb-motion .vsl-amb-hero__title .vsl-amb-hero__title-glow {
+      width: -webkit-fit-content;
+      width: fit-content;
+      padding-right: 0.14em;
+      background: linear-gradient(100deg, #EE265F 0%, #EE265F 42%, #FFE3EB 50%, #EE265F 58%, #EE265F 100%) 100% 0 / 300% 100% no-repeat;
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-shadow: none;
+      -webkit-filter: drop-shadow(0 0 14px rgba(238,38,95,0.38));
+      filter: drop-shadow(0 0 14px rgba(238,38,95,0.38));
+      animation:
+        vsl-amb-line 0.7s var(--amb-ease) 210ms backwards,
+        vsl-amb-gleam 5.5s ease-in-out 1.4s infinite;
+      animation-play-state: running, var(--amb-play);
+    }
+  }
+
+  /* The Apply button catches the light too. */
+  .vsl-amb.vsl-amb-motion .vsl-amb-btn:not(.vsl-amb-btn--ghost) { position: relative; overflow: hidden; }
+  .vsl-amb.vsl-amb-motion .vsl-amb-btn:not(.vsl-amb-btn--ghost)::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: 38%;
+    pointer-events: none;
+    background: linear-gradient(90deg, rgba(255,255,255,0), rgba(255,255,255,0.38), rgba(255,255,255,0));
+    transform: translateX(-160%) skewX(-20deg);
+    animation: vsl-amb-btn-gleam 4.6s ease-in-out 1.9s infinite;
+    animation-play-state: var(--amb-play);
+  }
+  .vsl-amb.vsl-amb-motion .vsl-amb-close .vsl-amb-btn {
+    animation: vsl-amb-pulse 2.6s ease-out 1s infinite;
+    animation-play-state: var(--amb-play);
+  }
+
+  /* The photo: a slow zoom, brackets that breathe, a tag that bobs, and
+     hearts floating up the edge like reactions on a live video. */
+  .vsl-amb-shot__frame { isolation: isolate; }
+  .vsl-amb.vsl-amb-motion .vsl-amb-shot__frame img {
+    transform-origin: 56% 42%;
+    animation: vsl-amb-ken 18s ease-in-out infinite alternate;
+    animation-play-state: var(--amb-play);
+  }
+  .vsl-amb.vsl-amb-motion .vsl-amb-shot__view {
+    animation:
+      vsl-amb-focus 0.8s var(--amb-ease) 700ms backwards,
+      vsl-amb-breathe 3.8s ease-in-out 1.6s infinite;
+    animation-play-state: running, var(--amb-play);
+  }
+  .vsl-amb.vsl-amb-motion .vsl-amb-shot__tag {
+    animation:
+      vsl-amb-pop 0.55s var(--amb-ease) 950ms backwards,
+      vsl-amb-bob 4.6s ease-in-out 1.7s infinite;
+    animation-play-state: running, var(--amb-play);
+  }
+  .vsl-amb-likes {
+    --amb-like-rise: -170px;
+    position: absolute;
+    right: 8px;
+    bottom: 30px;
+    z-index: 2;
+    width: 76px;
+    height: 8px;
+    pointer-events: none;
+  }
+  .vsl-amb-likes svg {
+    position: absolute;
+    left: var(--x, 40%);
+    bottom: 0;
+    width: var(--s, 24px);
+    height: var(--s, 24px);
+    fill: var(--c, var(--magenta));
+    stroke: rgba(16,24,43,0.4);
+    stroke-width: 1;
+    opacity: 0;
+    animation: vsl-amb-like var(--t, 3.6s) ease-out var(--w, 0s) infinite;
+    animation-play-state: var(--amb-play);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    /* --amb-tx and --amb-ty (-1 to 1) are set by the script from the pointer. */
+    .vsl-amb.vsl-amb-motion .vsl-amb-shot__frame {
+      transform: perspective(900px) rotateY(calc(var(--amb-tx, 0) * 5deg)) rotateX(calc(var(--amb-ty, 0) * -4deg));
+      transition: transform 0.35s ease-out;
+    }
+  }
+
+  /* Ticker: the benefits, scrolling. The script adds copies of the list
+     until the strip is full and sets the distance (--amb-tick-x, one list
+     wide) and the time (--amb-tick-t). */
+  .vsl-amb-ticker {
+    position: relative;
+    z-index: 3;
+    overflow: hidden;
+    background: linear-gradient(100deg, #D22026 0%, #EE265F 50%, #D22026 100%);
+    border-top: 1px solid rgba(0,0,0,0.4);
+    border-bottom: 1px solid rgba(0,0,0,0.4);
+    color: #fff;
+  }
+  .vsl-amb-ticker__track {
+    display: flex;
+    width: -webkit-max-content;
+    width: max-content;
+    will-change: transform;
+    animation: vsl-amb-tick var(--amb-tick-t, 30s) linear infinite;
+    animation-play-state: var(--amb-play);
+  }
+  .vsl-amb .vsl-amb-ticker ul { display: flex; flex: 0 0 auto; align-items: center; margin: 0; padding: 0; }
+  .vsl-amb-ticker li {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 13px 0 10px 20px;
+    font-family: var(--font-display);
+    font-size: 1.3rem;
+    font-weight: 700;
+    font-style: italic;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    line-height: 1.1;
+    white-space: nowrap;
+  }
+  .vsl-amb-ticker li::after {
+    content: '';
+    flex: 0 0 22px;
+    width: 22px;
+    height: 8px;
+    margin-top: -3px;
+    border-radius: 1px;
+    transform: skewX(-24deg);
+    background: var(--navy);
+  }
+  .vsl-amb button.vsl-amb-ticker__pause,
+  .vsl-amb button.vsl-amb-ticker__pause:hover,
+  .vsl-amb button.vsl-amb-ticker__pause:focus {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 1;
+    display: grid;
+    place-items: center;
+    width: 56px;
+    min-width: 0;
+    height: 100%;
+    min-height: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-left: 2px solid rgba(255,255,255,0.3);
+    border-radius: 0;
+    background: var(--navy);
+    box-shadow: -16px 0 18px -8px rgba(16,24,43,0.6);
+    color: #fff;
+    cursor: pointer;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .vsl-amb button.vsl-amb-ticker__pause:hover { background: #1c2848; }
+  .vsl-amb button.vsl-amb-ticker__pause:focus-visible { outline: 3px solid var(--focus); outline-offset: -5px; }
+  .vsl-amb-ticker__pause svg { width: 22px; height: 22px; fill: currentColor; }
+  .vsl-amb-ticker__pause[aria-pressed="true"] .vsl-amb-ticker__ico-pause,
+  .vsl-amb-ticker__pause[aria-pressed="false"] .vsl-amb-ticker__ico-play { display: none; }
+
+  /* Sections come in as they are scrolled to. --amb-i is the item's place in
+     the group that arrived together (set by the script); --amb-n is a card's
+     place in its row. --amb-d is the wait they add up to. */
+  .vsl-amb [data-amb-reveal] { --amb-d: calc(var(--amb-i, 0) * 90ms); }
+  .vsl-amb [data-amb-reveal="kids"] > * { --amb-d: calc(var(--amb-i, 0) * 90ms + var(--amb-n, 0) * 120ms); }
+  .vsl-amb [data-amb-reveal="kids"] > :nth-child(2) { --amb-n: 1; }
+  .vsl-amb [data-amb-reveal="kids"] > :nth-child(3) { --amb-n: 2; }
+  .vsl-amb [data-amb-reveal="kids"] > :nth-child(4) { --amb-n: 3; }
+  /* Routes: the two cards first, then the "or" between them. */
+  .vsl-amb .vsl-amb-routes > .vsl-amb-routes__or { --amb-n: 2.6; }
+  .vsl-amb .vsl-amb-routes > .vsl-amb-route:last-child { --amb-n: 1; }
+
+  .vsl-amb.vsl-amb-motion [data-amb-reveal]:not(.is-in) { opacity: 0; }
+  .vsl-amb.vsl-amb-motion [data-amb-reveal].is-in {
+    animation: vsl-amb-rise 0.7s var(--amb-ease) backwards;
+    animation-delay: var(--amb-d);
+  }
+  /* A row of cards: the row stays put and each card comes in on its own. */
+  .vsl-amb.vsl-amb-motion [data-amb-reveal="kids"].is-in { animation: none; }
+  .vsl-amb.vsl-amb-motion [data-amb-reveal="kids"].is-in > * {
+    animation: vsl-amb-rise 0.7s var(--amb-ease) backwards;
+    animation-delay: var(--amb-d);
+  }
+
+  /* Headings: the bar grows, then the coloured words wipe in. */
+  .vsl-amb.vsl-amb-motion [data-amb-reveal].is-in .vsl-amb-kicker::before {
+    transform-origin: 0 50%;
+    animation: vsl-amb-bar 0.5s var(--amb-ease) backwards;
+    animation-delay: calc(var(--amb-d) + 200ms);
+  }
+  .vsl-amb.vsl-amb-motion [data-amb-reveal].is-in .vsl-amb-title em {
+    animation: vsl-amb-wipe 0.75s cubic-bezier(0.6, 0, 0.2, 1) backwards;
+    animation-delay: calc(var(--amb-d) + 320ms);
+  }
+
+  /* Who it's for: one card from each side, then the "or" stamps down. */
+  .vsl-amb.vsl-amb-motion .vsl-amb-routes.is-in > .vsl-amb-route:first-child { animation-name: vsl-amb-from-left; }
+  .vsl-amb.vsl-amb-motion .vsl-amb-routes.is-in > .vsl-amb-route:last-child { animation-name: vsl-amb-from-right; }
+  .vsl-amb.vsl-amb-motion .vsl-amb-routes.is-in > .vsl-amb-routes__or { animation: none; }
+  .vsl-amb.vsl-amb-motion .vsl-amb-routes.is-in .vsl-amb-routes__or span {
+    animation: vsl-amb-stamp 0.6s var(--amb-ease) backwards;
+    animation-delay: var(--amb-d);
+  }
+  .vsl-amb.vsl-amb-motion .vsl-amb-routes.is-in .vsl-amb-route__icon {
+    animation: vsl-amb-icon-in 0.6s var(--amb-ease) backwards;
+    animation-delay: calc(var(--amb-d) + 280ms);
+  }
+  /* Small loops inside the icons. */
+  .vsl-amb-beat { fill: var(--magenta); stroke: var(--magenta); }
+  .vsl-amb.vsl-amb-motion .vsl-amb-beat {
+    transform-box: fill-box;
+    transform-origin: 50% 50%;
+    animation: vsl-amb-beat 1.7s ease-in-out infinite;
+    animation-play-state: var(--amb-play);
+  }
+  .vsl-amb.vsl-amb-motion .vsl-amb-wave {
+    animation: vsl-amb-wave 2.2s ease-in-out infinite;
+    animation-play-state: var(--amb-play);
+  }
+  .vsl-amb.vsl-amb-motion .vsl-amb-wave--2 { animation-delay: 0.35s; }
+
+  /* What you get: a ring leaves each icon and a gleam crosses each card. */
+  .vsl-amb.vsl-amb-motion .vsl-amb-perk { position: relative; overflow: hidden; }
+  .vsl-amb.vsl-amb-motion .vsl-amb-perk::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: 34%;
+    pointer-events: none;
+    opacity: 0;
+    background: linear-gradient(90deg, rgba(255,255,255,0), rgba(255,255,255,0.13), rgba(255,255,255,0));
+    transform: translateX(-160%) skewX(-18deg);
+  }
+  .vsl-amb.vsl-amb-motion .vsl-amb-perks.is-in .vsl-amb-perk::after {
+    animation: vsl-amb-card-gleam 1.2s ease-in-out backwards;
+    animation-delay: calc(var(--amb-d) + 450ms);
+  }
+  .vsl-amb.vsl-amb-motion .vsl-amb-perk__icon { position: relative; }
+  .vsl-amb.vsl-amb-motion .vsl-amb-perk__icon::after {
+    content: '';
+    position: absolute;
+    inset: -2px;
+    border-radius: 50%;
+    border: 2px solid var(--magenta);
+    opacity: 0;
+    pointer-events: none;
+  }
+  .vsl-amb.vsl-amb-motion .vsl-amb-perks.is-in .vsl-amb-perk__icon::after {
+    animation: vsl-amb-ring 1s ease-out 2 backwards;
+    animation-delay: calc(var(--amb-d) + 350ms);
+  }
+  .vsl-amb.vsl-amb-motion .vsl-amb-perks.is-in .vsl-amb-perk__icon svg {
+    animation: vsl-amb-icon-in 0.6s var(--amb-ease) backwards;
+    animation-delay: calc(var(--amb-d) + 250ms);
+  }
+  .vsl-amb-count { font-variant-numeric: tabular-nums; }
+  .vsl-amb.vsl-amb-motion .vsl-amb-also.is-in > li { animation-name: vsl-amb-from-left; }
+  .vsl-amb.vsl-amb-motion .vsl-amb-also.is-in .vsl-amb-also__icon {
+    animation: vsl-amb-turn-in 0.7s var(--amb-ease) backwards;
+    animation-delay: calc(var(--amb-d) + 200ms);
+  }
+
+  @media (hover: hover) {
+    .vsl-amb.vsl-amb-motion .vsl-amb-perk,
+    .vsl-amb.vsl-amb-motion .vsl-amb-route { transition: transform 0.25s var(--amb-ease), border-color 0.25s ease, box-shadow 0.25s ease; }
+    .vsl-amb.vsl-amb-motion .vsl-amb-perk:hover,
+    .vsl-amb.vsl-amb-motion .vsl-amb-route:hover { transform: translateY(-5px); }
+    .vsl-amb.vsl-amb-motion .vsl-amb-perk:hover { border-color: rgba(238,38,95,0.7); }
+    .vsl-amb.vsl-amb-motion .vsl-amb-route:hover { box-shadow: 0 26px 50px -26px rgba(238,38,95,0.55); }
+    .vsl-amb.vsl-amb-motion .vsl-amb-btn svg { transition: transform 0.2s var(--amb-ease); }
+    .vsl-amb.vsl-amb-motion .vsl-amb-btn:hover svg { transform: translate(2px, -2px); }
+  }
+  @media (max-width: 980px) {
+    .vsl-amb-likes { bottom: 22px; }
+  }
+  @media (max-width: 700px) {
+    .vsl-amb-likes { --amb-like-rise: -115px; width: 64px; }
+    .vsl-amb-ticker li { gap: 16px; padding: 14px 0 11px 16px; font-size: 1.1875rem; }
+    .vsl-amb-ticker li::after { flex-basis: 18px; width: 18px; }
+    .vsl-amb button.vsl-amb-ticker__pause,
+    .vsl-amb button.vsl-amb-ticker__pause:hover,
+    .vsl-amb button.vsl-amb-ticker__pause:focus { width: 50px; }
+  }
+  @keyframes vsl-amb-drift-a {
+    from { transform: translate3d(0, 0, 0) scale(1); }
+    to { transform: translate3d(-10vmax, 8vmax, 0) scale(1.2); }
+  }
+  @keyframes vsl-amb-drift-b {
+    from { transform: translate3d(0, 0, 0) scale(1); }
+    to { transform: translate3d(11vmax, -9vmax, 0) scale(1.24); }
+  }
+  /* A faint streak crosses at the start of its cycle, then waits a long
+     time. Kept quiet on purpose: it should be noticed, not watched. */
+  @keyframes vsl-amb-streak {
+    0% { opacity: 0; transform: rotate(-16deg) translateX(0); }
+    2%, 12% { opacity: 0.3; }
+    15%, 100% { opacity: 0; transform: rotate(-16deg) translateX(165vw); }
+  }
+  @keyframes vsl-amb-gleam {
+    0%, 68% { background-position: 100% 0; }
+    100% { background-position: 0% 0; }
+  }
+  @keyframes vsl-amb-btn-gleam {
+    0% { transform: translateX(-160%) skewX(-20deg); }
+    26%, 100% { transform: translateX(420%) skewX(-20deg); }
+  }
+  @keyframes vsl-amb-pulse {
+    0% { box-shadow: 0 4px 16px rgba(238,38,95,0.25), 0 0 0 0 rgba(238,38,95,0.6); }
+    70%, 100% { box-shadow: 0 4px 16px rgba(238,38,95,0.25), 0 0 0 18px rgba(238,38,95,0); }
+  }
+  @keyframes vsl-amb-ken {
+    from { transform: scale(1); }
+    to { transform: scale(1.04); }
+  }
+  @keyframes vsl-amb-breathe {
+    0%, 100% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.028); opacity: 0.7; }
+  }
+  @keyframes vsl-amb-bob {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-7px); }
+  }
+  /* --dx is the sideways sway, --r the lean, --amb-like-rise the climb. */
+  @keyframes vsl-amb-like {
+    0% { opacity: 0; transform: translate3d(0, 0, 0) scale(0.3) rotate(0deg); }
+    12% { opacity: 1; transform: translate3d(0, calc(var(--amb-like-rise) * 0.1), 0) scale(1.05) rotate(0deg); }
+    55% { opacity: 0.95; transform: translate3d(calc(var(--dx, 10px) * -0.7), calc(var(--amb-like-rise) * 0.56), 0) scale(1) rotate(calc(var(--r, 12deg) * -1)); }
+    100% { opacity: 0; transform: translate3d(var(--dx, 10px), var(--amb-like-rise), 0) scale(1.15) rotate(var(--r, 12deg)); }
+  }
+  @keyframes vsl-amb-tick {
+    to { transform: translate3d(var(--amb-tick-x, -50%), 0, 0); }
+  }
+  @keyframes vsl-amb-from-left {
+    from { opacity: 0; transform: translateX(-56px); }
+  }
+  @keyframes vsl-amb-from-right {
+    from { opacity: 0; transform: translateX(56px); }
+  }
+  @keyframes vsl-amb-stamp {
+    0% { opacity: 0; transform: scale(2.2) rotate(-35deg); }
+    60% { opacity: 1; transform: scale(0.88) rotate(6deg); }
+  }
+  @keyframes vsl-amb-icon-in {
+    0% { opacity: 0; transform: scale(0.3) rotate(-30deg); }
+    65% { opacity: 1; transform: scale(1.15) rotate(6deg); }
+  }
+  @keyframes vsl-amb-turn-in {
+    from { opacity: 0; transform: rotate(-160deg) scale(0.4); }
+  }
+  @keyframes vsl-amb-beat {
+    0%, 36%, 100% { transform: scale(1); }
+    12% { transform: scale(1.35); }
+    24% { transform: scale(0.96); }
+  }
+  @keyframes vsl-amb-wave {
+    0%, 100% { opacity: 0.2; }
+    45% { opacity: 1; }
+  }
+  @keyframes vsl-amb-card-gleam {
+    from { opacity: 1; transform: translateX(-160%) skewX(-18deg); }
+    to { opacity: 1; transform: translateX(460%) skewX(-18deg); }
+  }
+  @keyframes vsl-amb-ring {
+    from { opacity: 0.9; transform: scale(1); }
+    to { opacity: 0; transform: scale(1.55); }
+  }
+  @keyframes vsl-amb-bar {
+    from { transform: skewX(-24deg) scaleX(0); }
+  }
+  @keyframes vsl-amb-wipe {
+    from { opacity: 0.2; -webkit-clip-path: inset(-0.15em 100% -0.15em -0.1em); clip-path: inset(-0.15em 100% -0.15em -0.1em); }
+    to { opacity: 1; -webkit-clip-path: inset(-0.15em -0.2em -0.15em -0.1em); clip-path: inset(-0.15em -0.2em -0.15em -0.1em); }
+  }
+  @keyframes vsl-amb-rise {
+    from { opacity: 0; transform: translateY(28px); }
+  }
+  @keyframes vsl-amb-line {
+    from { opacity: 0; transform: translateY(0.45em) skewX(-7deg); }
+  }
+  @keyframes vsl-amb-row {
+    from { opacity: 0; transform: translateX(-12px); }
+  }
+  @keyframes vsl-amb-pop {
+    0% { opacity: 0; transform: scale(0.8); }
+    60% { opacity: 1; transform: scale(1.05); }
+  }
+  /* The viewfinder brackets close in on the photo. */
+  @keyframes vsl-amb-focus {
+    from { opacity: 0; transform: scale(1.08); }
+  }
+  @keyframes vsl-amb-ping {
+    0% { box-shadow: 0 0 0 0 rgba(253,199,12,0.7); }
+    100% { box-shadow: 0 0 0 7px rgba(253,199,12,0); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .vsl-amb *,
+    .vsl-amb *::before,
+    .vsl-amb *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
+  }
+</style>
+
+<div class="vsl-amb" data-vsl-config='{"links":{"apply":"https://form.jotform.com/263325873731158"},"status":""}'>
+  <main id="primary-content">
+
+    <!-- Reusable SVG symbols -->
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+      <defs>
+        <symbol id="vsl-amb-sym-out" viewBox="0 0 24 24"><path d="M14 5h5v5M19 5l-8 8M17 14v5H5V7h5"/></symbol>
+        <symbol id="vsl-amb-sym-check" viewBox="0 0 24 24"><path d="M5 12.5 10 17 19 7"/></symbol>
+        <symbol id="vsl-amb-sym-heart" viewBox="0 0 24 24"><path d="M12 20.5C5.6 16.1 3 12.7 3 9.2 3 6.6 5 4.8 7.3 4.8c1.9 0 3.4 1 4.7 2.9 1.3-1.9 2.8-2.9 4.7-2.9C19 4.8 21 6.6 21 9.2c0 3.5-2.6 6.9-9 11.3z"/></symbol>
+      </defs>
+    </svg>
+
+    <!-- ═══════ HERO ═══════ -->
+    <section class="vsl-amb-hero" id="amb-hero" aria-labelledby="amb-hero-title" data-amb-live>
+      <!-- Moving light and speed streaks. Shown only while motion is on. -->
+      <div class="vsl-amb-fx" aria-hidden="true">
+        <i class="vsl-amb-glow vsl-amb-glow--a"></i>
+        <i class="vsl-amb-glow vsl-amb-glow--b"></i>
+        <i class="vsl-amb-streak" style="--y:64%;--d:17s;--w:3s"></i>
+        <i class="vsl-amb-streak" style="--y:92%;--d:23s;--w:11s"></i>
+      </div>
+      <div class="vsl-amb-hero__inner">
+        <div class="vsl-amb-hero__copy">
+          <p class="vsl-amb-eyebrow"><span class="vsl-amb-plate">Velocity Ambassadors</span><span class="vsl-amb-eyebrow__season">2027 season</span></p>
+          <h1 class="vsl-amb-hero__title" id="amb-hero-title"><span>Become a Velocity</span> <span class="vsl-amb-hero__title-glow">Ambassador.</span></h1>
+          <p class="vsl-amb-hero__sub">For <strong>social media influencers</strong> and <strong>automotive community leaders</strong>. You don&rsquo;t need to be an active racer.</p>
+          <ul class="vsl-amb-facts" role="list">
+            <li><svg aria-hidden="true"><use href="#vsl-amb-sym-check"/></svg><span>A year of Pro membership</span></li>
+            <li><svg aria-hidden="true"><use href="#vsl-amb-sym-check"/></svg><span>Free entry to select Velocity competitions and events</span></li>
+            <li><svg aria-hidden="true"><use href="#vsl-amb-sym-check"/></svg><span>10% off for visitors you bring</span></li>
+          </ul>
+          <div class="vsl-amb-hero__actions">
+            <span class="vsl-amb-slot" data-amb-slot>
+              <a class="vsl-amb-btn" data-amb-link href="https://form.jotform.com/263325873731158" target="_blank" rel="noopener noreferrer">Apply to become an Ambassador<span class="vsl-amb-sr"> (opens in a new tab)</span><svg aria-hidden="true"><use href="#vsl-amb-sym-out"/></svg></a>
+              <span class="vsl-amb-wait" data-amb-wait hidden>Applications open soon</span>
+            </span>
+            <a class="vsl-amb-btn vsl-amb-btn--ghost" href="#amb-get">See what you get</a>
+          </div>
+        </div>
+        <figure class="vsl-amb-shot">
+          <span class="vsl-amb-shot__view" aria-hidden="true"></span>
+          <span class="vsl-amb-shot__frame">
+            <img src="https://velocitysimlounge.com/wp-content/uploads/2026/10/velocity-group-events-birthdays.webp" srcset="https://velocitysimlounge.com/wp-content/uploads/2026/10/velocity-group-events-birthdays-768x512.webp 768w, https://velocitysimlounge.com/wp-content/uploads/2026/10/velocity-group-events-birthdays.webp 1024w" sizes="(max-width: 980px) 100vw, 40vw" alt="Three guests smile at the bar with their drinks, beside the Paddock Suite at Velocity Sim Racing Lounge" width="1024" height="682" decoding="async" fetchpriority="high">
+          </span>
+          <!-- Hearts that float up the edge of the photo. Shown only while motion is on. -->
+          <span class="vsl-amb-likes" aria-hidden="true">
+            <svg style="--x:8%;--s:26px;--t:3.6s;--w:1.5s;--dx:12px;--r:14deg"><use href="#vsl-amb-sym-heart"/></svg>
+            <svg style="--x:52%;--s:18px;--t:4.2s;--w:2.3s;--dx:-10px;--r:-16deg;--c:#fff"><use href="#vsl-amb-sym-heart"/></svg>
+            <svg style="--x:30%;--s:22px;--t:3.9s;--w:3.2s;--dx:16px;--r:10deg"><use href="#vsl-amb-sym-heart"/></svg>
+            <svg style="--x:64%;--s:24px;--t:3.4s;--w:4.1s;--dx:-14px;--r:-10deg;--c:#FDC70C"><use href="#vsl-amb-sym-heart"/></svg>
+            <svg style="--x:0%;--s:16px;--t:4.5s;--w:4.9s;--dx:18px;--r:18deg;--c:#fff"><use href="#vsl-amb-sym-heart"/></svg>
+            <svg style="--x:44%;--s:20px;--t:3.7s;--w:5.6s;--dx:-8px;--r:-14deg"><use href="#vsl-amb-sym-heart"/></svg>
+          </span>
+          <figcaption class="vsl-amb-shot__tag"><span class="vsl-amb-chip">Est. value $2,000</span><strong>A year of Pro membership</strong></figcaption>
+        </figure>
+      </div>
+      <div class="vsl-amb-hero__finish" role="presentation" aria-hidden="true"></div>
+    </section>
+
+    <!-- ═══════ TICKER ═══════
+         Shown only while motion is on. The track repeats the benefits listed
+         in full under "What you get", so it is hidden from screen readers.
+         The button stops and restarts everything on the page that loops. -->
+    <div class="vsl-amb-ticker" data-amb-live>
+      <div class="vsl-amb-ticker__track" data-amb-track aria-hidden="true">
+        <ul role="presentation">
+          <li>A year of Pro membership</li>
+          <li>Free event entry</li>
+          <li>A Velocity merchandise bag</li>
+          <li>Special discounts throughout the season</li>
+          <li>10% off for visitors you bring</li>
+        </ul>
+      </div>
+      <button class="vsl-amb-ticker__pause" type="button" data-amb-pause aria-pressed="false">
+        <svg class="vsl-amb-ticker__ico-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg>
+        <svg class="vsl-amb-ticker__ico-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg>
+        <span class="vsl-amb-sr">Pause motion</span>
+      </button>
+    </div>
+
+    <!-- ═══════ WHO IT'S FOR ═══════ -->
+    <section class="vsl-amb-sec vsl-amb-sec--light" id="amb-who" aria-labelledby="amb-who-title" data-amb-live>
+      <div class="vsl-amb-grid">
+        <div class="vsl-amb-head" data-amb-reveal>
+          <p class="vsl-amb-kicker">Who it&rsquo;s for</p>
+          <h2 class="vsl-amb-title" id="amb-who-title">One of <em>two routes.</em></h2>
+        </div>
+        <ul class="vsl-amb-routes" role="list" data-amb-reveal="kids">
+          <li class="vsl-amb-route">
+            <span class="vsl-amb-route__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2.2"/><path class="vsl-amb-beat" d="M12 9.2c-.8-1.2-2.6-.9-2.6.6 0 1.2 1.3 2.1 2.6 3 1.3-.9 2.6-1.8 2.6-3 0-1.5-1.8-1.8-2.6-.6z"/><path d="M10.5 18h3"/></svg></span>
+            <span class="vsl-amb-route__tag">Route 1</span>
+            <h3 class="vsl-amb-route__title">Social media influencer</h3>
+            <p class="vsl-amb-route__text">An audience of 10K or more.</p>
+          </li>
+          <li class="vsl-amb-routes__or" aria-hidden="true"><span>or</span></li>
+          <li class="vsl-amb-route">
+            <span class="vsl-amb-route__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="9" cy="8.5" r="3"/><path d="M3.5 19a5.5 5.5 0 0 1 11 0"/><path class="vsl-amb-wave" d="M16 5.8a3 3 0 0 1 0 5.4"/><path class="vsl-amb-wave vsl-amb-wave--2" d="M17.5 14.2a5.5 5.5 0 0 1 3 4.8"/></svg></span>
+            <span class="vsl-amb-route__tag"><span class="vsl-amb-sr">Or </span>Route 2</span>
+            <h3 class="vsl-amb-route__title">Community leader</h3>
+            <p class="vsl-amb-route__text">An official leadership position in an automotive community, such as Porsche Club of America.</p>
+          </li>
+        </ul>
+        <p class="vsl-amb-routes__note" data-amb-reveal><strong>Either route makes you eligible to apply.</strong> You don&rsquo;t need to be an active racer.</p>
+      </div>
+    </section>
+
+    <!-- ═══════ WHAT YOU GET ═══════ -->
+    <section class="vsl-amb-sec vsl-amb-sec--dark" id="amb-get" aria-labelledby="amb-get-title">
+      <div class="vsl-amb-grid">
+        <div class="vsl-amb-head" data-amb-reveal>
+          <p class="vsl-amb-kicker">What you get</p>
+          <h2 class="vsl-amb-title" id="amb-get-title">A year of Pro membership, <em>and more.</em></h2>
+        </div>
+        <ul class="vsl-amb-perks" role="list" data-amb-reveal="kids">
+          <li class="vsl-amb-perk">
+            <span class="vsl-amb-perk__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18M7 15h4"/></svg></span>
+            <div class="vsl-amb-perk__body">
+              <span class="vsl-amb-chip">Est. value <span data-amb-count>$2,000</span></span>
+              <h3 class="vsl-amb-perk__title">A year of Pro membership</h3>
+              <p class="vsl-amb-perk__text">Velocity Pro Members get monthly races and exclusive benefits. <a class="vsl-amb-inlink" href="https://velocitysimlounge.com/membership/"><span>See what the Pro plan includes today</span></a></p>
+            </div>
+          </li>
+          <li class="vsl-amb-perk">
+            <span class="vsl-amb-perk__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg></span>
+            <div class="vsl-amb-perk__body">
+              <span class="vsl-amb-chip">Est. value <span data-amb-count>$1,000</span></span>
+              <h3 class="vsl-amb-perk__title">Free event entry</h3>
+              <p class="vsl-amb-perk__text">Take part in select Velocity competitions and events at no charge.</p>
+            </div>
+          </li>
+        </ul>
+        <ul class="vsl-amb-also" role="list" data-amb-reveal="kids">
+          <li><span class="vsl-amb-also__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6zM9 8V6.5a3 3 0 0 1 6 0V8"/></svg></span><span><strong>A Velocity merchandise bag.</strong></span></li>
+          <li><span class="vsl-amb-also__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12.5V5h7.5l8.5 8.5-7.5 7.5z"/><circle cx="8.2" cy="9.2" r="1.3"/></svg></span><span><strong>Special discounts</strong> throughout the season.</span></li>
+          <li><span class="vsl-amb-also__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="9" cy="8.5" r="3"/><path d="M3.5 19a5.5 5.5 0 0 1 11 0M18 8v6M15 11h6"/></svg></span><span><strong>10% off for visitors</strong> you bring.</span></li>
+        </ul>
+        <p class="vsl-amb-fine" data-amb-reveal>Est. value is Velocity&rsquo;s estimate of what a benefit is worth over the season. It is not cash, credit or a spending allowance.</p>
+      </div>
+    </section>
+
+    <!-- ═══════ APPLY ═══════ -->
+    <section class="vsl-amb-close" id="amb-apply" aria-labelledby="amb-apply-title" data-amb-live>
+      <div class="vsl-amb-fx" aria-hidden="true">
+        <i class="vsl-amb-streak" style="--y:96%;--d:19s;--w:2s"></i>
+      </div>
+      <div class="vsl-amb-grid" data-amb-reveal>
+        <h2 class="vsl-amb-title" id="amb-apply-title">Apply for the <em>2027 season.</em></h2>
+        <div class="vsl-amb-close__actions">
+          <span class="vsl-amb-slot" data-amb-slot>
+            <a class="vsl-amb-btn" data-amb-link href="https://form.jotform.com/263325873731158" target="_blank" rel="noopener noreferrer">Apply to become an Ambassador<span class="vsl-amb-sr"> (opens in a new tab)</span><svg aria-hidden="true"><use href="#vsl-amb-sym-out"/></svg></a>
+            <span class="vsl-amb-wait" data-amb-wait hidden>Applications open soon</span>
+          </span>
+        </div>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  function isUrl(value) {
+    return typeof value === 'string' && /^https:\/\/\S+$/i.test(value.trim());
+  }
+
+  function init() {
+    var root = document.querySelector('.vsl-amb');
+    if (!root || root._vslAmbInit) return;
+    root._vslAmbInit = true;
+
+    var cfg = {};
+    try { cfg = JSON.parse(root.getAttribute('data-vsl-config') || '{}') || {}; } catch (e) { cfg = {}; }
+    var url = cfg.links && isUrl(cfg.links.apply) ? cfg.links.apply.trim() : '';
+    var closed = String(cfg.status || '').toLowerCase() === 'closed';
+    var open = !!url && !closed;
+
+    /* Motion is opt-out: the class that switches it on is only added when the
+       visitor has not asked for reduced motion. */
+    var reduce = false;
+    try { reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (err0) {}
+    var wired = false;
+    if (!reduce) {
+      root.classList.add('vsl-amb-motion');
+      /* If anything below throws before the reveals are wired, take the class
+         back off so no section is left waiting to be shown. */
+      window.setTimeout(function () { if (!wired) root.classList.remove('vsl-amb-motion'); }, 0);
+    }
+
+    /* One switch for every place the application is offered. A usable link
+       shows the button. No link shows the waiting note. A status of "closed"
+       shows the closed note. */
+    root.querySelectorAll('[data-amb-slot]').forEach(function (slot) {
+      var a = slot.querySelector('[data-amb-link]');
+      var wait = slot.querySelector('[data-amb-wait]');
+      if (a) {
+        a.hidden = !open;
+        if (open) a.href = url;
+      }
+      if (wait) {
+        wait.hidden = open;
+        wait.textContent = closed ? 'Applications closed' : 'Applications open soon';
+      }
+    });
+
+    /* In-page links scroll to their section and move focus there, so the
+       next Tab continues from that section. */
+    root.addEventListener('click', function (e) {
+      if (e.defaultPrevented) return;
+      var a = e.target && e.target.closest ? e.target.closest('a') : null;
+      if (!a || !root.contains(a)) return;
+      var href = a.getAttribute('href') || '';
+      if (href.charAt(0) !== '#' || href.length < 2) return;
+      var target = document.getElementById(href.slice(1));
+      if (!target || !root.contains(target)) return;
+      e.preventDefault();
+      try { target.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' }); } catch (err1) { target.scrollIntoView(); }
+      if (!target.hasAttribute('tabindex')) target.setAttribute('tabindex', '-1');
+      try { target.focus({ preventScroll: true }); } catch (err2) {}
+    });
+
+    if (reduce) return;
+
+    var raf = window.requestAnimationFrame
+      ? function (fn) { return window.requestAnimationFrame(fn); }
+      : function (fn) { return window.setTimeout(function () { fn(Date.now()); }, 16); };
+
+    /* Pause button: one switch for everything that loops. Entrances still
+       play, so nothing is left half shown. */
+    var pauseBtn = root.querySelector('[data-amb-pause]');
+    if (pauseBtn) {
+      pauseBtn.addEventListener('click', function () {
+        var paused = !root.classList.contains('is-paused');
+        if (paused) root.classList.add('is-paused');
+        else root.classList.remove('is-paused');
+        pauseBtn.setAttribute('aria-pressed', paused ? 'true' : 'false');
+      });
+    }
+
+    /* Ticker: add copies of the list until the strip stays full, then move
+       it by exactly one list width so the loop has no seam. */
+    var track = root.querySelector('[data-amb-track]');
+    var tickW = 0;
+    function fitTicker() {
+      if (!track || !track.firstElementChild) return;
+      var first = track.firstElementChild;
+      var w = first.getBoundingClientRect().width;
+      if (!w) return;
+      var need = Math.ceil((window.innerWidth || 1280) / w) + 1;
+      while (track.children.length < need && track.children.length < 12) {
+        track.appendChild(first.cloneNode(true));
+      }
+      if (Math.abs(w - tickW) < 0.5) return;
+      tickW = w;
+      track.style.setProperty('--amb-tick-x', (-w).toFixed(2) + 'px');
+      track.style.setProperty('--amb-tick-t', Math.max(14, Math.round(w / 52)) + 's');
+    }
+    fitTicker();
+    /* The web font changes the width of the list. */
+    window.addEventListener('load', fitTicker);
+    try { if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitTicker); } catch (err3) {}
+
+    /* Desktop only: the photo leans toward the pointer. */
+    var hero = root.querySelector('.vsl-amb-hero');
+    var shot = root.querySelector('.vsl-amb-shot');
+    var fine = false;
+    try { fine = window.matchMedia('(hover: hover) and (pointer: fine)').matches; } catch (err4) {}
+    if (fine && hero && shot) {
+      var tx = 0, ty = 0, tilting = false;
+      var paintTilt = function () {
+        tilting = false;
+        shot.style.setProperty('--amb-tx', tx.toFixed(3));
+        shot.style.setProperty('--amb-ty', ty.toFixed(3));
+      };
+      var clamp = function (v) { return Math.max(-1, Math.min(1, v)); };
+      hero.addEventListener('mousemove', function (e) {
+        if (root.classList.contains('is-paused')) return;
+        var r = shot.getBoundingClientRect();
+        if (!r.width || !r.height) return;
+        tx = clamp((e.clientX - (r.left + r.width / 2)) / r.width);
+        ty = clamp((e.clientY - (r.top + r.height / 2)) / r.height);
+        if (!tilting) { tilting = true; raf(paintTilt); }
+      });
+      hero.addEventListener('mouseleave', function () {
+        tx = 0; ty = 0;
+        if (!tilting) { tilting = true; raf(paintTilt); }
+      });
+    }
+
+    /* A figure counts up to the value in the markup. The real text stays in
+       place for screen readers; a stand-in shows the count and is removed at
+       the end (or after a time limit, if the tab was in the background). */
+    function countUp(el, delay) {
+      var text = el.textContent || '';
+      var m = /^(\D*)(\d[\d,]*)(.*)$/.exec(text);
+      var box = el.parentNode;
+      if (!m || !box) return;
+      var target = parseInt(m[2].replace(/,/g, ''), 10);
+      if (!(target > 0)) return;
+      var twin = document.createElement('span');
+      twin.className = 'vsl-amb-count';
+      twin.setAttribute('aria-hidden', 'true');
+      twin.textContent = m[1] + '0' + m[3];
+      /* The chip keeps its full width while the figure is short. */
+      if (box.offsetWidth) box.style.minWidth = box.offsetWidth + 'px';
+      el.classList.add('vsl-amb-sr');
+      box.insertBefore(twin, el.nextSibling);
+      var done = false;
+      var t0 = 0;
+      var finish = function () {
+        if (done) return;
+        done = true;
+        if (twin.parentNode) twin.parentNode.removeChild(twin);
+        el.classList.remove('vsl-amb-sr');
+        box.style.minWidth = '';
+      };
+      var step = function (ts) {
+        if (done) return;
+        if (!t0) t0 = ts;
+        var p = (ts - t0) / 1100;
+        if (p >= 1) { finish(); return; }
+        var eased = 1 - Math.pow(1 - p, 3);
+        twin.textContent = m[1] + Math.round(target * eased).toLocaleString('en-US') + m[3];
+        raf(step);
+      };
+      window.setTimeout(function () { raf(step); }, delay);
+      window.setTimeout(finish, delay + 3000);
+    }
+
+    /* Reveals. A scroll check instead of an observer: it cannot miss, and
+       anything already on screen at load shows straight away. Items that
+       arrive in the same pass come in one after another (--amb-i). The same
+       pass marks sections that are off screen, so their loops rest. */
+    var pending = Array.prototype.slice.call(root.querySelectorAll('[data-amb-reveal]'));
+    var live = Array.prototype.slice.call(root.querySelectorAll('[data-amb-live]'));
+    var ticking = false;
+    var check = function () {
+      ticking = false;
+      if (!document.documentElement.contains(root)) {
+        window.removeEventListener('scroll', onScroll);
+        window.removeEventListener('resize', onScroll);
+        return;
+      }
+      var vh = window.innerHeight || document.documentElement.clientHeight;
+      var place = 0;
+      pending = pending.filter(function (el) {
+        var r = el.getBoundingClientRect();
+        var seen = r.top < vh * 0.9 && r.bottom > 0;
+        /* Still below the screen: keep waiting. Above it (an anchor jump went
+           past): show it without a delay. */
+        if (!seen && r.bottom > 0) return true;
+        var at = seen ? Math.min(place++, 5) : 0;
+        el.style.setProperty('--amb-i', at);
+        el.classList.add('is-in');
+        if (seen) {
+          var counts = el.querySelectorAll('[data-amb-count]');
+          for (var k = 0; k < counts.length; k++) countUp(counts[k], 380 + at * 90 + k * 140);
+        }
+        return false;
+      });
+      live.forEach(function (el) {
+        var r = el.getBoundingClientRect();
+        if (r.bottom < -60 || r.top > vh + 60) el.classList.add('is-away');
+        else el.classList.remove('is-away');
+      });
+    };
+    function onScroll() {
+      if (ticking) return;
+      ticking = true;
+      if (window.requestAnimationFrame) window.requestAnimationFrame(check);
+      else window.setTimeout(check, 16);
+    }
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+    window.addEventListener('resize', fitTicker);
+    check();
+    wired = true;
+    window.setTimeout(check, 600);
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+})();
+</script>
