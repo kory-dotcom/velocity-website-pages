@@ -1,7 +1,7 @@
 <!--
   STAGING ONLY. Not a WordPress paste source and not listed in page-map.json.
   Booking journey trial for the Dallas Book Now page: paths by group size, product cards
-  with price unit, drive time and slot length, comparison, first-visit and pre-payment notes.
+  with price unit, drive time and slot length, simulator prices and first-visit steps.
   Served on the staging site at ?p=dallas-book-now. The live page stays
   Dallas/Book Now/velocity-book-now-elementor.html.
   Facts were read from the booking pages on Dec 25 2026. Re-check before any cutover.
@@ -2354,7 +2354,8 @@
 
   /* ============================================================
      Booking journey (staging only)
-     Paths by group size, product cards, comparison, first visit.
+     Photo paths by group size, product cards, simulators, events,
+     first visit. Surfaces are solid; photos carry the page.
      ============================================================ */
   .vsl-booknow .vsl-bj {
     position: relative;
@@ -2382,7 +2383,7 @@
     white-space: nowrap;
     border: 0;
   }
-  .vsl-booknow .vsl-bj a:not(.vsl-bn-card):not(.vsl-bj-path):not(.vsl-bj-event) {
+  .vsl-booknow .vsl-bj-fine a {
     color: #fff;
     -webkit-text-fill-color: #fff;
     text-decoration: underline;
@@ -2391,7 +2392,7 @@
     text-underline-offset: 3px;
     font-weight: 600;
   }
-  .vsl-booknow .vsl-bj a:not(.vsl-bn-card):not(.vsl-bj-path):not(.vsl-bj-event):hover {
+  .vsl-booknow .vsl-bj-fine a:hover {
     color: var(--c4);
     -webkit-text-fill-color: var(--c4);
     text-decoration-color: var(--c4);
@@ -2429,50 +2430,17 @@
     -webkit-text-fill-color: var(--c4);
   }
   .vsl-booknow .vsl-bj-lede {
-    margin: 12px 0 0 !important;
-    max-width: 78ch;
-    font-size: clamp(1rem, 0.95rem + 0.3vw, 1.15rem);
-    line-height: 1.5;
+    margin: 8px 0 0 !important;
+    font-size: clamp(1.05rem, 0.95rem + 0.4vw, 1.25rem);
+    line-height: 1.4;
     color: var(--c6);
   }
-  .vsl-booknow .vsl-bj-facts {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px 10px;
-    margin: 16px 0 0;
-    padding: 0;
-    list-style: none;
-  }
-  .vsl-booknow .vsl-bj-facts li {
-    display: flex;
-    align-items: baseline;
-    gap: 6px;
-    margin: 0;
-    padding: 8px 14px;
-    border: 1px solid rgba(234, 234, 234, 0.16);
-    border-radius: 10px;
-    background: rgba(234, 234, 234, 0.04);
-    font-size: 0.95rem;
-    line-height: 1.3;
-    color: var(--c8);
-  }
-  .vsl-booknow .vsl-bj-facts strong {
-    font-family: var(--f0);
-    font-size: 1.2rem;
-    font-weight: 700;
-    font-style: italic;
-    text-transform: uppercase;
-    letter-spacing: 0.03em;
-    color: #fff;
-    white-space: nowrap;
-  }
 
-  /* ---- tags: booked online vs inquiry ---- */
+  /* ---- tags: booked online vs inquiry (solid) ---- */
   .vsl-booknow .vsl-bj-tag {
     display: inline-flex;
     align-items: center;
     padding: 3px 11px;
-    border: 1px solid transparent;
     border-radius: 999px;
     font-family: var(--f0);
     font-size: 0.9rem;
@@ -2485,97 +2453,126 @@
   }
   .vsl-booknow .vsl-bj-tag--online {
     background: var(--c3);
-    border-color: var(--c3);
     color: #fff;
     -webkit-text-fill-color: #fff;
   }
   .vsl-booknow .vsl-bj-tag--inquiry {
-    background: transparent;
-    border-color: var(--c6);
-    color: var(--c6);
-    -webkit-text-fill-color: var(--c6);
-  }
-  .vsl-booknow .vsl-bj-tag--inquiry.vsl-bj-tag--onlight {
-    border-color: var(--c0);
+    background: #fff;
     color: var(--c0);
     -webkit-text-fill-color: var(--c0);
   }
+  .vsl-booknow .vsl-bn-card .vsl-bj-tag--inquiry {
+    background: var(--c0);
+    color: #fff;
+    -webkit-text-fill-color: #fff;
+  }
+
+  /* ---- photo tiles shared by the chooser, events and "more" ---- */
+  .vsl-booknow a.vsl-bj-path,
+  .vsl-booknow a.vsl-bj-event,
+  .vsl-booknow a.vsl-bj-more {
+    position: relative;
+    display: block;
+    width: 100%;
+    overflow: hidden;
+    border-radius: 16px;
+    background: var(--c0);
+    color: #fff;
+    -webkit-text-fill-color: #fff;
+    text-decoration: none;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+    isolation: isolate;
+  }
+  .vsl-booknow a.vsl-bj-path > img,
+  .vsl-booknow a.vsl-bj-event > img,
+  .vsl-booknow a.vsl-bj-more > img {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    object-fit: cover;
+    transition: transform 0.35s ease;
+  }
+  .vsl-booknow a.vsl-bj-path::after,
+  .vsl-booknow a.vsl-bj-event::after,
+  .vsl-booknow a.vsl-bj-more::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(to top, rgba(16, 24, 43, 0.96) 0%, rgba(16, 24, 43, 0.7) 34%, rgba(16, 24, 43, 0) 70%);
+    pointer-events: none;
+  }
+  .vsl-booknow a.vsl-bj-path:hover > img,
+  .vsl-booknow a.vsl-bj-event:hover > img,
+  .vsl-booknow a.vsl-bj-more:hover > img { transform: scale(1.05); }
 
   /* ---- paths by group size ---- */
-  .vsl-booknow .vsl-bj-paths { margin-top: clamp(20px, 3vh, 32px); scroll-margin-top: 96px; }
-  .vsl-booknow .vsl-bj-paths__label {
-    margin: 0 0 10px;
-    font-family: var(--f0);
-    font-size: 1.25rem;
-    font-weight: 700;
-    font-style: italic;
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
-    line-height: 1.2;
-    color: var(--c6);
-    -webkit-text-fill-color: var(--c6);
-  }
+  .vsl-booknow .vsl-bj-paths { margin-top: clamp(14px, 2vh, 22px); scroll-margin-top: 96px; }
   .vsl-booknow .vsl-bj-paths__list {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 12px;
+    gap: clamp(8px, 1.4vw, 20px);
     margin: 0;
     padding: 0;
     list-style: none;
   }
-  .vsl-booknow .vsl-bj-paths__list > li { margin: 0; padding: 0; display: flex; }
-  .vsl-booknow a.vsl-bj-path {
+  .vsl-booknow .vsl-bj-paths__list > li { margin: 0; padding: 0; display: flex !important; }
+  .vsl-booknow a.vsl-bj-path { aspect-ratio: 16 / 10; }
+  .vsl-booknow a.vsl-bj-path[data-bj-path="races"] > img { object-position: center 22%; }
+  .vsl-booknow a.vsl-bj-path[aria-current="true"] { box-shadow: 0 0 0 4px var(--c4), 0 10px 28px rgba(0, 0, 0, 0.35); }
+  .vsl-booknow .vsl-bj-path__text {
+    position: absolute;
+    left: clamp(10px, 1.6vw, 22px);
+    right: clamp(10px, 1.6vw, 22px);
+    bottom: clamp(10px, 1.6vw, 20px);
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto;
-    align-items: center;
-    gap: 4px 12px;
-    width: 100%;
-    min-height: 88px;
-    padding: 14px 18px;
-    border: 2px solid rgba(234, 234, 234, 0.2);
-    border-radius: 14px;
-    background: rgba(234, 234, 234, 0.04);
-    color: var(--c6);
-    -webkit-text-fill-color: currentColor;
-    text-decoration: none;
-    transition: border-color 0.15s ease, background 0.15s ease;
-  }
-  .vsl-booknow a.vsl-bj-path:hover { border-color: var(--c2); background: rgba(234, 234, 234, 0.07); }
-  .vsl-booknow a.vsl-bj-path[aria-current="true"] {
-    border-color: var(--c4);
-    background: rgba(234, 234, 234, 0.07);
+    align-items: end;
+    gap: 2px 12px;
   }
   .vsl-booknow .vsl-bj-path__size {
+    grid-column: 1 / -1;
     font-family: var(--f0);
-    font-size: clamp(1.35rem, 1.1rem + 0.9vw, 1.7rem);
+    font-size: clamp(1.7rem, 1rem + 2.6vw, 3rem);
     font-weight: 700;
     font-style: italic;
     text-transform: uppercase;
-    letter-spacing: 0.03em;
-    line-height: 1.1;
-    color: #fff;
-    -webkit-text-fill-color: #fff;
+    letter-spacing: 0.02em;
+    line-height: 1;
   }
-  .vsl-booknow .vsl-bj-path .vsl-bj-tag { justify-self: end; }
-  .vsl-booknow .vsl-bj-path__name,
-  .vsl-booknow .vsl-bj-path__price { grid-column: 1 / -1; }
+  .vsl-booknow .vsl-bj-path__size small {
+    font-size: 0.5em;
+    letter-spacing: 0.06em;
+  }
   .vsl-booknow .vsl-bj-path__name {
-    font-size: 1.05rem;
+    font-size: clamp(1rem, 0.9rem + 0.5vw, 1.3rem);
     font-weight: 700;
-    line-height: 1.3;
-    color: #fff;
-    -webkit-text-fill-color: #fff;
+    line-height: 1.2;
   }
   .vsl-booknow .vsl-bj-path__price {
-    font-size: 0.95rem;
-    line-height: 1.3;
-    color: var(--c8);
-    -webkit-text-fill-color: var(--c8);
+    justify-self: end;
+    padding: 4px 12px;
+    border-radius: 8px;
+    background: var(--c4);
+    color: var(--c0);
+    -webkit-text-fill-color: var(--c0);
+    font-family: var(--f0);
+    font-size: clamp(1rem, 0.9rem + 0.5vw, 1.3rem);
+    font-weight: 700;
+    font-style: italic;
+    letter-spacing: 0.04em;
+    line-height: 1.2;
+    text-transform: uppercase;
+    white-space: nowrap;
   }
+  .vsl-booknow .vsl-bj-path__price--quote { background: #fff; }
 
   /* ---- section heads ---- */
   .vsl-booknow .vsl-bj-block { margin-top: clamp(32px, 5vh, 56px); scroll-margin-top: 88px; }
-  .vsl-booknow .vsl-bj-sechead { margin: 0 0 clamp(16px, 2.4vh, 24px); }
+  .vsl-booknow .vsl-bj-sechead { margin: 0 0 clamp(14px, 2.2vh, 22px); }
   .vsl-booknow .vsl-bj-sechead__row {
     display: flex;
     flex-wrap: wrap;
@@ -2585,7 +2582,7 @@
   .vsl-booknow .vsl-bj-h2 {
     margin: 0;
     font-family: var(--f0);
-    font-size: clamp(1.7rem, 1.2rem + 2.2vw, 2.6rem);
+    font-size: clamp(1.8rem, 1.2rem + 2.4vw, 2.8rem);
     font-weight: 700;
     font-style: italic;
     text-transform: uppercase;
@@ -2595,9 +2592,9 @@
     -webkit-text-fill-color: var(--c6);
   }
   .vsl-booknow .vsl-bj-h3 {
-    margin: 0 0 10px;
+    margin: 0 0 12px;
     font-family: var(--f0);
-    font-size: 1.35rem;
+    font-size: clamp(1.3rem, 1.1rem + 0.8vw, 1.7rem);
     font-weight: 700;
     font-style: italic;
     text-transform: uppercase;
@@ -2607,16 +2604,13 @@
     -webkit-text-fill-color: var(--c6);
   }
   .vsl-booknow .vsl-bj-sub {
-    margin: 8px 0 0 !important;
-    max-width: 66ch;
+    margin: 6px 0 0 !important;
     font-size: 1.05rem;
-    line-height: 1.5;
+    line-height: 1.45;
     color: var(--c8);
   }
   .vsl-booknow .vsl-bj-fit {
     display: inline-flex;
-    align-items: center;
-    gap: 8px;
     margin: 0 0 8px !important;
     padding: 4px 12px;
     border-radius: 6px;
@@ -2633,8 +2627,7 @@
   }
   .vsl-booknow .vsl-bj-fit[hidden] { display: none; }
   .vsl-booknow .vsl-bj-fine {
-    margin: 12px 0 0 !important;
-    max-width: 78ch;
+    margin: 14px 0 0 !important;
     font-size: 0.95rem;
     line-height: 1.5;
     color: var(--c8);
@@ -2643,18 +2636,19 @@
   /* ---- product cards ---- */
   .vsl-booknow .vsl-bj-cards {
     display: grid;
-    grid-template-columns: repeat(var(--bj-cols, 3), minmax(0, 1fr));
-    gap: clamp(16px, 2vw, 28px);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(14px, 2vw, 26px);
     align-items: stretch;
   }
+  .vsl-booknow .vsl-bj-cards--4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .vsl-booknow .vsl-bj-cards > .vsl-bn-card { min-width: 0; height: 100%; }
-  .vsl-booknow .vsl-bj-card .vsl-bn-card__media { aspect-ratio: 16 / 10; }
+  .vsl-booknow .vsl-bj-card .vsl-bn-card__media { aspect-ratio: 4 / 3; }
   .vsl-booknow .vsl-bj-card .vsl-bn-card__body {
-    padding: 18px 20px 20px;
-    gap: 10px;
+    padding: 16px 18px 18px;
+    gap: 12px;
   }
   .vsl-booknow .vsl-bj-card .vsl-bn-card__overlay-name {
-    font-size: clamp(1.3rem, 1rem + 0.9vw, 1.6rem);
+    font-size: clamp(1.4rem, 1rem + 1vw, 1.75rem);
   }
   .vsl-booknow .vsl-bj-card .vsl-bj-cardtag { margin: 0; line-height: 1; }
   .vsl-booknow .vsl-bj-card .vsl-bj-price {
@@ -2665,7 +2659,7 @@
   /* Red instead of magenta here: the small "From" label needs 4.5:1 against white text. */
   .vsl-booknow .vsl-bj-card .vsl-bn-card__price-badge {
     background: var(--c5) !important;
-    font-size: clamp(1.6rem, 1.2rem + 1.2vw, 2.1rem);
+    font-size: clamp(1.7rem, 1.2rem + 1.3vw, 2.2rem);
   }
   .vsl-booknow .vsl-bj-card .vsl-bn-card__price-from {
     font-size: 0.45em;
@@ -2673,7 +2667,7 @@
   }
   .vsl-booknow .vsl-bj-card .vsl-bj-unit {
     font-family: var(--f1);
-    font-size: 1rem;
+    font-size: 1.05rem;
     font-weight: 700;
     line-height: 1.25;
     color: var(--c0) !important;
@@ -2681,7 +2675,7 @@
   }
   .vsl-booknow .vsl-bj-card .vsl-bj-quote {
     font-family: var(--f0);
-    font-size: 1.6rem;
+    font-size: 1.7rem;
     font-weight: 700;
     font-style: italic;
     text-transform: uppercase;
@@ -2690,32 +2684,47 @@
     color: var(--c0) !important;
     -webkit-text-fill-color: var(--c0) !important;
   }
-  .vsl-booknow .vsl-bj-card .vsl-bj-note {
+  .vsl-booknow .vsl-bj-specs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 18px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .vsl-booknow .vsl-bj-specs li {
+    align-items: center;
+    gap: 8px;
     margin: 0;
     font-family: var(--f1);
-    font-size: 0.95rem;
+    font-size: 1rem;
+    font-weight: 600;
+    line-height: 1.3;
+    color: var(--c0);
+    -webkit-text-fill-color: var(--c0);
+  }
+  .vsl-booknow .vsl-bj-specs svg {
+    flex-shrink: 0;
+    width: 19px;
+    height: 19px;
+    fill: none;
+    stroke: var(--c3);
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .vsl-booknow .vsl-bj-card .vsl-bn-card__features { gap: 6px; flex: 0 0 auto; }
+  .vsl-booknow .vsl-bj-card .vsl-bn-card__features li {
+    font-size: 1rem !important;
+    line-height: 1.35;
+  }
+  .vsl-booknow .vsl-bj-card .vsl-bj-note {
+    font-family: var(--f1);
+    font-size: 0.9rem;
     font-weight: 400;
-    line-height: 1.4;
+    line-height: 1.35;
     color: var(--c9) !important;
     -webkit-text-fill-color: var(--c9) !important;
-  }
-  .vsl-booknow .vsl-bj-card .vsl-bj-time {
-    margin: 0;
-    padding: 8px 12px;
-    border-radius: 8px;
-    background: rgba(16, 24, 43, 0.07);
-    font-family: var(--f1);
-    font-size: 0.98rem;
-    font-weight: 500;
-    line-height: 1.35;
-    color: var(--c0) !important;
-    -webkit-text-fill-color: var(--c0) !important;
-  }
-  .vsl-booknow .vsl-bj-card .vsl-bj-time strong { font-weight: 700; }
-  .vsl-booknow .vsl-bj-card .vsl-bn-card__features { gap: 7px; }
-  .vsl-booknow .vsl-bj-card .vsl-bn-card__features li {
-    font-size: 0.98rem !important;
-    line-height: 1.4;
   }
   /* Khand at large-text size, so white on the magenta button meets contrast for large text. */
   .vsl-booknow .vsl-bj-card .vsl-bn-card__cta-hint {
@@ -2732,267 +2741,248 @@
   }
   .vsl-booknow .vsl-bj-card .vsl-bn-card__cta-hint svg { width: 16px; height: 16px; flex-shrink: 0; }
 
-  /* ---- notes beside / below the pack cards ---- */
-  .vsl-booknow .vsl-bj-aside,
-  .vsl-booknow .vsl-bj-panel,
-  .vsl-booknow .vsl-bj-rates {
-    border: 1px solid rgba(234, 234, 234, 0.16);
-    border-radius: 14px;
-    background: rgba(234, 234, 234, 0.04);
-    padding: clamp(16px, 2.2vw, 26px);
+  /* ---- "bigger group?" photo tile beside the pack cards ---- */
+  .vsl-booknow a.vsl-bj-more { min-height: 220px; height: 100%; }
+  .vsl-booknow .vsl-bj-more__text,
+  .vsl-booknow .vsl-bj-event__text {
+    position: absolute;
+    left: clamp(14px, 1.6vw, 22px);
+    right: clamp(14px, 1.6vw, 22px);
+    bottom: clamp(14px, 1.6vw, 20px);
+    display: grid;
+    gap: 4px;
   }
-  .vsl-booknow .vsl-bj-aside { align-self: start; }
-  .vsl-booknow .vsl-bj-aside__title {
-    margin: 0 0 10px;
+  .vsl-booknow .vsl-bj-more__size,
+  .vsl-booknow .vsl-bj-event__name {
     font-family: var(--f0);
-    font-size: 1.35rem;
+    font-size: clamp(1.6rem, 1.2rem + 1.4vw, 2.2rem);
     font-weight: 700;
     font-style: italic;
     text-transform: uppercase;
-    letter-spacing: 0.04em;
-    line-height: 1.2;
-    color: var(--c6);
-    -webkit-text-fill-color: var(--c6);
+    letter-spacing: 0.03em;
+    line-height: 1.05;
   }
-  .vsl-booknow .vsl-bj-list {
-    display: grid;
-    gap: 10px;
-    margin: 0;
-    padding: 0;
-    list-style: none;
-  }
-  .vsl-booknow .vsl-bj-list li {
-    display: block !important;
-    position: relative;
-    margin: 0;
-    padding: 0 0 0 18px;
-    font-size: 1rem;
-    line-height: 1.5;
-    color: var(--c8);
-  }
-  .vsl-booknow .vsl-bj-list li::before {
-    content: '';
-    position: absolute;
-    left: 0;
-    top: 0.55em;
-    width: 8px;
-    height: 8px;
-    border-radius: 2px;
-    background: var(--c2);
-  }
-  .vsl-booknow .vsl-bj-list strong { color: #fff; font-weight: 700; }
-  .vsl-booknow .vsl-bj-list--row {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 10px clamp(20px, 3vw, 40px);
-    margin-top: clamp(18px, 2.6vh, 28px);
-  }
-
-  /* ---- tables ---- */
-  .vsl-booknow .vsl-bj-rates {
-    display: grid;
-    grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
-    gap: 4px clamp(24px, 4vw, 56px);
-    align-items: start;
-    margin-top: clamp(20px, 3vh, 32px);
-  }
-  .vsl-booknow .vsl-bj-rates > .vsl-bj-h3 { grid-column: 1 / -1; }
-  .vsl-booknow .vsl-bj-rates > .vsl-bj-fine { margin-top: 8px !important; }
-  .vsl-booknow .vsl-bj-table {
-    width: 100%;
-    margin: 0;
-    border: 0;
-    border-collapse: collapse;
-    background: transparent;
-    font-family: var(--f1);
-    font-size: 1rem;
-    line-height: 1.45;
-    table-layout: fixed;
-  }
-  .vsl-booknow .vsl-bj-table th,
-  .vsl-booknow .vsl-bj-table td {
-    padding: 11px 12px;
-    border: 0;
-    border-bottom: 1px solid rgba(234, 234, 234, 0.14);
-    background: transparent;
-    text-align: left;
-    vertical-align: top;
-    overflow-wrap: break-word;
-  }
-  .vsl-booknow .vsl-bj-table tbody tr:last-child th,
-  .vsl-booknow .vsl-bj-table tbody tr:last-child td { border-bottom: 0; }
-  .vsl-booknow .vsl-bj-table thead th {
+  .vsl-booknow .vsl-bj-more__cta {
+    display: inline-flex;
+    align-items: center;
+    justify-self: start;
+    gap: 8px;
+    min-height: 44px;
+    padding: 8px 16px;
+    border-radius: 8px;
+    background: #fff;
+    color: var(--c0);
+    -webkit-text-fill-color: var(--c0);
     font-family: var(--f0);
-    font-size: 1.05rem;
+    font-size: 1.15rem;
     font-weight: 700;
     font-style: italic;
     letter-spacing: 0.06em;
     text-transform: uppercase;
-    color: #fff;
-    border-bottom: 2px solid var(--c2);
+    line-height: 1.15;
   }
-  .vsl-booknow .vsl-bj-table thead td { border-bottom: 2px solid var(--c2); }
-  .vsl-booknow .vsl-bj-table tbody th {
-    font-weight: 700;
-    color: #fff;
+  .vsl-booknow .vsl-bj-more__cta svg,
+  .vsl-booknow .vsl-bj-event__name svg {
+    flex-shrink: 0;
+    width: 0.7em;
+    height: 0.7em;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
   }
-  .vsl-booknow .vsl-bj-table tbody td { color: var(--c6); }
-  .vsl-booknow .vsl-bj-table small {
-    display: block;
-    font-size: 0.88rem;
-    font-weight: 400;
-    color: var(--c8);
-  }
-  .vsl-booknow .vsl-bj-rates .vsl-bj-table tbody td { font-size: 1.1rem; font-weight: 700; color: #fff; }
-  .vsl-booknow .vsl-bj-compare tbody th { width: 11rem; }
-  .vsl-booknow .vsl-bj-compare thead td { width: 11rem; }
 
-  /* ---- events (inquiry) ---- */
-  .vsl-booknow .vsl-bj-events {
+  /* ---- simulators ---- */
+  .vsl-booknow .vsl-bj-sims { margin-top: clamp(28px, 4vh, 44px); }
+  .vsl-booknow .vsl-bj-sims__list {
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 14px;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(8px, 1.4vw, 20px);
     margin: 0;
     padding: 0;
     list-style: none;
   }
-  .vsl-booknow .vsl-bj-events > li { margin: 0; padding: 0; display: flex; }
-  .vsl-booknow a.vsl-bj-event {
-    display: flex;
+  .vsl-booknow .vsl-bj-sim {
+    display: flex !important;
     flex-direction: column;
-    gap: 6px;
-    width: 100%;
-    padding: 18px 20px 20px;
-    border: 2px solid rgba(234, 234, 234, 0.2);
+    margin: 0;
+    overflow: hidden;
     border-radius: 14px;
-    background: rgba(234, 234, 234, 0.04);
-    color: var(--c6);
-    -webkit-text-fill-color: currentColor;
-    text-decoration: none;
-    transition: border-color 0.15s ease, background 0.15s ease;
+    background: #fff;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.3);
   }
-  .vsl-booknow a.vsl-bj-event:hover { border-color: var(--c2); background: rgba(234, 234, 234, 0.07); }
-  .vsl-booknow .vsl-bj-event__size {
+  .vsl-booknow .vsl-bj-sim > img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+  }
+  .vsl-booknow .vsl-bj-sim__body {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    align-items: baseline;
+    gap: 4px clamp(12px, 2vw, 28px);
+    padding: 12px clamp(10px, 1.6vw, 20px) 14px;
+  }
+  .vsl-booknow .vsl-bj-sim__name {
+    font-family: var(--f0);
+    font-size: clamp(1.25rem, 1rem + 1vw, 1.7rem);
+    font-weight: 700;
+    font-style: italic;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    line-height: 1.1;
+    color: var(--c0);
+    -webkit-text-fill-color: var(--c0);
+  }
+  .vsl-booknow .vsl-bj-sim__row {
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
     font-size: 0.95rem;
+    line-height: 1.2;
+    color: var(--c9);
+    -webkit-text-fill-color: var(--c9);
+  }
+  .vsl-booknow .vsl-bj-sim__row strong {
+    font-family: var(--f0);
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: var(--c0);
+    -webkit-text-fill-color: var(--c0);
+  }
+
+  /* ---- events (inquiry) ---- */
+  .vsl-booknow .vsl-bj-events {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(10px, 1.6vw, 22px);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .vsl-booknow .vsl-bj-events > li { margin: 0; padding: 0; display: flex !important; }
+  .vsl-booknow a.vsl-bj-event { aspect-ratio: 4 / 3; }
+  .vsl-booknow .vsl-bj-event__size {
+    justify-self: start;
+    padding: 3px 10px;
+    border-radius: 6px;
+    background: var(--c4);
+    color: var(--c0);
+    -webkit-text-fill-color: var(--c0);
+    font-size: 0.9rem;
     font-weight: 700;
     letter-spacing: 0.04em;
+    line-height: 1.3;
     text-transform: uppercase;
-    color: var(--c4);
-    -webkit-text-fill-color: var(--c4);
   }
   .vsl-booknow .vsl-bj-event__name {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  /* ---- first visit ---- */
+  .vsl-booknow .vsl-bj-first {
+    display: grid;
+    grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+    gap: clamp(20px, 4vw, 56px);
+    align-items: center;
+  }
+  .vsl-booknow .vsl-bj-first__media img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    border-radius: 16px;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+  }
+  .vsl-booknow .vsl-bj-steps {
+    counter-reset: bjstep;
+    display: grid;
+    gap: 14px;
+    margin: 16px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .vsl-booknow .vsl-bj-steps > li {
+    display: grid !important;
+    grid-template-columns: 44px minmax(0, 1fr);
+    column-gap: 14px;
+    align-items: center;
+    counter-increment: bjstep;
     margin: 0;
+    padding: 0;
+  }
+  .vsl-booknow .vsl-bj-steps > li::before {
+    content: counter(bjstep);
+    grid-row: 1 / span 2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+    background: var(--c2);
     font-family: var(--f0);
-    font-size: 1.45rem;
+    font-size: 1.6rem;
+    font-weight: 700;
+    font-style: italic;
+    line-height: 1;
+    color: var(--c0);
+  }
+  .vsl-booknow .vsl-bj-steps strong {
+    grid-column: 2;
+    font-family: var(--f0);
+    font-size: clamp(1.25rem, 1.1rem + 0.6vw, 1.5rem);
     font-weight: 700;
     font-style: italic;
     text-transform: uppercase;
     letter-spacing: 0.03em;
     line-height: 1.15;
     color: #fff;
-    -webkit-text-fill-color: #fff;
   }
-  .vsl-booknow .vsl-bj-event__text {
+  .vsl-booknow .vsl-bj-steps span {
+    grid-column: 2;
     font-size: 1rem;
-    line-height: 1.45;
+    line-height: 1.4;
     color: var(--c8);
-    -webkit-text-fill-color: var(--c8);
   }
-  .vsl-booknow .vsl-bj-event__cta {
-    display: inline-flex;
-    align-items: center;
+  .vsl-booknow .vsl-bj-facts {
+    display: flex;
+    flex-wrap: wrap;
     gap: 8px;
-    margin-top: auto;
-    padding-top: 10px;
-    font-size: 0.9rem;
-    font-weight: 700;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: #fff;
-    -webkit-text-fill-color: #fff;
-  }
-  .vsl-booknow .vsl-bj-event__cta svg {
-    width: 14px;
-    height: 14px;
-    fill: none;
-    stroke: var(--c2);
-    stroke-width: 2.5;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-  }
-
-  /* ---- first visit ---- */
-  .vsl-booknow .vsl-bj-steps {
-    counter-reset: bjstep;
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: clamp(14px, 2vw, 24px);
-    margin: 0;
+    margin: 20px 0 0;
     padding: 0;
     list-style: none;
   }
-  .vsl-booknow .vsl-bj-steps > li {
-    display: block !important;
-    counter-increment: bjstep;
-    position: relative;
+  .vsl-booknow .vsl-bj-facts li {
     margin: 0;
-    padding: 0 0 0 52px;
-    min-height: 44px;
-  }
-  .vsl-booknow .vsl-bj-steps > li::before {
-    content: counter(bjstep);
-    position: absolute;
-    left: 0;
-    top: 0;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 40px;
-    height: 40px;
-    border: 2px solid var(--c2);
-    border-radius: 10px;
-    font-family: var(--f0);
-    font-size: 1.4rem;
-    font-weight: 700;
-    font-style: italic;
-    line-height: 1;
+    padding: 6px 12px;
+    border-radius: 8px;
+    background: var(--c3);
+    font-size: 0.95rem;
+    font-weight: 600;
+    line-height: 1.3;
     color: #fff;
   }
-  .vsl-booknow .vsl-bj-steps__title {
-    margin: 0 0 4px;
-    font-family: var(--f0);
-    font-size: 1.3rem;
-    font-weight: 700;
-    font-style: italic;
-    text-transform: uppercase;
-    letter-spacing: 0.03em;
-    line-height: 1.2;
-    color: #fff;
-    -webkit-text-fill-color: #fff;
-  }
-  .vsl-booknow .vsl-bj-steps p {
-    margin: 0;
-    font-size: 1rem;
-    line-height: 1.5;
-    color: var(--c8);
-  }
-  .vsl-booknow .vsl-bj-two {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: clamp(14px, 2vw, 24px);
-    margin-top: clamp(24px, 3.5vh, 40px);
-  }
-  .vsl-booknow .vsl-bj-panel { scroll-margin-top: 96px; }
 
   /* ---- staging preview control (wording test) ---- */
   .vsl-booknow .vsl-bj-preview {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px 18px;
     margin-top: clamp(24px, 3.5vh, 40px);
-    padding: 14px 16px;
-    border: 2px dashed var(--c4);
+    padding: 12px 16px;
     border-radius: 12px;
+    background: var(--c1);
   }
   .vsl-booknow .vsl-bj-preview[hidden] { display: none; }
   .vsl-booknow .vsl-bj-preview__label {
-    margin: 0 0 10px !important;
     font-size: 0.95rem;
     line-height: 1.4;
     color: var(--c6);
@@ -3003,9 +2993,9 @@
     -webkit-appearance: none;
     min-height: 44px;
     padding: 8px 16px;
-    border: 2px solid rgba(234, 234, 234, 0.4);
+    border: 0;
     border-radius: 8px;
-    background: transparent;
+    background: var(--c3);
     color: #fff;
     -webkit-text-fill-color: #fff;
     font-family: var(--f1);
@@ -3014,9 +3004,7 @@
     line-height: 1.2;
     cursor: pointer;
   }
-  .vsl-booknow .vsl-bj-preview__btns button:hover { border-color: var(--c4); }
   .vsl-booknow .vsl-bj-preview__btns button[aria-pressed="true"] {
-    border-color: var(--c4);
     background: var(--c4);
     color: var(--c0);
     -webkit-text-fill-color: var(--c0);
@@ -3024,10 +3012,8 @@
 
   /* ---- responsive ---- */
   @media (max-width: 1180px) {
-    .vsl-booknow .vsl-bj-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .vsl-booknow .vsl-bj-cards--packs > .vsl-bj-aside { grid-column: 1 / -1; }
-    .vsl-booknow .vsl-bj-events { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .vsl-booknow .vsl-bj-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .vsl-booknow .vsl-bj-cards--4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .vsl-booknow .vsl-bj-cards--4 .vsl-bn-card__media { aspect-ratio: 16 / 9; }
   }
   @media (max-width: 1024px) {
     .vsl-booknow .vsl-bj-head button.vsl-bn-locbadge {
@@ -3036,82 +3022,40 @@
       font-size: 0.85rem !important;
     }
   }
-  @media (max-width: 860px) {
-    .vsl-booknow .vsl-bj-rates { grid-template-columns: 1fr; }
-    .vsl-booknow .vsl-bj-paths__list { grid-template-columns: 1fr; gap: 10px; }
-    .vsl-booknow a.vsl-bj-path { min-height: 72px; padding: 12px 16px; }
-    .vsl-booknow .vsl-bj-two { grid-template-columns: 1fr; }
-    .vsl-booknow .vsl-bj-list--row { grid-template-columns: 1fr; }
-  }
-  @media (max-width: 760px) {
-    .vsl-booknow .vsl-bj-compare,
-    .vsl-booknow .vsl-bj-compare tbody,
-    .vsl-booknow .vsl-bj-compare tr,
-    .vsl-booknow .vsl-bj-compare tbody th,
-    .vsl-booknow .vsl-bj-compare tbody td { display: block; width: auto; }
-    .vsl-booknow .vsl-bj-compare thead {
-      position: absolute;
-      width: 1px;
-      height: 1px;
-      margin: -1px;
-      overflow: hidden;
-      clip: rect(0 0 0 0);
-      clip-path: inset(50%);
-    }
-    .vsl-booknow .vsl-bj-compare tbody tr {
-      padding: 14px 0;
-      border-bottom: 1px solid rgba(234, 234, 234, 0.14);
-    }
-    .vsl-booknow .vsl-bj-compare tbody tr:first-child { padding-top: 0; }
-    .vsl-booknow .vsl-bj-compare tbody tr:last-child { border-bottom: 0; padding-bottom: 0; }
-    .vsl-booknow .vsl-bj-compare tbody th {
-      padding: 0 0 6px;
-      border: 0;
-      font-family: var(--f0);
-      font-size: 1.2rem;
-      font-style: italic;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-    }
-    .vsl-booknow .vsl-bj-compare tbody td {
-      display: grid;
-      grid-template-columns: 6.25rem minmax(0, 1fr);
-      gap: 10px;
-      padding: 6px 0;
-      border: 0;
-    }
-    .vsl-booknow .vsl-bj-compare tbody td::before {
-      content: attr(data-opt);
-      font-weight: 700;
-      color: #fff;
-    }
+  @media (max-width: 900px) {
+    .vsl-booknow .vsl-bj-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .vsl-booknow .vsl-bj-cards > .vsl-bj-more { grid-column: 1 / -1; min-height: 180px; }
+    .vsl-booknow .vsl-bj-card .vsl-bn-card__media { aspect-ratio: 16 / 9; }
+    .vsl-booknow .vsl-bj-first { grid-template-columns: 1fr; }
+    .vsl-booknow .vsl-bj-sim__body { grid-template-columns: 1fr; }
   }
   @media (max-width: 640px) {
-    .vsl-booknow .vsl-bj-cards { grid-template-columns: 1fr; }
-    .vsl-booknow .vsl-bj-card .vsl-bn-card__media { aspect-ratio: 2 / 1; }
-    .vsl-booknow .vsl-bj-card .vsl-bn-card__body { padding: 16px 16px 18px; }
+    .vsl-booknow .vsl-bj-cards,
+    .vsl-booknow .vsl-bj-cards--4 { grid-template-columns: 1fr; }
+    .vsl-booknow .vsl-bj-card .vsl-bn-card__body { padding: 14px 16px 16px; }
+    /* Races gets the wide tile; packs and events share the row below. */
+    .vsl-booknow .vsl-bj-paths__list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .vsl-booknow .vsl-bj-paths__list > li:first-child { grid-column: 1 / -1; }
+    .vsl-booknow a.vsl-bj-path { aspect-ratio: 4 / 3; border-radius: 12px; }
+    .vsl-booknow .vsl-bj-paths__list > li:first-child a.vsl-bj-path { aspect-ratio: 5 / 2; }
+    .vsl-booknow .vsl-bj-paths__list > li:not(:first-child) .vsl-bj-path__text { grid-template-columns: 1fr; gap: 3px; }
+    .vsl-booknow .vsl-bj-paths__list > li:not(:first-child) .vsl-bj-path__price { justify-self: start; margin-top: 3px; padding: 3px 9px; }
+    .vsl-booknow .vsl-bj-path__size { font-size: 1.9rem; }
     .vsl-booknow .vsl-bj-events { grid-template-columns: 1fr; }
-    .vsl-booknow .vsl-bj-steps { grid-template-columns: 1fr; }
-    .vsl-booknow .vsl-bj-table th,
-    .vsl-booknow .vsl-bj-table td { padding: 10px 8px; }
-    .vsl-booknow .vsl-bj-rates .vsl-bj-table th:first-child { padding-left: 0; }
-    .vsl-booknow .vsl-bj-facts {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 8px;
-    }
-    .vsl-booknow .vsl-bj-facts li {
-      flex-direction: column;
-      align-items: flex-start;
-      gap: 2px;
-      padding: 8px 10px;
-      font-size: 0.875rem;
-    }
-    .vsl-booknow .vsl-bj-facts strong { font-size: 1.1rem; white-space: normal; line-height: 1.1; }
+    .vsl-booknow a.vsl-bj-event { aspect-ratio: 2 / 1; }
+    .vsl-booknow .vsl-bj-sim { border-radius: 10px; }
+    .vsl-booknow .vsl-bj-sim > img { aspect-ratio: 4 / 3; }
+    .vsl-booknow .vsl-bj-sim__body { padding: 8px 8px 10px; }
+    .vsl-booknow .vsl-bj-sim__row { justify-content: space-between; font-size: 0.875rem; }
+    .vsl-booknow .vsl-bj-sim__row strong { font-size: 1.15rem; }
   }
   @media (prefers-reduced-motion: reduce) {
-    .vsl-booknow a.vsl-bj-path,
-    .vsl-booknow a.vsl-bj-event { transition: none; }
+    .vsl-booknow a.vsl-bj-path > img,
+    .vsl-booknow a.vsl-bj-event > img,
+    .vsl-booknow a.vsl-bj-more > img { transition: none; }
+    .vsl-booknow a.vsl-bj-path:hover > img,
+    .vsl-booknow a.vsl-bj-event:hover > img,
+    .vsl-booknow a.vsl-bj-more:hover > img { transform: none; }
   }
 </style>
 <script>(function(){var o=new MutationObserver(function(m){m.forEach(function(r){r.addedNodes.forEach(function(n){if(n.querySelectorAll){n.querySelectorAll('img[data-s]').forEach(function(i){try{i.src=atob(i.getAttribute('data-s'));}catch(e){}});}});});});o.observe(document,{childList:true,subtree:true});})();</script>
@@ -3155,39 +3099,39 @@
             <h1 class="vsl-bj-title" id="bj-title">Book a race in <span class="vsl-bj-title__city" data-bn-loc-heading-city>Dallas</span></h1>
             <button type="button" class="vsl-bn-locbadge" data-vsl-change-location>Change location</button>
           </div>
-          <p class="vsl-bj-lede">No experience needed. Our Pit Crew sets you up on the simulator and helps you pick a car and track, and every race starts with qualifying so you can settle in first.</p>
-          <ul class="vsl-bj-facts" aria-label="At a glance">
-            <li><strong>From $29</strong> <span>per driver</span></li>
-            <li><strong>About 25 min</strong> <span>of driving per race</span></li>
-            <li><strong>Ages 5 and up</strong> <span>on Racer simulators</span></li>
-          </ul>
+          <p class="vsl-bj-lede" id="bj-paths-label">No experience needed. How many are racing?</p>
         </header>
 
         <nav class="vsl-bj-paths" id="bn-tabs" aria-labelledby="bj-paths-label">
-          <h2 class="vsl-bj-paths__label" id="bj-paths-label">How many are racing?</h2>
           <ul class="vsl-bj-paths__list">
             <li>
               <a class="vsl-bj-path" href="#bj-races" data-bj-path="races">
-                <span class="vsl-bj-path__size">1&ndash;4 drivers</span>
-                <span class="vsl-bj-tag vsl-bj-tag--online">Book online</span>
-                <span class="vsl-bj-path__name">Book a race</span>
-                <span class="vsl-bj-path__price">From $29 per driver</span>
+                <img src="https://velocitysimlounge.com/wp-content/uploads/2026/01/Velocity_3_T-1024x683.webp" alt="" width="1024" height="683" loading="eager" decoding="async">
+                <span class="vsl-bj-path__text">
+                  <span class="vsl-bj-path__size">1&ndash;4 <small>drivers</small></span>
+                  <span class="vsl-bj-path__name">Races</span>
+                  <span class="vsl-bj-path__price">From $29</span>
+                </span>
               </a>
             </li>
             <li>
               <a class="vsl-bj-path" href="#bj-packs" data-bj-path="packs">
-                <span class="vsl-bj-path__size">5–15 drivers</span>
-                <span class="vsl-bj-tag vsl-bj-tag--online">Book online</span>
-                <span class="vsl-bj-path__name">Book a party pack</span>
-                <span class="vsl-bj-path__price">From $450 per group</span>
+                <img src="https://velocitysimlounge.com/wp-content/uploads/2026/10/velocity-group-events-party-packs.webp" alt="" width="1024" height="683" loading="eager" decoding="async">
+                <span class="vsl-bj-path__text">
+                  <span class="vsl-bj-path__size">5&ndash;15 <small>drivers</small></span>
+                  <span class="vsl-bj-path__name">Party packs</span>
+                  <span class="vsl-bj-path__price">From $450</span>
+                </span>
               </a>
             </li>
             <li>
               <a class="vsl-bj-path" href="#bj-events" data-bj-path="events">
-                <span class="vsl-bj-path__size">16+ or a work event</span>
-                <span class="vsl-bj-tag vsl-bj-tag--inquiry">Inquiry</span>
-                <span class="vsl-bj-path__name">Plan an event</span>
-                <span class="vsl-bj-path__price">Custom quote from our events team</span>
+                <img src="https://velocitysimlounge.com/wp-content/uploads/2026/04/Corporate-Events-hero-photo-768x576.webp" alt="" width="768" height="576" loading="eager" decoding="async">
+                <span class="vsl-bj-path__text">
+                  <span class="vsl-bj-path__size">16+ <small>guests</small></span>
+                  <span class="vsl-bj-path__name">Events</span>
+                  <span class="vsl-bj-path__price vsl-bj-path__price--quote">Get a quote</span>
+                </span>
               </a>
             </li>
           </ul>
@@ -3200,9 +3144,8 @@
               <h2 class="vsl-bj-h2" id="bj-races-h" tabindex="-1">Races</h2>
               <span class="vsl-bj-tag vsl-bj-tag--online">Book online</span>
             </div>
-            <p class="vsl-bj-sub">For 1&ndash;4 drivers, or any group that wants to pay per driver. Pick a time, choose your simulator when you book, and pay online.</p>
           </div>
-          <div class="vsl-bj-cards" style="--bj-cols:3">
+          <div class="vsl-bj-cards vsl-bj-cards--3">
             <a class="vsl-bn-card vsl-bj-card" data-l="quickRace" data-bj-item="Quick Race" data-bj-kind="race" href="https://book-dtx.velocitysimlounge.com/book/quick-race-approx-30-mins/1#rvrd-1" target="_blank" rel="noopener noreferrer">
               <div class="vsl-bn-card__media">
                 <img data-i="quickRace" src="" data-s="aHR0cHM6Ly92ZWxvY2l0eXNpbWxvdW5nZS5jb20vd3AtY29udGVudC91cGxvYWRzLzIwMjYvMDQvcXVpY2tfcmFjZS0xMDI0eDY4My53ZWJw" alt="Quick Race experience at Velocity Sim Lounge" width="1024" height="683" loading="eager" decoding="sync" fetchpriority="high">
@@ -3213,13 +3156,11 @@
                   <span class="vsl-bn-card__price-badge"><span class="vsl-bn-card__price-from">From</span> $29</span>
                   <span class="vsl-bj-unit">per driver</span>
                 </div>
-                <p class="vsl-bj-time"><strong>About 25 min</strong> of driving &middot; 30-minute slot</p>
-                <p class="vsl-bj-note">Weekday Happy Hour price on a Racer simulator. Standard price $35.</p>
-                <ul class="vsl-bn-card__features">
-                  <li>Perfect for first-time drivers</li>
-                  <li>Qualifying, then one race</li>
-                  <li>Race solo or with friends</li>
+                <ul class="vsl-bj-specs">
+                  <li><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>About 25 min &middot; 30 min slot</span></li>
+                  <li><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 21V4M5 4h13l-2.5 4.5L18 13H5"/></svg><span>Qualifying, then one race</span></li>
                 </ul>
+                <p class="vsl-bj-note">Weekday Happy Hour &middot; $35 standard</p>
                 <span class="vsl-bn-card__cta-hint">Book Quick Race <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
               </div>
             </a>
@@ -3237,13 +3178,11 @@
                   <span class="vsl-bn-card__price-badge"><span class="vsl-bn-card__price-from">From</span> $49</span>
                   <span class="vsl-bj-unit">per driver</span>
                 </div>
-                <p class="vsl-bj-time"><strong>About 55 min</strong> total &middot; 60-minute slot</p>
-                <p class="vsl-bj-note">Weekday Happy Hour price on a Racer simulator. Standard price $55, which is $15 less than two Quick Races.</p>
-                <ul class="vsl-bn-card__features">
-                  <li data-bj-dr-line>Two races, double the fun</li>
-                  <li>2 different cars and tracks</li>
-                  <li>Drive more, save more</li>
+                <ul class="vsl-bj-specs">
+                  <li><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>About 55 min &middot; 60 min slot</span></li>
+                  <li><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 21V4M5 4h13l-2.5 4.5L18 13H5"/></svg><span data-bj-dr-line>Two races, double the fun</span></li>
                 </ul>
+                <p class="vsl-bj-note">Weekday Happy Hour &middot; $55 standard</p>
                 <span class="vsl-bn-card__cta-hint">Book Double Race <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
               </div>
             </a>
@@ -3255,35 +3194,47 @@
               <div class="vsl-bn-card__body">
                 <div class="vsl-bn-card__price-row vsl-bj-price">
                   <span class="vsl-bn-card__price-badge"><span class="vsl-bn-card__price-from">From</span> $45</span>
-                  <span class="vsl-bj-unit">per simulator, seats 2</span>
+                  <span class="vsl-bj-unit">for two</span>
                 </div>
-                <p class="vsl-bj-time"><strong>About 25 min</strong> &middot; 30-minute slot</p>
-                <p class="vsl-bj-note">Weekday Happy Hour price. Standard price $50. One price covers both seats.</p>
-                <ul class="vsl-bn-card__features">
-                  <li>Share the experience and swap drivers at any time</li>
-                  <li>The only motion 2-seater in America</li>
-                  <li>Riders 5&rsquo; or taller, 450 lb combined with motion on</li>
+                <ul class="vsl-bj-specs">
+                  <li><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>About 25 min &middot; 30 min slot</span></li>
+                  <li><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M16 5.2a3.2 3.2 0 0 1 0 6M18 14.5c1.8.9 3 2.9 3 5.5"/></svg><span>Two seats, swap drivers anytime</span></li>
                 </ul>
+                <p class="vsl-bj-note">Weekday Happy Hour &middot; $50 standard</p>
                 <span class="vsl-bn-card__cta-hint">Book 2-Seater <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
               </div>
             </a>
           </div>
 
-          <div class="vsl-bj-rates">
-            <h3 class="vsl-bj-h3" id="bj-rates-h">Prices by simulator</h3>
-            <table class="vsl-bj-table" aria-describedby="bj-rates-note">
-              <caption class="vsl-bj-sr">Race prices at Velocity Dallas: standard price and weekday Happy Hour price</caption>
-              <thead>
-                <tr><th scope="col">Simulator</th><th scope="col">Quick Race</th><th scope="col">Double Race</th></tr>
-              </thead>
-              <tbody>
-                <tr><th scope="row">Racer <small>Beginner friendly</small></th><td>$35 <small>Happy Hour $29</small></td><td>$55 <small>Happy Hour $49</small></td></tr>
-                <tr><th scope="row">Pro</th><td>$45 <small>Happy Hour $39</small></td><td>$65 <small>Happy Hour $59</small></td></tr>
-                <tr><th scope="row">Ultimate</th><td>$60 <small>Happy Hour $50</small></td><td>$95 <small>Happy Hour $75</small></td></tr>
-                <tr><th scope="row">2-Seater <small>Per simulator, seats 2</small></th><td>$50 <small>Happy Hour $45</small></td><td>$70 <small>Happy Hour $59</small></td></tr>
-              </tbody>
-            </table>
-            <p class="vsl-bj-fine" id="bj-rates-note">Prices are per driver, except the 2-Seater. Happy Hour applies to weekday afternoon start times, and the booking calendar shows the price for each time. <a href="https://velocitysimlounge.com/about/">Compare the simulators</a></p>
+          <div class="vsl-bj-sims">
+            <h3 class="vsl-bj-h3" id="bj-sims-h">Pick your simulator</h3>
+            <ul class="vsl-bj-sims__list" aria-labelledby="bj-sims-h">
+              <li class="vsl-bj-sim">
+                <img src="https://velocitysimlounge.com/wp-content/uploads/2026/04/Racer-card-photo-1024x640.webp" alt="" width="1024" height="640" loading="lazy" decoding="async">
+                <div class="vsl-bj-sim__body">
+                  <p class="vsl-bj-sim__name">Racer</p>
+                  <p class="vsl-bj-sim__row"><span>Quick</span> <strong>$35</strong></p>
+                  <p class="vsl-bj-sim__row"><span>Double</span> <strong>$55</strong></p>
+                </div>
+              </li>
+              <li class="vsl-bj-sim">
+                <img src="https://velocitysimlounge.com/wp-content/uploads/2026/04/Pro-card-photo-1024x640.webp" alt="" width="1024" height="640" loading="lazy" decoding="async">
+                <div class="vsl-bj-sim__body">
+                  <p class="vsl-bj-sim__name">Pro</p>
+                  <p class="vsl-bj-sim__row"><span>Quick</span> <strong>$45</strong></p>
+                  <p class="vsl-bj-sim__row"><span>Double</span> <strong>$65</strong></p>
+                </div>
+              </li>
+              <li class="vsl-bj-sim">
+                <img src="https://velocitysimlounge.com/wp-content/uploads/2025/10/Velocity__QUITNGUYEN_DSCF8939-Enhanced-NR-1024x640.jpg" alt="" width="1024" height="640" loading="lazy" decoding="async">
+                <div class="vsl-bj-sim__body">
+                  <p class="vsl-bj-sim__name">Ultimate</p>
+                  <p class="vsl-bj-sim__row"><span>Quick</span> <strong>$60</strong></p>
+                  <p class="vsl-bj-sim__row"><span>Double</span> <strong>$95</strong></p>
+                </div>
+              </li>
+            </ul>
+            <p class="vsl-bj-fine">Per driver. Less at weekday Happy Hour. <a href="https://velocitysimlounge.com/about/#our_simulators">Compare simulators</a></p>
           </div>
         </div>
       </div>
@@ -3297,52 +3248,52 @@
             <h2 class="vsl-bj-h2" id="bj-packs-h" tabindex="-1">Party packs</h2>
             <span class="vsl-bj-tag vsl-bj-tag--online">Book online</span>
           </div>
-          <p class="vsl-bj-sub">For 5–15 drivers. One price for the group covers 2 hours of racing on reserved simulators, food, and a dedicated host. Pick a date and time and pay online.</p>
+          <p class="vsl-bj-sub">One price for the group. Food included.</p>
         </div>
-        <div class="vsl-bj-cards vsl-bj-cards--packs" style="--bj-cols:3">
+        <div class="vsl-bj-cards vsl-bj-cards--3">
             <a class="vsl-bn-card vsl-bj-card" data-l="partyRacer" data-bj-item="Racer Party Pack" data-bj-kind="pack" href="https://book-dtx.velocitysimlounge.com/book/racer-party-pack-5-racer-rigs-semi-private/19" target="_blank" rel="noopener noreferrer">
               <div class="vsl-bn-card__media">
-                <img data-i="partyRacer" src="" data-s="aHR0cHM6Ly92ZWxvY2l0eXNpbWxvdW5nZS5jb20vd3AtY29udGVudC91cGxvYWRzLzIwMjYvMDQvcmFjZXJfY2FyZC0xMDI0eDY4My53ZWJw" alt="Racer Party Pack at Velocity Sim Lounge Dallas" width="1024" height="683" loading="lazy" decoding="async">
+                <img src="https://velocitysimlounge.com/wp-content/uploads/2026/05/party-pack-hero-768x512.webp" alt="" width="768" height="512" loading="lazy" decoding="async">
                 <h3 class="vsl-bn-card__overlay-name">Racer Party Pack</h3>
               </div>
               <div class="vsl-bn-card__body">
-                <p class="vsl-bj-cardtag"><span class="vsl-bj-tag vsl-bj-tag--online">Book online</span></p>
                 <div class="vsl-bn-card__price-row vsl-bj-price">
                   <span class="vsl-bn-card__price-badge"><span class="vsl-bn-card__price-from">From</span> $450</span>
                   <span class="vsl-bj-unit">per group</span>
                 </div>
-                <p class="vsl-bj-time"><strong>2 hours</strong> of racing &middot; 5 Racer simulators</p>
-                <p class="vsl-bj-note">$450 for weekday starts from 2 to 4 PM. $499 Mon&ndash;Thu evenings. $599 Fri&ndash;Sun.</p>
-                <ul class="vsl-bn-card__features">
-                  <li>Semi-private space</li>
-                  <li>Recommended for 5&ndash;15 drivers</li>
-                  <li>Two flatbreads included</li>
-                  <li>Reserved seating</li>
-                  <li>Dedicated Crew Chief and server</li>
+                <ul class="vsl-bj-specs">
+                  <li><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>2 hours</span></li>
+                  <li><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M16 5.2a3.2 3.2 0 0 1 0 6M18 14.5c1.8.9 3 2.9 3 5.5"/></svg><span>5&ndash;15 drivers</span></li>
                 </ul>
+                <ul class="vsl-bn-card__features">
+                  <li>5 Racer simulators, semi-private</li>
+                  <li>2 flatbreads</li>
+                  <li>Crew Chief and server</li>
+                </ul>
+                <p class="vsl-bj-note">Weekdays 2&ndash;4 PM &middot; $499 evenings &middot; $599 Fri&ndash;Sun</p>
                 <span class="vsl-bn-card__cta-hint">Book Racer Party Pack <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
               </div>
             </a>
             <a class="vsl-bn-card vsl-bj-card" data-l="partyPro" data-bj-item="Pro Party Pack" data-bj-kind="pack" href="https://book-dtx.velocitysimlounge.com/book/pro-party-pack-5-pro-rigs-semi-private/24" target="_blank" rel="noopener noreferrer">
               <div class="vsl-bn-card__media">
-                <img data-i="partyPro" src="" data-s="aHR0cHM6Ly92ZWxvY2l0eXNpbWxvdW5nZS5jb20vd3AtY29udGVudC91cGxvYWRzLzIwMjYvMDQvVW50aXRsZWRfZGVzaWduLTIyLTEwMjR4NjgzLndlYnA=" alt="Pro Party Pack at Velocity Sim Lounge Dallas" width="1024" height="683" loading="lazy" decoding="async">
+                <img src="https://velocitysimlounge.com/wp-content/uploads/2026/04/Dedicated_Sims-1024x683.webp" alt="" width="1024" height="683" loading="lazy" decoding="async">
                 <h3 class="vsl-bn-card__overlay-name">Pro Party Pack</h3>
               </div>
               <div class="vsl-bn-card__body">
-                <p class="vsl-bj-cardtag"><span class="vsl-bj-tag vsl-bj-tag--online">Book online</span></p>
                 <div class="vsl-bn-card__price-row vsl-bj-price">
                   <span class="vsl-bn-card__price-badge"><span class="vsl-bn-card__price-from">From</span> $599</span>
                   <span class="vsl-bj-unit">per group</span>
                 </div>
-                <p class="vsl-bj-time"><strong>2 hours</strong> of racing &middot; 5 Pro simulators</p>
-                <p class="vsl-bj-note">$599 for weekday starts from 2 to 4 PM. $700 Mon&ndash;Thu evenings. $799 Fri&ndash;Sun.</p>
-                <ul class="vsl-bn-card__features">
-                  <li>Semi-private space</li>
-                  <li>Recommended for 5&ndash;15 drivers</li>
-                  <li>Two flatbreads included</li>
-                  <li>Reserved seating</li>
-                  <li>Dedicated Crew Chief and server</li>
+                <ul class="vsl-bj-specs">
+                  <li><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>2 hours</span></li>
+                  <li><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M16 5.2a3.2 3.2 0 0 1 0 6M18 14.5c1.8.9 3 2.9 3 5.5"/></svg><span>5&ndash;15 drivers</span></li>
                 </ul>
+                <ul class="vsl-bn-card__features">
+                  <li>5 Pro simulators, semi-private</li>
+                  <li>2 flatbreads</li>
+                  <li>Crew Chief and server</li>
+                </ul>
+                <p class="vsl-bj-note">Weekdays 2&ndash;4 PM &middot; $700 evenings &middot; $799 Fri&ndash;Sun</p>
                 <span class="vsl-bn-card__cta-hint">Book Pro Party Pack <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
               </div>
             </a>
@@ -3352,26 +3303,23 @@
                 <h3 class="vsl-bn-card__overlay-name">Full Private Room</h3>
               </div>
               <div class="vsl-bn-card__body">
-                <p class="vsl-bj-cardtag"><span class="vsl-bj-tag vsl-bj-tag--inquiry vsl-bj-tag--onlight">Inquiry</span></p>
+                <p class="vsl-bj-cardtag"><span class="vsl-bj-tag vsl-bj-tag--inquiry">Inquiry</span></p>
                 <div class="vsl-bn-card__price-row vsl-bj-price">
                   <span class="vsl-bj-quote">Custom quote</span>
                 </div>
-                <p class="vsl-bj-time"><strong>10 simulators</strong> &middot; Full private space</p>
-                <p class="vsl-bj-note">Not booked online. Send the details and our Dallas events team follows up with a quote.</p>
+                <ul class="vsl-bj-specs">
+                  <li><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 4v9h9l2 6M7 13l-2 6M6 19h13"/></svg><span>10 simulators</span></li>
+                  <li><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M16 5.2a3.2 3.2 0 0 1 0 6M18 14.5c1.8.9 3 2.9 3 5.5"/></svg><span>30+ guests</span></li>
+                </ul>
                 <ul class="vsl-bn-card__features">
-                  <li>For groups of 30+</li>
-                  <li>Enhanced catering options</li>
+                  <li>Full private space</li>
+                  <li>Catering options</li>
                   <li>Dedicated Pit Crew</li>
-                  <li>Upgrades available</li>
                 </ul>
                 <span class="vsl-bn-card__cta-hint">Send an inquiry <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
               </div>
             </a>
         </div>
-        <ul class="vsl-bj-list vsl-bj-list--row">
-          <li><strong>Pack or races?</strong> A pack reserves your simulators, seating and food for 2 hours. Prefer to pay per driver? Book a race above for each driver at the same start time, and pick the same simulator type to sit in the same area.</li>
-          <li><strong>More than 15 drivers?</strong> <a href="#bj-events" data-bj-path="events">Plan an event</a> with our team instead.</li>
-        </ul>
       </div>
     </section>
 
@@ -3380,151 +3328,71 @@
         <div class="vsl-bj-sechead">
           <p class="vsl-bj-fit" data-bj-fit hidden>Best fit for your group</p>
           <div class="vsl-bj-sechead__row">
-            <h2 class="vsl-bj-h2" id="bj-events-h" tabindex="-1">Bigger groups and work events</h2>
+            <h2 class="vsl-bj-h2" id="bj-events-h" tabindex="-1">Events</h2>
             <span class="vsl-bj-tag vsl-bj-tag--inquiry">Inquiry</span>
           </div>
-          <p class="vsl-bj-sub">These are planned with our Dallas events team, not booked online. Send your date, group size and what you are celebrating, and the team follows up with a quote.</p>
+          <p class="vsl-bj-sub">Send your date and group size. Our events team replies with a quote.</p>
         </div>
         <ul class="vsl-bj-events">
           <li>
             <a class="vsl-bj-event" href="https://velocitysimlounge.com/dallas/semi-private/" data-bj-item="Semi-Private" data-bj-kind="inquiry">
-              <span class="vsl-bj-event__size">15–50 guests</span>
-              <h3 class="vsl-bj-event__name">Semi-private event</h3>
-              <span class="vsl-bj-event__text">Dedicated simulators and a reserved area for birthdays and celebrations.</span>
-              <span class="vsl-bj-event__cta">See details and inquire <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+              <img src="https://velocitysimlounge.com/wp-content/uploads/2026/04/Semi-Private-card-photo-1024x683.webp" alt="" width="1024" height="683" loading="lazy" decoding="async">
+              <span class="vsl-bj-event__text">
+                <span class="vsl-bj-event__size">15&ndash;50 guests</span>
+                <span class="vsl-bj-event__name">Semi-private <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+              </span>
             </a>
           </li>
           <li>
             <a class="vsl-bj-event" href="https://velocitysimlounge.com/dallas/corporate-events/" data-bj-item="Corporate Events" data-bj-kind="inquiry">
-              <span class="vsl-bj-event__size">Teams and clients</span>
-              <h3 class="vsl-bj-event__name">Corporate event</h3>
-              <span class="vsl-bj-event__text">Team building and client events. No experience required for your guests.</span>
-              <span class="vsl-bj-event__cta">See details and inquire <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+              <img src="https://velocitysimlounge.com/wp-content/uploads/2026/04/Corporate-768x432.webp" alt="" width="768" height="432" loading="lazy" decoding="async">
+              <span class="vsl-bj-event__text">
+                <span class="vsl-bj-event__size">Teams and clients</span>
+                <span class="vsl-bj-event__name">Corporate <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+              </span>
             </a>
           </li>
           <li>
             <a class="vsl-bj-event" href="https://velocitysimlounge.com/dallas/buyout/" data-bj-item="Full Buyout" data-bj-kind="inquiry">
-              <span class="vsl-bj-event__size">Up to 400 guests</span>
-              <h3 class="vsl-bj-event__name">Full venue buyout</h3>
-              <span class="vsl-bj-event__text">The whole lounge for your group.</span>
-              <span class="vsl-bj-event__cta">See details and inquire <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
-            </a>
-          </li>
-          <li>
-            <a class="vsl-bj-event vsl-bj-event--all" href="https://velocitysimlounge.com/dallas/group-events/" data-bj-item="All Group Events" data-bj-kind="inquiry">
-              <span class="vsl-bj-event__size">Not sure yet?</span>
-              <h3 class="vsl-bj-event__name">All group events</h3>
-              <span class="vsl-bj-event__text">Compare every event option side by side.</span>
-              <span class="vsl-bj-event__cta">Compare events <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+              <img src="https://velocitysimlounge.com/wp-content/uploads/2026/04/Full-Buyout-card-photo-1024x683.webp" alt="" width="1024" height="683" loading="lazy" decoding="async">
+              <span class="vsl-bj-event__text">
+                <span class="vsl-bj-event__size">Up to 400 guests</span>
+                <span class="vsl-bj-event__name">Full buyout <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+              </span>
             </a>
           </li>
         </ul>
+        <p class="vsl-bj-fine"><a href="https://velocitysimlounge.com/dallas/group-events/" data-bj-item="All Group Events" data-bj-kind="inquiry">See all group events</a></p>
       </div>
     </section>
 
-    <section class="vsl-bj vsl-bj--deep" id="bj-compare" aria-labelledby="bj-compare-h">
+    <section class="vsl-bj vsl-bj--deep" id="bj-first" aria-labelledby="bj-first-h">
       <div class="vsl-bj__wrap">
-        <div class="vsl-bj-sechead">
-          <h2 class="vsl-bj-h2" id="bj-compare-h">Compare your options</h2>
-          <p class="vsl-bj-sub">Three ways to race at Velocity Dallas.</p>
-        </div>
-        <table class="vsl-bj-table vsl-bj-compare">
-          <caption class="vsl-bj-sr">Races, party packs and events at Velocity Dallas compared</caption>
-          <thead>
-            <tr>
-              <td></td>
-              <th scope="col">Race</th>
-              <th scope="col">Party pack</th>
-              <th scope="col">Event</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <th scope="row">Group size</th>
-              <td data-opt="Race"><span>1&ndash;4 drivers, or any group paying per driver</span></td>
-              <td data-opt="Party pack"><span>5–15 drivers</span></td>
-              <td data-opt="Event"><span>15 to 400 guests</span></td>
-            </tr>
-            <tr>
-              <th scope="row">Time</th>
-              <td data-opt="Race"><span>About 25 minutes (Quick Race) or about 55 minutes (Double Race)</span></td>
-              <td data-opt="Party pack"><span>2 hours of racing</span></td>
-              <td data-opt="Event"><span>Planned around your event</span></td>
-            </tr>
-            <tr>
-              <th scope="row">What is included</th>
-              <td data-opt="Race"><span>Your own simulator, setup help from our Pit Crew, and headsets for group chat</span></td>
-              <td data-opt="Party pack"><span>5 reserved simulators in a semi-private space, 2 flatbreads, reserved seating, and a dedicated Crew Chief and server</span></td>
-              <td data-opt="Event"><span>A reserved area or the full venue, dedicated simulators and a dedicated event team. The details are set with your quote.</span></td>
-            </tr>
-            <tr>
-              <th scope="row">Starting price</th>
-              <td data-opt="Race"><span>From $29 per driver (weekday Happy Hour). $35 standard.</span></td>
-              <td data-opt="Party pack"><span>From $450 per group</span></td>
-              <td data-opt="Event"><span>Custom quote</span></td>
-            </tr>
-            <tr>
-              <th scope="row">How you book</th>
-              <td data-opt="Race"><span>Book online and pay at checkout. <a href="#bj-races" data-bj-path="races">See races</a></span></td>
-              <td data-opt="Party pack"><span>Book online and pay at checkout. <a href="#bj-packs" data-bj-path="packs">See party packs</a></span></td>
-              <td data-opt="Event"><span>Send an inquiry. Our events team replies with a quote. <a href="#bj-events" data-bj-path="events">See events</a></span></td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-    </section>
-
-    <section class="vsl-bj" id="bj-first" aria-labelledby="bj-first-h">
-      <div class="vsl-bj__wrap">
-        <div class="vsl-bj-sechead">
-          <h2 class="vsl-bj-h2" id="bj-first-h">First time? Here is how it goes</h2>
-          <p class="vsl-bj-sub">No experience needed. This is what a first visit looks like.</p>
-        </div>
-        <ol class="vsl-bj-steps">
-          <li>
-            <h3 class="vsl-bj-steps__title">Check in 20 minutes early</h3>
-            <p>First-time drivers complete a one-time waiver and driver profile.</p>
-          </li>
-          <li>
-            <h3 class="vsl-bj-steps__title">Pick a car and track</h3>
-            <p>Our Pit Crew helps you choose. New drivers usually start with a GT4 or Skip Barber car on a beginner track.</p>
-          </li>
-          <li>
-            <h3 class="vsl-bj-steps__title">Qualify, then race</h3>
-            <p>Each race has a qualifying period and a race, about 25 minutes of drive time in total.</p>
-          </li>
-          <li>
-            <h3 class="vsl-bj-steps__title">Race solo or together</h3>
-            <p>Come alone and chase the leaderboard, or race your group with headsets so you can talk to each other.</p>
-          </li>
-        </ol>
-        <div class="vsl-bj-two">
-          <div class="vsl-bj-panel">
-            <h3 class="vsl-bj-h3">Who can drive</h3>
-            <ul class="vsl-bj-list">
-              <li><strong>Racer simulators:</strong> ages 5 and up, at least 3&rsquo;9&rdquo; tall.</li>
-              <li><strong>Pro and Ultimate simulators:</strong> at least 5&rsquo; tall.</li>
-              <li><strong>Weight limit:</strong> 300 lb per driver.</li>
-              <li><strong>Motion:</strong> can be switched off on any simulator if you prefer.</li>
-            </ul>
-            <p class="vsl-bj-fine"><a href="https://velocitysimlounge.com/about/">See how it works</a></p>
+        <div class="vsl-bj-first">
+          <div class="vsl-bj-first__media">
+            <img src="https://velocitysimlounge.com/wp-content/uploads/2026/04/how_it_works-1024x576.webp" alt="A Velocity Pit Crew member helping a driver get set up in a racing simulator" width="1024" height="576" loading="lazy" decoding="async">
           </div>
-          <div class="vsl-bj-panel" id="bj-pay">
-            <h3 class="vsl-bj-h3">Before you pay</h3>
-            <ul class="vsl-bj-list">
-              <li><strong>Race prices are per driver.</strong> Each driver needs their own simulator. The 2-Seater is priced per simulator and seats two.</li>
-              <li><strong>Party pack prices are per group</strong> and cover the simulators, food and host listed on the card.</li>
-              <li><strong>Your total is shown at checkout</strong> before you pay, including any tax.</li>
-              <li><strong>All sales are final.</strong> To reschedule or ask for a credit, contact us at least 24 hours before your booking.</li>
+          <div class="vsl-bj-first__body">
+            <h2 class="vsl-bj-h2" id="bj-first-h">First time?</h2>
+            <ol class="vsl-bj-steps">
+              <li><strong>Arrive 20 minutes early</strong> <span>Quick waiver and driver profile.</span></li>
+              <li><strong>Pick a car and track</strong> <span>Our Pit Crew helps you choose.</span></li>
+              <li><strong>Qualify, then race</strong> <span>About 25 minutes of driving.</span></li>
+            </ol>
+            <ul class="vsl-bj-facts" aria-label="Who can drive">
+              <li>Racer: ages 5+, 3&rsquo;9&rdquo;+</li>
+              <li>Pro and Ultimate: 5&rsquo;0&rdquo;+</li>
+              <li>300 lb max per driver</li>
+              <li>Motion can be turned off</li>
             </ul>
-            <p class="vsl-bj-fine"><a href="https://book-dtx.velocitysimlounge.com/book/quick-race-approx-30-mins/1/terms" target="_blank" rel="noopener noreferrer">Read the full booking terms<span class="vsl-bj-sr"> (opens in a new tab)</span></a> &middot; <a href="https://velocitysimlounge.com/dallas/contact/">Contact Velocity Dallas</a></p>
+            <p class="vsl-bj-fine" id="bj-pay">All sales are final. Reschedule or request a credit up to 24 hours before. <a href="https://book-dtx.velocitysimlounge.com/book/quick-race-approx-30-mins/1/terms" target="_blank" rel="noopener noreferrer">Booking terms<span class="vsl-bj-sr"> (opens in a new tab)</span></a></p>
           </div>
         </div>
 
         <div class="vsl-bj-preview" data-bj-preview hidden>
-          <p class="vsl-bj-preview__label"><strong>Staging preview only.</strong> Double Race wording test. This box is not part of the page.</p>
+          <p class="vsl-bj-preview__label"><strong>Staging only.</strong> Double Race wording test.</p>
           <div class="vsl-bj-preview__btns" role="group" aria-label="Double Race wording">
-            <button type="button" data-bj-dr="a" aria-pressed="true">A &middot; Current wording</button>
+            <button type="button" data-bj-dr="a" aria-pressed="true">A &middot; Current</button>
             <button type="button" data-bj-dr="b" aria-pressed="false">B &middot; Two back-to-back races</button>
             <button type="button" data-bj-dr="c" aria-pressed="false">C &middot; 2 Races</button>
           </div>
