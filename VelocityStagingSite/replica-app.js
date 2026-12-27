@@ -152,11 +152,11 @@
   };
 
   /* Velocity Bookings trial, staging only.
-     On the Houston Book Now page the races open the practice lounge of the new
-     booking system instead of Roverd. Nothing booked there is real: test cards
-     only, and no seat at a real lounge is held. The page module itself keeps its
-     Roverd links, so what gets pasted into the live site is unchanged. Party
-     packs are not sold in the practice lounge yet and stay on Roverd.
+     On the Houston Book Now page the races and the party packs open the practice
+     lounge of the new booking system instead of Roverd. Nothing booked there is
+     real: test cards only, and no seat at a real lounge is held. The page module
+     itself keeps its Roverd links, so what gets pasted into the live site is
+     unchanged. Dallas has no practice lounge of its own and stays on Roverd.
      To go back to Roverd on staging, empty PRACTICE_BOOKING_PAGES. */
   var PRACTICE_BOOKING_BASE = "https://members.velocitysimlounge.com/reserve/test/";
   try {
@@ -173,7 +173,10 @@
     "/book/610-challenge/15": "610-challenge",
     "/book/monthly-hot-lap-challenge-30-mins/6": "leaderboard-challenge",
     "/book/2-seater-quick-race/22": "2-seater-quick-race",
-    "/book/2-seater-double-race/23": "2-seater-double-race"
+    "/book/2-seater-double-race/23": "2-seater-double-race",
+    /* Party packs: sold online in the practice lounge, with the pack's own questions. */
+    "/book/racer-party-pack-5-rigs/19": "racer-party-pack-5-rigs",
+    "/book/pro-party-pack-6-rigs/24": "pro-party-pack-6-rigs"
   };
 
   function practiceBookingHref(href) {
@@ -219,8 +222,8 @@
   /* The booking window, staging only (the Velocity Bookings trial).
      Whatever is booked from the Book Now page opens full screen, not in the small
      window: the page's own window, stretched to the whole screen. That goes for the
-     races on the new booking system and for what is still on Roverd (party packs,
-     Dallas), which keeps the window's title bar and its light background.
+     races and party packs on the new booking system and for what is still on Roverd
+     (Dallas), which keeps the window's title bar and its light background.
 
      One bar, not two, for the new booking system. The window has a title bar ("Quick Race — Houston" and the
      close button) and the booking page names the race again right below it. So the
