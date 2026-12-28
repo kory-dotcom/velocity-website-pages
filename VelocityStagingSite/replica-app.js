@@ -164,6 +164,9 @@
      real: test cards only, and no seat at a real lounge is held. The page module
      itself keeps its Roverd links, so what gets pasted into the live site is
      unchanged. Dallas has no practice lounge of its own and stays on Roverd.
+     Group events (semi-private, corporate, full buyout) are asked for in the same
+     window once the booking system says it takes those requests: see "Group
+     events in the booking window" below.
      To go back to Roverd on staging, empty PRACTICE_BOOKING_PAGES. */
   var PRACTICE_BOOKING_BASE = "https://members.velocitysimlounge.com/reserve/test/";
   try {
@@ -225,6 +228,110 @@
       if (changed) el.setAttribute("data-cfg", JSON.stringify(cfg));
     });
   }
+
+  /* Group events in the booking window, staging only (the Velocity Bookings trial).
+     A semi-private event, a corporate event and a full buyout are not bought online:
+     the events team quotes them. On the Houston Book Now page their tiles open the
+     booking system's request page in the booking window, where the customer says the
+     day and the size of the group and the request is kept for the events team.
+
+     The booking system is asked first. Its catalog lists the events team's request
+     forms, and gives each a page of its own (request_url) only where it takes
+     requests. Until it has answered, and for any tile it has no page for, the tile
+     goes to its page on the website as before. So this switches itself on when the
+     booking system has the request page, and needs no change here.
+
+     The page module keeps its links, so what gets pasted into the live site is
+     unchanged. */
+  var PRACTICE_EVENTS = [
+    { path: "/semi-private", label: /semi/i },
+    { path: "/corporate-events", label: /corporate/i },
+    { path: "/buyout", label: /buy\s*out/i }
+  ];
+  var practiceEventLinks = null;
+  var practiceEventsAsked = false;
+
+  function practiceEventsAsk() {
+    if (practiceEventsAsked || typeof fetch !== "function") return;
+    practiceEventsAsked = true;
+    var catalog = PRACTICE_BOOKING_BASE.replace(/\/reserve\/([a-z0-9_-]+)\/$/, "/api/reserve/$1/catalog");
+    if (catalog === PRACTICE_BOOKING_BASE) return;
+    fetch(catalog, { credentials: "omit" })
+      .then(function (res) {
+        return res.ok ? res.json() : null;
+      })
+      .then(function (body) {
+        var forms = body && body.lounge && body.lounge.groups && body.lounge.groups.inquiries;
+        if (!Array.isArray(forms)) return;
+        var links = {};
+        PRACTICE_EVENTS.forEach(function (ev) {
+          forms.forEach(function (form) {
+            if (links[ev.path] || !form || typeof form.label !== "string" || !ev.label.test(form.label)) return;
+            if (typeof form.request_url === "string" && isPracticeUrl(form.request_url)) links[ev.path] = form.request_url;
+          });
+        });
+        practiceEventLinks = links;
+        applyPracticeEvents();
+      })
+      .catch(function () {});
+  }
+
+  /* Marks the event tiles the booking system has a request page for. The link itself stays as it is. */
+  function applyPracticeEvents() {
+    if (!PRACTICE_BOOKING_PAGES[pageKey]) return;
+    if (!practiceEventLinks) return practiceEventsAsk();
+    document.querySelectorAll("a.vsl-bj-event[href]").forEach(function (a) {
+      var path = "";
+      try {
+        path = new URL(a.getAttribute("href"), window.location.href).pathname.replace(/\/+$/, "");
+      } catch (e) {}
+      if (practiceEventLinks[path]) a.setAttribute("data-vsl-request", practiceEventLinks[path]);
+    });
+  }
+
+  /* Opens a tile's request page in the Book Now page's own window, as the page does for its cards. */
+  function practiceEventOpen(a) {
+    var url = a.getAttribute("data-vsl-request");
+    var modal = bookingWindow();
+    var frame = bookingFrame();
+    if (!modal || !frame || !isPracticeUrl(url)) return false;
+    var title = modal.querySelector("#vsl-bn-modal-title");
+    var loader = modal.querySelector("#vsl-bn-modal-loader");
+    if (modal.parentNode !== document.body) document.body.appendChild(modal);
+    if (title) title.textContent = (a.getAttribute("data-bj-item") || "Group event") + " \u2014 request a quote";
+    if (loader) loader.removeAttribute("data-loaded");
+    modal.setAttribute("aria-hidden", "false");
+    document.body.style.overflow = "hidden";
+    frame.onload = function () {
+      if (loader) loader.setAttribute("data-loaded", "true");
+    };
+    frame.src = url;
+    /* Closed, the tile that opened it has the focus again. */
+    if (typeof MutationObserver === "function") {
+      var watch = new MutationObserver(function () {
+        if (modal.getAttribute("aria-hidden") !== "true") return;
+        watch.disconnect();
+        try {
+          a.focus({ preventScroll: true });
+        } catch (e) {}
+      });
+      watch.observe(modal, { attributes: true, attributeFilter: ["aria-hidden"] });
+    }
+    return true;
+  }
+
+  document.addEventListener(
+    "click",
+    function (evt) {
+      if (evt.button !== 0 || evt.metaKey || evt.ctrlKey || evt.shiftKey || evt.altKey) return;
+      var a = evt.target && evt.target.closest ? evt.target.closest("a[data-vsl-request]") : null;
+      if (!a || !PRACTICE_BOOKING_PAGES[pageKey] || !practiceEventOpen(a)) return;
+      evt.preventDefault();
+      /* Stopped here, before the website's own link handling takes it to the event's page. */
+      evt.stopPropagation();
+    },
+    true
+  );
 
   /* The booking window, staging only (the Velocity Bookings trial).
      Whatever is booked from the Book Now page opens full screen, not in the small
@@ -425,8 +532,8 @@
       if (bookingOpen || !bookingStep(history.state)) return;
       var card = null;
       /* (The Book Now module marks its cards as it takes charge of them: before that, a press would do nothing.) */
-      document.querySelectorAll('a.vsl-bn-card[href][data-elementor-open-lightbox="no"]').forEach(function (a) {
-        if (!card && a.getAttribute("href") === kept.url) card = a;
+      document.querySelectorAll('a.vsl-bn-card[href][data-elementor-open-lightbox="no"], a[data-vsl-request]').forEach(function (a) {
+        if (!card && (a.getAttribute("data-vsl-request") || a.getAttribute("href")) === kept.url) card = a;
       });
       if (card) card.click();
       if (bookingOpen) return;
@@ -1824,6 +1931,7 @@
     });
     applyPracticeBooking(wrapper, moduleKey);
     pageRoot.innerHTML = wrapper.innerHTML;
+    applyPracticeEvents();
   }
 
   function loadModulePage(options) {
